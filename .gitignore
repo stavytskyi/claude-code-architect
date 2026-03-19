@@ -1,0 +1,14 @@
+course-reference/
+tmp/
+
+# macOS
+.DS_Store
+
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local secrets and envs
+.env
+.env.*
