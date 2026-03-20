@@ -1,0 +1,17 @@
+{
+  "course": "Model Context Protocol: Advanced Topics",
+  "section": "Core MCP features",
+  "section_index": 2,
+  "lesson_number": 2,
+  "lesson_index_in_section": 1,
+  "title": "Sampling",
+  "lesson_type": "video",
+  "lesson_id": "296288",
+  "source_url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296288",
+  "saved_at": "2026-03-19T18:26:36.571Z",
+  "media_id": null,
+  "downloads": [],
+  "transcripts": [],
+  "page_excerpt": "Sampling allows a server to access a language model like Claude through a connected MCP client. Instead of the server directly calling Claude, it asks the client to make the call on its behalf. This shifts the responsibility and cost of text generation from the server to the client. The Problem Sampling Solves Imagine you have an MCP server with a research tool that fetches information from Wikipedia. After gathering all that data, you need to summarize it into a coherent report. You have two op",
+  "video": null
+}

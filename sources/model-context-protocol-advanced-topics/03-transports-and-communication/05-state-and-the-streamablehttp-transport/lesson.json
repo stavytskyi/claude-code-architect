@@ -1,0 +1,19 @@
+{
+  "course": "Model Context Protocol: Advanced Topics",
+  "section": "Transports and communication",
+  "section_index": 3,
+  "lesson_number": 13,
+  "lesson_index_in_section": 5,
+  "title": "State and the StreamableHTTP transport",
+  "lesson_type": "video",
+  "lesson_id": "296285",
+  "source_url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296285",
+  "saved_at": "2026-03-19T18:26:36.592Z",
+  "media_id": null,
+  "downloads": [
+    "transport-http.zip"
+  ],
+  "transcripts": [],
+  "page_excerpt": "The stateless_http and json_response flags in MCP servers control fundamental aspects of how your server behaves. Understanding when and why to use them is crucial, especially if you're planning to scale your server or deploy it in production. When You Need Stateless HTTP Imagine you build an MCP server that becomes popular. Initially, you might have just a few clients connecting to a single server instance: As your server grows, you might have thousands of clients trying to connect. Running a s",
+  "video": null
+}

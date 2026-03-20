@@ -1,0 +1,17 @@
+{
+  "course": "Model Context Protocol: Advanced Topics",
+  "section": "Transports and communication",
+  "section_index": 3,
+  "lesson_number": 10,
+  "lesson_index_in_section": 2,
+  "title": "The STDIO transport",
+  "lesson_type": "video",
+  "lesson_id": "296291",
+  "source_url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296291",
+  "saved_at": "2026-03-19T18:26:36.588Z",
+  "media_id": null,
+  "downloads": [],
+  "transcripts": [],
+  "page_excerpt": "MCP clients and servers communicate by exchanging JSON messages, but how do these messages actually get transmitted? The communication channel used is called a transport , and there are several ways to implement this - from HTTP requests to WebSockets to even writing JSON on a postcard (though that last one isn't recommended for production use). The Stdio Transport When you're first developing an MCP server or client, the most commonly used transport is the stdio transport . This approach is str",
+  "video": null
+}

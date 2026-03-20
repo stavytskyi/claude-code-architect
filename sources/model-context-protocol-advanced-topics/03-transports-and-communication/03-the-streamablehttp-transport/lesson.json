@@ -1,0 +1,17 @@
+{
+  "course": "Model Context Protocol: Advanced Topics",
+  "section": "Transports and communication",
+  "section_index": 3,
+  "lesson_number": 11,
+  "lesson_index_in_section": 3,
+  "title": "The StreamableHTTP transport",
+  "lesson_type": "video",
+  "lesson_id": "296287",
+  "source_url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296287",
+  "saved_at": "2026-03-19T18:26:36.590Z",
+  "media_id": null,
+  "downloads": [],
+  "transcripts": [],
+  "page_excerpt": "The streamable HTTP transport enables MCP clients to connect to remotely hosted servers over HTTP connections. Unlike the standard I/O transport that requires both client and server on the same machine, this transport opens up possibilities for public MCP servers that anyone can access. However, there's an important caveat: some configuration settings can significantly limit your MCP server's functionality. If your application works perfectly with standard I/O transport locally but breaks when d",
+  "video": null
+}

@@ -1,0 +1,17 @@
+{
+  "course": "Model Context Protocol: Advanced Topics",
+  "section": "Core MCP features",
+  "section_index": 2,
+  "lesson_number": 4,
+  "lesson_index_in_section": 3,
+  "title": "Log and progress notifications",
+  "lesson_type": "video",
+  "lesson_id": "296284",
+  "source_url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296284",
+  "saved_at": "2026-03-19T18:26:36.576Z",
+  "media_id": null,
+  "downloads": [],
+  "transcripts": [],
+  "page_excerpt": "Logging and progress notifications are simple to implement but make a huge difference in user experience when working with MCP servers. They help users understand what's happening during long-running operations instead of wondering if something has broken. When Claude calls a tool that takes time to complete - like researching a topic or processing data - users typically see nothing until the operation finishes. This can be frustrating because they don't know if the tool is working or has stalle",
+  "video": null
+}

@@ -1,0 +1,17 @@
+{
+  "course": "Model Context Protocol: Advanced Topics",
+  "section": "Transports and communication",
+  "section_index": 3,
+  "lesson_number": 9,
+  "lesson_index_in_section": 1,
+  "title": "JSON message types",
+  "lesson_type": "video",
+  "lesson_id": "296290",
+  "source_url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296290",
+  "saved_at": "2026-03-19T18:26:36.586Z",
+  "media_id": null,
+  "downloads": [],
+  "transcripts": [],
+  "page_excerpt": "MCP (Model Context Protocol) uses JSON messages to handle communication between clients and servers. Understanding these message types is crucial for working with MCP, especially when dealing with different transport methods like the streamable HTTP transport. Message Format All MCP communication happens through JSON messages. Each message type serves a specific purpose - whether it's calling a tool, listing available resources, or sending notifications about system events. Here's a typical exam",
+  "video": null
+}

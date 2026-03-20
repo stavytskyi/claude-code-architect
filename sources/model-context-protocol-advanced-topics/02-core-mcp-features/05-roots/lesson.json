@@ -1,0 +1,17 @@
+{
+  "course": "Model Context Protocol: Advanced Topics",
+  "section": "Core MCP features",
+  "section_index": 2,
+  "lesson_number": 6,
+  "lesson_index_in_section": 5,
+  "title": "Roots",
+  "lesson_type": "video",
+  "lesson_id": "296289",
+  "source_url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296289",
+  "saved_at": "2026-03-19T18:26:36.580Z",
+  "media_id": null,
+  "downloads": [],
+  "transcripts": [],
+  "page_excerpt": "Roots are a way to grant MCP servers access to specific files and folders on your local machine. Think of them as a permission system that says \"Hey, MCP server, you can access these files\" - but they do much more than just grant permission. The Problem Roots Solve Without roots, you'd run into a common issue. Imagine you have an MCP server with a video conversion tool that takes a file path and converts an MP4 to MOV format. When a user asks Claude to \"convert biking.mp4 to mov format\", Claude ",
+  "video": null
+}

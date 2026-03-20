@@ -1,0 +1,63 @@
+1
+00:00:00,638 --> 00:00:03,162
+Well, it is time to wrap things up, but before I let you go, I
+
+2
+00:00:03,403 --> 00:00:06,569
+want to give you some ideas on next steps from here. First
+
+3
+00:00:06,689 --> 00:00:09,394
+off, I highly recommend you engage in the MCP
+
+4
+00:00:09,474 --> 00:00:12,079
+community. There is a discussion board hosted on
+
+5
+00:00:12,138 --> 00:00:14,743
+GitHub that has a tremendous amount of discussion around
+
+6
+00:00:14,903 --> 00:00:17,689
+upcoming changes or ideas in MCP.
+
+7
+00:00:18,370 --> 00:00:21,094
+Take a look at some of the different ideas that other people are coming up with on
+
+8
+00:00:21,315 --> 00:00:23,981
+use cases for MCP. Second, I highly
+
+9
+00:00:24,041 --> 00:00:26,745
+recommend you watch the MCP homepage for upcoming
+
+10
+00:00:26,806 --> 00:00:30,010
+news and changes to the spec. Finally,
+
+11
+00:00:30,431 --> 00:00:33,237
+nothing replaces building your own MCP server.
+
+12
+00:00:33,677 --> 00:00:36,222
+So I highly recommend you take some of the code that I've given you throughout
+
+13
+00:00:36,241 --> 00:00:39,067
+this course and use it to practice some of the different topics
+
+14
+00:00:39,127 --> 00:00:42,713
+or implement the different topics that you have learned about. All
+
+15
+00:00:42,753 --> 00:00:45,317
+right, that is it for now. I hope you've enjoyed this course because
+
+16
+00:00:45,398 --> 00:00:47,621
+it definitely has been a pleasure to put together.

@@ -1,0 +1,128 @@
+{
+  "course": "Model Context Protocol: Advanced Topics",
+  "section": "Assessment and next steps",
+  "section_index": 4,
+  "lesson_number": 15,
+  "lesson_index_in_section": 2,
+  "title": "Wrapping up",
+  "lesson_type": "modular",
+  "lesson_id": "296350",
+  "source_url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296350",
+  "saved_at": "2026-03-19T18:26:36.595Z",
+  "media_id": "Z6Y6niiv",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Wrapping up",
+  "video": {
+    "duration": 48,
+    "poster": "https://cdn.jwplayer.com/v2/media/Z6Y6niiv/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/gIqTFSO0.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/kpBxMnVV.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/7IkVBuT7.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/zBvdHuoc.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/5GnsnySH.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/eJsGlSJE.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/L06JvUMI.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/Z6Y6niiv-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/Z6Y6niiv.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/Z6Y6niiv-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 791881
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/Z6Y6niiv-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 835807
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/Z6Y6niiv-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 929907
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/Z6Y6niiv-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 1138722
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/Z6Y6niiv-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 689650
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/Z6Y6niiv-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 1412812
+      }
+    ]
+  }
+}

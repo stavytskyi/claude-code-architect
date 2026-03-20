@@ -1,0 +1,19 @@
+{
+  "course": "Model Context Protocol: Advanced Topics",
+  "section": "Core MCP features",
+  "section_index": 2,
+  "lesson_number": 5,
+  "lesson_index_in_section": 4,
+  "title": "Notifications walkthrough",
+  "lesson_type": "modular",
+  "lesson_id": "291036",
+  "source_url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/291036",
+  "saved_at": "2026-03-19T18:26:36.578Z",
+  "media_id": null,
+  "downloads": [
+    "notifications.zip"
+  ],
+  "transcripts": [],
+  "page_excerpt": "Notifications walkthrough Files No file open Open a file from the explorer or navigate through the tutorial steps $1 ${html} ${step.title} ${step.content} Downloads notifications.zip",
+  "video": null
+}

@@ -1,0 +1,128 @@
+{
+  "course": "Model Context Protocol: Advanced Topics",
+  "section": "Introduction",
+  "section_index": 1,
+  "lesson_number": 1,
+  "lesson_index_in_section": 1,
+  "title": "Let&#x27;s get started!",
+  "lesson_type": "modular",
+  "lesson_id": "296349",
+  "source_url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296349",
+  "saved_at": "2026-03-19T18:26:36.569Z",
+  "media_id": "FMtGfCmX",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Let&#x27;s get started!",
+  "video": {
+    "duration": 88,
+    "poster": "https://cdn.jwplayer.com/v2/media/FMtGfCmX/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/3kN644eX.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/IlOsoVaR.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/xADwGk7W.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/szRBsDyW.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/LmVVrzjO.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/vjLODxos.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/gdfqlgYR.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/FMtGfCmX-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/FMtGfCmX.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/FMtGfCmX-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 1469793
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/FMtGfCmX-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 1570768
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/FMtGfCmX-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 1765123
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/FMtGfCmX-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 2183945
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/FMtGfCmX-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 1254121
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/FMtGfCmX-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 2778612
+      }
+    ]
+  }
+}

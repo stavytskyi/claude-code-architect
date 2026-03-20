@@ -1,0 +1,19 @@
+{
+  "course": "Model Context Protocol: Advanced Topics",
+  "section": "Core MCP features",
+  "section_index": 2,
+  "lesson_number": 3,
+  "lesson_index_in_section": 2,
+  "title": "Sampling walkthrough",
+  "lesson_type": "modular",
+  "lesson_id": "295172",
+  "source_url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/295172",
+  "saved_at": "2026-03-19T18:26:36.574Z",
+  "media_id": null,
+  "downloads": [
+    "sampling.zip"
+  ],
+  "transcripts": [],
+  "page_excerpt": "Sampling walkthrough Files No file open Open a file from the explorer or navigate through the tutorial steps $1 ${html} ${step.title} ${step.content} Downloads sampling.zip",
+  "video": null
+}
