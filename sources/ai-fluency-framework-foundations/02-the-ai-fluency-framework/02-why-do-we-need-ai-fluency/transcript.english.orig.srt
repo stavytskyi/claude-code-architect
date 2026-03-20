@@ -1,0 +1,1455 @@
+1
+00:00:11,120 --> 00:00:13,110
+
+Let's begin our exploration of the AI
+
+2
+00:00:13,110 --> 00:00:13,120
+Let's begin our exploration of the AI
+ 
+
+3
+00:00:13,120 --> 00:00:15,270
+Let's begin our exploration of the AI
+fluency framework that is central to our
+
+4
+00:00:15,270 --> 00:00:15,280
+fluency framework that is central to our
+ 
+
+5
+00:00:15,280 --> 00:00:17,670
+fluency framework that is central to our
+learning over the rest of this course.
+
+6
+00:00:17,670 --> 00:00:17,680
+learning over the rest of this course.
+ 
+
+7
+00:00:17,680 --> 00:00:19,269
+learning over the rest of this course.
+What does it really mean to be fluent
+
+8
+00:00:19,269 --> 00:00:19,279
+What does it really mean to be fluent
+ 
+
+9
+00:00:19,279 --> 00:00:22,310
+What does it really mean to be fluent
+with AI? Why does it matter? We're
+
+10
+00:00:22,310 --> 00:00:22,320
+with AI? Why does it matter? We're
+ 
+
+11
+00:00:22,320 --> 00:00:24,470
+with AI? Why does it matter? We're
+living in a fascinating moment of
+
+12
+00:00:24,470 --> 00:00:24,480
+living in a fascinating moment of
+ 
+
+13
+00:00:24,480 --> 00:00:27,109
+living in a fascinating moment of
+technological change, one that brings
+
+14
+00:00:27,109 --> 00:00:27,119
+technological change, one that brings
+ 
+
+15
+00:00:27,119 --> 00:00:29,830
+technological change, one that brings
+both excitement and uncertainty.
+
+16
+00:00:29,830 --> 00:00:29,840
+both excitement and uncertainty.
+ 
+
+17
+00:00:29,840 --> 00:00:32,870
+both excitement and uncertainty.
+AI is reshaping how we communicate,
+
+18
+00:00:32,870 --> 00:00:32,880
+AI is reshaping how we communicate,
+ 
+
+19
+00:00:32,880 --> 00:00:35,750
+AI is reshaping how we communicate,
+create, learn, and solve problems in
+
+20
+00:00:35,750 --> 00:00:35,760
+create, learn, and solve problems in
+ 
+
+21
+00:00:35,760 --> 00:00:38,470
+create, learn, and solve problems in
+both our work and personal lives. Many
+
+22
+00:00:38,470 --> 00:00:38,480
+both our work and personal lives. Many
+ 
+
+23
+00:00:38,480 --> 00:00:40,709
+both our work and personal lives. Many
+of us now have versatile assistants and
+
+24
+00:00:40,709 --> 00:00:40,719
+of us now have versatile assistants and
+ 
+
+25
+00:00:40,719 --> 00:00:43,030
+of us now have versatile assistants and
+virtual collaborators at our fingertips
+
+26
+00:00:43,030 --> 00:00:43,040
+virtual collaborators at our fingertips
+ 
+
+27
+00:00:43,040 --> 00:00:44,310
+virtual collaborators at our fingertips
+that can help with writing,
+
+28
+00:00:44,310 --> 00:00:44,320
+that can help with writing,
+ 
+
+29
+00:00:44,320 --> 00:00:47,270
+that can help with writing,
+brainstorming, researching, decision-m,
+
+30
+00:00:47,270 --> 00:00:47,280
+brainstorming, researching, decision-m,
+ 
+
+31
+00:00:47,280 --> 00:00:48,350
+brainstorming, researching, decision-m,
+and much
+
+32
+00:00:48,350 --> 00:00:48,360
+and much
+ 
+
+33
+00:00:48,360 --> 00:00:51,430
+and much
+more. But here's the thing. Having these
+
+34
+00:00:51,430 --> 00:00:51,440
+more. But here's the thing. Having these
+ 
+
+35
+00:00:51,440 --> 00:00:53,430
+more. But here's the thing. Having these
+powerful systems doesn't automatically
+
+36
+00:00:53,430 --> 00:00:53,440
+powerful systems doesn't automatically
+ 
+
+37
+00:00:53,440 --> 00:00:55,029
+powerful systems doesn't automatically
+mean we know how to make the most of
+
+38
+00:00:55,029 --> 00:00:55,039
+mean we know how to make the most of
+ 
+
+39
+00:00:55,039 --> 00:00:58,869
+mean we know how to make the most of
+them or to engage with them responsibly.
+
+40
+00:00:58,869 --> 00:00:58,879
+them or to engage with them responsibly.
+ 
+
+41
+00:00:58,879 --> 00:01:00,709
+them or to engage with them responsibly.
+Think about a time when you got an
+
+42
+00:01:00,709 --> 00:01:00,719
+Think about a time when you got an
+ 
+
+43
+00:01:00,719 --> 00:01:03,110
+Think about a time when you got an
+unexpected response from an AI and you
+
+44
+00:01:03,110 --> 00:01:03,120
+unexpected response from an AI and you
+ 
+
+45
+00:01:03,120 --> 00:01:05,750
+unexpected response from an AI and you
+weren't sure how to proceed. Or when you
+
+46
+00:01:05,750 --> 00:01:05,760
+weren't sure how to proceed. Or when you
+ 
+
+47
+00:01:05,760 --> 00:01:07,510
+weren't sure how to proceed. Or when you
+struggled to explain exactly what you
+
+48
+00:01:07,510 --> 00:01:07,520
+struggled to explain exactly what you
+ 
+
+49
+00:01:07,520 --> 00:01:10,270
+struggled to explain exactly what you
+needed and left the interaction feeling
+
+50
+00:01:10,270 --> 00:01:10,280
+needed and left the interaction feeling
+ 
+
+51
+00:01:10,280 --> 00:01:12,390
+needed and left the interaction feeling
+frustrated. Or perhaps you've wondered
+
+52
+00:01:12,390 --> 00:01:12,400
+frustrated. Or perhaps you've wondered
+ 
+
+53
+00:01:12,400 --> 00:01:14,469
+frustrated. Or perhaps you've wondered
+if the information you're sharing is
+
+54
+00:01:14,469 --> 00:01:14,479
+if the information you're sharing is
+ 
+
+55
+00:01:14,479 --> 00:01:15,710
+if the information you're sharing is
+being properly
+
+56
+00:01:15,710 --> 00:01:15,720
+being properly
+ 
+
+57
+00:01:15,720 --> 00:01:17,830
+being properly
+protected. All of these moments
+
+58
+00:01:17,830 --> 00:01:17,840
+protected. All of these moments
+ 
+
+59
+00:01:17,840 --> 00:01:20,630
+protected. All of these moments
+highlight the gaps between simply having
+
+60
+00:01:20,630 --> 00:01:20,640
+highlight the gaps between simply having
+ 
+
+61
+00:01:20,640 --> 00:01:23,670
+highlight the gaps between simply having
+access to AI and truly being fluent with
+
+62
+00:01:23,670 --> 00:01:23,680
+access to AI and truly being fluent with
+ 
+
+63
+00:01:23,680 --> 00:01:26,230
+access to AI and truly being fluent with
+it. So, how do we move beyond just
+
+64
+00:01:26,230 --> 00:01:26,240
+it. So, how do we move beyond just
+ 
+
+65
+00:01:26,240 --> 00:01:28,310
+it. So, how do we move beyond just
+knowing a few prompt tricks to
+
+66
+00:01:28,310 --> 00:01:28,320
+knowing a few prompt tricks to
+ 
+
+67
+00:01:28,320 --> 00:01:30,149
+knowing a few prompt tricks to
+developing a thoughtful and responsible
+
+68
+00:01:30,149 --> 00:01:30,159
+developing a thoughtful and responsible
+ 
+
+69
+00:01:30,159 --> 00:01:32,149
+developing a thoughtful and responsible
+approach that will continue to serve us
+
+70
+00:01:32,149 --> 00:01:32,159
+approach that will continue to serve us
+ 
+
+71
+00:01:32,159 --> 00:01:34,270
+approach that will continue to serve us
+well as AI keeps
+
+72
+00:01:34,270 --> 00:01:34,280
+well as AI keeps
+ 
+
+73
+00:01:34,280 --> 00:01:37,030
+well as AI keeps
+evolving? What exactly does AI fluency
+
+74
+00:01:37,030 --> 00:01:37,040
+evolving? What exactly does AI fluency
+ 
+
+75
+00:01:37,040 --> 00:01:38,270
+evolving? What exactly does AI fluency
+look
+
+76
+00:01:38,270 --> 00:01:38,280
+look
+ 
+
+77
+00:01:38,280 --> 00:01:41,670
+look
+like? AI fluency isn't just about being
+
+78
+00:01:41,670 --> 00:01:41,680
+like? AI fluency isn't just about being
+ 
+
+79
+00:01:41,680 --> 00:01:44,310
+like? AI fluency isn't just about being
+a technical expert or or memorizing the
+
+80
+00:01:44,310 --> 00:01:44,320
+a technical expert or or memorizing the
+ 
+
+81
+00:01:44,320 --> 00:01:46,789
+a technical expert or or memorizing the
+the 10 best prompts for whatever
+
+82
+00:01:46,789 --> 00:01:46,799
+the 10 best prompts for whatever
+ 
+
+83
+00:01:46,799 --> 00:01:49,429
+the 10 best prompts for whatever
+trending task is popular this month.
+
+84
+00:01:49,429 --> 00:01:49,439
+trending task is popular this month.
+ 
+
+85
+00:01:49,439 --> 00:01:51,350
+trending task is popular this month.
+It's about developing a collection of
+
+86
+00:01:51,350 --> 00:01:51,360
+It's about developing a collection of
+ 
+
+87
+00:01:51,360 --> 00:01:54,950
+It's about developing a collection of
+practical skills, knowledge, insights,
+
+88
+00:01:54,950 --> 00:01:54,960
+practical skills, knowledge, insights,
+ 
+
+89
+00:01:54,960 --> 00:01:58,389
+practical skills, knowledge, insights,
+and values that reinforce each other and
+
+90
+00:01:58,389 --> 00:01:58,399
+and values that reinforce each other and
+ 
+
+91
+00:01:58,399 --> 00:02:01,910
+and values that reinforce each other and
+adapt as the technology changes. At its
+
+92
+00:02:01,910 --> 00:02:01,920
+adapt as the technology changes. At its
+ 
+
+93
+00:02:01,920 --> 00:02:04,709
+adapt as the technology changes. At its
+heart, AI fluency means interacting with
+
+94
+00:02:04,709 --> 00:02:04,719
+heart, AI fluency means interacting with
+ 
+
+95
+00:02:04,719 --> 00:02:08,350
+heart, AI fluency means interacting with
+AI systems in ways that are effective,
+
+96
+00:02:08,350 --> 00:02:08,360
+AI systems in ways that are effective,
+ 
+
+97
+00:02:08,360 --> 00:02:12,309
+AI systems in ways that are effective,
+efficient, ethical, and safe. In other
+
+98
+00:02:12,309 --> 00:02:12,319
+efficient, ethical, and safe. In other
+ 
+
+99
+00:02:12,319 --> 00:02:14,949
+efficient, ethical, and safe. In other
+words, really maximizing what you get
+
+100
+00:02:14,949 --> 00:02:14,959
+words, really maximizing what you get
+ 
+
+101
+00:02:14,959 --> 00:02:17,589
+words, really maximizing what you get
+out of your interactions with AI without
+
+102
+00:02:17,589 --> 00:02:17,599
+out of your interactions with AI without
+ 
+
+103
+00:02:17,599 --> 00:02:20,550
+out of your interactions with AI without
+wasting time and energy and in an honest
+
+104
+00:02:20,550 --> 00:02:20,560
+wasting time and energy and in an honest
+ 
+
+105
+00:02:20,560 --> 00:02:23,190
+wasting time and energy and in an honest
+and responsible way that protects the
+
+106
+00:02:23,190 --> 00:02:23,200
+and responsible way that protects the
+ 
+
+107
+00:02:23,200 --> 00:02:26,270
+and responsible way that protects the
+privacy and security of yourself and
+
+108
+00:02:26,270 --> 00:02:26,280
+privacy and security of yourself and
+ 
+
+109
+00:02:26,280 --> 00:02:28,710
+privacy and security of yourself and
+others. Through our research and
+
+110
+00:02:28,710 --> 00:02:28,720
+others. Through our research and
+ 
+
+111
+00:02:28,720 --> 00:02:30,790
+others. Through our research and
+personal experiences, we found that
+
+112
+00:02:30,790 --> 00:02:30,800
+personal experiences, we found that
+ 
+
+113
+00:02:30,800 --> 00:02:32,550
+personal experiences, we found that
+there are three main ways people engage
+
+114
+00:02:32,550 --> 00:02:32,560
+there are three main ways people engage
+ 
+
+115
+00:02:32,560 --> 00:02:33,390
+there are three main ways people engage
+with
+
+116
+00:02:33,390 --> 00:02:33,400
+with
+ 
+
+117
+00:02:33,400 --> 00:02:36,229
+with
+AI. Understanding these modes helps us
+
+118
+00:02:36,229 --> 00:02:36,239
+AI. Understanding these modes helps us
+ 
+
+119
+00:02:36,239 --> 00:02:39,270
+AI. Understanding these modes helps us
+to see why AI fluency needs to go beyond
+
+120
+00:02:39,270 --> 00:02:39,280
+to see why AI fluency needs to go beyond
+ 
+
+121
+00:02:39,280 --> 00:02:41,670
+to see why AI fluency needs to go beyond
+simple prompt engineering.
+
+122
+00:02:41,670 --> 00:02:41,680
+simple prompt engineering.
+ 
+
+123
+00:02:41,680 --> 00:02:43,990
+simple prompt engineering.
+The first way we interact with AI is
+
+124
+00:02:43,990 --> 00:02:44,000
+The first way we interact with AI is
+ 
+
+125
+00:02:44,000 --> 00:02:46,550
+The first way we interact with AI is
+through automation, where an AI
+
+126
+00:02:46,550 --> 00:02:46,560
+through automation, where an AI
+ 
+
+127
+00:02:46,560 --> 00:02:48,710
+through automation, where an AI
+assistant completes a specific task
+
+128
+00:02:48,710 --> 00:02:48,720
+assistant completes a specific task
+ 
+
+129
+00:02:48,720 --> 00:02:51,190
+assistant completes a specific task
+based on your instructions. For example,
+
+130
+00:02:51,190 --> 00:02:51,200
+based on your instructions. For example,
+ 
+
+131
+00:02:51,200 --> 00:02:53,589
+based on your instructions. For example,
+you might ask an AI to summarize a
+
+132
+00:02:53,589 --> 00:02:53,599
+you might ask an AI to summarize a
+ 
+
+133
+00:02:53,599 --> 00:02:56,070
+you might ask an AI to summarize a
+document for you or draft an email or
+
+134
+00:02:56,070 --> 00:02:56,080
+document for you or draft an email or
+ 
+
+135
+00:02:56,080 --> 00:02:58,350
+document for you or draft an email or
+create an image or plan a trip
+
+136
+00:02:58,350 --> 00:02:58,360
+create an image or plan a trip
+ 
+
+137
+00:02:58,360 --> 00:03:00,550
+create an image or plan a trip
+itinerary. You define what needs to be
+
+138
+00:03:00,550 --> 00:03:00,560
+itinerary. You define what needs to be
+ 
+
+139
+00:03:00,560 --> 00:03:03,270
+itinerary. You define what needs to be
+done and the AI executes it. And it
+
+140
+00:03:03,270 --> 00:03:03,280
+done and the AI executes it. And it
+ 
+
+141
+00:03:03,280 --> 00:03:05,750
+done and the AI executes it. And it
+works well when you have a clear outcome
+
+142
+00:03:05,750 --> 00:03:05,760
+works well when you have a clear outcome
+ 
+
+143
+00:03:05,760 --> 00:03:08,949
+works well when you have a clear outcome
+in mind. But it can be challenging when
+
+144
+00:03:08,949 --> 00:03:08,959
+in mind. But it can be challenging when
+ 
+
+145
+00:03:08,959 --> 00:03:10,630
+in mind. But it can be challenging when
+you're not quite sure yet what you're
+
+146
+00:03:10,630 --> 00:03:10,640
+you're not quite sure yet what you're
+ 
+
+147
+00:03:10,640 --> 00:03:12,710
+you're not quite sure yet what you're
+actually looking for. The second
+
+148
+00:03:12,710 --> 00:03:12,720
+actually looking for. The second
+ 
+
+149
+00:03:12,720 --> 00:03:14,509
+actually looking for. The second
+approach is
+
+150
+00:03:14,509 --> 00:03:14,519
+approach is
+ 
+
+151
+00:03:14,519 --> 00:03:16,790
+approach is
+augmentation where you and the AI
+
+152
+00:03:16,790 --> 00:03:16,800
+augmentation where you and the AI
+ 
+
+153
+00:03:16,800 --> 00:03:19,270
+augmentation where you and the AI
+assistant collaborate and complete a
+
+154
+00:03:19,270 --> 00:03:19,280
+assistant collaborate and complete a
+ 
+
+155
+00:03:19,280 --> 00:03:22,390
+assistant collaborate and complete a
+task together. The AI isn't treated as a
+
+156
+00:03:22,390 --> 00:03:22,400
+task together. The AI isn't treated as a
+ 
+
+157
+00:03:22,400 --> 00:03:25,430
+task together. The AI isn't treated as a
+machine to automate a task. Instead, it
+
+158
+00:03:25,430 --> 00:03:25,440
+machine to automate a task. Instead, it
+ 
+
+159
+00:03:25,440 --> 00:03:27,190
+machine to automate a task. Instead, it
+becomes a creative thinking and
+
+160
+00:03:27,190 --> 00:03:27,200
+becomes a creative thinking and
+ 
+
+161
+00:03:27,200 --> 00:03:30,710
+becomes a creative thinking and
+problem-solving partner. For example,
+
+162
+00:03:30,710 --> 00:03:30,720
+problem-solving partner. For example,
+ 
+
+163
+00:03:30,720 --> 00:03:32,390
+problem-solving partner. For example,
+imagine you're developing a character
+
+164
+00:03:32,390 --> 00:03:32,400
+imagine you're developing a character
+ 
+
+165
+00:03:32,400 --> 00:03:35,350
+imagine you're developing a character
+for a story and you're feeling stuck.
+
+166
+00:03:35,350 --> 00:03:35,360
+for a story and you're feeling stuck.
+ 
+
+167
+00:03:35,360 --> 00:03:37,030
+for a story and you're feeling stuck.
+You might explore this through a
+
+168
+00:03:37,030 --> 00:03:37,040
+You might explore this through a
+ 
+
+169
+00:03:37,040 --> 00:03:38,949
+You might explore this through a
+conversation with the AI assistant,
+
+170
+00:03:38,949 --> 00:03:38,959
+conversation with the AI assistant,
+ 
+
+171
+00:03:38,959 --> 00:03:40,550
+conversation with the AI assistant,
+bouncing ideas back and forth,
+
+172
+00:03:40,550 --> 00:03:40,560
+bouncing ideas back and forth,
+ 
+
+173
+00:03:40,560 --> 00:03:42,309
+bouncing ideas back and forth,
+elaborating on backstories,
+
+174
+00:03:42,309 --> 00:03:42,319
+elaborating on backstories,
+ 
+
+175
+00:03:42,319 --> 00:03:44,149
+elaborating on backstories,
+experimenting with dialogue, and
+
+176
+00:03:44,149 --> 00:03:44,159
+experimenting with dialogue, and
+ 
+
+177
+00:03:44,159 --> 00:03:47,110
+experimenting with dialogue, and
+otherwise refining that character. Or
+
+178
+00:03:47,110 --> 00:03:47,120
+otherwise refining that character. Or
+ 
+
+179
+00:03:47,120 --> 00:03:48,309
+otherwise refining that character. Or
+perhaps you're working through a
+
+180
+00:03:48,309 --> 00:03:48,319
+perhaps you're working through a
+ 
+
+181
+00:03:48,319 --> 00:03:50,149
+perhaps you're working through a
+difficult architectural problem with an
+
+182
+00:03:50,149 --> 00:03:50,159
+difficult architectural problem with an
+ 
+
+183
+00:03:50,159 --> 00:03:52,309
+difficult architectural problem with an
+app that you're building. Or maybe
+
+184
+00:03:52,309 --> 00:03:52,319
+app that you're building. Or maybe
+ 
+
+185
+00:03:52,319 --> 00:03:53,670
+app that you're building. Or maybe
+you're trying to formulate your thoughts
+
+186
+00:03:53,670 --> 00:03:53,680
+you're trying to formulate your thoughts
+ 
+
+187
+00:03:53,680 --> 00:03:55,990
+you're trying to formulate your thoughts
+on a complex research topic. In these
+
+188
+00:03:55,990 --> 00:03:56,000
+on a complex research topic. In these
+ 
+
+189
+00:03:56,000 --> 00:03:58,630
+on a complex research topic. In these
+moments, the AI augments your creativity
+
+190
+00:03:58,630 --> 00:03:58,640
+moments, the AI augments your creativity
+ 
+
+191
+00:03:58,640 --> 00:04:01,670
+moments, the AI augments your creativity
+and thinking. It doesn't do work for
+
+192
+00:04:01,670 --> 00:04:01,680
+and thinking. It doesn't do work for
+ 
+
+193
+00:04:01,680 --> 00:04:04,670
+and thinking. It doesn't do work for
+you, but helps you do your work
+
+194
+00:04:04,670 --> 00:04:04,680
+you, but helps you do your work
+ 
+
+195
+00:04:04,680 --> 00:04:07,270
+you, but helps you do your work
+better. This approach works best when
+
+196
+00:04:07,270 --> 00:04:07,280
+better. This approach works best when
+ 
+
+197
+00:04:07,280 --> 00:04:09,670
+better. This approach works best when
+solutions aren't straightforward and you
+
+198
+00:04:09,670 --> 00:04:09,680
+solutions aren't straightforward and you
+ 
+
+199
+00:04:09,680 --> 00:04:12,270
+solutions aren't straightforward and you
+need space to explore and
+
+200
+00:04:12,270 --> 00:04:12,280
+need space to explore and
+ 
+
+201
+00:04:12,280 --> 00:04:16,229
+need space to explore and
+experiment. The third mode is agency,
+
+202
+00:04:16,229 --> 00:04:16,239
+experiment. The third mode is agency,
+ 
+
+203
+00:04:16,239 --> 00:04:18,390
+experiment. The third mode is agency,
+where AI works independently on your
+
+204
+00:04:18,390 --> 00:04:18,400
+where AI works independently on your
+ 
+
+205
+00:04:18,400 --> 00:04:21,830
+where AI works independently on your
+behalf. For instance, you might set up
+
+206
+00:04:21,830 --> 00:04:21,840
+behalf. For instance, you might set up
+ 
+
+207
+00:04:21,840 --> 00:04:24,150
+behalf. For instance, you might set up
+an AI assistant to categorize incoming
+
+208
+00:04:24,150 --> 00:04:24,160
+an AI assistant to categorize incoming
+ 
+
+209
+00:04:24,160 --> 00:04:27,590
+an AI assistant to categorize incoming
+emails by topic or urgency and maybe
+
+210
+00:04:27,590 --> 00:04:27,600
+emails by topic or urgency and maybe
+ 
+
+211
+00:04:27,600 --> 00:04:29,510
+emails by topic or urgency and maybe
+even begin drafting responses to the
+
+212
+00:04:29,510 --> 00:04:29,520
+even begin drafting responses to the
+ 
+
+213
+00:04:29,520 --> 00:04:32,870
+even begin drafting responses to the
+most urgent ones. Or you might create an
+
+214
+00:04:32,870 --> 00:04:32,880
+most urgent ones. Or you might create an
+ 
+
+215
+00:04:32,880 --> 00:04:35,030
+most urgent ones. Or you might create an
+everchanging interactive experience for
+
+216
+00:04:35,030 --> 00:04:35,040
+everchanging interactive experience for
+ 
+
+217
+00:04:35,040 --> 00:04:37,670
+everchanging interactive experience for
+visitors to your website or power a
+
+218
+00:04:37,670 --> 00:04:37,680
+visitors to your website or power a
+ 
+
+219
+00:04:37,680 --> 00:04:39,710
+visitors to your website or power a
+dynamically interactive character in a
+
+220
+00:04:39,710 --> 00:04:39,720
+dynamically interactive character in a
+ 
+
+221
+00:04:39,720 --> 00:04:42,950
+dynamically interactive character in a
+game. The key idea is that rather than
+
+222
+00:04:42,950 --> 00:04:42,960
+game. The key idea is that rather than
+ 
+
+223
+00:04:42,960 --> 00:04:45,590
+game. The key idea is that rather than
+defining specific actions, you're
+
+224
+00:04:45,590 --> 00:04:45,600
+defining specific actions, you're
+ 
+
+225
+00:04:45,600 --> 00:04:47,830
+defining specific actions, you're
+establishing the AI's knowledge and
+
+226
+00:04:47,830 --> 00:04:47,840
+establishing the AI's knowledge and
+ 
+
+227
+00:04:47,840 --> 00:04:49,590
+establishing the AI's knowledge and
+behavior patterns.
+
+228
+00:04:49,590 --> 00:04:49,600
+behavior patterns.
+ 
+
+229
+00:04:49,600 --> 00:04:51,590
+behavior patterns.
+You become less like a script writer
+
+230
+00:04:51,590 --> 00:04:51,600
+You become less like a script writer
+ 
+
+231
+00:04:51,600 --> 00:04:54,070
+You become less like a script writer
+giving exact directions and more like a
+
+232
+00:04:54,070 --> 00:04:54,080
+giving exact directions and more like a
+ 
+
+233
+00:04:54,080 --> 00:04:57,189
+giving exact directions and more like a
+director setting a vision. None of these
+
+234
+00:04:57,189 --> 00:04:57,199
+director setting a vision. None of these
+ 
+
+235
+00:04:57,199 --> 00:04:58,710
+director setting a vision. None of these
+approaches are inherently better than
+
+236
+00:04:58,710 --> 00:04:58,720
+approaches are inherently better than
+ 
+
+237
+00:04:58,720 --> 00:05:00,629
+approaches are inherently better than
+the others. They serve different
+
+238
+00:05:00,629 --> 00:05:00,639
+the others. They serve different
+ 
+
+239
+00:05:00,639 --> 00:05:03,070
+the others. They serve different
+purposes and excel in different
+
+240
+00:05:03,070 --> 00:05:03,080
+purposes and excel in different
+ 
+
+241
+00:05:03,080 --> 00:05:05,590
+purposes and excel in different
+situations. In fact, you might even use
+
+242
+00:05:05,590 --> 00:05:05,600
+situations. In fact, you might even use
+ 
+
+243
+00:05:05,600 --> 00:05:08,550
+situations. In fact, you might even use
+all three in a single project.
+
+244
+00:05:08,550 --> 00:05:08,560
+all three in a single project.
+ 
+
+245
+00:05:08,560 --> 00:05:11,029
+all three in a single project.
+While many start with automation, we
+
+246
+00:05:11,029 --> 00:05:11,039
+While many start with automation, we
+ 
+
+247
+00:05:11,039 --> 00:05:13,909
+While many start with automation, we
+found that augmentation and agency are
+
+248
+00:05:13,909 --> 00:05:13,919
+found that augmentation and agency are
+ 
+
+249
+00:05:13,919 --> 00:05:16,230
+found that augmentation and agency are
+approaches that really take advantage of
+
+250
+00:05:16,230 --> 00:05:16,240
+approaches that really take advantage of
+ 
+
+251
+00:05:16,240 --> 00:05:19,110
+approaches that really take advantage of
+the unique capabilities of AI and that
+
+252
+00:05:19,110 --> 00:05:19,120
+the unique capabilities of AI and that
+ 
+
+253
+00:05:19,120 --> 00:05:21,430
+the unique capabilities of AI and that
+these modes often lead to the most
+
+254
+00:05:21,430 --> 00:05:21,440
+these modes often lead to the most
+ 
+
+255
+00:05:21,440 --> 00:05:24,230
+these modes often lead to the most
+creative and effective solutions.
+
+256
+00:05:24,230 --> 00:05:24,240
+creative and effective solutions.
+ 
+
+257
+00:05:24,240 --> 00:05:26,870
+creative and effective solutions.
+Understanding these differences helps us
+
+258
+00:05:26,870 --> 00:05:26,880
+Understanding these differences helps us
+ 
+
+259
+00:05:26,880 --> 00:05:30,150
+Understanding these differences helps us
+recognize that AI isn't just a tool.
+
+260
+00:05:30,150 --> 00:05:30,160
+recognize that AI isn't just a tool.
+ 
+
+261
+00:05:30,160 --> 00:05:31,990
+recognize that AI isn't just a tool.
+It's a technology that can act as a
+
+262
+00:05:31,990 --> 00:05:32,000
+It's a technology that can act as a
+ 
+
+263
+00:05:32,000 --> 00:05:35,510
+It's a technology that can act as a
+tool, but also as a medium or as a
+
+264
+00:05:35,510 --> 00:05:35,520
+tool, but also as a medium or as a
+ 
+
+265
+00:05:35,520 --> 00:05:37,749
+tool, but also as a medium or as a
+partner or co-creator.
+
+266
+00:05:37,749 --> 00:05:37,759
+partner or co-creator.
+ 
+
+267
+00:05:37,759 --> 00:05:40,870
+partner or co-creator.
+and sometimes all of these at once. And
+
+268
+00:05:40,870 --> 00:05:40,880
+and sometimes all of these at once. And
+ 
+
+269
+00:05:40,880 --> 00:05:43,950
+and sometimes all of these at once. And
+this shift from mere tool to powerful
+
+270
+00:05:43,950 --> 00:05:43,960
+this shift from mere tool to powerful
+ 
+
+271
+00:05:43,960 --> 00:05:46,710
+this shift from mere tool to powerful
+collaborator gives technology a new role
+
+272
+00:05:46,710 --> 00:05:46,720
+collaborator gives technology a new role
+ 
+
+273
+00:05:46,720 --> 00:05:48,469
+collaborator gives technology a new role
+to play in our creative and problem
+
+274
+00:05:48,469 --> 00:05:48,479
+to play in our creative and problem
+ 
+
+275
+00:05:48,479 --> 00:05:51,830
+to play in our creative and problem
+solving work. Which means we also have
+
+276
+00:05:51,830 --> 00:05:51,840
+solving work. Which means we also have
+ 
+
+277
+00:05:51,840 --> 00:05:54,150
+solving work. Which means we also have
+new roles and need to adapt and develop
+
+278
+00:05:54,150 --> 00:05:54,160
+new roles and need to adapt and develop
+ 
+
+279
+00:05:54,160 --> 00:05:56,950
+new roles and need to adapt and develop
+new skills. These skills are what we
+
+280
+00:05:56,950 --> 00:05:56,960
+new skills. These skills are what we
+ 
+
+281
+00:05:56,960 --> 00:05:59,430
+new skills. These skills are what we
+describe in the AI fluency framework.
+
+282
+00:05:59,430 --> 00:05:59,440
+describe in the AI fluency framework.
+ 
+
+283
+00:05:59,440 --> 00:06:01,590
+describe in the AI fluency framework.
+Whichever way you engage with AI, there
+
+284
+00:06:01,590 --> 00:06:01,600
+Whichever way you engage with AI, there
+ 
+
+285
+00:06:01,600 --> 00:06:03,670
+Whichever way you engage with AI, there
+are four key areas of competence to
+
+286
+00:06:03,670 --> 00:06:03,680
+are four key areas of competence to
+ 
+
+287
+00:06:03,680 --> 00:06:06,469
+are four key areas of competence to
+develop and master. They form the core
+
+288
+00:06:06,469 --> 00:06:06,479
+develop and master. They form the core
+ 
+
+289
+00:06:06,479 --> 00:06:08,790
+develop and master. They form the core
+of the AI fluency framework which we'll
+
+290
+00:06:08,790 --> 00:06:08,800
+of the AI fluency framework which we'll
+ 
+
+291
+00:06:08,800 --> 00:06:13,000
+of the AI fluency framework which we'll
+explore over the rest of this Of course.
+

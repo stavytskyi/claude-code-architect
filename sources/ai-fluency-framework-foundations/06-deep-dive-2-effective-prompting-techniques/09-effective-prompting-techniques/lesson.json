@@ -1,0 +1,19 @@
+{
+  "course": "AI Fluency: Framework & Foundations",
+  "section": "Deep Dive 2: Effective prompting techniques",
+  "lesson_number": 9,
+  "title": "Effective prompting techniques",
+  "lesson_id": "291895",
+  "source_url": "https://anthropic.skilljar.com/ai-fluency-framework-foundations/291895",
+  "saved_at": "2026-03-19T17:55:03.018Z",
+  "media_id": null,
+  "downloads": [
+    "DD2_Handout__6_Effective_Prompting_Techniques.pdf"
+  ],
+  "transcripts": [
+    "transcript.english.orig.srt",
+    "transcript.english.srt"
+  ],
+  "page_excerpt": "Effective prompting techniques What you'll learn By the end of this lesson, you'll be able to: Understand what prompt engineering is and why it matters for productive AI collaboration Apply six foundational prompting techniques to improve your AI interactions Identify common patterns that lead to successful AI interactions Troubleshoot and refine prompts when AI responses don't meet your needs Effective Prompting Techniques This video explores practical skills for crafting effective prompts when",
+  "video": null
+}

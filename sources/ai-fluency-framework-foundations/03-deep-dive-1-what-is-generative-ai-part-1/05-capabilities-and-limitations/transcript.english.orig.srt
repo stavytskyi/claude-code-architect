@@ -1,0 +1,1765 @@
+1
+00:00:12,559 --> 00:00:15,030
+
+Let's now examine what generative AI can
+
+2
+00:00:15,030 --> 00:00:15,040
+Let's now examine what generative AI can
+ 
+
+3
+00:00:15,040 --> 00:00:17,990
+Let's now examine what generative AI can
+and cannot do. Focusing on LLM such as
+
+4
+00:00:17,990 --> 00:00:18,000
+and cannot do. Focusing on LLM such as
+ 
+
+5
+00:00:18,000 --> 00:00:19,990
+and cannot do. Focusing on LLM such as
+Claude, think of this as getting to know
+
+6
+00:00:19,990 --> 00:00:20,000
+Claude, think of this as getting to know
+ 
+
+7
+00:00:20,000 --> 00:00:22,070
+Claude, think of this as getting to know
+a new colleague. Understanding their
+
+8
+00:00:22,070 --> 00:00:22,080
+a new colleague. Understanding their
+ 
+
+9
+00:00:22,080 --> 00:00:23,910
+a new colleague. Understanding their
+strengths and limitations help you
+
+10
+00:00:23,910 --> 00:00:23,920
+strengths and limitations help you
+ 
+
+11
+00:00:23,920 --> 00:00:26,790
+strengths and limitations help you
+collaborate more effectively. To start,
+
+12
+00:00:26,790 --> 00:00:26,800
+collaborate more effectively. To start,
+ 
+
+13
+00:00:26,800 --> 00:00:28,630
+collaborate more effectively. To start,
+we'll focus on what these systems do
+
+14
+00:00:28,630 --> 00:00:28,640
+we'll focus on what these systems do
+ 
+
+15
+00:00:28,640 --> 00:00:31,189
+we'll focus on what these systems do
+remarkably well. You might be amazed at
+
+16
+00:00:31,189 --> 00:00:31,199
+remarkably well. You might be amazed at
+ 
+
+17
+00:00:31,199 --> 00:00:33,830
+remarkably well. You might be amazed at
+how versatile modern language models can
+
+18
+00:00:33,830 --> 00:00:33,840
+how versatile modern language models can
+ 
+
+19
+00:00:33,840 --> 00:00:36,069
+how versatile modern language models can
+be. They're skilled with language in
+
+20
+00:00:36,069 --> 00:00:36,079
+be. They're skilled with language in
+ 
+
+21
+00:00:36,079 --> 00:00:38,310
+be. They're skilled with language in
+ways that seemed impossible just a few
+
+22
+00:00:38,310 --> 00:00:38,320
+ways that seemed impossible just a few
+ 
+
+23
+00:00:38,320 --> 00:00:41,030
+ways that seemed impossible just a few
+years ago. Crafting emails that capture
+
+24
+00:00:41,030 --> 00:00:41,040
+years ago. Crafting emails that capture
+ 
+
+25
+00:00:41,040 --> 00:00:43,750
+years ago. Crafting emails that capture
+your voice, condensing lengthy reports
+
+26
+00:00:43,750 --> 00:00:43,760
+your voice, condensing lengthy reports
+ 
+
+27
+00:00:43,760 --> 00:00:46,389
+your voice, condensing lengthy reports
+into clear summaries, translating
+
+28
+00:00:46,389 --> 00:00:46,399
+into clear summaries, translating
+ 
+
+29
+00:00:46,399 --> 00:00:49,029
+into clear summaries, translating
+between languages, and explaining
+
+30
+00:00:49,029 --> 00:00:49,039
+between languages, and explaining
+ 
+
+31
+00:00:49,039 --> 00:00:51,350
+between languages, and explaining
+complex topics across countless fields
+
+32
+00:00:51,350 --> 00:00:51,360
+complex topics across countless fields
+ 
+
+33
+00:00:51,360 --> 00:00:54,790
+complex topics across countless fields
+from microbiology to marketing strategy.
+
+34
+00:00:54,790 --> 00:00:54,800
+from microbiology to marketing strategy.
+ 
+
+35
+00:00:54,800 --> 00:00:56,709
+from microbiology to marketing strategy.
+What's particularly notable is how these
+
+36
+00:00:56,709 --> 00:00:56,719
+What's particularly notable is how these
+ 
+
+37
+00:00:56,719 --> 00:00:59,349
+What's particularly notable is how these
+models can shift between different tasks
+
+38
+00:00:59,349 --> 00:00:59,359
+models can shift between different tasks
+ 
+
+39
+00:00:59,359 --> 00:01:02,229
+models can shift between different tasks
+without needing additional training. The
+
+40
+00:01:02,229 --> 00:01:02,239
+without needing additional training. The
+ 
+
+41
+00:01:02,239 --> 00:01:04,390
+without needing additional training. The
+very same system that helps you write
+
+42
+00:01:04,390 --> 00:01:04,400
+very same system that helps you write
+ 
+
+43
+00:01:04,400 --> 00:01:06,870
+very same system that helps you write
+poetry or brainstorm ideas for your
+
+44
+00:01:06,870 --> 00:01:06,880
+poetry or brainstorm ideas for your
+ 
+
+45
+00:01:06,880 --> 00:01:09,590
+poetry or brainstorm ideas for your
+birthday party can turn around and help
+
+46
+00:01:09,590 --> 00:01:09,600
+birthday party can turn around and help
+ 
+
+47
+00:01:09,600 --> 00:01:11,910
+birthday party can turn around and help
+you understand quantum computing
+
+48
+00:01:11,910 --> 00:01:11,920
+you understand quantum computing
+ 
+
+49
+00:01:11,920 --> 00:01:15,070
+you understand quantum computing
+concepts or analyze quarterly business
+
+50
+00:01:15,070 --> 00:01:15,080
+concepts or analyze quarterly business
+ 
+
+51
+00:01:15,080 --> 00:01:19,190
+concepts or analyze quarterly business
+trends all through simple conversation.
+
+52
+00:01:19,190 --> 00:01:19,200
+trends all through simple conversation.
+ 
+
+53
+00:01:19,200 --> 00:01:21,270
+trends all through simple conversation.
+These models can also maintain the
+
+54
+00:01:21,270 --> 00:01:21,280
+These models can also maintain the
+ 
+
+55
+00:01:21,280 --> 00:01:22,429
+These models can also maintain the
+thread of a
+
+56
+00:01:22,429 --> 00:01:22,439
+thread of a
+ 
+
+57
+00:01:22,439 --> 00:01:24,550
+thread of a
+conversation, remembering what you
+
+58
+00:01:24,550 --> 00:01:24,560
+conversation, remembering what you
+ 
+
+59
+00:01:24,560 --> 00:01:28,230
+conversation, remembering what you
+discussed earlier and building upon it.
+
+60
+00:01:28,230 --> 00:01:28,240
+discussed earlier and building upon it.
+ 
+
+61
+00:01:28,240 --> 00:01:29,990
+discussed earlier and building upon it.
+If you mention your project deadline in
+
+62
+00:01:29,990 --> 00:01:30,000
+If you mention your project deadline in
+ 
+
+63
+00:01:30,000 --> 00:01:31,990
+If you mention your project deadline in
+passing, for example, and refer back to
+
+64
+00:01:31,990 --> 00:01:32,000
+passing, for example, and refer back to
+ 
+
+65
+00:01:32,000 --> 00:01:34,710
+passing, for example, and refer back to
+it later within the conversation, the AI
+
+66
+00:01:34,710 --> 00:01:34,720
+it later within the conversation, the AI
+ 
+
+67
+00:01:34,720 --> 00:01:36,230
+it later within the conversation, the AI
+typically understands what you're
+
+68
+00:01:36,230 --> 00:01:36,240
+typically understands what you're
+ 
+
+69
+00:01:36,240 --> 00:01:38,230
+typically understands what you're
+talking about, much like a human
+
+70
+00:01:38,230 --> 00:01:38,240
+talking about, much like a human
+ 
+
+71
+00:01:38,240 --> 00:01:41,350
+talking about, much like a human
+conversation partner would. Many modern
+
+72
+00:01:41,350 --> 00:01:41,360
+conversation partner would. Many modern
+ 
+
+73
+00:01:41,360 --> 00:01:43,749
+conversation partner would. Many modern
+LLMs can now also reach beyond their own
+
+74
+00:01:43,749 --> 00:01:43,759
+LLMs can now also reach beyond their own
+ 
+
+75
+00:01:43,759 --> 00:01:45,910
+LLMs can now also reach beyond their own
+knowledge by connecting to external
+
+76
+00:01:45,910 --> 00:01:45,920
+knowledge by connecting to external
+ 
+
+77
+00:01:45,920 --> 00:01:48,550
+knowledge by connecting to external
+tools and information sources, allowing
+
+78
+00:01:48,550 --> 00:01:48,560
+tools and information sources, allowing
+ 
+
+79
+00:01:48,560 --> 00:01:51,030
+tools and information sources, allowing
+them to search the web, process files,
+
+80
+00:01:51,030 --> 00:01:51,040
+them to search the web, process files,
+ 
+
+81
+00:01:51,040 --> 00:01:52,710
+them to search the web, process files,
+or even use other applications to
+
+82
+00:01:52,710 --> 00:01:52,720
+or even use other applications to
+ 
+
+83
+00:01:52,720 --> 00:01:54,109
+or even use other applications to
+enhance their
+
+84
+00:01:54,109 --> 00:01:54,119
+enhance their
+ 
+
+85
+00:01:54,119 --> 00:01:56,469
+enhance their
+capabilities. This dramatically expands
+
+86
+00:01:56,469 --> 00:01:56,479
+capabilities. This dramatically expands
+ 
+
+87
+00:01:56,479 --> 00:01:59,270
+capabilities. This dramatically expands
+what they can help with. However, just
+
+88
+00:01:59,270 --> 00:01:59,280
+what they can help with. However, just
+ 
+
+89
+00:01:59,280 --> 00:02:02,230
+what they can help with. However, just
+like any technology, LLMs as exist today
+
+90
+00:02:02,230 --> 00:02:02,240
+like any technology, LLMs as exist today
+ 
+
+91
+00:02:02,240 --> 00:02:03,630
+like any technology, LLMs as exist today
+also have certain
+
+92
+00:02:03,630 --> 00:02:03,640
+also have certain
+ 
+
+93
+00:02:03,640 --> 00:02:06,230
+also have certain
+limitations. First, AI models are
+
+94
+00:02:06,230 --> 00:02:06,240
+limitations. First, AI models are
+ 
+
+95
+00:02:06,240 --> 00:02:09,029
+limitations. First, AI models are
+bounded by their training data. LLMs
+
+96
+00:02:09,029 --> 00:02:09,039
+bounded by their training data. LLMs
+ 
+
+97
+00:02:09,039 --> 00:02:11,589
+bounded by their training data. LLMs
+have a knowledge cutoff date based on
+
+98
+00:02:11,589 --> 00:02:11,599
+have a knowledge cutoff date based on
+ 
+
+99
+00:02:11,599 --> 00:02:13,990
+have a knowledge cutoff date based on
+when they were trained, the point after
+
+100
+00:02:13,990 --> 00:02:14,000
+when they were trained, the point after
+ 
+
+101
+00:02:14,000 --> 00:02:16,150
+when they were trained, the point after
+which they have no innate knowledge of
+
+102
+00:02:16,150 --> 00:02:16,160
+which they have no innate knowledge of
+ 
+
+103
+00:02:16,160 --> 00:02:19,589
+which they have no innate knowledge of
+the world. For example, a model with a
+
+104
+00:02:19,589 --> 00:02:19,599
+the world. For example, a model with a
+ 
+
+105
+00:02:19,599 --> 00:02:22,390
+the world. For example, a model with a
+cut off date of November 2024 means that
+
+106
+00:02:22,390 --> 00:02:22,400
+cut off date of November 2024 means that
+ 
+
+107
+00:02:22,400 --> 00:02:24,630
+cut off date of November 2024 means that
+it wasn't trained on any data after
+
+108
+00:02:24,630 --> 00:02:24,640
+it wasn't trained on any data after
+ 
+
+109
+00:02:24,640 --> 00:02:25,710
+it wasn't trained on any data after
+November
+
+110
+00:02:25,710 --> 00:02:25,720
+November
+ 
+
+111
+00:02:25,720 --> 00:02:28,070
+November
+2024. Imagine someone who went into a
+
+112
+00:02:28,070 --> 00:02:28,080
+2024. Imagine someone who went into a
+ 
+
+113
+00:02:28,080 --> 00:02:29,990
+2024. Imagine someone who went into a
+retreat without internet access at a
+
+114
+00:02:29,990 --> 00:02:30,000
+retreat without internet access at a
+ 
+
+115
+00:02:30,000 --> 00:02:32,150
+retreat without internet access at a
+specific date. They wouldn't know about
+
+116
+00:02:32,150 --> 00:02:32,160
+specific date. They wouldn't know about
+ 
+
+117
+00:02:32,160 --> 00:02:34,710
+specific date. They wouldn't know about
+events that happened after they left.
+
+118
+00:02:34,710 --> 00:02:34,720
+events that happened after they left.
+ 
+
+119
+00:02:34,720 --> 00:02:37,270
+events that happened after they left.
+Models need tools like web search to
+
+120
+00:02:37,270 --> 00:02:37,280
+Models need tools like web search to
+ 
+
+121
+00:02:37,280 --> 00:02:38,990
+Models need tools like web search to
+learn more about recent
+
+122
+00:02:38,990 --> 00:02:39,000
+learn more about recent
+ 
+
+123
+00:02:39,000 --> 00:02:41,190
+learn more about recent
+developments. Additionally, the training
+
+124
+00:02:41,190 --> 00:02:41,200
+developments. Additionally, the training
+ 
+
+125
+00:02:41,200 --> 00:02:43,750
+developments. Additionally, the training
+process doesn't verify every fact in the
+
+126
+00:02:43,750 --> 00:02:43,760
+process doesn't verify every fact in the
+ 
+
+127
+00:02:43,760 --> 00:02:46,150
+process doesn't verify every fact in the
+training data. This means models can
+
+128
+00:02:46,150 --> 00:02:46,160
+training data. This means models can
+ 
+
+129
+00:02:46,160 --> 00:02:47,990
+training data. This means models can
+sometimes learn and reproduce
+
+130
+00:02:47,990 --> 00:02:48,000
+sometimes learn and reproduce
+ 
+
+131
+00:02:48,000 --> 00:02:50,229
+sometimes learn and reproduce
+inaccuracies that were present in their
+
+132
+00:02:50,229 --> 00:02:50,239
+inaccuracies that were present in their
+ 
+
+133
+00:02:50,239 --> 00:02:52,470
+inaccuracies that were present in their
+training data. They can also make
+
+134
+00:02:52,470 --> 00:02:52,480
+training data. They can also make
+ 
+
+135
+00:02:52,480 --> 00:02:54,309
+training data. They can also make
+mistakes when trying to piece together
+
+136
+00:02:54,309 --> 00:02:54,319
+mistakes when trying to piece together
+ 
+
+137
+00:02:54,319 --> 00:02:56,949
+mistakes when trying to piece together
+information they've learned. This leads
+
+138
+00:02:56,949 --> 00:02:56,959
+information they've learned. This leads
+ 
+
+139
+00:02:56,959 --> 00:03:00,470
+information they've learned. This leads
+to what is often called a hallucination.
+
+140
+00:03:00,470 --> 00:03:00,480
+to what is often called a hallucination.
+ 
+
+141
+00:03:00,480 --> 00:03:02,790
+to what is often called a hallucination.
+AI confidently stating something that
+
+142
+00:03:02,790 --> 00:03:02,800
+AI confidently stating something that
+ 
+
+143
+00:03:02,800 --> 00:03:05,390
+AI confidently stating something that
+sounds plausible but is actually
+
+144
+00:03:05,390 --> 00:03:05,400
+sounds plausible but is actually
+ 
+
+145
+00:03:05,400 --> 00:03:07,670
+sounds plausible but is actually
+incorrect. Unlike search engines that
+
+146
+00:03:07,670 --> 00:03:07,680
+incorrect. Unlike search engines that
+ 
+
+147
+00:03:07,680 --> 00:03:09,790
+incorrect. Unlike search engines that
+simply retrieve existing
+
+148
+00:03:09,790 --> 00:03:09,800
+simply retrieve existing
+ 
+
+149
+00:03:09,800 --> 00:03:12,710
+simply retrieve existing
+documents, LLMs generate responses based
+
+150
+00:03:12,710 --> 00:03:12,720
+documents, LLMs generate responses based
+ 
+
+151
+00:03:12,720 --> 00:03:15,030
+documents, LLMs generate responses based
+on statistical patterns, sometimes
+
+152
+00:03:15,030 --> 00:03:15,040
+on statistical patterns, sometimes
+ 
+
+153
+00:03:15,040 --> 00:03:16,750
+on statistical patterns, sometimes
+producing
+
+154
+00:03:16,750 --> 00:03:16,760
+producing
+ 
+
+155
+00:03:16,760 --> 00:03:18,630
+producing
+hallucinations. Imagine a friend who
+
+156
+00:03:18,630 --> 00:03:18,640
+hallucinations. Imagine a friend who
+ 
+
+157
+00:03:18,640 --> 00:03:20,630
+hallucinations. Imagine a friend who
+tells a story with absolute confidence
+
+158
+00:03:20,630 --> 00:03:20,640
+tells a story with absolute confidence
+ 
+
+159
+00:03:20,640 --> 00:03:22,470
+tells a story with absolute confidence
+only to have the details completely
+
+160
+00:03:22,470 --> 00:03:22,480
+only to have the details completely
+ 
+
+161
+00:03:22,480 --> 00:03:25,350
+only to have the details completely
+wrong. AI can sometimes be like that.
+
+162
+00:03:25,350 --> 00:03:25,360
+wrong. AI can sometimes be like that.
+ 
+
+163
+00:03:25,360 --> 00:03:27,190
+wrong. AI can sometimes be like that.
+Another important constraint is the
+
+164
+00:03:27,190 --> 00:03:27,200
+Another important constraint is the
+ 
+
+165
+00:03:27,200 --> 00:03:29,750
+Another important constraint is the
+context window we mentioned earlier. As
+
+166
+00:03:29,750 --> 00:03:29,760
+context window we mentioned earlier. As
+ 
+
+167
+00:03:29,760 --> 00:03:31,350
+context window we mentioned earlier. As
+a reminder, that's the amount of
+
+168
+00:03:31,350 --> 00:03:31,360
+a reminder, that's the amount of
+ 
+
+169
+00:03:31,360 --> 00:03:33,710
+a reminder, that's the amount of
+information an AI can process at one
+
+170
+00:03:33,710 --> 00:03:33,720
+information an AI can process at one
+ 
+
+171
+00:03:33,720 --> 00:03:36,470
+information an AI can process at one
+time. Every LLM has a maximum limit to
+
+172
+00:03:36,470 --> 00:03:36,480
+time. Every LLM has a maximum limit to
+ 
+
+173
+00:03:36,480 --> 00:03:38,149
+time. Every LLM has a maximum limit to
+how much information it can consider
+
+174
+00:03:38,149 --> 00:03:38,159
+how much information it can consider
+ 
+
+175
+00:03:38,159 --> 00:03:40,229
+how much information it can consider
+during a single interaction. If this
+
+176
+00:03:40,229 --> 00:03:40,239
+during a single interaction. If this
+ 
+
+177
+00:03:40,239 --> 00:03:42,229
+during a single interaction. If this
+limit is exceeded, the AI won't be able
+
+178
+00:03:42,229 --> 00:03:42,239
+limit is exceeded, the AI won't be able
+ 
+
+179
+00:03:42,239 --> 00:03:43,910
+limit is exceeded, the AI won't be able
+to remember information that falls
+
+180
+00:03:43,910 --> 00:03:43,920
+to remember information that falls
+ 
+
+181
+00:03:43,920 --> 00:03:46,309
+to remember information that falls
+outside the window, usually on a first
+
+182
+00:03:46,309 --> 00:03:46,319
+outside the window, usually on a first
+ 
+
+183
+00:03:46,319 --> 00:03:48,550
+outside the window, usually on a first
+in first out basis. Depending on the
+
+184
+00:03:48,550 --> 00:03:48,560
+in first out basis. Depending on the
+ 
+
+185
+00:03:48,560 --> 00:03:50,789
+in first out basis. Depending on the
+size of the model, this can limit its
+
+186
+00:03:50,789 --> 00:03:50,799
+size of the model, this can limit its
+ 
+
+187
+00:03:50,799 --> 00:03:52,710
+size of the model, this can limit its
+ability to process large documents or
+
+188
+00:03:52,710 --> 00:03:52,720
+ability to process large documents or
+ 
+
+189
+00:03:52,720 --> 00:03:54,750
+ability to process large documents or
+remember the entire conversation.
+
+190
+00:03:54,750 --> 00:03:54,760
+remember the entire conversation.
+ 
+
+191
+00:03:54,760 --> 00:03:57,190
+remember the entire conversation.
+Furthermore, unlike traditional software
+
+192
+00:03:57,190 --> 00:03:57,200
+Furthermore, unlike traditional software
+ 
+
+193
+00:03:57,200 --> 00:03:59,429
+Furthermore, unlike traditional software
+that produces identical outputs given
+
+194
+00:03:59,429 --> 00:03:59,439
+that produces identical outputs given
+ 
+
+195
+00:03:59,439 --> 00:04:02,309
+that produces identical outputs given
+the same inputs, LLM are somewhat
+
+196
+00:04:02,309 --> 00:04:02,319
+the same inputs, LLM are somewhat
+ 
+
+197
+00:04:02,319 --> 00:04:06,110
+the same inputs, LLM are somewhat
+unpredictable by default, also known as
+
+198
+00:04:06,110 --> 00:04:06,120
+unpredictable by default, also known as
+ 
+
+199
+00:04:06,120 --> 00:04:08,070
+unpredictable by default, also known as
+non-deterministic. Ask the same question
+
+200
+00:04:08,070 --> 00:04:08,080
+non-deterministic. Ask the same question
+ 
+
+201
+00:04:08,080 --> 00:04:09,830
+non-deterministic. Ask the same question
+twice and you might get slightly
+
+202
+00:04:09,830 --> 00:04:09,840
+twice and you might get slightly
+ 
+
+203
+00:04:09,840 --> 00:04:12,070
+twice and you might get slightly
+different responses each time. This
+
+204
+00:04:12,070 --> 00:04:12,080
+different responses each time. This
+ 
+
+205
+00:04:12,080 --> 00:04:14,470
+different responses each time. This
+variability stems from the nature of how
+
+206
+00:04:14,470 --> 00:04:14,480
+variability stems from the nature of how
+ 
+
+207
+00:04:14,480 --> 00:04:16,870
+variability stems from the nature of how
+these models generate text. They're
+
+208
+00:04:16,870 --> 00:04:16,880
+these models generate text. They're
+ 
+
+209
+00:04:16,880 --> 00:04:19,030
+these models generate text. They're
+making probabilistic decisions about
+
+210
+00:04:19,030 --> 00:04:19,040
+making probabilistic decisions about
+ 
+
+211
+00:04:19,040 --> 00:04:21,110
+making probabilistic decisions about
+what text should come next based on
+
+212
+00:04:21,110 --> 00:04:21,120
+what text should come next based on
+ 
+
+213
+00:04:21,120 --> 00:04:23,189
+what text should come next based on
+patterns in their training data and
+
+214
+00:04:23,189 --> 00:04:23,199
+patterns in their training data and
+ 
+
+215
+00:04:23,199 --> 00:04:25,230
+patterns in their training data and
+certain settings that developers can
+
+216
+00:04:25,230 --> 00:04:25,240
+certain settings that developers can
+ 
+
+217
+00:04:25,240 --> 00:04:27,990
+certain settings that developers can
+tweak. This creative variability can be
+
+218
+00:04:27,990 --> 00:04:28,000
+tweak. This creative variability can be
+ 
+
+219
+00:04:28,000 --> 00:04:29,990
+tweak. This creative variability can be
+great for brainstorming and generating
+
+220
+00:04:29,990 --> 00:04:30,000
+great for brainstorming and generating
+ 
+
+221
+00:04:30,000 --> 00:04:33,030
+great for brainstorming and generating
+diverse ideas, but requires awareness
+
+222
+00:04:33,030 --> 00:04:33,040
+diverse ideas, but requires awareness
+ 
+
+223
+00:04:33,040 --> 00:04:36,030
+diverse ideas, but requires awareness
+when consistency or accuracy are
+
+224
+00:04:36,030 --> 00:04:36,040
+when consistency or accuracy are
+ 
+
+225
+00:04:36,040 --> 00:04:39,350
+when consistency or accuracy are
+critical. Some LLM interfaces also offer
+
+226
+00:04:39,350 --> 00:04:39,360
+critical. Some LLM interfaces also offer
+ 
+
+227
+00:04:39,360 --> 00:04:41,469
+critical. Some LLM interfaces also offer
+settings to control this randomness when
+
+228
+00:04:41,469 --> 00:04:41,479
+settings to control this randomness when
+ 
+
+229
+00:04:41,479 --> 00:04:43,990
+settings to control this randomness when
+needed. This setting is often referred
+
+230
+00:04:43,990 --> 00:04:44,000
+needed. This setting is often referred
+ 
+
+231
+00:04:44,000 --> 00:04:46,550
+needed. This setting is often referred
+to as temperature. Additionally, while
+
+232
+00:04:46,550 --> 00:04:46,560
+to as temperature. Additionally, while
+ 
+
+233
+00:04:46,560 --> 00:04:49,030
+to as temperature. Additionally, while
+these models are improving rapidly,
+
+234
+00:04:49,030 --> 00:04:49,040
+these models are improving rapidly,
+ 
+
+235
+00:04:49,040 --> 00:04:51,030
+these models are improving rapidly,
+they've historically shown limitations
+
+236
+00:04:51,030 --> 00:04:51,040
+they've historically shown limitations
+ 
+
+237
+00:04:51,040 --> 00:04:53,350
+they've historically shown limitations
+with complex reasoning tasks,
+
+238
+00:04:53,350 --> 00:04:53,360
+with complex reasoning tasks,
+ 
+
+239
+00:04:53,360 --> 00:04:55,270
+with complex reasoning tasks,
+particularly with mathematical or
+
+240
+00:04:55,270 --> 00:04:55,280
+particularly with mathematical or
+ 
+
+241
+00:04:55,280 --> 00:04:57,710
+particularly with mathematical or
+logical problems requiring multiple
+
+242
+00:04:57,710 --> 00:04:57,720
+logical problems requiring multiple
+ 
+
+243
+00:04:57,720 --> 00:05:00,390
+logical problems requiring multiple
+steps. The good news is that newer
+
+244
+00:05:00,390 --> 00:05:00,400
+steps. The good news is that newer
+ 
+
+245
+00:05:00,400 --> 00:05:02,950
+steps. The good news is that newer
+reasoning or extended thinking models
+
+246
+00:05:02,950 --> 00:05:02,960
+reasoning or extended thinking models
+ 
+
+247
+00:05:02,960 --> 00:05:05,110
+reasoning or extended thinking models
+specifically designed to think stepby
+
+248
+00:05:05,110 --> 00:05:05,120
+specifically designed to think stepby
+ 
+
+249
+00:05:05,120 --> 00:05:07,749
+specifically designed to think stepby
+step are showing strong progress in
+
+250
+00:05:07,749 --> 00:05:07,759
+step are showing strong progress in
+ 
+
+251
+00:05:07,759 --> 00:05:10,790
+step are showing strong progress in
+these areas. And finally, while models
+
+252
+00:05:10,790 --> 00:05:10,800
+these areas. And finally, while models
+ 
+
+253
+00:05:10,800 --> 00:05:12,749
+these areas. And finally, while models
+like Claude can now access external
+
+254
+00:05:12,749 --> 00:05:12,759
+like Claude can now access external
+ 
+
+255
+00:05:12,759 --> 00:05:15,270
+like Claude can now access external
+tools, they may still lack access to
+
+256
+00:05:15,270 --> 00:05:15,280
+tools, they may still lack access to
+ 
+
+257
+00:05:15,280 --> 00:05:17,430
+tools, they may still lack access to
+specific data sources or specialized
+
+258
+00:05:17,430 --> 00:05:17,440
+specific data sources or specialized
+ 
+
+259
+00:05:17,440 --> 00:05:19,430
+specific data sources or specialized
+tools that would be needed for certain
+
+260
+00:05:19,430 --> 00:05:19,440
+tools that would be needed for certain
+ 
+
+261
+00:05:19,440 --> 00:05:21,510
+tools that would be needed for certain
+tasks. It's like having a brilliant
+
+262
+00:05:21,510 --> 00:05:21,520
+tasks. It's like having a brilliant
+ 
+
+263
+00:05:21,520 --> 00:05:23,590
+tasks. It's like having a brilliant
+colleague who can't access your
+
+264
+00:05:23,590 --> 00:05:23,600
+colleague who can't access your
+ 
+
+265
+00:05:23,600 --> 00:05:26,150
+colleague who can't access your
+company's internal database. Their
+
+266
+00:05:26,150 --> 00:05:26,160
+company's internal database. Their
+ 
+
+267
+00:05:26,160 --> 00:05:27,990
+company's internal database. Their
+ability to help will be limited no
+
+268
+00:05:27,990 --> 00:05:28,000
+ability to help will be limited no
+ 
+
+269
+00:05:28,000 --> 00:05:30,629
+ability to help will be limited no
+matter how smart they are. If a model
+
+270
+00:05:30,629 --> 00:05:30,639
+matter how smart they are. If a model
+ 
+
+271
+00:05:30,639 --> 00:05:32,629
+matter how smart they are. If a model
+doesn't have access to a piece of data
+
+272
+00:05:32,629 --> 00:05:32,639
+doesn't have access to a piece of data
+ 
+
+273
+00:05:32,639 --> 00:05:34,469
+doesn't have access to a piece of data
+or tool that is needed to answer a
+
+274
+00:05:34,469 --> 00:05:34,479
+or tool that is needed to answer a
+ 
+
+275
+00:05:34,479 --> 00:05:36,550
+or tool that is needed to answer a
+question, then it should not come as a
+
+276
+00:05:36,550 --> 00:05:36,560
+question, then it should not come as a
+ 
+
+277
+00:05:36,560 --> 00:05:38,870
+question, then it should not come as a
+surprise that it won't be able to help
+
+278
+00:05:38,870 --> 00:05:38,880
+surprise that it won't be able to help
+ 
+
+279
+00:05:38,880 --> 00:05:41,189
+surprise that it won't be able to help
+answer the question. The field of
+
+280
+00:05:41,189 --> 00:05:41,199
+answer the question. The field of
+ 
+
+281
+00:05:41,199 --> 00:05:44,230
+answer the question. The field of
+generative AI is rapidly evolving.
+
+282
+00:05:44,230 --> 00:05:44,240
+generative AI is rapidly evolving.
+ 
+
+283
+00:05:44,240 --> 00:05:45,830
+generative AI is rapidly evolving.
+Researchers are working to address
+
+284
+00:05:45,830 --> 00:05:45,840
+Researchers are working to address
+ 
+
+285
+00:05:45,840 --> 00:05:48,310
+Researchers are working to address
+current limitations through techniques
+
+286
+00:05:48,310 --> 00:05:48,320
+current limitations through techniques
+ 
+
+287
+00:05:48,320 --> 00:05:51,189
+current limitations through techniques
+like retrieval augmented generation
+
+288
+00:05:51,189 --> 00:05:51,199
+like retrieval augmented generation
+ 
+
+289
+00:05:51,199 --> 00:05:54,070
+like retrieval augmented generation
+which connects models to external
+
+290
+00:05:54,070 --> 00:05:54,080
+which connects models to external
+ 
+
+291
+00:05:54,080 --> 00:05:56,550
+which connects models to external
+knowledge and data sources as well as
+
+292
+00:05:56,550 --> 00:05:56,560
+knowledge and data sources as well as
+ 
+
+293
+00:05:56,560 --> 00:05:59,110
+knowledge and data sources as well as
+expanding their ability to use tools and
+
+294
+00:05:59,110 --> 00:05:59,120
+expanding their ability to use tools and
+ 
+
+295
+00:05:59,120 --> 00:06:01,430
+expanding their ability to use tools and
+improving their reasoning capabilities.
+
+296
+00:06:01,430 --> 00:06:01,440
+improving their reasoning capabilities.
+ 
+
+297
+00:06:01,440 --> 00:06:03,990
+improving their reasoning capabilities.
+That said, some limitations will likely
+
+298
+00:06:03,990 --> 00:06:04,000
+That said, some limitations will likely
+ 
+
+299
+00:06:04,000 --> 00:06:06,550
+That said, some limitations will likely
+remain for the foreseeable future, even
+
+300
+00:06:06,550 --> 00:06:06,560
+remain for the foreseeable future, even
+ 
+
+301
+00:06:06,560 --> 00:06:07,990
+remain for the foreseeable future, even
+if we don't know exactly what those
+
+302
+00:06:07,990 --> 00:06:08,000
+if we don't know exactly what those
+ 
+
+303
+00:06:08,000 --> 00:06:10,390
+if we don't know exactly what those
+limitations will be. Understanding what
+
+304
+00:06:10,390 --> 00:06:10,400
+limitations will be. Understanding what
+ 
+
+305
+00:06:10,400 --> 00:06:13,550
+limitations will be. Understanding what
+AI can or cannot do is essential for AI
+
+306
+00:06:13,550 --> 00:06:13,560
+AI can or cannot do is essential for AI
+ 
+
+307
+00:06:13,560 --> 00:06:16,309
+AI can or cannot do is essential for AI
+fluency and helps you determine when and
+
+308
+00:06:16,309 --> 00:06:16,319
+fluency and helps you determine when and
+ 
+
+309
+00:06:16,319 --> 00:06:18,550
+fluency and helps you determine when and
+how to best incorporate these systems
+
+310
+00:06:18,550 --> 00:06:18,560
+how to best incorporate these systems
+ 
+
+311
+00:06:18,560 --> 00:06:20,550
+how to best incorporate these systems
+effectively into your work and daily
+
+312
+00:06:20,550 --> 00:06:20,560
+effectively into your work and daily
+ 
+
+313
+00:06:20,560 --> 00:06:22,469
+effectively into your work and daily
+life. The most effective applications
+
+314
+00:06:22,469 --> 00:06:22,479
+life. The most effective applications
+ 
+
+315
+00:06:22,479 --> 00:06:23,909
+life. The most effective applications
+will leverage the complimentary
+
+316
+00:06:23,909 --> 00:06:23,919
+will leverage the complimentary
+ 
+
+317
+00:06:23,919 --> 00:06:26,629
+will leverage the complimentary
+strengths of humans and AI. We bring
+
+318
+00:06:26,629 --> 00:06:26,639
+strengths of humans and AI. We bring
+ 
+
+319
+00:06:26,639 --> 00:06:29,350
+strengths of humans and AI. We bring
+critical thinking, judgment, creativity,
+
+320
+00:06:29,350 --> 00:06:29,360
+critical thinking, judgment, creativity,
+ 
+
+321
+00:06:29,360 --> 00:06:31,590
+critical thinking, judgment, creativity,
+and ethical oversight that AI may
+
+322
+00:06:31,590 --> 00:06:31,600
+and ethical oversight that AI may
+ 
+
+323
+00:06:31,600 --> 00:06:33,909
+and ethical oversight that AI may
+struggle to replicate. While AI offers
+
+324
+00:06:33,909 --> 00:06:33,919
+struggle to replicate. While AI offers
+ 
+
+325
+00:06:33,919 --> 00:06:36,790
+struggle to replicate. While AI offers
+speed, scale, pattern recognition, and
+
+326
+00:06:36,790 --> 00:06:36,800
+speed, scale, pattern recognition, and
+ 
+
+327
+00:06:36,800 --> 00:06:38,950
+speed, scale, pattern recognition, and
+the ability to process vast amounts of
+
+328
+00:06:38,950 --> 00:06:38,960
+the ability to process vast amounts of
+ 
+
+329
+00:06:38,960 --> 00:06:40,790
+the ability to process vast amounts of
+information. These complimentary
+
+330
+00:06:40,790 --> 00:06:40,800
+information. These complimentary
+ 
+
+331
+00:06:40,800 --> 00:06:42,909
+information. These complimentary
+strengths will evolve as the technology
+
+332
+00:06:42,909 --> 00:06:42,919
+strengths will evolve as the technology
+ 
+
+333
+00:06:42,919 --> 00:06:45,510
+strengths will evolve as the technology
+evolves. That's why continued learning
+
+334
+00:06:45,510 --> 00:06:45,520
+evolves. That's why continued learning
+ 
+
+335
+00:06:45,520 --> 00:06:48,150
+evolves. That's why continued learning
+and experimentation are so valuable.
+
+336
+00:06:48,150 --> 00:06:48,160
+and experimentation are so valuable.
+ 
+
+337
+00:06:48,160 --> 00:06:49,830
+and experimentation are so valuable.
+They help you stay a breast of these
+
+338
+00:06:49,830 --> 00:06:49,840
+They help you stay a breast of these
+ 
+
+339
+00:06:49,840 --> 00:06:52,230
+They help you stay a breast of these
+changes and discover new possibilities.
+
+340
+00:06:52,230 --> 00:06:52,240
+changes and discover new possibilities.
+ 
+
+341
+00:06:52,240 --> 00:06:54,870
+changes and discover new possibilities.
+In these exercises across this course,
+
+342
+00:06:54,870 --> 00:06:54,880
+In these exercises across this course,
+ 
+
+343
+00:06:54,880 --> 00:06:56,309
+In these exercises across this course,
+you'll have a chance to explore these
+
+344
+00:06:56,309 --> 00:06:56,319
+you'll have a chance to explore these
+ 
+
+345
+00:06:56,319 --> 00:06:58,550
+you'll have a chance to explore these
+concepts firsthand through conversations
+
+346
+00:06:58,550 --> 00:06:58,560
+concepts firsthand through conversations
+ 
+
+347
+00:06:58,560 --> 00:07:01,749
+concepts firsthand through conversations
+with Claude. This direct experience will
+
+348
+00:07:01,749 --> 00:07:01,759
+with Claude. This direct experience will
+ 
+
+349
+00:07:01,759 --> 00:07:04,230
+with Claude. This direct experience will
+help you develop an intuitive feel for
+
+350
+00:07:04,230 --> 00:07:04,240
+help you develop an intuitive feel for
+ 
+
+351
+00:07:04,240 --> 00:07:07,270
+help you develop an intuitive feel for
+what generative AI can do, can't do, and
+
+352
+00:07:07,270 --> 00:07:07,280
+what generative AI can do, can't do, and
+ 
+
+353
+00:07:07,280 --> 00:07:11,560
+what generative AI can do, can't do, and
+how best to work with it.
+

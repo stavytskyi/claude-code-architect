@@ -1,0 +1,19 @@
+{
+  "course": "AI Fluency: Framework & Foundations",
+  "section": "Deep Dive 1: What is Generative AI? (Part 1)",
+  "lesson_number": 4,
+  "title": "Generative AI fundamentals",
+  "lesson_id": "291879",
+  "source_url": "https://anthropic.skilljar.com/ai-fluency-framework-foundations/291879",
+  "saved_at": "2026-03-19T17:55:03.006Z",
+  "media_id": null,
+  "downloads": [
+    "DD1_Handout__Overview_of_Generative_AI.pdf"
+  ],
+  "transcripts": [
+    "transcript.english.orig.srt",
+    "transcript.english.srt"
+  ],
+  "page_excerpt": "Generative AI fundamentals What you'll learn By the end of this lesson, you'll be able to: Define generative AI and how it differs from other AI types Recognize the key characteristics and technological foundations of generative AI Generative AI fundamentals (6 minutes) This video introduces the concept of generative AI, focusing on its ability to create new content rather than just analyzing what already exists. We walk through how large language models (LLMs) like Claude actually work and the ",
+  "video": null
+}

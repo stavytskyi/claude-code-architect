@@ -1,0 +1,1035 @@
+1
+00:00:11,120 --> 00:00:14,070
+
+In this video, we'll dig deeper into the
+
+2
+00:00:14,070 --> 00:00:14,080
+In this video, we'll dig deeper into the
+ 
+
+3
+00:00:14,080 --> 00:00:16,590
+In this video, we'll dig deeper into the
+AI fluency competency of
+
+4
+00:00:16,590 --> 00:00:16,600
+AI fluency competency of
+ 
+
+5
+00:00:16,600 --> 00:00:19,029
+AI fluency competency of
+description. AI fluency means working
+
+6
+00:00:19,029 --> 00:00:19,039
+description. AI fluency means working
+ 
+
+7
+00:00:19,039 --> 00:00:21,109
+description. AI fluency means working
+with an AI effectively, efficiently,
+
+8
+00:00:21,109 --> 00:00:21,119
+with an AI effectively, efficiently,
+ 
+
+9
+00:00:21,119 --> 00:00:24,070
+with an AI effectively, efficiently,
+ethically, and safely. Description is
+
+10
+00:00:24,070 --> 00:00:24,080
+ethically, and safely. Description is
+ 
+
+11
+00:00:24,080 --> 00:00:26,230
+ethically, and safely. Description is
+about communicating with AI, which is
+
+12
+00:00:26,230 --> 00:00:26,240
+about communicating with AI, which is
+ 
+
+13
+00:00:26,240 --> 00:00:29,509
+about communicating with AI, which is
+the core of most human AI interaction.
+
+14
+00:00:29,509 --> 00:00:29,519
+the core of most human AI interaction.
+ 
+
+15
+00:00:29,519 --> 00:00:31,429
+the core of most human AI interaction.
+Description goes far beyond just writing
+
+16
+00:00:31,429 --> 00:00:31,439
+Description goes far beyond just writing
+ 
+
+17
+00:00:31,439 --> 00:00:33,350
+Description goes far beyond just writing
+clever prompts. It's about communicating
+
+18
+00:00:33,350 --> 00:00:33,360
+clever prompts. It's about communicating
+ 
+
+19
+00:00:33,360 --> 00:00:35,590
+clever prompts. It's about communicating
+with the AI to explain tasks, ask
+
+20
+00:00:35,590 --> 00:00:35,600
+with the AI to explain tasks, ask
+ 
+
+21
+00:00:35,600 --> 00:00:37,190
+with the AI to explain tasks, ask
+questions, provide context, and
+
+22
+00:00:37,190 --> 00:00:37,200
+questions, provide context, and
+ 
+
+23
+00:00:37,200 --> 00:00:39,750
+questions, provide context, and
+otherwise guide the interaction. It's
+
+24
+00:00:39,750 --> 00:00:39,760
+otherwise guide the interaction. It's
+ 
+
+25
+00:00:39,760 --> 00:00:41,670
+otherwise guide the interaction. It's
+about being able to steer a conversation
+
+26
+00:00:41,670 --> 00:00:41,680
+about being able to steer a conversation
+ 
+
+27
+00:00:41,680 --> 00:00:43,670
+about being able to steer a conversation
+that is going wrong. It's about guiding
+
+28
+00:00:43,670 --> 00:00:43,680
+that is going wrong. It's about guiding
+ 
+
+29
+00:00:43,680 --> 00:00:45,750
+that is going wrong. It's about guiding
+an AI's thought process or logical
+
+30
+00:00:45,750 --> 00:00:45,760
+an AI's thought process or logical
+ 
+
+31
+00:00:45,760 --> 00:00:47,910
+an AI's thought process or logical
+reasoning. And it's about building a
+
+32
+00:00:47,910 --> 00:00:47,920
+reasoning. And it's about building a
+ 
+
+33
+00:00:47,920 --> 00:00:49,670
+reasoning. And it's about building a
+kind of thinking environment where both
+
+34
+00:00:49,670 --> 00:00:49,680
+kind of thinking environment where both
+ 
+
+35
+00:00:49,680 --> 00:00:52,470
+kind of thinking environment where both
+you and the AI can each do your best
+
+36
+00:00:52,470 --> 00:00:52,480
+you and the AI can each do your best
+ 
+
+37
+00:00:52,480 --> 00:00:54,150
+you and the AI can each do your best
+work.
+
+38
+00:00:54,150 --> 00:00:54,160
+work.
+ 
+
+39
+00:00:54,160 --> 00:00:56,150
+work.
+Think of it as building a bridge between
+
+40
+00:00:56,150 --> 00:00:56,160
+Think of it as building a bridge between
+ 
+
+41
+00:00:56,160 --> 00:00:58,590
+Think of it as building a bridge between
+your intentions and the AI's
+
+42
+00:00:58,590 --> 00:00:58,600
+your intentions and the AI's
+ 
+
+43
+00:00:58,600 --> 00:01:01,270
+your intentions and the AI's
+capabilities. The quality of AI outputs
+
+44
+00:01:01,270 --> 00:01:01,280
+capabilities. The quality of AI outputs
+ 
+
+45
+00:01:01,280 --> 00:01:03,830
+capabilities. The quality of AI outputs
+often depend on how clearly you describe
+
+46
+00:01:03,830 --> 00:01:03,840
+often depend on how clearly you describe
+ 
+
+47
+00:01:03,840 --> 00:01:06,710
+often depend on how clearly you describe
+what you want. It's like the difference
+
+48
+00:01:06,710 --> 00:01:06,720
+what you want. It's like the difference
+ 
+
+49
+00:01:06,720 --> 00:01:08,789
+what you want. It's like the difference
+between asking someone to make dinner
+
+50
+00:01:08,789 --> 00:01:08,799
+between asking someone to make dinner
+ 
+
+51
+00:01:08,799 --> 00:01:11,030
+between asking someone to make dinner
+versus providing a detailed recipe with
+
+52
+00:01:11,030 --> 00:01:11,040
+versus providing a detailed recipe with
+ 
+
+53
+00:01:11,040 --> 00:01:13,830
+versus providing a detailed recipe with
+ingredients and cooking instructions. AI
+
+54
+00:01:13,830 --> 00:01:13,840
+ingredients and cooking instructions. AI
+ 
+
+55
+00:01:13,840 --> 00:01:16,469
+ingredients and cooking instructions. AI
+can't read your mind. Instead of
+
+56
+00:01:16,469 --> 00:01:16,479
+can't read your mind. Instead of
+ 
+
+57
+00:01:16,479 --> 00:01:18,070
+can't read your mind. Instead of
+assuming the AI knows what you're
+
+58
+00:01:18,070 --> 00:01:18,080
+assuming the AI knows what you're
+ 
+
+59
+00:01:18,080 --> 00:01:20,469
+assuming the AI knows what you're
+looking for, you need to explain every
+
+60
+00:01:20,469 --> 00:01:20,479
+looking for, you need to explain every
+ 
+
+61
+00:01:20,479 --> 00:01:23,190
+looking for, you need to explain every
+relevant detail. What is the context for
+
+62
+00:01:23,190 --> 00:01:23,200
+relevant detail. What is the context for
+ 
+
+63
+00:01:23,200 --> 00:01:25,030
+relevant detail. What is the context for
+this work? What exactly are you looking
+
+64
+00:01:25,030 --> 00:01:25,040
+this work? What exactly are you looking
+ 
+
+65
+00:01:25,040 --> 00:01:27,270
+this work? What exactly are you looking
+for the AI to do? What format should the
+
+66
+00:01:27,270 --> 00:01:27,280
+for the AI to do? What format should the
+ 
+
+67
+00:01:27,280 --> 00:01:29,910
+for the AI to do? What format should the
+output take? Who is the audience and
+
+68
+00:01:29,910 --> 00:01:29,920
+output take? Who is the audience and
+ 
+
+69
+00:01:29,920 --> 00:01:33,190
+output take? Who is the audience and
+what style is appropriate? Don't make AI
+
+70
+00:01:33,190 --> 00:01:33,200
+what style is appropriate? Don't make AI
+ 
+
+71
+00:01:33,200 --> 00:01:35,910
+what style is appropriate? Don't make AI
+guess what you're thinking. Set explicit
+
+72
+00:01:35,910 --> 00:01:35,920
+guess what you're thinking. Set explicit
+ 
+
+73
+00:01:35,920 --> 00:01:38,149
+guess what you're thinking. Set explicit
+requirements and give the AI the
+
+74
+00:01:38,149 --> 00:01:38,159
+requirements and give the AI the
+ 
+
+75
+00:01:38,159 --> 00:01:40,230
+requirements and give the AI the
+information it needs to deliver what
+
+76
+00:01:40,230 --> 00:01:40,240
+information it needs to deliver what
+ 
+
+77
+00:01:40,240 --> 00:01:42,950
+information it needs to deliver what
+you're actually looking for. We call
+
+78
+00:01:42,950 --> 00:01:42,960
+you're actually looking for. We call
+ 
+
+79
+00:01:42,960 --> 00:01:46,069
+you're actually looking for. We call
+this first concept product description.
+
+80
+00:01:46,069 --> 00:01:46,079
+this first concept product description.
+ 
+
+81
+00:01:46,079 --> 00:01:47,990
+this first concept product description.
+The ability to clearly define what you
+
+82
+00:01:47,990 --> 00:01:48,000
+The ability to clearly define what you
+ 
+
+83
+00:01:48,000 --> 00:01:52,230
+The ability to clearly define what you
+want the AI to create or provide.
+
+84
+00:01:52,230 --> 00:01:52,240
+want the AI to create or provide.
+ 
+
+85
+00:01:52,240 --> 00:01:54,389
+want the AI to create or provide.
+Sometimes specifying how an AI should
+
+86
+00:01:54,389 --> 00:01:54,399
+Sometimes specifying how an AI should
+ 
+
+87
+00:01:54,399 --> 00:01:56,710
+Sometimes specifying how an AI should
+tackle a job is as or even more
+
+88
+00:01:56,710 --> 00:01:56,720
+tackle a job is as or even more
+ 
+
+89
+00:01:56,720 --> 00:01:59,670
+tackle a job is as or even more
+important than specifying the end goal.
+
+90
+00:01:59,670 --> 00:01:59,680
+important than specifying the end goal.
+ 
+
+91
+00:01:59,680 --> 00:02:01,030
+important than specifying the end goal.
+Just as you might prefer that a
+
+92
+00:02:01,030 --> 00:02:01,040
+Just as you might prefer that a
+ 
+
+93
+00:02:01,040 --> 00:02:02,950
+Just as you might prefer that a
+colleague tackle a problem using your
+
+94
+00:02:02,950 --> 00:02:02,960
+colleague tackle a problem using your
+ 
+
+95
+00:02:02,960 --> 00:02:05,670
+colleague tackle a problem using your
+specific method, you can guide how an AI
+
+96
+00:02:05,670 --> 00:02:05,680
+specific method, you can guide how an AI
+ 
+
+97
+00:02:05,680 --> 00:02:08,710
+specific method, you can guide how an AI
+works through your request. You can and
+
+98
+00:02:08,710 --> 00:02:08,720
+works through your request. You can and
+ 
+
+99
+00:02:08,720 --> 00:02:10,949
+works through your request. You can and
+should give the AI helpful guidance to
+
+100
+00:02:10,949 --> 00:02:10,959
+should give the AI helpful guidance to
+ 
+
+101
+00:02:10,959 --> 00:02:13,830
+should give the AI helpful guidance to
+help it accomplish your desired goal.
+
+102
+00:02:13,830 --> 00:02:13,840
+help it accomplish your desired goal.
+ 
+
+103
+00:02:13,840 --> 00:02:15,510
+help it accomplish your desired goal.
+There are different ways to approach
+
+104
+00:02:15,510 --> 00:02:15,520
+There are different ways to approach
+ 
+
+105
+00:02:15,520 --> 00:02:18,070
+There are different ways to approach
+this. You might provide general guidance
+
+106
+00:02:18,070 --> 00:02:18,080
+this. You might provide general guidance
+ 
+
+107
+00:02:18,080 --> 00:02:20,869
+this. You might provide general guidance
+like a manual, step-by-step instructions
+
+108
+00:02:20,869 --> 00:02:20,879
+like a manual, step-by-step instructions
+ 
+
+109
+00:02:20,879 --> 00:02:23,190
+like a manual, step-by-step instructions
+like a cookbook, or even a demonstration
+
+110
+00:02:23,190 --> 00:02:23,200
+like a cookbook, or even a demonstration
+ 
+
+111
+00:02:23,200 --> 00:02:25,830
+like a cookbook, or even a demonstration
+through examples. Here's how I'd do it.
+
+112
+00:02:25,830 --> 00:02:25,840
+through examples. Here's how I'd do it.
+ 
+
+113
+00:02:25,840 --> 00:02:28,309
+through examples. Here's how I'd do it.
+Think about it this way. The AI already
+
+114
+00:02:28,309 --> 00:02:28,319
+Think about it this way. The AI already
+ 
+
+115
+00:02:28,319 --> 00:02:30,309
+Think about it this way. The AI already
+has extensive training, but you're
+
+116
+00:02:30,309 --> 00:02:30,319
+has extensive training, but you're
+ 
+
+117
+00:02:30,319 --> 00:02:33,190
+has extensive training, but you're
+providing additional context specific to
+
+118
+00:02:33,190 --> 00:02:33,200
+providing additional context specific to
+ 
+
+119
+00:02:33,200 --> 00:02:34,750
+providing additional context specific to
+your unique
+
+120
+00:02:34,750 --> 00:02:34,760
+your unique
+ 
+
+121
+00:02:34,760 --> 00:02:37,270
+your unique
+situation. Are there specific data you
+
+122
+00:02:37,270 --> 00:02:37,280
+situation. Are there specific data you
+ 
+
+123
+00:02:37,280 --> 00:02:39,589
+situation. Are there specific data you
+want the AI to draw on? Are there
+
+124
+00:02:39,589 --> 00:02:39,599
+want the AI to draw on? Are there
+ 
+
+125
+00:02:39,599 --> 00:02:41,509
+want the AI to draw on? Are there
+specific issues it should be addressing
+
+126
+00:02:41,509 --> 00:02:41,519
+specific issues it should be addressing
+ 
+
+127
+00:02:41,519 --> 00:02:43,830
+specific issues it should be addressing
+or in a particular order? Is there a
+
+128
+00:02:43,830 --> 00:02:43,840
+or in a particular order? Is there a
+ 
+
+129
+00:02:43,840 --> 00:02:45,990
+or in a particular order? Is there a
+particular style of analysis you need or
+
+130
+00:02:45,990 --> 00:02:46,000
+particular style of analysis you need or
+ 
+
+131
+00:02:46,000 --> 00:02:47,830
+particular style of analysis you need or
+maybe a specific workflow or technique
+
+132
+00:02:47,830 --> 00:02:47,840
+maybe a specific workflow or technique
+ 
+
+133
+00:02:47,840 --> 00:02:50,630
+maybe a specific workflow or technique
+you wanted to use? Taking time to
+
+134
+00:02:50,630 --> 00:02:50,640
+you wanted to use? Taking time to
+ 
+
+135
+00:02:50,640 --> 00:02:52,229
+you wanted to use? Taking time to
+explain these elements makes a
+
+136
+00:02:52,229 --> 00:02:52,239
+explain these elements makes a
+ 
+
+137
+00:02:52,239 --> 00:02:53,630
+explain these elements makes a
+tremendous
+
+138
+00:02:53,630 --> 00:02:53,640
+tremendous
+ 
+
+139
+00:02:53,640 --> 00:02:56,390
+tremendous
+difference. We call this second concept
+
+140
+00:02:56,390 --> 00:02:56,400
+difference. We call this second concept
+ 
+
+141
+00:02:56,400 --> 00:02:58,790
+difference. We call this second concept
+process description. The ability to
+
+142
+00:02:58,790 --> 00:02:58,800
+process description. The ability to
+ 
+
+143
+00:02:58,800 --> 00:03:01,589
+process description. The ability to
+guide how the AI assistant approaches
+
+144
+00:03:01,589 --> 00:03:01,599
+guide how the AI assistant approaches
+ 
+
+145
+00:03:01,599 --> 00:03:02,910
+guide how the AI assistant approaches
+your
+
+146
+00:03:02,910 --> 00:03:02,920
+your
+ 
+
+147
+00:03:02,920 --> 00:03:05,509
+your
+request. If you take one thing from this
+
+148
+00:03:05,509 --> 00:03:05,519
+request. If you take one thing from this
+ 
+
+149
+00:03:05,519 --> 00:03:08,550
+request. If you take one thing from this
+course, it should be this. AI tools are
+
+150
+00:03:08,550 --> 00:03:08,560
+course, it should be this. AI tools are
+ 
+
+151
+00:03:08,560 --> 00:03:11,030
+course, it should be this. AI tools are
+not databases or vending machines. They
+
+152
+00:03:11,030 --> 00:03:11,040
+not databases or vending machines. They
+ 
+
+153
+00:03:11,040 --> 00:03:13,030
+not databases or vending machines. They
+are interactive systems that can behave
+
+154
+00:03:13,030 --> 00:03:13,040
+are interactive systems that can behave
+ 
+
+155
+00:03:13,040 --> 00:03:15,030
+are interactive systems that can behave
+differently in different contexts much
+
+156
+00:03:15,030 --> 00:03:15,040
+differently in different contexts much
+ 
+
+157
+00:03:15,040 --> 00:03:17,350
+differently in different contexts much
+like people might. You need to explain
+
+158
+00:03:17,350 --> 00:03:17,360
+like people might. You need to explain
+ 
+
+159
+00:03:17,360 --> 00:03:19,670
+like people might. You need to explain
+how you want the AI to behave to get the
+
+160
+00:03:19,670 --> 00:03:19,680
+how you want the AI to behave to get the
+ 
+
+161
+00:03:19,680 --> 00:03:20,670
+how you want the AI to behave to get the
+best
+
+162
+00:03:20,670 --> 00:03:20,680
+best
+ 
+
+163
+00:03:20,680 --> 00:03:23,750
+best
+results. When you next sit down with AI,
+
+164
+00:03:23,750 --> 00:03:23,760
+results. When you next sit down with AI,
+ 
+
+165
+00:03:23,760 --> 00:03:25,910
+results. When you next sit down with AI,
+think first, what kind of thinking
+
+166
+00:03:25,910 --> 00:03:25,920
+think first, what kind of thinking
+ 
+
+167
+00:03:25,920 --> 00:03:28,229
+think first, what kind of thinking
+partner do you need right now? Are you
+
+168
+00:03:28,229 --> 00:03:28,239
+partner do you need right now? Are you
+ 
+
+169
+00:03:28,239 --> 00:03:30,229
+partner do you need right now? Are you
+narrowing down towards a specific answer
+
+170
+00:03:30,229 --> 00:03:30,239
+narrowing down towards a specific answer
+ 
+
+171
+00:03:30,239 --> 00:03:31,789
+narrowing down towards a specific answer
+or trying to explore multiple
+
+172
+00:03:31,789 --> 00:03:31,799
+or trying to explore multiple
+ 
+
+173
+00:03:31,799 --> 00:03:33,910
+or trying to explore multiple
+possibilities? Do you want the AI to
+
+174
+00:03:33,910 --> 00:03:33,920
+possibilities? Do you want the AI to
+ 
+
+175
+00:03:33,920 --> 00:03:35,430
+possibilities? Do you want the AI to
+challenge your assumptions or simply
+
+176
+00:03:35,430 --> 00:03:35,440
+challenge your assumptions or simply
+ 
+
+177
+00:03:35,440 --> 00:03:37,830
+challenge your assumptions or simply
+follow your lead? to provide expensive
+
+178
+00:03:37,830 --> 00:03:37,840
+follow your lead? to provide expensive
+ 
+
+179
+00:03:37,840 --> 00:03:40,550
+follow your lead? to provide expensive
+detail or keep things concise to explain
+
+180
+00:03:40,550 --> 00:03:40,560
+detail or keep things concise to explain
+ 
+
+181
+00:03:40,560 --> 00:03:42,390
+detail or keep things concise to explain
+why it's answering in a certain way or
+
+182
+00:03:42,390 --> 00:03:42,400
+why it's answering in a certain way or
+ 
+
+183
+00:03:42,400 --> 00:03:44,949
+why it's answering in a certain way or
+just give you the answer. We call this
+
+184
+00:03:44,949 --> 00:03:44,959
+just give you the answer. We call this
+ 
+
+185
+00:03:44,959 --> 00:03:47,509
+just give you the answer. We call this
+third concept performance description.
+
+186
+00:03:47,509 --> 00:03:47,519
+third concept performance description.
+ 
+
+187
+00:03:47,519 --> 00:03:49,589
+third concept performance description.
+The ability to define the behavioral
+
+188
+00:03:49,589 --> 00:03:49,599
+The ability to define the behavioral
+ 
+
+189
+00:03:49,599 --> 00:03:51,390
+The ability to define the behavioral
+aspects of an AI
+
+190
+00:03:51,390 --> 00:03:51,400
+aspects of an AI
+ 
+
+191
+00:03:51,400 --> 00:03:53,190
+aspects of an AI
+interaction. You should now have a
+
+192
+00:03:53,190 --> 00:03:53,200
+interaction. You should now have a
+ 
+
+193
+00:03:53,200 --> 00:03:54,949
+interaction. You should now have a
+better sense of how product description,
+
+194
+00:03:54,949 --> 00:03:54,959
+better sense of how product description,
+ 
+
+195
+00:03:54,959 --> 00:03:56,630
+better sense of how product description,
+process description, and performance
+
+196
+00:03:56,630 --> 00:03:56,640
+process description, and performance
+ 
+
+197
+00:03:56,640 --> 00:03:58,869
+process description, and performance
+description combine to form the
+
+198
+00:03:58,869 --> 00:03:58,879
+description combine to form the
+ 
+
+199
+00:03:58,879 --> 00:04:01,350
+description combine to form the
+description competency. When you develop
+
+200
+00:04:01,350 --> 00:04:01,360
+description competency. When you develop
+ 
+
+201
+00:04:01,360 --> 00:04:03,350
+description competency. When you develop
+your capacity for description, you
+
+202
+00:04:03,350 --> 00:04:03,360
+your capacity for description, you
+ 
+
+203
+00:04:03,360 --> 00:04:06,149
+your capacity for description, you
+transform AI from generic assistants
+
+204
+00:04:06,149 --> 00:04:06,159
+transform AI from generic assistants
+ 
+
+205
+00:04:06,159 --> 00:04:08,470
+transform AI from generic assistants
+into finely tuned thinking partners that
+
+206
+00:04:08,470 --> 00:04:08,480
+into finely tuned thinking partners that
+ 
+
+207
+00:04:08,480 --> 00:04:12,599
+into finely tuned thinking partners that
+can truly meet your needs.
+

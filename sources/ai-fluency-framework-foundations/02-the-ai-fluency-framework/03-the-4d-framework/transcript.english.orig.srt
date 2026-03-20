@@ -1,0 +1,1245 @@
+1
+00:00:11,280 --> 00:00:13,190
+
+Hi, my name is Rick Dacon from the
+
+2
+00:00:13,190 --> 00:00:13,200
+Hi, my name is Rick Dacon from the
+ 
+
+3
+00:00:13,200 --> 00:00:15,509
+Hi, my name is Rick Dacon from the
+Ringling College of Art and Design. Now
+
+4
+00:00:15,509 --> 00:00:15,519
+Ringling College of Art and Design. Now
+ 
+
+5
+00:00:15,519 --> 00:00:17,510
+Ringling College of Art and Design. Now
+that we've explored what AI fluency
+
+6
+00:00:17,510 --> 00:00:17,520
+that we've explored what AI fluency
+ 
+
+7
+00:00:17,520 --> 00:00:19,269
+that we've explored what AI fluency
+means and the different ways we interact
+
+8
+00:00:19,269 --> 00:00:19,279
+means and the different ways we interact
+ 
+
+9
+00:00:19,279 --> 00:00:21,910
+means and the different ways we interact
+with AI, let's dive into the core
+
+10
+00:00:21,910 --> 00:00:21,920
+with AI, let's dive into the core
+ 
+
+11
+00:00:21,920 --> 00:00:24,150
+with AI, let's dive into the core
+competencies that help us navigate AI
+
+12
+00:00:24,150 --> 00:00:24,160
+competencies that help us navigate AI
+ 
+
+13
+00:00:24,160 --> 00:00:26,630
+competencies that help us navigate AI
+collaboration effectively, efficiently,
+
+14
+00:00:26,630 --> 00:00:26,640
+collaboration effectively, efficiently,
+ 
+
+15
+00:00:26,640 --> 00:00:29,029
+collaboration effectively, efficiently,
+ethically, and safely.
+
+16
+00:00:29,029 --> 00:00:29,039
+ethically, and safely.
+ 
+
+17
+00:00:29,039 --> 00:00:30,790
+ethically, and safely.
+No matter how you're working with AI,
+
+18
+00:00:30,790 --> 00:00:30,800
+No matter how you're working with AI,
+ 
+
+19
+00:00:30,800 --> 00:00:32,069
+No matter how you're working with AI,
+whether through automation,
+
+20
+00:00:32,069 --> 00:00:32,079
+whether through automation,
+ 
+
+21
+00:00:32,079 --> 00:00:34,790
+whether through automation,
+augmentation, or agency, there are four
+
+22
+00:00:34,790 --> 00:00:34,800
+augmentation, or agency, there are four
+ 
+
+23
+00:00:34,800 --> 00:00:37,790
+augmentation, or agency, there are four
+essential competencies that make all the
+
+24
+00:00:37,790 --> 00:00:37,800
+essential competencies that make all the
+ 
+
+25
+00:00:37,800 --> 00:00:40,990
+essential competencies that make all the
+difference. We call them the four Ds:
+
+26
+00:00:40,990 --> 00:00:41,000
+difference. We call them the four Ds:
+ 
+
+27
+00:00:41,000 --> 00:00:43,510
+difference. We call them the four Ds:
+delegation, description, discernment,
+
+28
+00:00:43,510 --> 00:00:43,520
+delegation, description, discernment,
+ 
+
+29
+00:00:43,520 --> 00:00:46,389
+delegation, description, discernment,
+and diligence. First is delegation,
+
+30
+00:00:46,389 --> 00:00:46,399
+and diligence. First is delegation,
+ 
+
+31
+00:00:46,399 --> 00:00:49,229
+and diligence. First is delegation,
+which focuses on the big
+
+32
+00:00:49,229 --> 00:00:49,239
+which focuses on the big
+ 
+
+33
+00:00:49,239 --> 00:00:51,350
+which focuses on the big
+picture. What are you trying to
+
+34
+00:00:51,350 --> 00:00:51,360
+picture. What are you trying to
+ 
+
+35
+00:00:51,360 --> 00:00:53,430
+picture. What are you trying to
+accomplish? What kinds of work are
+
+36
+00:00:53,430 --> 00:00:53,440
+accomplish? What kinds of work are
+ 
+
+37
+00:00:53,440 --> 00:00:55,670
+accomplish? What kinds of work are
+involved? What work should you handle
+
+38
+00:00:55,670 --> 00:00:55,680
+involved? What work should you handle
+ 
+
+39
+00:00:55,680 --> 00:00:58,950
+involved? What work should you handle
+yourself? And where might AI be helpful?
+
+40
+00:00:58,950 --> 00:00:58,960
+yourself? And where might AI be helpful?
+ 
+
+41
+00:00:58,960 --> 00:01:00,630
+yourself? And where might AI be helpful?
+Think about a research project you're
+
+42
+00:01:00,630 --> 00:01:00,640
+Think about a research project you're
+ 
+
+43
+00:01:00,640 --> 00:01:02,389
+Think about a research project you're
+working on. You might decide to have
+
+44
+00:01:02,389 --> 00:01:02,399
+working on. You might decide to have
+ 
+
+45
+00:01:02,399 --> 00:01:04,310
+working on. You might decide to have
+your AI assistant review lengthy
+
+46
+00:01:04,310 --> 00:01:04,320
+your AI assistant review lengthy
+ 
+
+47
+00:01:04,320 --> 00:01:06,469
+your AI assistant review lengthy
+documents and data, then engage in a
+
+48
+00:01:06,469 --> 00:01:06,479
+documents and data, then engage in a
+ 
+
+49
+00:01:06,479 --> 00:01:07,750
+documents and data, then engage in a
+thoughtful discussion about the
+
+50
+00:01:07,750 --> 00:01:07,760
+thoughtful discussion about the
+ 
+
+51
+00:01:07,760 --> 00:01:10,070
+thoughtful discussion about the
+implications and findings, but reserve
+
+52
+00:01:10,070 --> 00:01:10,080
+implications and findings, but reserve
+ 
+
+53
+00:01:10,080 --> 00:01:11,910
+implications and findings, but reserve
+the critical analysis and final
+
+54
+00:01:11,910 --> 00:01:11,920
+the critical analysis and final
+ 
+
+55
+00:01:11,920 --> 00:01:13,710
+the critical analysis and final
+conclusions for
+
+56
+00:01:13,710 --> 00:01:13,720
+conclusions for
+ 
+
+57
+00:01:13,720 --> 00:01:16,469
+conclusions for
+yourself. To delegate effectively, you
+
+58
+00:01:16,469 --> 00:01:16,479
+yourself. To delegate effectively, you
+ 
+
+59
+00:01:16,479 --> 00:01:18,870
+yourself. To delegate effectively, you
+need to understand your goal and the
+
+60
+00:01:18,870 --> 00:01:18,880
+need to understand your goal and the
+ 
+
+61
+00:01:18,880 --> 00:01:21,429
+need to understand your goal and the
+problem you're solving. Recognize what
+
+62
+00:01:21,429 --> 00:01:21,439
+problem you're solving. Recognize what
+ 
+
+63
+00:01:21,439 --> 00:01:25,030
+problem you're solving. Recognize what
+AI can and can't do well. And lastly,
+
+64
+00:01:25,030 --> 00:01:25,040
+AI can and can't do well. And lastly,
+ 
+
+65
+00:01:25,040 --> 00:01:27,109
+AI can and can't do well. And lastly,
+thoughtfully divide the work between you
+
+66
+00:01:27,109 --> 00:01:27,119
+thoughtfully divide the work between you
+ 
+
+67
+00:01:27,119 --> 00:01:28,109
+thoughtfully divide the work between you
+and the
+
+68
+00:01:28,109 --> 00:01:28,119
+and the
+ 
+
+69
+00:01:28,119 --> 00:01:30,550
+and the
+AI. Delegation isn't just about
+
+70
+00:01:30,550 --> 00:01:30,560
+AI. Delegation isn't just about
+ 
+
+71
+00:01:30,560 --> 00:01:32,789
+AI. Delegation isn't just about
+offloading tasks. It's about having a
+
+72
+00:01:32,789 --> 00:01:32,799
+offloading tasks. It's about having a
+ 
+
+73
+00:01:32,799 --> 00:01:34,789
+offloading tasks. It's about having a
+clear vision and strategically choosing
+
+74
+00:01:34,789 --> 00:01:34,799
+clear vision and strategically choosing
+ 
+
+75
+00:01:34,799 --> 00:01:38,069
+clear vision and strategically choosing
+how AI fits into your process. This
+
+76
+00:01:38,069 --> 00:01:38,079
+how AI fits into your process. This
+ 
+
+77
+00:01:38,079 --> 00:01:39,749
+how AI fits into your process. This
+thoughtful approach is essential for
+
+78
+00:01:39,749 --> 00:01:39,759
+thoughtful approach is essential for
+ 
+
+79
+00:01:39,759 --> 00:01:42,990
+thoughtful approach is essential for
+both effective and efficient AI
+
+80
+00:01:42,990 --> 00:01:43,000
+both effective and efficient AI
+ 
+
+81
+00:01:43,000 --> 00:01:45,350
+both effective and efficient AI
+collaboration. Next comes description,
+
+82
+00:01:45,350 --> 00:01:45,360
+collaboration. Next comes description,
+ 
+
+83
+00:01:45,360 --> 00:01:47,590
+collaboration. Next comes description,
+which focuses on clear communication
+
+84
+00:01:47,590 --> 00:01:47,600
+which focuses on clear communication
+ 
+
+85
+00:01:47,600 --> 00:01:50,789
+which focuses on clear communication
+with AI. Consider the difference between
+
+86
+00:01:50,789 --> 00:01:50,799
+with AI. Consider the difference between
+ 
+
+87
+00:01:50,799 --> 00:01:53,030
+with AI. Consider the difference between
+vaguely stating, "Make me a logo."
+
+88
+00:01:53,030 --> 00:01:53,040
+vaguely stating, "Make me a logo."
+ 
+
+89
+00:01:53,040 --> 00:01:55,350
+vaguely stating, "Make me a logo."
+versus describing your company's values,
+
+90
+00:01:55,350 --> 00:01:55,360
+versus describing your company's values,
+ 
+
+91
+00:01:55,360 --> 00:01:57,350
+versus describing your company's values,
+target audience, preferred colors, style
+
+92
+00:01:57,350 --> 00:01:57,360
+target audience, preferred colors, style
+ 
+
+93
+00:01:57,360 --> 00:02:00,149
+target audience, preferred colors, style
+references, and so on. Or if you're
+
+94
+00:02:00,149 --> 00:02:00,159
+references, and so on. Or if you're
+ 
+
+95
+00:02:00,159 --> 00:02:02,230
+references, and so on. Or if you're
+using an AI as a tutor, you might take
+
+96
+00:02:02,230 --> 00:02:02,240
+using an AI as a tutor, you might take
+ 
+
+97
+00:02:02,240 --> 00:02:04,469
+using an AI as a tutor, you might take
+the extra step to specify, "Don't tell
+
+98
+00:02:04,469 --> 00:02:04,479
+the extra step to specify, "Don't tell
+ 
+
+99
+00:02:04,479 --> 00:02:06,230
+the extra step to specify, "Don't tell
+me the answer, just help me work through
+
+100
+00:02:06,230 --> 00:02:06,240
+me the answer, just help me work through
+ 
+
+101
+00:02:06,240 --> 00:02:07,990
+me the answer, just help me work through
+this problem step by step so I can
+
+102
+00:02:07,990 --> 00:02:08,000
+this problem step by step so I can
+ 
+
+103
+00:02:08,000 --> 00:02:10,389
+this problem step by step so I can
+better understand the concept."
+
+104
+00:02:10,389 --> 00:02:10,399
+better understand the concept."
+ 
+
+105
+00:02:10,399 --> 00:02:12,229
+better understand the concept."
+Description goes beyond just writing
+
+106
+00:02:12,229 --> 00:02:12,239
+Description goes beyond just writing
+ 
+
+107
+00:02:12,239 --> 00:02:14,750
+Description goes beyond just writing
+prompts. It's about having detailed,
+
+108
+00:02:14,750 --> 00:02:14,760
+prompts. It's about having detailed,
+ 
+
+109
+00:02:14,760 --> 00:02:18,309
+prompts. It's about having detailed,
+contextrich conversations that establish
+
+110
+00:02:18,309 --> 00:02:18,319
+contextrich conversations that establish
+ 
+
+111
+00:02:18,319 --> 00:02:20,070
+contextrich conversations that establish
+what you're hoping to achieve in the
+
+112
+00:02:20,070 --> 00:02:20,080
+what you're hoping to achieve in the
+ 
+
+113
+00:02:20,080 --> 00:02:23,270
+what you're hoping to achieve in the
+format of the output, how you want the
+
+114
+00:02:23,270 --> 00:02:23,280
+format of the output, how you want the
+ 
+
+115
+00:02:23,280 --> 00:02:26,470
+format of the output, how you want the
+AI to approach the task, the context and
+
+116
+00:02:26,470 --> 00:02:26,480
+AI to approach the task, the context and
+ 
+
+117
+00:02:26,480 --> 00:02:28,309
+AI to approach the task, the context and
+information that the AI might need to
+
+118
+00:02:28,309 --> 00:02:28,319
+information that the AI might need to
+ 
+
+119
+00:02:28,319 --> 00:02:31,110
+information that the AI might need to
+best work with you on this task, and the
+
+120
+00:02:31,110 --> 00:02:31,120
+best work with you on this task, and the
+ 
+
+121
+00:02:31,120 --> 00:02:34,630
+best work with you on this task, and the
+tone and style of interaction.
+
+122
+00:02:34,630 --> 00:02:34,640
+tone and style of interaction.
+ 
+
+123
+00:02:34,640 --> 00:02:36,630
+tone and style of interaction.
+Effective description means articulating
+
+124
+00:02:36,630 --> 00:02:36,640
+Effective description means articulating
+ 
+
+125
+00:02:36,640 --> 00:02:38,869
+Effective description means articulating
+your needs and vision in a way that sets
+
+126
+00:02:38,869 --> 00:02:38,879
+your needs and vision in a way that sets
+ 
+
+127
+00:02:38,879 --> 00:02:41,509
+your needs and vision in a way that sets
+up both you and the AI for greatest
+
+128
+00:02:41,509 --> 00:02:41,519
+up both you and the AI for greatest
+ 
+
+129
+00:02:41,519 --> 00:02:43,229
+up both you and the AI for greatest
+collaborative
+
+130
+00:02:43,229 --> 00:02:43,239
+collaborative
+ 
+
+131
+00:02:43,239 --> 00:02:46,470
+collaborative
+success. The third D is discernment,
+
+132
+00:02:46,470 --> 00:02:46,480
+success. The third D is discernment,
+ 
+
+133
+00:02:46,480 --> 00:02:48,710
+success. The third D is discernment,
+which involves thoughtfully evaluating
+
+134
+00:02:48,710 --> 00:02:48,720
+which involves thoughtfully evaluating
+ 
+
+135
+00:02:48,720 --> 00:02:51,589
+which involves thoughtfully evaluating
+what AI gives you. Let's say you've
+
+136
+00:02:51,589 --> 00:02:51,599
+what AI gives you. Let's say you've
+ 
+
+137
+00:02:51,599 --> 00:02:53,830
+what AI gives you. Let's say you've
+asked an AI assistant to suggest a
+
+138
+00:02:53,830 --> 00:02:53,840
+asked an AI assistant to suggest a
+ 
+
+139
+00:02:53,840 --> 00:02:56,070
+asked an AI assistant to suggest a
+marketing strategy. Your discernment
+
+140
+00:02:56,070 --> 00:02:56,080
+marketing strategy. Your discernment
+ 
+
+141
+00:02:56,080 --> 00:02:58,790
+marketing strategy. Your discernment
+comes into play as you assess, are the
+
+142
+00:02:58,790 --> 00:02:58,800
+comes into play as you assess, are the
+ 
+
+143
+00:02:58,800 --> 00:03:01,509
+comes into play as you assess, are the
+facts accurate? Does the reasoning make
+
+144
+00:03:01,509 --> 00:03:01,519
+facts accurate? Does the reasoning make
+ 
+
+145
+00:03:01,519 --> 00:03:04,149
+facts accurate? Does the reasoning make
+sense? Do the recommendations align with
+
+146
+00:03:04,149 --> 00:03:04,159
+sense? Do the recommendations align with
+ 
+
+147
+00:03:04,159 --> 00:03:06,830
+sense? Do the recommendations align with
+your brand values and audience? And most
+
+148
+00:03:06,830 --> 00:03:06,840
+your brand values and audience? And most
+ 
+
+149
+00:03:06,840 --> 00:03:09,589
+your brand values and audience? And most
+importantly, does this output actually
+
+150
+00:03:09,589 --> 00:03:09,599
+importantly, does this output actually
+ 
+
+151
+00:03:09,599 --> 00:03:12,550
+importantly, does this output actually
+help you move forward? Discernment draws
+
+152
+00:03:12,550 --> 00:03:12,560
+help you move forward? Discernment draws
+ 
+
+153
+00:03:12,560 --> 00:03:15,030
+help you move forward? Discernment draws
+upon your own expertise in a domain and
+
+154
+00:03:15,030 --> 00:03:15,040
+upon your own expertise in a domain and
+ 
+
+155
+00:03:15,040 --> 00:03:16,869
+upon your own expertise in a domain and
+requires developing the judgment and
+
+156
+00:03:16,869 --> 00:03:16,879
+requires developing the judgment and
+ 
+
+157
+00:03:16,879 --> 00:03:18,630
+requires developing the judgment and
+critical insight to separate what's
+
+158
+00:03:18,630 --> 00:03:18,640
+critical insight to separate what's
+ 
+
+159
+00:03:18,640 --> 00:03:20,949
+critical insight to separate what's
+useful from what's not and to recognize
+
+160
+00:03:20,949 --> 00:03:20,959
+useful from what's not and to recognize
+ 
+
+161
+00:03:20,959 --> 00:03:23,270
+useful from what's not and to recognize
+when AI outputs need refinement or
+
+162
+00:03:23,270 --> 00:03:23,280
+when AI outputs need refinement or
+ 
+
+163
+00:03:23,280 --> 00:03:25,910
+when AI outputs need refinement or
+should be set aside entirely. Most of
+
+164
+00:03:25,910 --> 00:03:25,920
+should be set aside entirely. Most of
+ 
+
+165
+00:03:25,920 --> 00:03:27,990
+should be set aside entirely. Most of
+our interactions with AI involve small
+
+166
+00:03:27,990 --> 00:03:28,000
+our interactions with AI involve small
+ 
+
+167
+00:03:28,000 --> 00:03:30,149
+our interactions with AI involve small
+loops of description and discernment,
+
+168
+00:03:30,149 --> 00:03:30,159
+loops of description and discernment,
+ 
+
+169
+00:03:30,159 --> 00:03:32,149
+loops of description and discernment,
+describing what we need, evaluating what
+
+170
+00:03:32,149 --> 00:03:32,159
+describing what we need, evaluating what
+ 
+
+171
+00:03:32,159 --> 00:03:35,270
+describing what we need, evaluating what
+we get, refining our request, and so on.
+
+172
+00:03:35,270 --> 00:03:35,280
+we get, refining our request, and so on.
+ 
+
+173
+00:03:35,280 --> 00:03:37,270
+we get, refining our request, and so on.
+We'll explore this more deeply later in
+
+174
+00:03:37,270 --> 00:03:37,280
+We'll explore this more deeply later in
+ 
+
+175
+00:03:37,280 --> 00:03:40,309
+We'll explore this more deeply later in
+the course. Finally, there's diligence,
+
+176
+00:03:40,309 --> 00:03:40,319
+the course. Finally, there's diligence,
+ 
+
+177
+00:03:40,319 --> 00:03:42,630
+the course. Finally, there's diligence,
+which focuses on responsible AI
+
+178
+00:03:42,630 --> 00:03:42,640
+which focuses on responsible AI
+ 
+
+179
+00:03:42,640 --> 00:03:44,229
+which focuses on responsible AI
+interactions.
+
+180
+00:03:44,229 --> 00:03:44,239
+interactions.
+ 
+
+181
+00:03:44,239 --> 00:03:46,390
+interactions.
+For example, if you are using AI to help
+
+182
+00:03:46,390 --> 00:03:46,400
+For example, if you are using AI to help
+ 
+
+183
+00:03:46,400 --> 00:03:47,949
+For example, if you are using AI to help
+write job descriptions or review
+
+184
+00:03:47,949 --> 00:03:47,959
+write job descriptions or review
+ 
+
+185
+00:03:47,959 --> 00:03:49,910
+write job descriptions or review
+applications, how are you ensuring
+
+186
+00:03:49,910 --> 00:03:49,920
+applications, how are you ensuring
+ 
+
+187
+00:03:49,920 --> 00:03:52,830
+applications, how are you ensuring
+fairness and controlling for potential
+
+188
+00:03:52,830 --> 00:03:52,840
+fairness and controlling for potential
+ 
+
+189
+00:03:52,840 --> 00:03:55,430
+fairness and controlling for potential
+biases? When making important decisions
+
+190
+00:03:55,430 --> 00:03:55,440
+biases? When making important decisions
+ 
+
+191
+00:03:55,440 --> 00:03:57,670
+biases? When making important decisions
+with AI assistance, how are you
+
+192
+00:03:57,670 --> 00:03:57,680
+with AI assistance, how are you
+ 
+
+193
+00:03:57,680 --> 00:03:59,350
+with AI assistance, how are you
+verifying the accuracy of the
+
+194
+00:03:59,350 --> 00:03:59,360
+verifying the accuracy of the
+ 
+
+195
+00:03:59,360 --> 00:04:01,509
+verifying the accuracy of the
+information presented to you? Are you
+
+196
+00:04:01,509 --> 00:04:01,519
+information presented to you? Are you
+ 
+
+197
+00:04:01,519 --> 00:04:03,750
+information presented to you? Are you
+protecting sensitive data? Have you
+
+198
+00:04:03,750 --> 00:04:03,760
+protecting sensitive data? Have you
+ 
+
+199
+00:04:03,760 --> 00:04:05,589
+protecting sensitive data? Have you
+considered how to be transparent about
+
+200
+00:04:05,589 --> 00:04:05,599
+considered how to be transparent about
+ 
+
+201
+00:04:05,599 --> 00:04:08,630
+considered how to be transparent about
+the involvement of AI? Are you willing
+
+202
+00:04:08,630 --> 00:04:08,640
+the involvement of AI? Are you willing
+ 
+
+203
+00:04:08,640 --> 00:04:11,030
+the involvement of AI? Are you willing
+to be accountable for the AI assisted
+
+204
+00:04:11,030 --> 00:04:11,040
+to be accountable for the AI assisted
+ 
+
+205
+00:04:11,040 --> 00:04:13,110
+to be accountable for the AI assisted
+work you have done?
+
+206
+00:04:13,110 --> 00:04:13,120
+work you have done?
+ 
+
+207
+00:04:13,120 --> 00:04:15,190
+work you have done?
+Diligence means taking ownership of your
+
+208
+00:04:15,190 --> 00:04:15,200
+Diligence means taking ownership of your
+ 
+
+209
+00:04:15,200 --> 00:04:17,349
+Diligence means taking ownership of your
+AI assisted work and being willing to
+
+210
+00:04:17,349 --> 00:04:17,359
+AI assisted work and being willing to
+ 
+
+211
+00:04:17,359 --> 00:04:19,590
+AI assisted work and being willing to
+stand behind final products created
+
+212
+00:04:19,590 --> 00:04:19,600
+stand behind final products created
+ 
+
+213
+00:04:19,600 --> 00:04:23,830
+stand behind final products created
+using AI. Diligence is critical for safe
+
+214
+00:04:23,830 --> 00:04:23,840
+using AI. Diligence is critical for safe
+ 
+
+215
+00:04:23,840 --> 00:04:26,909
+using AI. Diligence is critical for safe
+and ethical AI
+
+216
+00:04:26,909 --> 00:04:26,919
+and ethical AI
+ 
+
+217
+00:04:26,919 --> 00:04:29,670
+and ethical AI
+collaboration. To recap, AI fluency
+
+218
+00:04:29,670 --> 00:04:29,680
+collaboration. To recap, AI fluency
+ 
+
+219
+00:04:29,680 --> 00:04:31,430
+collaboration. To recap, AI fluency
+means developing practical skills,
+
+220
+00:04:31,430 --> 00:04:31,440
+means developing practical skills,
+ 
+
+221
+00:04:31,440 --> 00:04:33,270
+means developing practical skills,
+knowledge, insights, and values that
+
+222
+00:04:33,270 --> 00:04:33,280
+knowledge, insights, and values that
+ 
+
+223
+00:04:33,280 --> 00:04:34,950
+knowledge, insights, and values that
+help you use AI effectively,
+
+224
+00:04:34,950 --> 00:04:34,960
+help you use AI effectively,
+ 
+
+225
+00:04:34,960 --> 00:04:38,150
+help you use AI effectively,
+efficiently, ethically, and safely. AI
+
+226
+00:04:38,150 --> 00:04:38,160
+efficiently, ethically, and safely. AI
+ 
+
+227
+00:04:38,160 --> 00:04:40,590
+efficiently, ethically, and safely. AI
+fluency includes four key
+
+228
+00:04:40,590 --> 00:04:40,600
+fluency includes four key
+ 
+
+229
+00:04:40,600 --> 00:04:43,030
+fluency includes four key
+competencies. Delegation to decide when
+
+230
+00:04:43,030 --> 00:04:43,040
+competencies. Delegation to decide when
+ 
+
+231
+00:04:43,040 --> 00:04:46,150
+competencies. Delegation to decide when
+and how to use AI, description to
+
+232
+00:04:46,150 --> 00:04:46,160
+and how to use AI, description to
+ 
+
+233
+00:04:46,160 --> 00:04:49,030
+and how to use AI, description to
+communicate clearly with AI, discernment
+
+234
+00:04:49,030 --> 00:04:49,040
+communicate clearly with AI, discernment
+ 
+
+235
+00:04:49,040 --> 00:04:52,230
+communicate clearly with AI, discernment
+to evaluate AI outputs, and diligence to
+
+236
+00:04:52,230 --> 00:04:52,240
+to evaluate AI outputs, and diligence to
+ 
+
+237
+00:04:52,240 --> 00:04:55,030
+to evaluate AI outputs, and diligence to
+use AI responsibly. What makes these
+
+238
+00:04:55,030 --> 00:04:55,040
+use AI responsibly. What makes these
+ 
+
+239
+00:04:55,040 --> 00:04:57,030
+use AI responsibly. What makes these
+competencies so valuable is that they
+
+240
+00:04:57,030 --> 00:04:57,040
+competencies so valuable is that they
+ 
+
+241
+00:04:57,040 --> 00:04:59,030
+competencies so valuable is that they
+aren't tied to specific AI tools or
+
+242
+00:04:59,030 --> 00:04:59,040
+aren't tied to specific AI tools or
+ 
+
+243
+00:04:59,040 --> 00:05:01,510
+aren't tied to specific AI tools or
+techniques that might become outdated.
+
+244
+00:05:01,510 --> 00:05:01,520
+techniques that might become outdated.
+ 
+
+245
+00:05:01,520 --> 00:05:04,150
+techniques that might become outdated.
+Instead, they're fundamental skills that
+
+246
+00:05:04,150 --> 00:05:04,160
+Instead, they're fundamental skills that
+ 
+
+247
+00:05:04,160 --> 00:05:06,629
+Instead, they're fundamental skills that
+will help you adapt and grow alongside
+
+248
+00:05:06,629 --> 00:05:06,639
+will help you adapt and grow alongside
+ 
+
+249
+00:05:06,639 --> 00:05:11,080
+will help you adapt and grow alongside
+this rapidly evolving technology.
+

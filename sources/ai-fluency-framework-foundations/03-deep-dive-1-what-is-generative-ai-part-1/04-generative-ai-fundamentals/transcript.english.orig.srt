@@ -1,0 +1,1585 @@
+1
+00:00:02,619 --> 00:00:12,310
+
+[music]
+
+2
+00:00:12,310 --> 00:00:12,320
+
+ 
+
+3
+00:00:12,320 --> 00:00:14,470
+
+Hi, my name is Drew Bent and I'm a
+
+4
+00:00:14,470 --> 00:00:14,480
+Hi, my name is Drew Bent and I'm a
+ 
+
+5
+00:00:14,480 --> 00:00:16,470
+Hi, my name is Drew Bent and I'm a
+teacher, programmer, and member of
+
+6
+00:00:16,470 --> 00:00:16,480
+teacher, programmer, and member of
+ 
+
+7
+00:00:16,480 --> 00:00:18,870
+teacher, programmer, and member of
+technical staff at Enthropic. Welcome to
+
+8
+00:00:18,870 --> 00:00:18,880
+technical staff at Enthropic. Welcome to
+ 
+
+9
+00:00:18,880 --> 00:00:21,510
+technical staff at Enthropic. Welcome to
+our exploration of generative AI. In
+
+10
+00:00:21,510 --> 00:00:21,520
+our exploration of generative AI. In
+ 
+
+11
+00:00:21,520 --> 00:00:22,790
+our exploration of generative AI. In
+this video, we'll dive into what
+
+12
+00:00:22,790 --> 00:00:22,800
+this video, we'll dive into what
+ 
+
+13
+00:00:22,800 --> 00:00:25,269
+this video, we'll dive into what
+generative AI actually is, how it works
+
+14
+00:00:25,269 --> 00:00:25,279
+generative AI actually is, how it works
+ 
+
+15
+00:00:25,279 --> 00:00:27,429
+generative AI actually is, how it works
+under the hood, and the technological
+
+16
+00:00:27,429 --> 00:00:27,439
+under the hood, and the technological
+ 
+
+17
+00:00:27,439 --> 00:00:29,269
+under the hood, and the technological
+breakthroughs that made these systems
+
+18
+00:00:29,269 --> 00:00:29,279
+breakthroughs that made these systems
+ 
+
+19
+00:00:29,279 --> 00:00:31,109
+breakthroughs that made these systems
+possible. You might interact with
+
+20
+00:00:31,109 --> 00:00:31,119
+possible. You might interact with
+ 
+
+21
+00:00:31,119 --> 00:00:33,270
+possible. You might interact with
+generative AI daily without fully
+
+22
+00:00:33,270 --> 00:00:33,280
+generative AI daily without fully
+ 
+
+23
+00:00:33,280 --> 00:00:35,430
+generative AI daily without fully
+understanding what's happening behind
+
+24
+00:00:35,430 --> 00:00:35,440
+understanding what's happening behind
+ 
+
+25
+00:00:35,440 --> 00:00:37,910
+understanding what's happening behind
+the scenes. Let's change that.
+
+26
+00:00:37,910 --> 00:00:37,920
+the scenes. Let's change that.
+ 
+
+27
+00:00:37,920 --> 00:00:40,069
+the scenes. Let's change that.
+Generative AI refers to artificial
+
+28
+00:00:40,069 --> 00:00:40,079
+Generative AI refers to artificial
+ 
+
+29
+00:00:40,079 --> 00:00:42,069
+Generative AI refers to artificial
+intelligence systems that can create new
+
+30
+00:00:42,069 --> 00:00:42,079
+intelligence systems that can create new
+ 
+
+31
+00:00:42,079 --> 00:00:44,470
+intelligence systems that can create new
+content rather than just analyzing
+
+32
+00:00:44,470 --> 00:00:44,480
+content rather than just analyzing
+ 
+
+33
+00:00:44,480 --> 00:00:47,510
+content rather than just analyzing
+existing data. For example, while
+
+34
+00:00:47,510 --> 00:00:47,520
+existing data. For example, while
+ 
+
+35
+00:00:47,520 --> 00:00:49,670
+existing data. For example, while
+traditional AI might classify emails as
+
+36
+00:00:49,670 --> 00:00:49,680
+traditional AI might classify emails as
+ 
+
+37
+00:00:49,680 --> 00:00:52,229
+traditional AI might classify emails as
+spam or not spam based on patterns,
+
+38
+00:00:52,229 --> 00:00:52,239
+spam or not spam based on patterns,
+ 
+
+39
+00:00:52,239 --> 00:00:54,150
+spam or not spam based on patterns,
+generative AI can write a completely new
+
+40
+00:00:54,150 --> 00:00:54,160
+generative AI can write a completely new
+ 
+
+41
+00:00:54,160 --> 00:00:56,709
+generative AI can write a completely new
+email for you. The first approach
+
+42
+00:00:56,709 --> 00:00:56,719
+email for you. The first approach
+ 
+
+43
+00:00:56,719 --> 00:00:59,270
+email for you. The first approach
+analyzes and categorizes. The second
+
+44
+00:00:59,270 --> 00:00:59,280
+analyzes and categorizes. The second
+ 
+
+45
+00:00:59,280 --> 00:01:01,189
+analyzes and categorizes. The second
+creates something new that didn't exist
+
+46
+00:01:01,189 --> 00:01:01,199
+creates something new that didn't exist
+ 
+
+47
+00:01:01,199 --> 00:01:04,390
+creates something new that didn't exist
+before. This represents a fundamental
+
+48
+00:01:04,390 --> 00:01:04,400
+before. This represents a fundamental
+ 
+
+49
+00:01:04,400 --> 00:01:06,789
+before. This represents a fundamental
+shift in AI capabilities.
+
+50
+00:01:06,789 --> 00:01:06,799
+shift in AI capabilities.
+ 
+
+51
+00:01:06,799 --> 00:01:09,350
+shift in AI capabilities.
+Large language models or LLM like
+
+52
+00:01:09,350 --> 00:01:09,360
+Large language models or LLM like
+ 
+
+53
+00:01:09,360 --> 00:01:11,510
+Large language models or LLM like
+anthropics cloud models are a prominent
+
+54
+00:01:11,510 --> 00:01:11,520
+anthropics cloud models are a prominent
+ 
+
+55
+00:01:11,520 --> 00:01:14,070
+anthropics cloud models are a prominent
+type of generative AI. They're called
+
+56
+00:01:14,070 --> 00:01:14,080
+type of generative AI. They're called
+ 
+
+57
+00:01:14,080 --> 00:01:16,310
+type of generative AI. They're called
+language models because they're trained
+
+58
+00:01:16,310 --> 00:01:16,320
+language models because they're trained
+ 
+
+59
+00:01:16,320 --> 00:01:19,030
+language models because they're trained
+to predict and generate human language
+
+60
+00:01:19,030 --> 00:01:19,040
+to predict and generate human language
+ 
+
+61
+00:01:19,040 --> 00:01:21,190
+to predict and generate human language
+and large because they contain billions
+
+62
+00:01:21,190 --> 00:01:21,200
+and large because they contain billions
+ 
+
+63
+00:01:21,200 --> 00:01:24,149
+and large because they contain billions
+of parameters, mathematical values that
+
+64
+00:01:24,149 --> 00:01:24,159
+of parameters, mathematical values that
+ 
+
+65
+00:01:24,159 --> 00:01:26,310
+of parameters, mathematical values that
+determine how the model processes
+
+66
+00:01:26,310 --> 00:01:26,320
+determine how the model processes
+ 
+
+67
+00:01:26,320 --> 00:01:28,469
+determine how the model processes
+information, somewhat like synaptic
+
+68
+00:01:28,469 --> 00:01:28,479
+information, somewhat like synaptic
+ 
+
+69
+00:01:28,479 --> 00:01:31,270
+information, somewhat like synaptic
+connections in your brain. The path to
+
+70
+00:01:31,270 --> 00:01:31,280
+connections in your brain. The path to
+ 
+
+71
+00:01:31,280 --> 00:01:34,390
+connections in your brain. The path to
+today's generative AI wasn't sudden. It
+
+72
+00:01:34,390 --> 00:01:34,400
+today's generative AI wasn't sudden. It
+ 
+
+73
+00:01:34,400 --> 00:01:36,390
+today's generative AI wasn't sudden. It
+involved three crucial developments
+
+74
+00:01:36,390 --> 00:01:36,400
+involved three crucial developments
+ 
+
+75
+00:01:36,400 --> 00:01:38,469
+involved three crucial developments
+coming together at the right time.
+
+76
+00:01:38,469 --> 00:01:38,479
+coming together at the right time.
+ 
+
+77
+00:01:38,479 --> 00:01:40,310
+coming together at the right time.
+First, there were algorithmic and
+
+78
+00:01:40,310 --> 00:01:40,320
+First, there were algorithmic and
+ 
+
+79
+00:01:40,320 --> 00:01:42,469
+First, there were algorithmic and
+architectural breakthroughs that
+
+80
+00:01:42,469 --> 00:01:42,479
+architectural breakthroughs that
+ 
+
+81
+00:01:42,479 --> 00:01:44,870
+architectural breakthroughs that
+fundamentally changed how AI systems
+
+82
+00:01:44,870 --> 00:01:44,880
+fundamentally changed how AI systems
+ 
+
+83
+00:01:44,880 --> 00:01:47,510
+fundamentally changed how AI systems
+learn. While neural networks have been
+
+84
+00:01:47,510 --> 00:01:47,520
+learn. While neural networks have been
+ 
+
+85
+00:01:47,520 --> 00:01:49,990
+learn. While neural networks have been
+around conceptually for decades, the
+
+86
+00:01:49,990 --> 00:01:50,000
+around conceptually for decades, the
+ 
+
+87
+00:01:50,000 --> 00:01:51,270
+around conceptually for decades, the
+development of the transformer
+
+88
+00:01:51,270 --> 00:01:51,280
+development of the transformer
+ 
+
+89
+00:01:51,280 --> 00:01:54,469
+development of the transformer
+architecture in 2017 was a gamecher.
+
+90
+00:01:54,469 --> 00:01:54,479
+architecture in 2017 was a gamecher.
+ 
+
+91
+00:01:54,479 --> 00:01:56,630
+architecture in 2017 was a gamecher.
+This architecture excels at processing
+
+92
+00:01:56,630 --> 00:01:56,640
+This architecture excels at processing
+ 
+
+93
+00:01:56,640 --> 00:01:58,789
+This architecture excels at processing
+sequences of text while maintaining
+
+94
+00:01:58,789 --> 00:01:58,799
+sequences of text while maintaining
+ 
+
+95
+00:01:58,799 --> 00:02:01,270
+sequences of text while maintaining
+relationships between words across long
+
+96
+00:02:01,270 --> 00:02:01,280
+relationships between words across long
+ 
+
+97
+00:02:01,280 --> 00:02:03,429
+relationships between words across long
+passages, which is critical for
+
+98
+00:02:03,429 --> 00:02:03,439
+passages, which is critical for
+ 
+
+99
+00:02:03,439 --> 00:02:05,830
+passages, which is critical for
+understanding language in context.
+
+100
+00:02:05,830 --> 00:02:05,840
+understanding language in context.
+ 
+
+101
+00:02:05,840 --> 00:02:08,070
+understanding language in context.
+Second, the explosion of digital data
+
+102
+00:02:08,070 --> 00:02:08,080
+Second, the explosion of digital data
+ 
+
+103
+00:02:08,080 --> 00:02:10,150
+Second, the explosion of digital data
+provided the essential raw material for
+
+104
+00:02:10,150 --> 00:02:10,160
+provided the essential raw material for
+ 
+
+105
+00:02:10,160 --> 00:02:12,630
+provided the essential raw material for
+training. Modern LLMs like Claude learn
+
+106
+00:02:12,630 --> 00:02:12,640
+training. Modern LLMs like Claude learn
+ 
+
+107
+00:02:12,640 --> 00:02:15,030
+training. Modern LLMs like Claude learn
+from diverse sources such as websites,
+
+108
+00:02:15,030 --> 00:02:15,040
+from diverse sources such as websites,
+ 
+
+109
+00:02:15,040 --> 00:02:17,510
+from diverse sources such as websites,
+code repositories, and other text that
+
+110
+00:02:17,510 --> 00:02:17,520
+code repositories, and other text that
+ 
+
+111
+00:02:17,520 --> 00:02:18,949
+code repositories, and other text that
+represent human knowledge and
+
+112
+00:02:18,949 --> 00:02:18,959
+represent human knowledge and
+ 
+
+113
+00:02:18,959 --> 00:02:20,630
+represent human knowledge and
+communication.
+
+114
+00:02:20,630 --> 00:02:20,640
+communication.
+ 
+
+115
+00:02:20,640 --> 00:02:22,949
+communication.
+This vast tapestry of information helps
+
+116
+00:02:22,949 --> 00:02:22,959
+This vast tapestry of information helps
+ 
+
+117
+00:02:22,959 --> 00:02:24,949
+This vast tapestry of information helps
+models develop a broad and nuanced
+
+118
+00:02:24,949 --> 00:02:24,959
+models develop a broad and nuanced
+ 
+
+119
+00:02:24,959 --> 00:02:27,510
+models develop a broad and nuanced
+understanding of both language and
+
+120
+00:02:27,510 --> 00:02:27,520
+understanding of both language and
+ 
+
+121
+00:02:27,520 --> 00:02:31,110
+understanding of both language and
+concepts. And third, massive increases
+
+122
+00:02:31,110 --> 00:02:31,120
+concepts. And third, massive increases
+ 
+
+123
+00:02:31,120 --> 00:02:33,030
+concepts. And third, massive increases
+in computational power made it possible
+
+124
+00:02:33,030 --> 00:02:33,040
+in computational power made it possible
+ 
+
+125
+00:02:33,040 --> 00:02:35,350
+in computational power made it possible
+to train these complex models on all
+
+126
+00:02:35,350 --> 00:02:35,360
+to train these complex models on all
+ 
+
+127
+00:02:35,360 --> 00:02:37,670
+to train these complex models on all
+that data. Specialized hardware like
+
+128
+00:02:37,670 --> 00:02:37,680
+that data. Specialized hardware like
+ 
+
+129
+00:02:37,680 --> 00:02:40,550
+that data. Specialized hardware like
+GPUs or graphics processing units and
+
+130
+00:02:40,550 --> 00:02:40,560
+GPUs or graphics processing units and
+ 
+
+131
+00:02:40,560 --> 00:02:43,670
+GPUs or graphics processing units and
+TPUs or tensor processing units along
+
+132
+00:02:43,670 --> 00:02:43,680
+TPUs or tensor processing units along
+ 
+
+133
+00:02:43,680 --> 00:02:45,430
+TPUs or tensor processing units along
+with distributed computing networks
+
+134
+00:02:45,430 --> 00:02:45,440
+with distributed computing networks
+ 
+
+135
+00:02:45,440 --> 00:02:48,150
+with distributed computing networks
+often called clusters enable processing
+
+136
+00:02:48,150 --> 00:02:48,160
+often called clusters enable processing
+ 
+
+137
+00:02:48,160 --> 00:02:49,830
+often called clusters enable processing
+that would have been impossible just a
+
+138
+00:02:49,830 --> 00:02:49,840
+that would have been impossible just a
+ 
+
+139
+00:02:49,840 --> 00:02:52,390
+that would have been impossible just a
+few years earlier. The combination of
+
+140
+00:02:52,390 --> 00:02:52,400
+few years earlier. The combination of
+ 
+
+141
+00:02:52,400 --> 00:02:54,470
+few years earlier. The combination of
+these three factors led to an important
+
+142
+00:02:54,470 --> 00:02:54,480
+these three factors led to an important
+ 
+
+143
+00:02:54,480 --> 00:02:57,270
+these three factors led to an important
+discovery known as the scaling laws.
+
+144
+00:02:57,270 --> 00:02:57,280
+discovery known as the scaling laws.
+ 
+
+145
+00:02:57,280 --> 00:02:59,190
+discovery known as the scaling laws.
+These empirical findings showed that as
+
+146
+00:02:59,190 --> 00:02:59,200
+These empirical findings showed that as
+ 
+
+147
+00:02:59,200 --> 00:03:01,350
+These empirical findings showed that as
+models grew larger and trained on more
+
+148
+00:03:01,350 --> 00:03:01,360
+models grew larger and trained on more
+ 
+
+149
+00:03:01,360 --> 00:03:03,990
+models grew larger and trained on more
+data with more computing power, their
+
+150
+00:03:03,990 --> 00:03:04,000
+data with more computing power, their
+ 
+
+151
+00:03:04,000 --> 00:03:05,910
+data with more computing power, their
+performance improved in predictable
+
+152
+00:03:05,910 --> 00:03:05,920
+performance improved in predictable
+ 
+
+153
+00:03:05,920 --> 00:03:08,390
+performance improved in predictable
+ways. More surprisingly, researchers
+
+154
+00:03:08,390 --> 00:03:08,400
+ways. More surprisingly, researchers
+ 
+
+155
+00:03:08,400 --> 00:03:11,030
+ways. More surprisingly, researchers
+found that entirely new capabilities
+
+156
+00:03:11,030 --> 00:03:11,040
+found that entirely new capabilities
+ 
+
+157
+00:03:11,040 --> 00:03:13,110
+found that entirely new capabilities
+began to emerge as these models grew
+
+158
+00:03:13,110 --> 00:03:13,120
+began to emerge as these models grew
+ 
+
+159
+00:03:13,120 --> 00:03:15,509
+began to emerge as these models grew
+larger. Abilities no one explicitly
+
+160
+00:03:15,509 --> 00:03:15,519
+larger. Abilities no one explicitly
+ 
+
+161
+00:03:15,519 --> 00:03:17,910
+larger. Abilities no one explicitly
+program, like reasoning through problems
+
+162
+00:03:17,910 --> 00:03:17,920
+program, like reasoning through problems
+ 
+
+163
+00:03:17,920 --> 00:03:20,630
+program, like reasoning through problems
+stepby step or adapting to new tasks
+
+164
+00:03:20,630 --> 00:03:20,640
+stepby step or adapting to new tasks
+ 
+
+165
+00:03:20,640 --> 00:03:22,869
+stepby step or adapting to new tasks
+with minimal instruction. Let's peek
+
+166
+00:03:22,869 --> 00:03:22,879
+with minimal instruction. Let's peek
+ 
+
+167
+00:03:22,879 --> 00:03:24,790
+with minimal instruction. Let's peek
+under the hood at how these systems
+
+168
+00:03:24,790 --> 00:03:24,800
+under the hood at how these systems
+ 
+
+169
+00:03:24,800 --> 00:03:27,430
+under the hood at how these systems
+actually work. During initial training,
+
+170
+00:03:27,430 --> 00:03:27,440
+actually work. During initial training,
+ 
+
+171
+00:03:27,440 --> 00:03:29,910
+actually work. During initial training,
+also called pre-training, LLMs like
+
+172
+00:03:29,910 --> 00:03:29,920
+also called pre-training, LLMs like
+ 
+
+173
+00:03:29,920 --> 00:03:31,990
+also called pre-training, LLMs like
+Claude analyze patterns across billions
+
+174
+00:03:31,990 --> 00:03:32,000
+Claude analyze patterns across billions
+ 
+
+175
+00:03:32,000 --> 00:03:34,470
+Claude analyze patterns across billions
+of text examples. Imagine reading every
+
+176
+00:03:34,470 --> 00:03:34,480
+of text examples. Imagine reading every
+ 
+
+177
+00:03:34,480 --> 00:03:35,990
+of text examples. Imagine reading every
+website and piece of text you could
+
+178
+00:03:35,990 --> 00:03:36,000
+website and piece of text you could
+ 
+
+179
+00:03:36,000 --> 00:03:38,229
+website and piece of text you could
+find, not just to absorb information,
+
+180
+00:03:38,229 --> 00:03:38,239
+find, not just to absorb information,
+ 
+
+181
+00:03:38,239 --> 00:03:39,990
+find, not just to absorb information,
+but to understand the statistical
+
+182
+00:03:39,990 --> 00:03:40,000
+but to understand the statistical
+ 
+
+183
+00:03:40,000 --> 00:03:42,309
+but to understand the statistical
+relationships between words, phrases,
+
+184
+00:03:42,309 --> 00:03:42,319
+relationships between words, phrases,
+ 
+
+185
+00:03:42,319 --> 00:03:44,550
+relationships between words, phrases,
+and concepts. At this stage, the model
+
+186
+00:03:44,550 --> 00:03:44,560
+and concepts. At this stage, the model
+ 
+
+187
+00:03:44,560 --> 00:03:45,910
+and concepts. At this stage, the model
+essentially builds something like a
+
+188
+00:03:45,910 --> 00:03:45,920
+essentially builds something like a
+ 
+
+189
+00:03:45,920 --> 00:03:48,309
+essentially builds something like a
+complex map of language and knowledge.
+
+190
+00:03:48,309 --> 00:03:48,319
+complex map of language and knowledge.
+ 
+
+191
+00:03:48,319 --> 00:03:50,229
+complex map of language and knowledge.
+This pre-training process involves
+
+192
+00:03:50,229 --> 00:03:50,239
+This pre-training process involves
+ 
+
+193
+00:03:50,239 --> 00:03:52,630
+This pre-training process involves
+showing the model text and asking it to
+
+194
+00:03:52,630 --> 00:03:52,640
+showing the model text and asking it to
+ 
+
+195
+00:03:52,640 --> 00:03:54,949
+showing the model text and asking it to
+predict what comes next. Through many
+
+196
+00:03:54,949 --> 00:03:54,959
+predict what comes next. Through many
+ 
+
+197
+00:03:54,959 --> 00:03:56,789
+predict what comes next. Through many
+iterations, the model gradually
+
+198
+00:03:56,789 --> 00:03:56,799
+iterations, the model gradually
+ 
+
+199
+00:03:56,799 --> 00:03:59,190
+iterations, the model gradually
+refineses its predictions, learning the
+
+200
+00:03:59,190 --> 00:03:59,200
+refineses its predictions, learning the
+ 
+
+201
+00:03:59,200 --> 00:04:01,429
+refineses its predictions, learning the
+patterns that make language coherent and
+
+202
+00:04:01,429 --> 00:04:01,439
+patterns that make language coherent and
+ 
+
+203
+00:04:01,439 --> 00:04:04,550
+patterns that make language coherent and
+meaningful. After pre-training, models
+
+204
+00:04:04,550 --> 00:04:04,560
+meaningful. After pre-training, models
+ 
+
+205
+00:04:04,560 --> 00:04:06,390
+meaningful. After pre-training, models
+undergo additional training called
+
+206
+00:04:06,390 --> 00:04:06,400
+undergo additional training called
+ 
+
+207
+00:04:06,400 --> 00:04:08,229
+undergo additional training called
+fine-tuning, where they learn to follow
+
+208
+00:04:08,229 --> 00:04:08,239
+fine-tuning, where they learn to follow
+ 
+
+209
+00:04:08,239 --> 00:04:10,710
+fine-tuning, where they learn to follow
+instructions, provide helpful responses,
+
+210
+00:04:10,710 --> 00:04:10,720
+instructions, provide helpful responses,
+ 
+
+211
+00:04:10,720 --> 00:04:12,869
+instructions, provide helpful responses,
+and importantly, avoid generating
+
+212
+00:04:12,869 --> 00:04:12,879
+and importantly, avoid generating
+ 
+
+213
+00:04:12,879 --> 00:04:15,509
+and importantly, avoid generating
+harmful content. This often involves
+
+214
+00:04:15,509 --> 00:04:15,519
+harmful content. This often involves
+ 
+
+215
+00:04:15,519 --> 00:04:17,430
+harmful content. This often involves
+human feedback to improve the model's
+
+216
+00:04:17,430 --> 00:04:17,440
+human feedback to improve the model's
+ 
+
+217
+00:04:17,440 --> 00:04:19,349
+human feedback to improve the model's
+performance, as well as reinforcement
+
+218
+00:04:19,349 --> 00:04:19,359
+performance, as well as reinforcement
+ 
+
+219
+00:04:19,359 --> 00:04:21,590
+performance, as well as reinforcement
+learning, which uses rewards and
+
+220
+00:04:21,590 --> 00:04:21,600
+learning, which uses rewards and
+ 
+
+221
+00:04:21,600 --> 00:04:24,150
+learning, which uses rewards and
+penalties to shape the model's behavior
+
+222
+00:04:24,150 --> 00:04:24,160
+penalties to shape the model's behavior
+ 
+
+223
+00:04:24,160 --> 00:04:27,030
+penalties to shape the model's behavior
+toward being more helpful, honest, and
+
+224
+00:04:27,030 --> 00:04:27,040
+toward being more helpful, honest, and
+ 
+
+225
+00:04:27,040 --> 00:04:28,790
+toward being more helpful, honest, and
+harmless. In the case of enthropics
+
+226
+00:04:28,790 --> 00:04:28,800
+harmless. In the case of enthropics
+ 
+
+227
+00:04:28,800 --> 00:04:30,950
+harmless. In the case of enthropics
+models, once models are trained, they
+
+228
+00:04:30,950 --> 00:04:30,960
+models, once models are trained, they
+ 
+
+229
+00:04:30,960 --> 00:04:32,710
+models, once models are trained, they
+are then deployed for you to interact
+
+230
+00:04:32,710 --> 00:04:32,720
+are then deployed for you to interact
+ 
+
+231
+00:04:32,720 --> 00:04:34,710
+are then deployed for you to interact
+with. When you interact with Claude or
+
+232
+00:04:34,710 --> 00:04:34,720
+with. When you interact with Claude or
+ 
+
+233
+00:04:34,720 --> 00:04:37,270
+with. When you interact with Claude or
+another LLM, you're providing a prompt,
+
+234
+00:04:37,270 --> 00:04:37,280
+another LLM, you're providing a prompt,
+ 
+
+235
+00:04:37,280 --> 00:04:39,189
+another LLM, you're providing a prompt,
+which is text that the model reads and
+
+236
+00:04:39,189 --> 00:04:39,199
+which is text that the model reads and
+ 
+
+237
+00:04:39,199 --> 00:04:41,189
+which is text that the model reads and
+then continues from based on patterns it
+
+238
+00:04:41,189 --> 00:04:41,199
+then continues from based on patterns it
+ 
+
+239
+00:04:41,199 --> 00:04:43,189
+then continues from based on patterns it
+learned during training. The model isn't
+
+240
+00:04:43,189 --> 00:04:43,199
+learned during training. The model isn't
+ 
+
+241
+00:04:43,199 --> 00:04:45,030
+learned during training. The model isn't
+retrieving pre-written answers from a
+
+242
+00:04:45,030 --> 00:04:45,040
+retrieving pre-written answers from a
+ 
+
+243
+00:04:45,040 --> 00:04:47,430
+retrieving pre-written answers from a
+database. Instead, it's generating new
+
+244
+00:04:47,430 --> 00:04:47,440
+database. Instead, it's generating new
+ 
+
+245
+00:04:47,440 --> 00:04:49,350
+database. Instead, it's generating new
+text that statistically follows from
+
+246
+00:04:49,350 --> 00:04:49,360
+text that statistically follows from
+ 
+
+247
+00:04:49,360 --> 00:04:51,350
+text that statistically follows from
+what you've written. There's also a
+
+248
+00:04:51,350 --> 00:04:51,360
+what you've written. There's also a
+ 
+
+249
+00:04:51,360 --> 00:04:53,590
+what you've written. There's also a
+practical limit to how much information
+
+250
+00:04:53,590 --> 00:04:53,600
+practical limit to how much information
+ 
+
+251
+00:04:53,600 --> 00:04:56,390
+practical limit to how much information
+an LLM can consider at once, known as
+
+252
+00:04:56,390 --> 00:04:56,400
+an LLM can consider at once, known as
+ 
+
+253
+00:04:56,400 --> 00:04:58,790
+an LLM can consider at once, known as
+the context window. Think of this as the
+
+254
+00:04:58,790 --> 00:04:58,800
+the context window. Think of this as the
+ 
+
+255
+00:04:58,800 --> 00:05:01,430
+the context window. Think of this as the
+AI's working memory. The context window
+
+256
+00:05:01,430 --> 00:05:01,440
+AI's working memory. The context window
+ 
+
+257
+00:05:01,440 --> 00:05:04,230
+AI's working memory. The context window
+includes your prompts, the AI responses,
+
+258
+00:05:04,230 --> 00:05:04,240
+includes your prompts, the AI responses,
+ 
+
+259
+00:05:04,240 --> 00:05:06,150
+includes your prompts, the AI responses,
+and any other information you've shared
+
+260
+00:05:06,150 --> 00:05:06,160
+and any other information you've shared
+ 
+
+261
+00:05:06,160 --> 00:05:08,950
+and any other information you've shared
+in your conversation. While AI companies
+
+262
+00:05:08,950 --> 00:05:08,960
+in your conversation. While AI companies
+ 
+
+263
+00:05:08,960 --> 00:05:11,350
+in your conversation. While AI companies
+continue to grow the context window to
+
+264
+00:05:11,350 --> 00:05:11,360
+continue to grow the context window to
+ 
+
+265
+00:05:11,360 --> 00:05:13,670
+continue to grow the context window to
+allow for longer context documents and
+
+266
+00:05:13,670 --> 00:05:13,680
+allow for longer context documents and
+ 
+
+267
+00:05:13,680 --> 00:05:15,909
+allow for longer context documents and
+conversations, these limits remind us
+
+268
+00:05:15,909 --> 00:05:15,919
+conversations, these limits remind us
+ 
+
+269
+00:05:15,919 --> 00:05:17,909
+conversations, these limits remind us
+that these systems don't have unlimited
+
+270
+00:05:17,909 --> 00:05:17,919
+that these systems don't have unlimited
+ 
+
+271
+00:05:17,919 --> 00:05:20,230
+that these systems don't have unlimited
+access to information and cannot use
+
+272
+00:05:20,230 --> 00:05:20,240
+access to information and cannot use
+ 
+
+273
+00:05:20,240 --> 00:05:22,230
+access to information and cannot use
+content beyond its current context
+
+274
+00:05:22,230 --> 00:05:22,240
+content beyond its current context
+ 
+
+275
+00:05:22,240 --> 00:05:25,189
+content beyond its current context
+window without specialized tools like
+
+276
+00:05:25,189 --> 00:05:25,199
+window without specialized tools like
+ 
+
+277
+00:05:25,199 --> 00:05:27,670
+window without specialized tools like
+web search. Bringing this together, the
+
+278
+00:05:27,670 --> 00:05:27,680
+web search. Bringing this together, the
+ 
+
+279
+00:05:27,680 --> 00:05:29,670
+web search. Bringing this together, the
+three characteristics that make modern
+
+280
+00:05:29,670 --> 00:05:29,680
+three characteristics that make modern
+ 
+
+281
+00:05:29,680 --> 00:05:32,390
+three characteristics that make modern
+generative AI so powerful include,
+
+282
+00:05:32,390 --> 00:05:32,400
+generative AI so powerful include,
+ 
+
+283
+00:05:32,400 --> 00:05:34,790
+generative AI so powerful include,
+first, its ability to process vast
+
+284
+00:05:34,790 --> 00:05:34,800
+first, its ability to process vast
+ 
+
+285
+00:05:34,800 --> 00:05:37,270
+first, its ability to process vast
+amounts of information during training,
+
+286
+00:05:37,270 --> 00:05:37,280
+amounts of information during training,
+ 
+
+287
+00:05:37,280 --> 00:05:39,510
+amounts of information during training,
+allowing it to learn complex and nuanced
+
+288
+00:05:39,510 --> 00:05:39,520
+allowing it to learn complex and nuanced
+ 
+
+289
+00:05:39,520 --> 00:05:41,830
+allowing it to learn complex and nuanced
+patterns in language and knowledge.
+
+290
+00:05:41,830 --> 00:05:41,840
+patterns in language and knowledge.
+ 
+
+291
+00:05:41,840 --> 00:05:44,870
+patterns in language and knowledge.
+Second, its incontext learning ability.
+
+292
+00:05:44,870 --> 00:05:44,880
+Second, its incontext learning ability.
+ 
+
+293
+00:05:44,880 --> 00:05:47,110
+Second, its incontext learning ability.
+LLMs can adapt to new tasks based on
+
+294
+00:05:47,110 --> 00:05:47,120
+LLMs can adapt to new tasks based on
+ 
+
+295
+00:05:47,120 --> 00:05:49,029
+LLMs can adapt to new tasks based on
+instructions or examples in your prompt
+
+296
+00:05:49,029 --> 00:05:49,039
+instructions or examples in your prompt
+ 
+
+297
+00:05:49,039 --> 00:05:51,110
+instructions or examples in your prompt
+without requiring additional training.
+
+298
+00:05:51,110 --> 00:05:51,120
+without requiring additional training.
+ 
+
+299
+00:05:51,120 --> 00:05:53,430
+without requiring additional training.
+And third, emerging capabilities that
+
+300
+00:05:53,430 --> 00:05:53,440
+And third, emerging capabilities that
+ 
+
+301
+00:05:53,440 --> 00:05:55,990
+And third, emerging capabilities that
+arise from scale. As these models grow
+
+302
+00:05:55,990 --> 00:05:56,000
+arise from scale. As these models grow
+ 
+
+303
+00:05:56,000 --> 00:05:57,749
+arise from scale. As these models grow
+larger, they develop abilities that
+
+304
+00:05:57,749 --> 00:05:57,759
+larger, they develop abilities that
+ 
+
+305
+00:05:57,759 --> 00:06:00,070
+larger, they develop abilities that
+weren't explicitly designed into them,
+
+306
+00:06:00,070 --> 00:06:00,080
+weren't explicitly designed into them,
+ 
+
+307
+00:06:00,080 --> 00:06:01,670
+weren't explicitly designed into them,
+sometimes surprising even their
+
+308
+00:06:01,670 --> 00:06:01,680
+sometimes surprising even their
+ 
+
+309
+00:06:01,680 --> 00:06:03,670
+sometimes surprising even their
+creators. In the next video, we'll
+
+310
+00:06:03,670 --> 00:06:03,680
+creators. In the next video, we'll
+ 
+
+311
+00:06:03,680 --> 00:06:05,590
+creators. In the next video, we'll
+explore what these systems can and can't
+
+312
+00:06:05,590 --> 00:06:05,600
+explore what these systems can and can't
+ 
+
+313
+00:06:05,600 --> 00:06:08,070
+explore what these systems can and can't
+do well, along with their most common or
+
+314
+00:06:08,070 --> 00:06:08,080
+do well, along with their most common or
+ 
+
+315
+00:06:08,080 --> 00:06:11,379
+do well, along with their most common or
+valuable applications.
+
+316
+00:06:11,379 --> 00:06:11,389
+valuable applications.
+ 
+
+317
+00:06:11,389 --> 00:06:13,409
+valuable applications.
+[music]
+

@@ -1,0 +1,1545 @@
+1
+00:00:11,200 --> 00:00:13,350
+
+In this video, we'll examine the
+
+2
+00:00:13,350 --> 00:00:13,360
+In this video, we'll examine the
+ 
+
+3
+00:00:13,360 --> 00:00:15,829
+In this video, we'll examine the
+diligence competency from the AI fluency
+
+4
+00:00:15,829 --> 00:00:15,839
+diligence competency from the AI fluency
+ 
+
+5
+00:00:15,839 --> 00:00:18,390
+diligence competency from the AI fluency
+framework. Remember that AI fluency
+
+6
+00:00:18,390 --> 00:00:18,400
+framework. Remember that AI fluency
+ 
+
+7
+00:00:18,400 --> 00:00:20,830
+framework. Remember that AI fluency
+means working with AI effectively,
+
+8
+00:00:20,830 --> 00:00:20,840
+means working with AI effectively,
+ 
+
+9
+00:00:20,840 --> 00:00:24,310
+means working with AI effectively,
+efficiently, ethically, and safely.
+
+10
+00:00:24,310 --> 00:00:24,320
+efficiently, ethically, and safely.
+ 
+
+11
+00:00:24,320 --> 00:00:26,150
+efficiently, ethically, and safely.
+While the other three competencies
+
+12
+00:00:26,150 --> 00:00:26,160
+While the other three competencies
+ 
+
+13
+00:00:26,160 --> 00:00:28,269
+While the other three competencies
+primarily address effectiveness and
+
+14
+00:00:28,269 --> 00:00:28,279
+primarily address effectiveness and
+ 
+
+15
+00:00:28,279 --> 00:00:31,189
+primarily address effectiveness and
+efficiency, diligence focuses mostly on
+
+16
+00:00:31,189 --> 00:00:31,199
+efficiency, diligence focuses mostly on
+ 
+
+17
+00:00:31,199 --> 00:00:33,670
+efficiency, diligence focuses mostly on
+the ethical and safety aspects that are
+
+18
+00:00:33,670 --> 00:00:33,680
+the ethical and safety aspects that are
+ 
+
+19
+00:00:33,680 --> 00:00:37,709
+the ethical and safety aspects that are
+just as crucial for successful AI
+
+20
+00:00:37,709 --> 00:00:37,719
+just as crucial for successful AI
+ 
+
+21
+00:00:37,719 --> 00:00:40,709
+just as crucial for successful AI
+collaboration. At its heart, diligence
+
+22
+00:00:40,709 --> 00:00:40,719
+collaboration. At its heart, diligence
+ 
+
+23
+00:00:40,719 --> 00:00:42,790
+collaboration. At its heart, diligence
+is about taking responsibility for your
+
+24
+00:00:42,790 --> 00:00:42,800
+is about taking responsibility for your
+ 
+
+25
+00:00:42,800 --> 00:00:45,590
+is about taking responsibility for your
+AI interactions. It's the dimension of
+
+26
+00:00:45,590 --> 00:00:45,600
+AI interactions. It's the dimension of
+ 
+
+27
+00:00:45,600 --> 00:00:49,150
+AI interactions. It's the dimension of
+AI fluency that ensures your use of AI
+
+28
+00:00:49,150 --> 00:00:49,160
+AI fluency that ensures your use of AI
+ 
+
+29
+00:00:49,160 --> 00:00:52,709
+AI fluency that ensures your use of AI
+systems is not only productive but also
+
+30
+00:00:52,709 --> 00:00:52,719
+systems is not only productive but also
+ 
+
+31
+00:00:52,719 --> 00:00:55,590
+systems is not only productive but also
+rigorous, transparent, and accountable.
+
+32
+00:00:55,590 --> 00:00:55,600
+rigorous, transparent, and accountable.
+ 
+
+33
+00:00:55,600 --> 00:00:57,670
+rigorous, transparent, and accountable.
+Unlike the other competencies that
+
+34
+00:00:57,670 --> 00:00:57,680
+Unlike the other competencies that
+ 
+
+35
+00:00:57,680 --> 00:00:59,990
+Unlike the other competencies that
+primarily focus on getting results,
+
+36
+00:00:59,990 --> 00:01:00,000
+primarily focus on getting results,
+ 
+
+37
+00:01:00,000 --> 00:01:02,389
+primarily focus on getting results,
+diligence asks us to consider broader
+
+38
+00:01:02,389 --> 00:01:02,399
+diligence asks us to consider broader
+ 
+
+39
+00:01:02,399 --> 00:01:04,789
+diligence asks us to consider broader
+questions that are nevertheless critical
+
+40
+00:01:04,789 --> 00:01:04,799
+questions that are nevertheless critical
+ 
+
+41
+00:01:04,799 --> 00:01:07,270
+questions that are nevertheless critical
+to AI collaboration, particularly in
+
+42
+00:01:07,270 --> 00:01:07,280
+to AI collaboration, particularly in
+ 
+
+43
+00:01:07,280 --> 00:01:10,550
+to AI collaboration, particularly in
+professional environments, such as what
+
+44
+00:01:10,550 --> 00:01:10,560
+professional environments, such as what
+ 
+
+45
+00:01:10,560 --> 00:01:11,990
+professional environments, such as what
+are the implications of working with
+
+46
+00:01:11,990 --> 00:01:12,000
+are the implications of working with
+ 
+
+47
+00:01:12,000 --> 00:01:14,550
+are the implications of working with
+this AI? Who might be affected by what
+
+48
+00:01:14,550 --> 00:01:14,560
+this AI? Who might be affected by what
+ 
+
+49
+00:01:14,560 --> 00:01:16,630
+this AI? Who might be affected by what
+is created or by the collaboration
+
+50
+00:01:16,630 --> 00:01:16,640
+is created or by the collaboration
+ 
+
+51
+00:01:16,640 --> 00:01:19,390
+is created or by the collaboration
+itself or by any missed
+
+52
+00:01:19,390 --> 00:01:19,400
+itself or by any missed
+ 
+
+53
+00:01:19,400 --> 00:01:21,830
+itself or by any missed
+inaccuracies? Who has access to the data
+
+54
+00:01:21,830 --> 00:01:21,840
+inaccuracies? Who has access to the data
+ 
+
+55
+00:01:21,840 --> 00:01:24,789
+inaccuracies? Who has access to the data
+used to produce this output? How do I
+
+56
+00:01:24,789 --> 00:01:24,799
+used to produce this output? How do I
+ 
+
+57
+00:01:24,799 --> 00:01:26,789
+used to produce this output? How do I
+ensure that my interaction and the
+
+58
+00:01:26,789 --> 00:01:26,799
+ensure that my interaction and the
+ 
+
+59
+00:01:26,799 --> 00:01:29,030
+ensure that my interaction and the
+outcome aligns with ethical standards
+
+60
+00:01:29,030 --> 00:01:29,040
+outcome aligns with ethical standards
+ 
+
+61
+00:01:29,040 --> 00:01:30,030
+outcome aligns with ethical standards
+and
+
+62
+00:01:30,030 --> 00:01:30,040
+and
+ 
+
+63
+00:01:30,040 --> 00:01:32,390
+and
+values? Think about it like driving a
+
+64
+00:01:32,390 --> 00:01:32,400
+values? Think about it like driving a
+ 
+
+65
+00:01:32,400 --> 00:01:35,270
+values? Think about it like driving a
+car. We don't just focus on getting from
+
+66
+00:01:35,270 --> 00:01:35,280
+car. We don't just focus on getting from
+ 
+
+67
+00:01:35,280 --> 00:01:38,310
+car. We don't just focus on getting from
+point A to point B efficiently. We also
+
+68
+00:01:38,310 --> 00:01:38,320
+point A to point B efficiently. We also
+ 
+
+69
+00:01:38,320 --> 00:01:40,950
+point A to point B efficiently. We also
+consider safety, follow traffic rules,
+
+70
+00:01:40,950 --> 00:01:40,960
+consider safety, follow traffic rules,
+ 
+
+71
+00:01:40,960 --> 00:01:42,710
+consider safety, follow traffic rules,
+and remain aware of how our driving
+
+72
+00:01:42,710 --> 00:01:42,720
+and remain aware of how our driving
+ 
+
+73
+00:01:42,720 --> 00:01:45,830
+and remain aware of how our driving
+affects others on the road. Similarly,
+
+74
+00:01:45,830 --> 00:01:45,840
+affects others on the road. Similarly,
+ 
+
+75
+00:01:45,840 --> 00:01:48,870
+affects others on the road. Similarly,
+diligence recognizes that AI systems and
+
+76
+00:01:48,870 --> 00:01:48,880
+diligence recognizes that AI systems and
+ 
+
+77
+00:01:48,880 --> 00:01:51,109
+diligence recognizes that AI systems and
+our interactions with them don't exist
+
+78
+00:01:51,109 --> 00:01:51,119
+our interactions with them don't exist
+ 
+
+79
+00:01:51,119 --> 00:01:54,870
+our interactions with them don't exist
+in a vacuum. Working with AI responsibly
+
+80
+00:01:54,870 --> 00:01:54,880
+in a vacuum. Working with AI responsibly
+ 
+
+81
+00:01:54,880 --> 00:01:57,910
+in a vacuum. Working with AI responsibly
+requires awareness of broader contexts
+
+82
+00:01:57,910 --> 00:01:57,920
+requires awareness of broader contexts
+ 
+
+83
+00:01:57,920 --> 00:02:01,190
+requires awareness of broader contexts
+and their implications. Diligence begins
+
+84
+00:02:01,190 --> 00:02:01,200
+and their implications. Diligence begins
+ 
+
+85
+00:02:01,200 --> 00:02:03,429
+and their implications. Diligence begins
+with becoming more critically thoughtful
+
+86
+00:02:03,429 --> 00:02:03,439
+with becoming more critically thoughtful
+ 
+
+87
+00:02:03,439 --> 00:02:06,149
+with becoming more critically thoughtful
+about which AI systems we work with, how
+
+88
+00:02:06,149 --> 00:02:06,159
+about which AI systems we work with, how
+ 
+
+89
+00:02:06,159 --> 00:02:08,309
+about which AI systems we work with, how
+we work with them, and the impacts that
+
+90
+00:02:08,309 --> 00:02:08,319
+we work with them, and the impacts that
+ 
+
+91
+00:02:08,319 --> 00:02:10,469
+we work with them, and the impacts that
+come from those collaborations. We
+
+92
+00:02:10,469 --> 00:02:10,479
+come from those collaborations. We
+ 
+
+93
+00:02:10,479 --> 00:02:13,030
+come from those collaborations. We
+should seek answers to questions like,
+
+94
+00:02:13,030 --> 00:02:13,040
+should seek answers to questions like,
+ 
+
+95
+00:02:13,040 --> 00:02:15,270
+should seek answers to questions like,
+how is this system trained and built?
+
+96
+00:02:15,270 --> 00:02:15,280
+how is this system trained and built?
+ 
+
+97
+00:02:15,280 --> 00:02:17,990
+how is this system trained and built?
+What data was used? Who owns the data
+
+98
+00:02:17,990 --> 00:02:18,000
+What data was used? Who owns the data
+ 
+
+99
+00:02:18,000 --> 00:02:20,070
+What data was used? Who owns the data
+I'm inputting right now? Who may have
+
+100
+00:02:20,070 --> 00:02:20,080
+I'm inputting right now? Who may have
+ 
+
+101
+00:02:20,080 --> 00:02:23,110
+I'm inputting right now? Who may have
+access to it once it's shared? How am I
+
+102
+00:02:23,110 --> 00:02:23,120
+access to it once it's shared? How am I
+ 
+
+103
+00:02:23,120 --> 00:02:25,030
+access to it once it's shared? How am I
+protecting the privacy and security of
+
+104
+00:02:25,030 --> 00:02:25,040
+protecting the privacy and security of
+ 
+
+105
+00:02:25,040 --> 00:02:28,229
+protecting the privacy and security of
+myself and others? What other impacts
+
+106
+00:02:28,229 --> 00:02:28,239
+myself and others? What other impacts
+ 
+
+107
+00:02:28,239 --> 00:02:29,710
+myself and others? What other impacts
+does this system
+
+108
+00:02:29,710 --> 00:02:29,720
+does this system
+ 
+
+109
+00:02:29,720 --> 00:02:32,150
+does this system
+have? How does this interaction align
+
+110
+00:02:32,150 --> 00:02:32,160
+have? How does this interaction align
+ 
+
+111
+00:02:32,160 --> 00:02:34,390
+have? How does this interaction align
+with my personal and professional values
+
+112
+00:02:34,390 --> 00:02:34,400
+with my personal and professional values
+ 
+
+113
+00:02:34,400 --> 00:02:36,990
+with my personal and professional values
+or with my organization's
+
+114
+00:02:36,990 --> 00:02:37,000
+or with my organization's
+ 
+
+115
+00:02:37,000 --> 00:02:40,470
+or with my organization's
+policies? For example, before sharing
+
+116
+00:02:40,470 --> 00:02:40,480
+policies? For example, before sharing
+ 
+
+117
+00:02:40,480 --> 00:02:42,750
+policies? For example, before sharing
+sensitive company information with an AI
+
+118
+00:02:42,750 --> 00:02:42,760
+sensitive company information with an AI
+ 
+
+119
+00:02:42,760 --> 00:02:44,949
+sensitive company information with an AI
+assistant, it's important to first check
+
+120
+00:02:44,949 --> 00:02:44,959
+assistant, it's important to first check
+ 
+
+121
+00:02:44,959 --> 00:02:46,790
+assistant, it's important to first check
+whether the service has appropriate data
+
+122
+00:02:46,790 --> 00:02:46,800
+whether the service has appropriate data
+ 
+
+123
+00:02:46,800 --> 00:02:49,430
+whether the service has appropriate data
+protection policies in place or if your
+
+124
+00:02:49,430 --> 00:02:49,440
+protection policies in place or if your
+ 
+
+125
+00:02:49,440 --> 00:02:51,150
+protection policies in place or if your
+organization permits such
+
+126
+00:02:51,150 --> 00:02:51,160
+organization permits such
+ 
+
+127
+00:02:51,160 --> 00:02:54,309
+organization permits such
+sharing. We call this type of diligence
+
+128
+00:02:54,309 --> 00:02:54,319
+sharing. We call this type of diligence
+ 
+
+129
+00:02:54,319 --> 00:02:57,110
+sharing. We call this type of diligence
+creation diligence. It is your ability
+
+130
+00:02:57,110 --> 00:02:57,120
+creation diligence. It is your ability
+ 
+
+131
+00:02:57,120 --> 00:02:59,350
+creation diligence. It is your ability
+to be critical and intentional about
+
+132
+00:02:59,350 --> 00:02:59,360
+to be critical and intentional about
+ 
+
+133
+00:02:59,360 --> 00:03:01,750
+to be critical and intentional about
+which AI systems you choose to work with
+
+134
+00:03:01,750 --> 00:03:01,760
+which AI systems you choose to work with
+ 
+
+135
+00:03:01,760 --> 00:03:04,030
+which AI systems you choose to work with
+and how you work with
+
+136
+00:03:04,030 --> 00:03:04,040
+and how you work with
+ 
+
+137
+00:03:04,040 --> 00:03:06,949
+and how you work with
+them. Different settings, personal,
+
+138
+00:03:06,949 --> 00:03:06,959
+them. Different settings, personal,
+ 
+
+139
+00:03:06,959 --> 00:03:09,670
+them. Different settings, personal,
+academic, creative, and professional may
+
+140
+00:03:09,670 --> 00:03:09,680
+academic, creative, and professional may
+ 
+
+141
+00:03:09,680 --> 00:03:11,190
+academic, creative, and professional may
+have different expectations of
+
+142
+00:03:11,190 --> 00:03:11,200
+have different expectations of
+ 
+
+143
+00:03:11,200 --> 00:03:13,229
+have different expectations of
+disclosure about AI
+
+144
+00:03:13,229 --> 00:03:13,239
+disclosure about AI
+ 
+
+145
+00:03:13,239 --> 00:03:15,509
+disclosure about AI
+interaction. However, the responsibility
+
+146
+00:03:15,509 --> 00:03:15,519
+interaction. However, the responsibility
+ 
+
+147
+00:03:15,519 --> 00:03:17,830
+interaction. However, the responsibility
+is on each of us to understand and meet
+
+148
+00:03:17,830 --> 00:03:17,840
+is on each of us to understand and meet
+ 
+
+149
+00:03:17,840 --> 00:03:18,830
+is on each of us to understand and meet
+these
+
+150
+00:03:18,830 --> 00:03:18,840
+these
+ 
+
+151
+00:03:18,840 --> 00:03:21,750
+these
+expectations. Ask yourself, who needs to
+
+152
+00:03:21,750 --> 00:03:21,760
+expectations. Ask yourself, who needs to
+ 
+
+153
+00:03:21,760 --> 00:03:24,630
+expectations. Ask yourself, who needs to
+know about AI's role in this work? How
+
+154
+00:03:24,630 --> 00:03:24,640
+know about AI's role in this work? How
+ 
+
+155
+00:03:24,640 --> 00:03:26,869
+know about AI's role in this work? How
+and when should I communicate this? What
+
+156
+00:03:26,869 --> 00:03:26,879
+and when should I communicate this? What
+ 
+
+157
+00:03:26,879 --> 00:03:29,149
+and when should I communicate this? What
+level of detail makes sense to
+
+158
+00:03:29,149 --> 00:03:29,159
+level of detail makes sense to
+ 
+
+159
+00:03:29,159 --> 00:03:31,589
+level of detail makes sense to
+share? Meeting expectations for
+
+160
+00:03:31,589 --> 00:03:31,599
+share? Meeting expectations for
+ 
+
+161
+00:03:31,599 --> 00:03:33,830
+share? Meeting expectations for
+transparency, in other words, being
+
+162
+00:03:33,830 --> 00:03:33,840
+transparency, in other words, being
+ 
+
+163
+00:03:33,840 --> 00:03:36,869
+transparency, in other words, being
+forthright and honest, isn't just about
+
+164
+00:03:36,869 --> 00:03:36,879
+forthright and honest, isn't just about
+ 
+
+165
+00:03:36,879 --> 00:03:39,509
+forthright and honest, isn't just about
+following rules and regulations. It's
+
+166
+00:03:39,509 --> 00:03:39,519
+following rules and regulations. It's
+ 
+
+167
+00:03:39,519 --> 00:03:42,070
+following rules and regulations. It's
+about maintaining trust and respect in
+
+168
+00:03:42,070 --> 00:03:42,080
+about maintaining trust and respect in
+ 
+
+169
+00:03:42,080 --> 00:03:42,990
+about maintaining trust and respect in
+your
+
+170
+00:03:42,990 --> 00:03:43,000
+your
+ 
+
+171
+00:03:43,000 --> 00:03:44,949
+your
+relationships. It acknowledges that
+
+172
+00:03:44,949 --> 00:03:44,959
+relationships. It acknowledges that
+ 
+
+173
+00:03:44,959 --> 00:03:46,470
+relationships. It acknowledges that
+people have the right to know when AI
+
+174
+00:03:46,470 --> 00:03:46,480
+people have the right to know when AI
+ 
+
+175
+00:03:46,480 --> 00:03:48,710
+people have the right to know when AI
+has played a significant role in content
+
+176
+00:03:48,710 --> 00:03:48,720
+has played a significant role in content
+ 
+
+177
+00:03:48,720 --> 00:03:50,949
+has played a significant role in content
+creation or in decisions that affect
+
+178
+00:03:50,949 --> 00:03:50,959
+creation or in decisions that affect
+ 
+
+179
+00:03:50,959 --> 00:03:54,229
+creation or in decisions that affect
+them. For instance, if you used AI to
+
+180
+00:03:54,229 --> 00:03:54,239
+them. For instance, if you used AI to
+ 
+
+181
+00:03:54,239 --> 00:03:56,789
+them. For instance, if you used AI to
+help draft a team proposal, letting your
+
+182
+00:03:56,789 --> 00:03:56,799
+help draft a team proposal, letting your
+ 
+
+183
+00:03:56,799 --> 00:03:58,869
+help draft a team proposal, letting your
+colleagues know which parts were AI
+
+184
+00:03:58,869 --> 00:03:58,879
+colleagues know which parts were AI
+ 
+
+185
+00:03:58,879 --> 00:04:01,190
+colleagues know which parts were AI
+assisted allows for a more honest
+
+186
+00:04:01,190 --> 00:04:01,200
+assisted allows for a more honest
+ 
+
+187
+00:04:01,200 --> 00:04:03,509
+assisted allows for a more honest
+collaboration and keeps everyone on the
+
+188
+00:04:03,509 --> 00:04:03,519
+collaboration and keeps everyone on the
+ 
+
+189
+00:04:03,519 --> 00:04:07,470
+collaboration and keeps everyone on the
+same page. We call this transparency
+
+190
+00:04:07,470 --> 00:04:07,480
+same page. We call this transparency
+ 
+
+191
+00:04:07,480 --> 00:04:09,910
+same page. We call this transparency
+diligence. It's the ability to be open
+
+192
+00:04:09,910 --> 00:04:09,920
+diligence. It's the ability to be open
+ 
+
+193
+00:04:09,920 --> 00:04:12,949
+diligence. It's the ability to be open
+and accurate about AI interaction with
+
+194
+00:04:12,949 --> 00:04:12,959
+and accurate about AI interaction with
+ 
+
+195
+00:04:12,959 --> 00:04:15,270
+and accurate about AI interaction with
+everyone who needs to know. As we
+
+196
+00:04:15,270 --> 00:04:15,280
+everyone who needs to know. As we
+ 
+
+197
+00:04:15,280 --> 00:04:18,270
+everyone who needs to know. As we
+discussed before, AI systems can make
+
+198
+00:04:18,270 --> 00:04:18,280
+discussed before, AI systems can make
+ 
+
+199
+00:04:18,280 --> 00:04:21,110
+discussed before, AI systems can make
+mistakes. When you share AI generated
+
+200
+00:04:21,110 --> 00:04:21,120
+mistakes. When you share AI generated
+ 
+
+201
+00:04:21,120 --> 00:04:24,629
+mistakes. When you share AI generated
+content with the world, you not the AI
+
+202
+00:04:24,629 --> 00:04:24,639
+content with the world, you not the AI
+ 
+
+203
+00:04:24,639 --> 00:04:27,030
+content with the world, you not the AI
+are ultimately responsible for its
+
+204
+00:04:27,030 --> 00:04:27,040
+are ultimately responsible for its
+ 
+
+205
+00:04:27,040 --> 00:04:28,430
+are ultimately responsible for its
+accuracy and
+
+206
+00:04:28,430 --> 00:04:28,440
+accuracy and
+ 
+
+207
+00:04:28,440 --> 00:04:30,909
+accuracy and
+appropriateness. This means verifying
+
+208
+00:04:30,909 --> 00:04:30,919
+appropriateness. This means verifying
+ 
+
+209
+00:04:30,919 --> 00:04:34,150
+appropriateness. This means verifying
+facts, checking for biases, ensuring
+
+210
+00:04:34,150 --> 00:04:34,160
+facts, checking for biases, ensuring
+ 
+
+211
+00:04:34,160 --> 00:04:36,870
+facts, checking for biases, ensuring
+accuracy and usage rights, and other
+
+212
+00:04:36,870 --> 00:04:36,880
+accuracy and usage rights, and other
+ 
+
+213
+00:04:36,880 --> 00:04:38,950
+accuracy and usage rights, and other
+checks needed so that you can stand
+
+214
+00:04:38,950 --> 00:04:38,960
+checks needed so that you can stand
+ 
+
+215
+00:04:38,960 --> 00:04:40,749
+checks needed so that you can stand
+behind what you
+
+216
+00:04:40,749 --> 00:04:40,759
+behind what you
+ 
+
+217
+00:04:40,759 --> 00:04:44,390
+behind what you
+share. Consider a journalist who uses AI
+
+218
+00:04:44,390 --> 00:04:44,400
+share. Consider a journalist who uses AI
+ 
+
+219
+00:04:44,400 --> 00:04:47,469
+share. Consider a journalist who uses AI
+to help draft an article. Before
+
+220
+00:04:47,469 --> 00:04:47,479
+to help draft an article. Before
+ 
+
+221
+00:04:47,479 --> 00:04:49,749
+to help draft an article. Before
+publishing, they would need to verify
+
+222
+00:04:49,749 --> 00:04:49,759
+publishing, they would need to verify
+ 
+
+223
+00:04:49,759 --> 00:04:52,230
+publishing, they would need to verify
+every fact and source. Ensure that the
+
+224
+00:04:52,230 --> 00:04:52,240
+every fact and source. Ensure that the
+ 
+
+225
+00:04:52,240 --> 00:04:54,270
+every fact and source. Ensure that the
+final piece meets every journalistic
+
+226
+00:04:54,270 --> 00:04:54,280
+final piece meets every journalistic
+ 
+
+227
+00:04:54,280 --> 00:04:56,710
+final piece meets every journalistic
+standard, the same standards that would
+
+228
+00:04:56,710 --> 00:04:56,720
+standard, the same standards that would
+ 
+
+229
+00:04:56,720 --> 00:04:58,749
+standard, the same standards that would
+apply had they written it entirely
+
+230
+00:04:58,749 --> 00:04:58,759
+apply had they written it entirely
+ 
+
+231
+00:04:58,759 --> 00:05:01,710
+apply had they written it entirely
+themselves. We call this deployment
+
+232
+00:05:01,710 --> 00:05:01,720
+themselves. We call this deployment
+ 
+
+233
+00:05:01,720 --> 00:05:04,310
+themselves. We call this deployment
+diligence. It's the ability to take
+
+234
+00:05:04,310 --> 00:05:04,320
+diligence. It's the ability to take
+ 
+
+235
+00:05:04,320 --> 00:05:06,550
+diligence. It's the ability to take
+informed responsibility for the outputs
+
+236
+00:05:06,550 --> 00:05:06,560
+informed responsibility for the outputs
+ 
+
+237
+00:05:06,560 --> 00:05:09,110
+informed responsibility for the outputs
+that you use or share after they've been
+
+238
+00:05:09,110 --> 00:05:09,120
+that you use or share after they've been
+ 
+
+239
+00:05:09,120 --> 00:05:12,550
+that you use or share after they've been
+created with AI assistance. Navigating
+
+240
+00:05:12,550 --> 00:05:12,560
+created with AI assistance. Navigating
+ 
+
+241
+00:05:12,560 --> 00:05:15,110
+created with AI assistance. Navigating
+these diligence considerations isn't
+
+242
+00:05:15,110 --> 00:05:15,120
+these diligence considerations isn't
+ 
+
+243
+00:05:15,120 --> 00:05:17,430
+these diligence considerations isn't
+always straightforward.
+
+244
+00:05:17,430 --> 00:05:17,440
+always straightforward.
+ 
+
+245
+00:05:17,440 --> 00:05:19,749
+always straightforward.
+Different contexts and stakeholders may
+
+246
+00:05:19,749 --> 00:05:19,759
+Different contexts and stakeholders may
+ 
+
+247
+00:05:19,759 --> 00:05:21,710
+Different contexts and stakeholders may
+have different expectations and
+
+248
+00:05:21,710 --> 00:05:21,720
+have different expectations and
+ 
+
+249
+00:05:21,720 --> 00:05:24,230
+have different expectations and
+standards. So it helps to develop
+
+250
+00:05:24,230 --> 00:05:24,240
+standards. So it helps to develop
+ 
+
+251
+00:05:24,240 --> 00:05:27,189
+standards. So it helps to develop
+personal guidelines for working with AI
+
+252
+00:05:27,189 --> 00:05:27,199
+personal guidelines for working with AI
+ 
+
+253
+00:05:27,199 --> 00:05:29,390
+personal guidelines for working with AI
+that align with your own ethics and
+
+254
+00:05:29,390 --> 00:05:29,400
+that align with your own ethics and
+ 
+
+255
+00:05:29,400 --> 00:05:32,310
+that align with your own ethics and
+values. And in professional contexts,
+
+256
+00:05:32,310 --> 00:05:32,320
+values. And in professional contexts,
+ 
+
+257
+00:05:32,320 --> 00:05:34,390
+values. And in professional contexts,
+familiarize yourself with organizational
+
+258
+00:05:34,390 --> 00:05:34,400
+familiarize yourself with organizational
+ 
+
+259
+00:05:34,400 --> 00:05:36,510
+familiarize yourself with organizational
+policies and industry
+
+260
+00:05:36,510 --> 00:05:36,520
+policies and industry
+ 
+
+261
+00:05:36,520 --> 00:05:38,950
+policies and industry
+standards. And remember that the legal
+
+262
+00:05:38,950 --> 00:05:38,960
+standards. And remember that the legal
+ 
+
+263
+00:05:38,960 --> 00:05:41,670
+standards. And remember that the legal
+and regulatory frameworks around AI are
+
+264
+00:05:41,670 --> 00:05:41,680
+and regulatory frameworks around AI are
+ 
+
+265
+00:05:41,680 --> 00:05:43,590
+and regulatory frameworks around AI are
+still emerging and will continue to
+
+266
+00:05:43,590 --> 00:05:43,600
+still emerging and will continue to
+ 
+
+267
+00:05:43,600 --> 00:05:45,189
+still emerging and will continue to
+evolve.
+
+268
+00:05:45,189 --> 00:05:45,199
+evolve.
+ 
+
+269
+00:05:45,199 --> 00:05:48,749
+evolve.
+Staying informed is an important part of
+
+270
+00:05:48,749 --> 00:05:48,759
+Staying informed is an important part of
+ 
+
+271
+00:05:48,759 --> 00:05:50,830
+Staying informed is an important part of
+diligence. To
+
+272
+00:05:50,830 --> 00:05:50,840
+diligence. To
+ 
+
+273
+00:05:50,840 --> 00:05:53,909
+diligence. To
+recap, creation, transparency, and
+
+274
+00:05:53,909 --> 00:05:53,919
+recap, creation, transparency, and
+ 
+
+275
+00:05:53,919 --> 00:05:56,710
+recap, creation, transparency, and
+deployment diligence work together to
+
+276
+00:05:56,710 --> 00:05:56,720
+deployment diligence work together to
+ 
+
+277
+00:05:56,720 --> 00:05:59,430
+deployment diligence work together to
+form the complete diligence competency.
+
+278
+00:05:59,430 --> 00:05:59,440
+form the complete diligence competency.
+ 
+
+279
+00:05:59,440 --> 00:06:01,230
+form the complete diligence competency.
+By developing your capacity for
+
+280
+00:06:01,230 --> 00:06:01,240
+By developing your capacity for
+ 
+
+281
+00:06:01,240 --> 00:06:03,990
+By developing your capacity for
+diligence, you ensure that your AI use
+
+282
+00:06:03,990 --> 00:06:04,000
+diligence, you ensure that your AI use
+ 
+
+283
+00:06:04,000 --> 00:06:06,469
+diligence, you ensure that your AI use
+is not only effective and efficient, but
+
+284
+00:06:06,469 --> 00:06:06,479
+is not only effective and efficient, but
+ 
+
+285
+00:06:06,479 --> 00:06:10,070
+is not only effective and efficient, but
+also ethical and safe. Diligence reminds
+
+286
+00:06:10,070 --> 00:06:10,080
+also ethical and safe. Diligence reminds
+ 
+
+287
+00:06:10,080 --> 00:06:12,710
+also ethical and safe. Diligence reminds
+us that our interaction with AI comes
+
+288
+00:06:12,710 --> 00:06:12,720
+us that our interaction with AI comes
+ 
+
+289
+00:06:12,720 --> 00:06:13,550
+us that our interaction with AI comes
+with
+
+290
+00:06:13,550 --> 00:06:13,560
+with
+ 
+
+291
+00:06:13,560 --> 00:06:16,390
+with
+responsibilities. To be thoughtful about
+
+292
+00:06:16,390 --> 00:06:16,400
+responsibilities. To be thoughtful about
+ 
+
+293
+00:06:16,400 --> 00:06:18,870
+responsibilities. To be thoughtful about
+the systems we choose and about how we
+
+294
+00:06:18,870 --> 00:06:18,880
+the systems we choose and about how we
+ 
+
+295
+00:06:18,880 --> 00:06:22,629
+the systems we choose and about how we
+work with them, to be honest about AI's
+
+296
+00:06:22,629 --> 00:06:22,639
+work with them, to be honest about AI's
+ 
+
+297
+00:06:22,639 --> 00:06:25,469
+work with them, to be honest about AI's
+role in our work, and ultimately to be
+
+298
+00:06:25,469 --> 00:06:25,479
+role in our work, and ultimately to be
+ 
+
+299
+00:06:25,479 --> 00:06:28,230
+role in our work, and ultimately to be
+accountable for what we create when
+
+300
+00:06:28,230 --> 00:06:28,240
+accountable for what we create when
+ 
+
+301
+00:06:28,240 --> 00:06:29,390
+accountable for what we create when
+working with
+
+302
+00:06:29,390 --> 00:06:29,400
+working with
+ 
+
+303
+00:06:29,400 --> 00:06:33,189
+working with
+AI. We all want AI that is fair and safe
+
+304
+00:06:33,189 --> 00:06:33,199
+AI. We all want AI that is fair and safe
+ 
+
+305
+00:06:33,199 --> 00:06:36,629
+AI. We all want AI that is fair and safe
+and of benefit to our society. Our own
+
+306
+00:06:36,629 --> 00:06:36,639
+and of benefit to our society. Our own
+ 
+
+307
+00:06:36,639 --> 00:06:39,350
+and of benefit to our society. Our own
+behaviors play a key role in making this
+
+308
+00:06:39,350 --> 00:06:39,360
+behaviors play a key role in making this
+ 
+
+309
+00:06:39,360 --> 00:06:42,360
+behaviors play a key role in making this
+happen.
+

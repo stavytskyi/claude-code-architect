@@ -1,0 +1,3375 @@
+1
+00:00:09,300 --> 00:00:12,150
+
+[Music]
+
+2
+00:00:12,150 --> 00:00:12,160
+[Music]
+ 
+
+3
+00:00:12,160 --> 00:00:14,070
+[Music]
+Let's explore one of the most practical
+
+4
+00:00:14,070 --> 00:00:14,080
+Let's explore one of the most practical
+ 
+
+5
+00:00:14,080 --> 00:00:16,470
+Let's explore one of the most practical
+skills when working with AI. Crafting
+
+6
+00:00:16,470 --> 00:00:16,480
+skills when working with AI. Crafting
+ 
+
+7
+00:00:16,480 --> 00:00:18,550
+skills when working with AI. Crafting
+effective prompts. This might sound
+
+8
+00:00:18,550 --> 00:00:18,560
+effective prompts. This might sound
+ 
+
+9
+00:00:18,560 --> 00:00:20,150
+effective prompts. This might sound
+technical or complicated, and some
+
+10
+00:00:20,150 --> 00:00:20,160
+technical or complicated, and some
+ 
+
+11
+00:00:20,160 --> 00:00:22,150
+technical or complicated, and some
+guides certainly make it seem that way,
+
+12
+00:00:22,150 --> 00:00:22,160
+guides certainly make it seem that way,
+ 
+
+13
+00:00:22,160 --> 00:00:24,269
+guides certainly make it seem that way,
+but at its heart, it's surprisingly
+
+14
+00:00:24,269 --> 00:00:24,279
+but at its heart, it's surprisingly
+ 
+
+15
+00:00:24,279 --> 00:00:26,310
+but at its heart, it's surprisingly
+straightforward. Prompting is simply how
+
+16
+00:00:26,310 --> 00:00:26,320
+straightforward. Prompting is simply how
+ 
+
+17
+00:00:26,320 --> 00:00:27,830
+straightforward. Prompting is simply how
+we apply this course's description
+
+18
+00:00:27,830 --> 00:00:27,840
+we apply this course's description
+ 
+
+19
+00:00:27,840 --> 00:00:29,990
+we apply this course's description
+competency in practice. clearly
+
+20
+00:00:29,990 --> 00:00:30,000
+competency in practice. clearly
+ 
+
+21
+00:00:30,000 --> 00:00:31,830
+competency in practice. clearly
+communicating what we want, how we want
+
+22
+00:00:31,830 --> 00:00:31,840
+communicating what we want, how we want
+ 
+
+23
+00:00:31,840 --> 00:00:33,430
+communicating what we want, how we want
+it done, and how we want to interact
+
+24
+00:00:33,430 --> 00:00:33,440
+it done, and how we want to interact
+ 
+
+25
+00:00:33,440 --> 00:00:35,110
+it done, and how we want to interact
+with our AI assistant throughout the
+
+26
+00:00:35,110 --> 00:00:35,120
+with our AI assistant throughout the
+ 
+
+27
+00:00:35,120 --> 00:00:37,510
+with our AI assistant throughout the
+entire process. Think of prompting like
+
+28
+00:00:37,510 --> 00:00:37,520
+entire process. Think of prompting like
+ 
+
+29
+00:00:37,520 --> 00:00:39,350
+entire process. Think of prompting like
+explaining a task to a helpful new
+
+30
+00:00:39,350 --> 00:00:39,360
+explaining a task to a helpful new
+ 
+
+31
+00:00:39,360 --> 00:00:41,190
+explaining a task to a helpful new
+colleague who's eager to assist, but
+
+32
+00:00:41,190 --> 00:00:41,200
+colleague who's eager to assist, but
+ 
+
+33
+00:00:41,200 --> 00:00:43,190
+colleague who's eager to assist, but
+needs clear directions and expectation
+
+34
+00:00:43,190 --> 00:00:43,200
+needs clear directions and expectation
+ 
+
+35
+00:00:43,200 --> 00:00:45,910
+needs clear directions and expectation
+setting to do their best work. We'll be
+
+36
+00:00:45,910 --> 00:00:45,920
+setting to do their best work. We'll be
+ 
+
+37
+00:00:45,920 --> 00:00:47,510
+setting to do their best work. We'll be
+using Claude throughout this section,
+
+38
+00:00:47,510 --> 00:00:47,520
+using Claude throughout this section,
+ 
+
+39
+00:00:47,520 --> 00:00:49,270
+using Claude throughout this section,
+but these tips can be carried over to
+
+40
+00:00:49,270 --> 00:00:49,280
+but these tips can be carried over to
+ 
+
+41
+00:00:49,280 --> 00:00:51,990
+but these tips can be carried over to
+many other AI systems. You might have
+
+42
+00:00:51,990 --> 00:00:52,000
+many other AI systems. You might have
+ 
+
+43
+00:00:52,000 --> 00:00:54,229
+many other AI systems. You might have
+heard the term prompt engineering tossed
+
+44
+00:00:54,229 --> 00:00:54,239
+heard the term prompt engineering tossed
+ 
+
+45
+00:00:54,239 --> 00:00:56,470
+heard the term prompt engineering tossed
+around. Prompt engineering is simply the
+
+46
+00:00:56,470 --> 00:00:56,480
+around. Prompt engineering is simply the
+ 
+
+47
+00:00:56,480 --> 00:00:58,389
+around. Prompt engineering is simply the
+practice of designing effective
+
+48
+00:00:58,389 --> 00:00:58,399
+practice of designing effective
+ 
+
+49
+00:00:58,399 --> 00:01:01,110
+practice of designing effective
+instructions for AI systems like Claude.
+
+50
+00:01:01,110 --> 00:01:01,120
+instructions for AI systems like Claude.
+ 
+
+51
+00:01:01,120 --> 00:01:02,950
+instructions for AI systems like Claude.
+It's about crafting your questions and
+
+52
+00:01:02,950 --> 00:01:02,960
+It's about crafting your questions and
+ 
+
+53
+00:01:02,960 --> 00:01:04,869
+It's about crafting your questions and
+providing context in ways that help AI
+
+54
+00:01:04,869 --> 00:01:04,879
+providing context in ways that help AI
+ 
+
+55
+00:01:04,879 --> 00:01:07,190
+providing context in ways that help AI
+assistants understand exactly what you
+
+56
+00:01:07,190 --> 00:01:07,200
+assistants understand exactly what you
+ 
+
+57
+00:01:07,200 --> 00:01:09,510
+assistants understand exactly what you
+want. What's fascinating is that
+
+58
+00:01:09,510 --> 00:01:09,520
+want. What's fascinating is that
+ 
+
+59
+00:01:09,520 --> 00:01:11,270
+want. What's fascinating is that
+effective prompting blends familiar
+
+60
+00:01:11,270 --> 00:01:11,280
+effective prompting blends familiar
+ 
+
+61
+00:01:11,280 --> 00:01:13,270
+effective prompting blends familiar
+human communication skills with a few
+
+62
+00:01:13,270 --> 00:01:13,280
+human communication skills with a few
+ 
+
+63
+00:01:13,280 --> 00:01:16,149
+human communication skills with a few
+considerations specific to AI. Many
+
+64
+00:01:16,149 --> 00:01:16,159
+considerations specific to AI. Many
+ 
+
+65
+00:01:16,159 --> 00:01:17,749
+considerations specific to AI. Many
+principles that make for good human
+
+66
+00:01:17,749 --> 00:01:17,759
+principles that make for good human
+ 
+
+67
+00:01:17,759 --> 00:01:19,510
+principles that make for good human
+conversation, such as being clear,
+
+68
+00:01:19,510 --> 00:01:19,520
+conversation, such as being clear,
+ 
+
+69
+00:01:19,520 --> 00:01:21,270
+conversation, such as being clear,
+providing relevant context, and giving
+
+70
+00:01:21,270 --> 00:01:21,280
+providing relevant context, and giving
+ 
+
+71
+00:01:21,280 --> 00:01:23,350
+providing relevant context, and giving
+concrete examples, also apply when
+
+72
+00:01:23,350 --> 00:01:23,360
+concrete examples, also apply when
+ 
+
+73
+00:01:23,360 --> 00:01:25,510
+concrete examples, also apply when
+working with AI. Yet, there are
+
+74
+00:01:25,510 --> 00:01:25,520
+working with AI. Yet, there are
+ 
+
+75
+00:01:25,520 --> 00:01:27,350
+working with AI. Yet, there are
+differences, such as being more explicit
+
+76
+00:01:27,350 --> 00:01:27,360
+differences, such as being more explicit
+ 
+
+77
+00:01:27,360 --> 00:01:28,789
+differences, such as being more explicit
+about things humans could naturally
+
+78
+00:01:28,789 --> 00:01:28,799
+about things humans could naturally
+ 
+
+79
+00:01:28,799 --> 00:01:31,030
+about things humans could naturally
+infer, and accommodating the AI's
+
+80
+00:01:31,030 --> 00:01:31,040
+infer, and accommodating the AI's
+ 
+
+81
+00:01:31,040 --> 00:01:33,109
+infer, and accommodating the AI's
+limited context window, and sometimes,
+
+82
+00:01:33,109 --> 00:01:33,119
+limited context window, and sometimes,
+ 
+
+83
+00:01:33,119 --> 00:01:35,190
+limited context window, and sometimes,
+depending on the AI you're working with,
+
+84
+00:01:35,190 --> 00:01:35,200
+depending on the AI you're working with,
+ 
+
+85
+00:01:35,200 --> 00:01:37,590
+depending on the AI you're working with,
+using specific formatting that machines
+
+86
+00:01:37,590 --> 00:01:37,600
+using specific formatting that machines
+ 
+
+87
+00:01:37,600 --> 00:01:40,230
+using specific formatting that machines
+can easily process. As AI assistants
+
+88
+00:01:40,230 --> 00:01:40,240
+can easily process. As AI assistants
+ 
+
+89
+00:01:40,240 --> 00:01:42,310
+can easily process. As AI assistants
+continue to evolve, prompting best
+
+90
+00:01:42,310 --> 00:01:42,320
+continue to evolve, prompting best
+ 
+
+91
+00:01:42,320 --> 00:01:44,550
+continue to evolve, prompting best
+practices evolve, too. What works with
+
+92
+00:01:44,550 --> 00:01:44,560
+practices evolve, too. What works with
+ 
+
+93
+00:01:44,560 --> 00:01:46,389
+practices evolve, too. What works with
+today's AI systems may be different from
+
+94
+00:01:46,389 --> 00:01:46,399
+today's AI systems may be different from
+ 
+
+95
+00:01:46,399 --> 00:01:48,230
+today's AI systems may be different from
+what works with tomorrow's.
+
+96
+00:01:48,230 --> 00:01:48,240
+what works with tomorrow's.
+ 
+
+97
+00:01:48,240 --> 00:01:50,149
+what works with tomorrow's.
+Experimentation is key to discovering
+
+98
+00:01:50,149 --> 00:01:50,159
+Experimentation is key to discovering
+ 
+
+99
+00:01:50,159 --> 00:01:52,630
+Experimentation is key to discovering
+what works best for your specific needs.
+
+100
+00:01:52,630 --> 00:01:52,640
+what works best for your specific needs.
+ 
+
+101
+00:01:52,640 --> 00:01:54,389
+what works best for your specific needs.
+In this video, we'll mainly explore six
+
+102
+00:01:54,389 --> 00:01:54,399
+In this video, we'll mainly explore six
+ 
+
+103
+00:01:54,399 --> 00:01:55,990
+In this video, we'll mainly explore six
+foundational prompting tips that will go
+
+104
+00:01:55,990 --> 00:01:56,000
+foundational prompting tips that will go
+ 
+
+105
+00:01:56,000 --> 00:01:57,429
+foundational prompting tips that will go
+a long way toward helping you
+
+106
+00:01:57,429 --> 00:01:57,439
+a long way toward helping you
+ 
+
+107
+00:01:57,439 --> 00:01:59,429
+a long way toward helping you
+effectively communicate and collaborate
+
+108
+00:01:59,429 --> 00:01:59,439
+effectively communicate and collaborate
+ 
+
+109
+00:01:59,439 --> 00:02:01,670
+effectively communicate and collaborate
+with Claude and other AI systems. They
+
+110
+00:02:01,670 --> 00:02:01,680
+with Claude and other AI systems. They
+ 
+
+111
+00:02:01,680 --> 00:02:04,389
+with Claude and other AI systems. They
+are give Claude context, show examples
+
+112
+00:02:04,389 --> 00:02:04,399
+are give Claude context, show examples
+ 
+
+113
+00:02:04,399 --> 00:02:07,630
+are give Claude context, show examples
+of what good looks like, specify output
+
+114
+00:02:07,630 --> 00:02:07,640
+of what good looks like, specify output
+ 
+
+115
+00:02:07,640 --> 00:02:10,389
+of what good looks like, specify output
+constraints, break complex tasks into
+
+116
+00:02:10,389 --> 00:02:10,399
+constraints, break complex tasks into
+ 
+
+117
+00:02:10,399 --> 00:02:13,350
+constraints, break complex tasks into
+steps, ask Claude to think first, and
+
+118
+00:02:13,350 --> 00:02:13,360
+steps, ask Claude to think first, and
+ 
+
+119
+00:02:13,360 --> 00:02:15,750
+steps, ask Claude to think first, and
+define Claude's role, style, or tone.
+
+120
+00:02:15,750 --> 00:02:15,760
+define Claude's role, style, or tone.
+ 
+
+121
+00:02:15,760 --> 00:02:17,510
+define Claude's role, style, or tone.
+The first principle is simple but
+
+122
+00:02:17,510 --> 00:02:17,520
+The first principle is simple but
+ 
+
+123
+00:02:17,520 --> 00:02:19,750
+The first principle is simple but
+powerful. Be specific and clear about
+
+124
+00:02:19,750 --> 00:02:19,760
+powerful. Be specific and clear about
+ 
+
+125
+00:02:19,760 --> 00:02:21,670
+powerful. Be specific and clear about
+what you want, why you want it, and
+
+126
+00:02:21,670 --> 00:02:21,680
+what you want, why you want it, and
+ 
+
+127
+00:02:21,680 --> 00:02:24,390
+what you want, why you want it, and
+perhaps most surprisingly, who you are.
+
+128
+00:02:24,390 --> 00:02:24,400
+perhaps most surprisingly, who you are.
+ 
+
+129
+00:02:24,400 --> 00:02:26,630
+perhaps most surprisingly, who you are.
+Let's take a simple prompt. Tell me
+
+130
+00:02:26,630 --> 00:02:26,640
+Let's take a simple prompt. Tell me
+ 
+
+131
+00:02:26,640 --> 00:02:29,110
+Let's take a simple prompt. Tell me
+about climate change. How can we improve
+
+132
+00:02:29,110 --> 00:02:29,120
+about climate change. How can we improve
+ 
+
+133
+00:02:29,120 --> 00:02:31,750
+about climate change. How can we improve
+this by giving Cloud more context? A
+
+134
+00:02:31,750 --> 00:02:31,760
+this by giving Cloud more context? A
+ 
+
+135
+00:02:31,760 --> 00:02:33,830
+this by giving Cloud more context? A
+more specific contextrich version could
+
+136
+00:02:33,830 --> 00:02:33,840
+more specific contextrich version could
+ 
+
+137
+00:02:33,840 --> 00:02:36,229
+more specific contextrich version could
+look like, explain three major impacts
+
+138
+00:02:36,229 --> 00:02:36,239
+look like, explain three major impacts
+ 
+
+139
+00:02:36,239 --> 00:02:37,990
+look like, explain three major impacts
+of climate change on agriculture in
+
+140
+00:02:37,990 --> 00:02:38,000
+of climate change on agriculture in
+ 
+
+141
+00:02:38,000 --> 00:02:40,150
+of climate change on agriculture in
+tropical regions with examples from the
+
+142
+00:02:40,150 --> 00:02:40,160
+tropical regions with examples from the
+ 
+
+143
+00:02:40,160 --> 00:02:43,110
+tropical regions with examples from the
+past decade. Our baseline prompt was
+
+144
+00:02:43,110 --> 00:02:43,120
+past decade. Our baseline prompt was
+ 
+
+145
+00:02:43,120 --> 00:02:44,790
+past decade. Our baseline prompt was
+vague and leaves clawed guessing about
+
+146
+00:02:44,790 --> 00:02:44,800
+vague and leaves clawed guessing about
+ 
+
+147
+00:02:44,800 --> 00:02:46,710
+vague and leaves clawed guessing about
+our interests, level of knowledge, and
+
+148
+00:02:46,710 --> 00:02:46,720
+our interests, level of knowledge, and
+ 
+
+149
+00:02:46,720 --> 00:02:48,309
+our interests, level of knowledge, and
+the depth of detail we're looking for,
+
+150
+00:02:48,309 --> 00:02:48,319
+the depth of detail we're looking for,
+ 
+
+151
+00:02:48,319 --> 00:02:50,550
+the depth of detail we're looking for,
+such as geography and time span. We can
+
+152
+00:02:50,550 --> 00:02:50,560
+such as geography and time span. We can
+ 
+
+153
+00:02:50,560 --> 00:02:52,229
+such as geography and time span. We can
+even add more context by providing
+
+154
+00:02:52,229 --> 00:02:52,239
+even add more context by providing
+ 
+
+155
+00:02:52,239 --> 00:02:54,070
+even add more context by providing
+information not just about what we're
+
+156
+00:02:54,070 --> 00:02:54,080
+information not just about what we're
+ 
+
+157
+00:02:54,080 --> 00:02:56,309
+information not just about what we're
+looking for, but why we're asking and
+
+158
+00:02:56,309 --> 00:02:56,319
+looking for, but why we're asking and
+ 
+
+159
+00:02:56,319 --> 00:02:57,990
+looking for, but why we're asking and
+how we'll be using that information that
+
+160
+00:02:57,990 --> 00:02:58,000
+how we'll be using that information that
+ 
+
+161
+00:02:58,000 --> 00:03:00,390
+how we'll be using that information that
+Claude gives us. Now, our prompt looks
+
+162
+00:03:00,390 --> 00:03:00,400
+Claude gives us. Now, our prompt looks
+ 
+
+163
+00:03:00,400 --> 00:03:02,949
+Claude gives us. Now, our prompt looks
+like this. Explain three major impacts
+
+164
+00:03:02,949 --> 00:03:02,959
+like this. Explain three major impacts
+ 
+
+165
+00:03:02,959 --> 00:03:04,710
+like this. Explain three major impacts
+of climate change on agriculture in
+
+166
+00:03:04,710 --> 00:03:04,720
+of climate change on agriculture in
+ 
+
+167
+00:03:04,720 --> 00:03:06,949
+of climate change on agriculture in
+tropical regions with examples from the
+
+168
+00:03:06,949 --> 00:03:06,959
+tropical regions with examples from the
+ 
+
+169
+00:03:06,959 --> 00:03:09,350
+tropical regions with examples from the
+past decade. I'm preparing for a job
+
+170
+00:03:09,350 --> 00:03:09,360
+past decade. I'm preparing for a job
+ 
+
+171
+00:03:09,360 --> 00:03:10,949
+past decade. I'm preparing for a job
+interview at an agricultural research
+
+172
+00:03:10,949 --> 00:03:10,959
+interview at an agricultural research
+ 
+
+173
+00:03:10,959 --> 00:03:13,190
+interview at an agricultural research
+lab in Indonesia. I have a degree in
+
+174
+00:03:13,190 --> 00:03:13,200
+lab in Indonesia. I have a degree in
+ 
+
+175
+00:03:13,200 --> 00:03:15,110
+lab in Indonesia. I have a degree in
+ecology, but no specific knowledge on
+
+176
+00:03:15,110 --> 00:03:15,120
+ecology, but no specific knowledge on
+ 
+
+177
+00:03:15,120 --> 00:03:17,430
+ecology, but no specific knowledge on
+climate change. write a summary of key
+
+178
+00:03:17,430 --> 00:03:17,440
+climate change. write a summary of key
+ 
+
+179
+00:03:17,440 --> 00:03:18,869
+climate change. write a summary of key
+concepts that would help me speak
+
+180
+00:03:18,869 --> 00:03:18,879
+concepts that would help me speak
+ 
+
+181
+00:03:18,879 --> 00:03:21,190
+concepts that would help me speak
+intelligently in the interview. All this
+
+182
+00:03:21,190 --> 00:03:21,200
+intelligently in the interview. All this
+ 
+
+183
+00:03:21,200 --> 00:03:23,030
+intelligently in the interview. All this
+added context helps tailor Claude's
+
+184
+00:03:23,030 --> 00:03:23,040
+added context helps tailor Claude's
+ 
+
+185
+00:03:23,040 --> 00:03:25,110
+added context helps tailor Claude's
+response to your specific situation and
+
+186
+00:03:25,110 --> 00:03:25,120
+response to your specific situation and
+ 
+
+187
+00:03:25,120 --> 00:03:26,790
+response to your specific situation and
+knowledge level. This kind of background
+
+188
+00:03:26,790 --> 00:03:26,800
+knowledge level. This kind of background
+ 
+
+189
+00:03:26,800 --> 00:03:28,309
+knowledge level. This kind of background
+information is something we naturally
+
+190
+00:03:28,309 --> 00:03:28,319
+information is something we naturally
+ 
+
+191
+00:03:28,319 --> 00:03:30,070
+information is something we naturally
+provide in human conversations, but
+
+192
+00:03:30,070 --> 00:03:30,080
+provide in human conversations, but
+ 
+
+193
+00:03:30,080 --> 00:03:31,589
+provide in human conversations, but
+might forget to include when talking
+
+194
+00:03:31,589 --> 00:03:31,599
+might forget to include when talking
+ 
+
+195
+00:03:31,599 --> 00:03:34,390
+might forget to include when talking
+with Claude. Sometimes showing is better
+
+196
+00:03:34,390 --> 00:03:34,400
+with Claude. Sometimes showing is better
+ 
+
+197
+00:03:34,400 --> 00:03:36,949
+with Claude. Sometimes showing is better
+than telling. Providing examples of the
+
+198
+00:03:36,949 --> 00:03:36,959
+than telling. Providing examples of the
+ 
+
+199
+00:03:36,959 --> 00:03:38,550
+than telling. Providing examples of the
+kind of output you're looking for can be
+
+200
+00:03:38,550 --> 00:03:38,560
+kind of output you're looking for can be
+ 
+
+201
+00:03:38,560 --> 00:03:40,630
+kind of output you're looking for can be
+incredibly effective. This is sometimes
+
+202
+00:03:40,630 --> 00:03:40,640
+incredibly effective. This is sometimes
+ 
+
+203
+00:03:40,640 --> 00:03:42,550
+incredibly effective. This is sometimes
+called fshot prompting or nshot
+
+204
+00:03:42,550 --> 00:03:42,560
+called fshot prompting or nshot
+ 
+
+205
+00:03:42,560 --> 00:03:44,710
+called fshot prompting or nshot
+prompting in technical circles where n
+
+206
+00:03:44,710 --> 00:03:44,720
+prompting in technical circles where n
+ 
+
+207
+00:03:44,720 --> 00:03:47,030
+prompting in technical circles where n
+is the number of examples given but it's
+
+208
+00:03:47,030 --> 00:03:47,040
+is the number of examples given but it's
+ 
+
+209
+00:03:47,040 --> 00:03:48,470
+is the number of examples given but it's
+really just about showing the AI
+
+210
+00:03:48,470 --> 00:03:48,480
+really just about showing the AI
+ 
+
+211
+00:03:48,480 --> 00:03:50,789
+really just about showing the AI
+examples for it to emulate. For
+
+212
+00:03:50,789 --> 00:03:50,799
+examples for it to emulate. For
+ 
+
+213
+00:03:50,799 --> 00:03:52,949
+examples for it to emulate. For
+instance, take the following prompt.
+
+214
+00:03:52,949 --> 00:03:52,959
+instance, take the following prompt.
+ 
+
+215
+00:03:52,959 --> 00:03:54,390
+instance, take the following prompt.
+Please convert this technical statement
+
+216
+00:03:54,390 --> 00:03:54,400
+Please convert this technical statement
+ 
+
+217
+00:03:54,400 --> 00:03:56,309
+Please convert this technical statement
+to plain language. The platform
+
+218
+00:03:56,309 --> 00:03:56,319
+to plain language. The platform
+ 
+
+219
+00:03:56,319 --> 00:03:57,910
+to plain language. The platform
+implements end-to-end encryption
+
+220
+00:03:57,910 --> 00:03:57,920
+implements end-to-end encryption
+ 
+
+221
+00:03:57,920 --> 00:04:00,710
+implements end-to-end encryption
+protocols to safeguard data integrity.
+
+222
+00:04:00,710 --> 00:04:00,720
+protocols to safeguard data integrity.
+ 
+
+223
+00:04:00,720 --> 00:04:02,630
+protocols to safeguard data integrity.
+Clog may already be able to do this to
+
+224
+00:04:02,630 --> 00:04:02,640
+Clog may already be able to do this to
+ 
+
+225
+00:04:02,640 --> 00:04:04,630
+Clog may already be able to do this to
+your satisfaction. So we definitely
+
+226
+00:04:04,630 --> 00:04:04,640
+your satisfaction. So we definitely
+ 
+
+227
+00:04:04,640 --> 00:04:06,309
+your satisfaction. So we definitely
+recommend you just try first without
+
+228
+00:04:06,309 --> 00:04:06,319
+recommend you just try first without
+ 
+
+229
+00:04:06,319 --> 00:04:08,949
+recommend you just try first without
+examples and see where it leads you. But
+
+230
+00:04:08,949 --> 00:04:08,959
+examples and see where it leads you. But
+ 
+
+231
+00:04:08,959 --> 00:04:10,789
+examples and see where it leads you. But
+let's say you have a very specific style
+
+232
+00:04:10,789 --> 00:04:10,799
+let's say you have a very specific style
+ 
+
+233
+00:04:10,799 --> 00:04:12,470
+let's say you have a very specific style
+you want Claude to follow, and it's
+
+234
+00:04:12,470 --> 00:04:12,480
+you want Claude to follow, and it's
+ 
+
+235
+00:04:12,480 --> 00:04:15,190
+you want Claude to follow, and it's
+harder to explain than to give examples.
+
+236
+00:04:15,190 --> 00:04:15,200
+harder to explain than to give examples.
+ 
+
+237
+00:04:15,200 --> 00:04:16,710
+harder to explain than to give examples.
+Your refreshed prompt could look
+
+238
+00:04:16,710 --> 00:04:16,720
+Your refreshed prompt could look
+ 
+
+239
+00:04:16,720 --> 00:04:19,110
+Your refreshed prompt could look
+something like this. Here are two
+
+240
+00:04:19,110 --> 00:04:19,120
+something like this. Here are two
+ 
+
+241
+00:04:19,120 --> 00:04:20,469
+something like this. Here are two
+examples of how to convert technical
+
+242
+00:04:20,469 --> 00:04:20,479
+examples of how to convert technical
+ 
+
+243
+00:04:20,479 --> 00:04:23,350
+examples of how to convert technical
+jargon into plain language. Original,
+
+244
+00:04:23,350 --> 00:04:23,360
+jargon into plain language. Original,
+ 
+
+245
+00:04:23,360 --> 00:04:25,430
+jargon into plain language. Original,
+the quantum algorithm exhibits quadratic
+
+246
+00:04:25,430 --> 00:04:25,440
+the quantum algorithm exhibits quadratic
+ 
+
+247
+00:04:25,440 --> 00:04:27,909
+the quantum algorithm exhibits quadratic
+speed up. Plain, the new method solves
+
+248
+00:04:27,909 --> 00:04:27,919
+speed up. Plain, the new method solves
+ 
+
+249
+00:04:27,919 --> 00:04:29,590
+speed up. Plain, the new method solves
+problems roughly twice as fast as
+
+250
+00:04:29,590 --> 00:04:29,600
+problems roughly twice as fast as
+ 
+
+251
+00:04:29,600 --> 00:04:31,990
+problems roughly twice as fast as
+previous methods. Original, the
+
+252
+00:04:31,990 --> 00:04:32,000
+previous methods. Original, the
+ 
+
+253
+00:04:32,000 --> 00:04:33,790
+previous methods. Original, the
+interface leverages intuitive design
+
+254
+00:04:33,790 --> 00:04:33,800
+interface leverages intuitive design
+ 
+
+255
+00:04:33,800 --> 00:04:36,629
+interface leverages intuitive design
+paradigms. Plain, the design is easy to
+
+256
+00:04:36,629 --> 00:04:36,639
+paradigms. Plain, the design is easy to
+ 
+
+257
+00:04:36,639 --> 00:04:39,430
+paradigms. Plain, the design is easy to
+understand and use. Now, please convert
+
+258
+00:04:39,430 --> 00:04:39,440
+understand and use. Now, please convert
+ 
+
+259
+00:04:39,440 --> 00:04:41,510
+understand and use. Now, please convert
+this complex technical manual to plain
+
+260
+00:04:41,510 --> 00:04:41,520
+this complex technical manual to plain
+ 
+
+261
+00:04:41,520 --> 00:04:43,909
+this complex technical manual to plain
+language. When providing examples, aim
+
+262
+00:04:43,909 --> 00:04:43,919
+language. When providing examples, aim
+ 
+
+263
+00:04:43,919 --> 00:04:45,749
+language. When providing examples, aim
+to cover the full diversity of possible
+
+264
+00:04:45,749 --> 00:04:45,759
+to cover the full diversity of possible
+ 
+
+265
+00:04:45,759 --> 00:04:47,510
+to cover the full diversity of possible
+prompts, such as examples that cover
+
+266
+00:04:47,510 --> 00:04:47,520
+prompts, such as examples that cover
+ 
+
+267
+00:04:47,520 --> 00:04:49,990
+prompts, such as examples that cover
+different cases or styles. This helps
+
+268
+00:04:49,990 --> 00:04:50,000
+different cases or styles. This helps
+ 
+
+269
+00:04:50,000 --> 00:04:51,830
+different cases or styles. This helps
+Claude better understand the broad range
+
+270
+00:04:51,830 --> 00:04:51,840
+Claude better understand the broad range
+ 
+
+271
+00:04:51,840 --> 00:04:53,749
+Claude better understand the broad range
+of the pattern you want it to follow.
+
+272
+00:04:53,749 --> 00:04:53,759
+of the pattern you want it to follow.
+ 
+
+273
+00:04:53,759 --> 00:04:55,270
+of the pattern you want it to follow.
+Being clear about output constraints,
+
+274
+00:04:55,270 --> 00:04:55,280
+Being clear about output constraints,
+ 
+
+275
+00:04:55,280 --> 00:04:57,030
+Being clear about output constraints,
+such as the desired format and length of
+
+276
+00:04:57,030 --> 00:04:57,040
+such as the desired format and length of
+ 
+
+277
+00:04:57,040 --> 00:04:59,030
+such as the desired format and length of
+Claude's response, or the language you
+
+278
+00:04:59,030 --> 00:04:59,040
+Claude's response, or the language you
+ 
+
+279
+00:04:59,040 --> 00:05:01,670
+Claude's response, or the language you
+want Claude to code in, or the color of
+
+280
+00:05:01,670 --> 00:05:01,680
+want Claude to code in, or the color of
+ 
+
+281
+00:05:01,680 --> 00:05:03,270
+want Claude to code in, or the color of
+the buttons on the web page you want
+
+282
+00:05:03,270 --> 00:05:03,280
+the buttons on the web page you want
+ 
+
+283
+00:05:03,280 --> 00:05:05,830
+the buttons on the web page you want
+Claude to design, also helps ensure you
+
+284
+00:05:05,830 --> 00:05:05,840
+Claude to design, also helps ensure you
+ 
+
+285
+00:05:05,840 --> 00:05:07,990
+Claude to design, also helps ensure you
+get exactly what you need. Here's an
+
+286
+00:05:07,990 --> 00:05:08,000
+get exactly what you need. Here's an
+ 
+
+287
+00:05:08,000 --> 00:05:09,590
+get exactly what you need. Here's an
+example of clear and detailed
+
+288
+00:05:09,590 --> 00:05:09,600
+example of clear and detailed
+ 
+
+289
+00:05:09,600 --> 00:05:11,430
+example of clear and detailed
+description to ensure Claude delivers
+
+290
+00:05:11,430 --> 00:05:11,440
+description to ensure Claude delivers
+ 
+
+291
+00:05:11,440 --> 00:05:14,230
+description to ensure Claude delivers
+exactly what you're looking for. Create
+
+292
+00:05:14,230 --> 00:05:14,240
+exactly what you're looking for. Create
+ 
+
+293
+00:05:14,240 --> 00:05:16,070
+exactly what you're looking for. Create
+a clean, modern, single page art
+
+294
+00:05:16,070 --> 00:05:16,080
+a clean, modern, single page art
+ 
+
+295
+00:05:16,080 --> 00:05:17,990
+a clean, modern, single page art
+portfolio website. Include these main
+
+296
+00:05:17,990 --> 00:05:18,000
+portfolio website. Include these main
+ 
+
+297
+00:05:18,000 --> 00:05:19,909
+portfolio website. Include these main
+sections: hero, about me, skills,
+
+298
+00:05:19,909 --> 00:05:19,919
+sections: hero, about me, skills,
+ 
+
+299
+00:05:19,919 --> 00:05:21,909
+sections: hero, about me, skills,
+portfolio, projects, experience, and
+
+300
+00:05:21,909 --> 00:05:21,919
+portfolio, projects, experience, and
+ 
+
+301
+00:05:21,919 --> 00:05:23,990
+portfolio, projects, experience, and
+contact. Make the navigation menu sticky
+
+302
+00:05:23,990 --> 00:05:24,000
+contact. Make the navigation menu sticky
+ 
+
+303
+00:05:24,000 --> 00:05:25,909
+contact. Make the navigation menu sticky
+and responsive with hamburger menu on
+
+304
+00:05:25,909 --> 00:05:25,919
+and responsive with hamburger menu on
+ 
+
+305
+00:05:25,919 --> 00:05:28,310
+and responsive with hamburger menu on
+mobile. Use a sunset color palette and
+
+306
+00:05:28,310 --> 00:05:28,320
+mobile. Use a sunset color palette and
+ 
+
+307
+00:05:28,320 --> 00:05:30,430
+mobile. Use a sunset color palette and
+add a dark light mode toggle in the
+
+308
+00:05:30,430 --> 00:05:30,440
+add a dark light mode toggle in the
+ 
+
+309
+00:05:30,440 --> 00:05:32,550
+add a dark light mode toggle in the
+navigation. Guidance like this helps
+
+310
+00:05:32,550 --> 00:05:32,560
+navigation. Guidance like this helps
+ 
+
+311
+00:05:32,560 --> 00:05:34,230
+navigation. Guidance like this helps
+cloud structure its response to match
+
+312
+00:05:34,230 --> 00:05:34,240
+cloud structure its response to match
+ 
+
+313
+00:05:34,240 --> 00:05:36,390
+cloud structure its response to match
+your expectations. When you have a
+
+314
+00:05:36,390 --> 00:05:36,400
+your expectations. When you have a
+ 
+
+315
+00:05:36,400 --> 00:05:38,469
+your expectations. When you have a
+complicated request, breaking it down
+
+316
+00:05:38,469 --> 00:05:38,479
+complicated request, breaking it down
+ 
+
+317
+00:05:38,479 --> 00:05:40,710
+complicated request, breaking it down
+into smaller steps helps Cloud follow
+
+318
+00:05:40,710 --> 00:05:40,720
+into smaller steps helps Cloud follow
+ 
+
+319
+00:05:40,720 --> 00:05:42,310
+into smaller steps helps Cloud follow
+your thinking and deliver better
+
+320
+00:05:42,310 --> 00:05:42,320
+your thinking and deliver better
+ 
+
+321
+00:05:42,320 --> 00:05:45,189
+your thinking and deliver better
+results. Think about it this way. If you
+
+322
+00:05:45,189 --> 00:05:45,199
+results. Think about it this way. If you
+ 
+
+323
+00:05:45,199 --> 00:05:46,790
+results. Think about it this way. If you
+ask a friend to do something for you
+
+324
+00:05:46,790 --> 00:05:46,800
+ask a friend to do something for you
+ 
+
+325
+00:05:46,800 --> 00:05:48,870
+ask a friend to do something for you
+without specifying how, there's a chance
+
+326
+00:05:48,870 --> 00:05:48,880
+without specifying how, there's a chance
+ 
+
+327
+00:05:48,880 --> 00:05:50,310
+without specifying how, there's a chance
+that they may not do it the way you
+
+328
+00:05:50,310 --> 00:05:50,320
+that they may not do it the way you
+ 
+
+329
+00:05:50,320 --> 00:05:52,550
+that they may not do it the way you
+intended them to. We've all been there.
+
+330
+00:05:52,550 --> 00:05:52,560
+intended them to. We've all been there.
+ 
+
+331
+00:05:52,560 --> 00:05:54,390
+intended them to. We've all been there.
+Listing out task steps ensures that
+
+332
+00:05:54,390 --> 00:05:54,400
+Listing out task steps ensures that
+ 
+
+333
+00:05:54,400 --> 00:05:56,629
+Listing out task steps ensures that
+Claude follows the process you want to
+
+334
+00:05:56,629 --> 00:05:56,639
+Claude follows the process you want to
+ 
+
+335
+00:05:56,639 --> 00:05:59,029
+Claude follows the process you want to
+in order to accomplish its task. This is
+
+336
+00:05:59,029 --> 00:05:59,039
+in order to accomplish its task. This is
+ 
+
+337
+00:05:59,039 --> 00:06:00,310
+in order to accomplish its task. This is
+sometimes called chain of thought
+
+338
+00:06:00,310 --> 00:06:00,320
+sometimes called chain of thought
+ 
+
+339
+00:06:00,320 --> 00:06:02,870
+sometimes called chain of thought
+prompting. For example, instead of
+
+340
+00:06:02,870 --> 00:06:02,880
+prompting. For example, instead of
+ 
+
+341
+00:06:02,880 --> 00:06:04,710
+prompting. For example, instead of
+asking Claude to analyze this quarterly
+
+342
+00:06:04,710 --> 00:06:04,720
+asking Claude to analyze this quarterly
+ 
+
+343
+00:06:04,720 --> 00:06:06,629
+asking Claude to analyze this quarterly
+sales data, you might say, "I'd like to
+
+344
+00:06:06,629 --> 00:06:06,639
+sales data, you might say, "I'd like to
+ 
+
+345
+00:06:06,639 --> 00:06:08,390
+sales data, you might say, "I'd like to
+analyze this quarterly sales data.
+
+346
+00:06:08,390 --> 00:06:08,400
+analyze this quarterly sales data.
+ 
+
+347
+00:06:08,400 --> 00:06:10,150
+analyze this quarterly sales data.
+Please approach this by looking through
+
+348
+00:06:10,150 --> 00:06:10,160
+Please approach this by looking through
+ 
+
+349
+00:06:10,160 --> 00:06:11,909
+Please approach this by looking through
+our sales records to identify the top
+
+350
+00:06:11,909 --> 00:06:11,919
+our sales records to identify the top
+ 
+
+351
+00:06:11,919 --> 00:06:14,070
+our sales records to identify the top
+performing products, comparing current
+
+352
+00:06:14,070 --> 00:06:14,080
+performing products, comparing current
+ 
+
+353
+00:06:14,080 --> 00:06:16,070
+performing products, comparing current
+quarter results to the previous quarter,
+
+354
+00:06:16,070 --> 00:06:16,080
+quarter results to the previous quarter,
+ 
+
+355
+00:06:16,080 --> 00:06:17,670
+quarter results to the previous quarter,
+highlighting any unusual trends or
+
+356
+00:06:17,670 --> 00:06:17,680
+highlighting any unusual trends or
+ 
+
+357
+00:06:17,680 --> 00:06:19,590
+highlighting any unusual trends or
+patterns, and then suggesting possible
+
+358
+00:06:19,590 --> 00:06:19,600
+patterns, and then suggesting possible
+ 
+
+359
+00:06:19,600 --> 00:06:21,749
+patterns, and then suggesting possible
+reasons for these trends. By default,
+
+360
+00:06:21,749 --> 00:06:21,759
+reasons for these trends. By default,
+ 
+
+361
+00:06:21,759 --> 00:06:23,430
+reasons for these trends. By default,
+you may not need to do this, especially
+
+362
+00:06:23,430 --> 00:06:23,440
+you may not need to do this, especially
+ 
+
+363
+00:06:23,440 --> 00:06:24,950
+you may not need to do this, especially
+for tasks that are relatively
+
+364
+00:06:24,950 --> 00:06:24,960
+for tasks that are relatively
+ 
+
+365
+00:06:24,960 --> 00:06:27,749
+for tasks that are relatively
+straightforward. Furthermore, modern
+
+366
+00:06:27,749 --> 00:06:27,759
+straightforward. Furthermore, modern
+ 
+
+367
+00:06:27,759 --> 00:06:29,430
+straightforward. Furthermore, modern
+reasoning models or extended thinking
+
+368
+00:06:29,430 --> 00:06:29,440
+reasoning models or extended thinking
+ 
+
+369
+00:06:29,440 --> 00:06:31,590
+reasoning models or extended thinking
+models are increasingly capable of
+
+370
+00:06:31,590 --> 00:06:31,600
+models are increasingly capable of
+ 
+
+371
+00:06:31,600 --> 00:06:33,670
+models are increasingly capable of
+performing step-by-step reasoning on
+
+372
+00:06:33,670 --> 00:06:33,680
+performing step-by-step reasoning on
+ 
+
+373
+00:06:33,680 --> 00:06:36,150
+performing step-by-step reasoning on
+their own, but you can still guide this
+
+374
+00:06:36,150 --> 00:06:36,160
+their own, but you can still guide this
+ 
+
+375
+00:06:36,160 --> 00:06:37,870
+their own, but you can still guide this
+process to ensure it aligns with your
+
+376
+00:06:37,870 --> 00:06:37,880
+process to ensure it aligns with your
+ 
+
+377
+00:06:37,880 --> 00:06:40,230
+process to ensure it aligns with your
+needs. The more variance there is in
+
+378
+00:06:40,230 --> 00:06:40,240
+needs. The more variance there is in
+ 
+
+379
+00:06:40,240 --> 00:06:42,309
+needs. The more variance there is in
+ways to execute the task well, or the
+
+380
+00:06:42,309 --> 00:06:42,319
+ways to execute the task well, or the
+ 
+
+381
+00:06:42,319 --> 00:06:44,309
+ways to execute the task well, or the
+more that proper task execution relies
+
+382
+00:06:44,309 --> 00:06:44,319
+more that proper task execution relies
+ 
+
+383
+00:06:44,319 --> 00:06:45,830
+more that proper task execution relies
+on experience and knowledge you've
+
+384
+00:06:45,830 --> 00:06:45,840
+on experience and knowledge you've
+ 
+
+385
+00:06:45,840 --> 00:06:48,070
+on experience and knowledge you've
+gained as a domain expert, the more you
+
+386
+00:06:48,070 --> 00:06:48,080
+gained as a domain expert, the more you
+ 
+
+387
+00:06:48,080 --> 00:06:49,590
+gained as a domain expert, the more you
+should consider taking the time to
+
+388
+00:06:49,590 --> 00:06:49,600
+should consider taking the time to
+ 
+
+389
+00:06:49,600 --> 00:06:51,430
+should consider taking the time to
+translate that knowledge into Claude.
+
+390
+00:06:51,430 --> 00:06:51,440
+translate that knowledge into Claude.
+ 
+
+391
+00:06:51,440 --> 00:06:53,510
+translate that knowledge into Claude.
+Relatedly, sometimes it can be helpful
+
+392
+00:06:53,510 --> 00:06:53,520
+Relatedly, sometimes it can be helpful
+ 
+
+393
+00:06:53,520 --> 00:06:55,670
+Relatedly, sometimes it can be helpful
+to explicitly give AI assistants like
+
+394
+00:06:55,670 --> 00:06:55,680
+to explicitly give AI assistants like
+ 
+
+395
+00:06:55,680 --> 00:06:57,749
+to explicitly give AI assistants like
+Claude space to work through its process
+
+396
+00:06:57,749 --> 00:06:57,759
+Claude space to work through its process
+ 
+
+397
+00:06:57,759 --> 00:07:00,230
+Claude space to work through its process
+first before executing its task. This
+
+398
+00:07:00,230 --> 00:07:00,240
+first before executing its task. This
+ 
+
+399
+00:07:00,240 --> 00:07:01,990
+first before executing its task. This
+approach helps Claude produce more
+
+400
+00:07:01,990 --> 00:07:02,000
+approach helps Claude produce more
+ 
+
+401
+00:07:02,000 --> 00:07:04,790
+approach helps Claude produce more
+thorough and well-considered responses.
+
+402
+00:07:04,790 --> 00:07:04,800
+thorough and well-considered responses.
+ 
+
+403
+00:07:04,800 --> 00:07:06,469
+thorough and well-considered responses.
+For example, you can add this to your
+
+404
+00:07:06,469 --> 00:07:06,479
+For example, you can add this to your
+ 
+
+405
+00:07:06,479 --> 00:07:08,950
+For example, you can add this to your
+prompt. Before answering, please think
+
+406
+00:07:08,950 --> 00:07:08,960
+prompt. Before answering, please think
+ 
+
+407
+00:07:08,960 --> 00:07:11,029
+prompt. Before answering, please think
+through this problem carefully. Consider
+
+408
+00:07:11,029 --> 00:07:11,039
+through this problem carefully. Consider
+ 
+
+409
+00:07:11,039 --> 00:07:12,390
+through this problem carefully. Consider
+the different factors involved,
+
+410
+00:07:12,390 --> 00:07:12,400
+the different factors involved,
+ 
+
+411
+00:07:12,400 --> 00:07:14,150
+the different factors involved,
+potential constraints, and various
+
+412
+00:07:14,150 --> 00:07:14,160
+potential constraints, and various
+ 
+
+413
+00:07:14,160 --> 00:07:16,469
+potential constraints, and various
+approaches before recommending the best
+
+414
+00:07:16,469 --> 00:07:16,479
+approaches before recommending the best
+ 
+
+415
+00:07:16,479 --> 00:07:18,550
+approaches before recommending the best
+solution. As I mentioned, modern
+
+416
+00:07:18,550 --> 00:07:18,560
+solution. As I mentioned, modern
+ 
+
+417
+00:07:18,560 --> 00:07:20,550
+solution. As I mentioned, modern
+reasoning or extended thinking models by
+
+418
+00:07:20,550 --> 00:07:20,560
+reasoning or extended thinking models by
+ 
+
+419
+00:07:20,560 --> 00:07:22,790
+reasoning or extended thinking models by
+default think before acting. But if
+
+420
+00:07:22,790 --> 00:07:22,800
+default think before acting. But if
+ 
+
+421
+00:07:22,800 --> 00:07:24,550
+default think before acting. But if
+you're working with an AI assistant that
+
+422
+00:07:24,550 --> 00:07:24,560
+you're working with an AI assistant that
+ 
+
+423
+00:07:24,560 --> 00:07:26,790
+you're working with an AI assistant that
+does not think first by default, you can
+
+424
+00:07:26,790 --> 00:07:26,800
+does not think first by default, you can
+ 
+
+425
+00:07:26,800 --> 00:07:28,950
+does not think first by default, you can
+still prompt the AI to do so. I want to
+
+426
+00:07:28,950 --> 00:07:28,960
+still prompt the AI to do so. I want to
+ 
+
+427
+00:07:28,960 --> 00:07:30,870
+still prompt the AI to do so. I want to
+note the importance of giving the AI
+
+428
+00:07:30,870 --> 00:07:30,880
+note the importance of giving the AI
+ 
+
+429
+00:07:30,880 --> 00:07:32,710
+note the importance of giving the AI
+assistant space to think before doing
+
+430
+00:07:32,710 --> 00:07:32,720
+assistant space to think before doing
+ 
+
+431
+00:07:32,720 --> 00:07:35,029
+assistant space to think before doing
+its task, not after. If you want that
+
+432
+00:07:35,029 --> 00:07:35,039
+its task, not after. If you want that
+ 
+
+433
+00:07:35,039 --> 00:07:37,029
+its task, not after. If you want that
+thinking to increase the quality of the
+
+434
+00:07:37,029 --> 00:07:37,039
+thinking to increase the quality of the
+ 
+
+435
+00:07:37,039 --> 00:07:39,350
+thinking to increase the quality of the
+AI's work, just like how having space to
+
+436
+00:07:39,350 --> 00:07:39,360
+AI's work, just like how having space to
+ 
+
+437
+00:07:39,360 --> 00:07:41,430
+AI's work, just like how having space to
+think before you act is different than
+
+438
+00:07:41,430 --> 00:07:41,440
+think before you act is different than
+ 
+
+439
+00:07:41,440 --> 00:07:43,350
+think before you act is different than
+acting first, then being asked to
+
+440
+00:07:43,350 --> 00:07:43,360
+acting first, then being asked to
+ 
+
+441
+00:07:43,360 --> 00:07:45,430
+acting first, then being asked to
+explain your thinking afterwards. As a
+
+442
+00:07:45,430 --> 00:07:45,440
+explain your thinking afterwards. As a
+ 
+
+443
+00:07:45,440 --> 00:07:47,350
+explain your thinking afterwards. As a
+side benefit, this also allows you to
+
+444
+00:07:47,350 --> 00:07:47,360
+side benefit, this also allows you to
+ 
+
+445
+00:07:47,360 --> 00:07:49,110
+side benefit, this also allows you to
+better see where the AI assistant might
+
+446
+00:07:49,110 --> 00:07:49,120
+better see where the AI assistant might
+ 
+
+447
+00:07:49,120 --> 00:07:51,589
+better see where the AI assistant might
+be going astray and thus where you could
+
+448
+00:07:51,589 --> 00:07:51,599
+be going astray and thus where you could
+ 
+
+449
+00:07:51,599 --> 00:07:53,909
+be going astray and thus where you could
+hone your description competency further
+
+450
+00:07:53,909 --> 00:07:53,919
+hone your description competency further
+ 
+
+451
+00:07:53,919 --> 00:07:56,550
+hone your description competency further
+by providing more guidance. Specifying
+
+452
+00:07:56,550 --> 00:07:56,560
+by providing more guidance. Specifying
+ 
+
+453
+00:07:56,560 --> 00:07:58,070
+by providing more guidance. Specifying
+how you want cloud to communicate and
+
+454
+00:07:58,070 --> 00:07:58,080
+how you want cloud to communicate and
+ 
+
+455
+00:07:58,080 --> 00:08:00,230
+how you want cloud to communicate and
+behave can significantly change how it
+
+456
+00:08:00,230 --> 00:08:00,240
+behave can significantly change how it
+ 
+
+457
+00:08:00,240 --> 00:08:02,550
+behave can significantly change how it
+approaches a task. By specifying the
+
+458
+00:08:02,550 --> 00:08:02,560
+approaches a task. By specifying the
+ 
+
+459
+00:08:02,560 --> 00:08:04,550
+approaches a task. By specifying the
+level of expected expertise, the
+
+460
+00:08:04,550 --> 00:08:04,560
+level of expected expertise, the
+ 
+
+461
+00:08:04,560 --> 00:08:06,390
+level of expected expertise, the
+perspective you want it to take, or its
+
+462
+00:08:06,390 --> 00:08:06,400
+perspective you want it to take, or its
+ 
+
+463
+00:08:06,400 --> 00:08:08,550
+perspective you want it to take, or its
+communication style, you can guide both
+
+464
+00:08:08,550 --> 00:08:08,560
+communication style, you can guide both
+ 
+
+465
+00:08:08,560 --> 00:08:10,309
+communication style, you can guide both
+Claude's interaction with you and the
+
+466
+00:08:10,309 --> 00:08:10,319
+Claude's interaction with you and the
+ 
+
+467
+00:08:10,319 --> 00:08:12,629
+Claude's interaction with you and the
+final result of what it produces. Simply
+
+468
+00:08:12,629 --> 00:08:12,639
+final result of what it produces. Simply
+ 
+
+469
+00:08:12,639 --> 00:08:15,510
+final result of what it produces. Simply
+put, who do you want the AI to act as?
+
+470
+00:08:15,510 --> 00:08:15,520
+put, who do you want the AI to act as?
+ 
+
+471
+00:08:15,520 --> 00:08:17,830
+put, who do you want the AI to act as?
+For example, take this prompt. Please
+
+472
+00:08:17,830 --> 00:08:17,840
+For example, take this prompt. Please
+ 
+
+473
+00:08:17,840 --> 00:08:19,510
+For example, take this prompt. Please
+explain how rainbows form from the
+
+474
+00:08:19,510 --> 00:08:19,520
+explain how rainbows form from the
+ 
+
+475
+00:08:19,520 --> 00:08:21,270
+explain how rainbows form from the
+perspective of an experienced science
+
+476
+00:08:21,270 --> 00:08:21,280
+perspective of an experienced science
+ 
+
+477
+00:08:21,280 --> 00:08:23,270
+perspective of an experienced science
+teacher speaking to a bright 10-year-old
+
+478
+00:08:23,270 --> 00:08:23,280
+teacher speaking to a bright 10-year-old
+ 
+
+479
+00:08:23,280 --> 00:08:25,510
+teacher speaking to a bright 10-year-old
+who's interested in science. This is
+
+480
+00:08:25,510 --> 00:08:25,520
+who's interested in science. This is
+ 
+
+481
+00:08:25,520 --> 00:08:27,189
+who's interested in science. This is
+also a good way to brainstorm or get
+
+482
+00:08:27,189 --> 00:08:27,199
+also a good way to brainstorm or get
+ 
+
+483
+00:08:27,199 --> 00:08:29,189
+also a good way to brainstorm or get
+feedback. You can specify a general role
+
+484
+00:08:29,189 --> 00:08:29,199
+feedback. You can specify a general role
+ 
+
+485
+00:08:29,199 --> 00:08:31,110
+feedback. You can specify a general role
+or even ask Claw to take on the persona
+
+486
+00:08:31,110 --> 00:08:31,120
+or even ask Claw to take on the persona
+ 
+
+487
+00:08:31,120 --> 00:08:32,870
+or even ask Claw to take on the persona
+of a specific figure, such as Richard
+
+488
+00:08:32,870 --> 00:08:32,880
+of a specific figure, such as Richard
+ 
+
+489
+00:08:32,880 --> 00:08:34,909
+of a specific figure, such as Richard
+Fineman, when asking for physics
+
+490
+00:08:34,909 --> 00:08:34,919
+Fineman, when asking for physics
+ 
+
+491
+00:08:34,919 --> 00:08:37,670
+Fineman, when asking for physics
+explanations. Here's another example. As
+
+492
+00:08:37,670 --> 00:08:37,680
+explanations. Here's another example. As
+ 
+
+493
+00:08:37,680 --> 00:08:39,990
+explanations. Here's another example. As
+a UX design expert, review this website
+
+494
+00:08:39,990 --> 00:08:40,000
+a UX design expert, review this website
+ 
+
+495
+00:08:40,000 --> 00:08:42,149
+a UX design expert, review this website
+wireframe and suggest three improvements
+
+496
+00:08:42,149 --> 00:08:42,159
+wireframe and suggest three improvements
+ 
+
+497
+00:08:42,159 --> 00:08:43,909
+wireframe and suggest three improvements
+focusing on user navigation and
+
+498
+00:08:43,909 --> 00:08:43,919
+focusing on user navigation and
+ 
+
+499
+00:08:43,919 --> 00:08:45,750
+focusing on user navigation and
+accessibility. Perhaps the most powerful
+
+500
+00:08:45,750 --> 00:08:45,760
+accessibility. Perhaps the most powerful
+ 
+
+501
+00:08:45,760 --> 00:08:47,350
+accessibility. Perhaps the most powerful
+technique is asking Claude to help
+
+502
+00:08:47,350 --> 00:08:47,360
+technique is asking Claude to help
+ 
+
+503
+00:08:47,360 --> 00:08:49,269
+technique is asking Claude to help
+improve your prompt. When you're not
+
+504
+00:08:49,269 --> 00:08:49,279
+improve your prompt. When you're not
+ 
+
+505
+00:08:49,279 --> 00:08:51,030
+improve your prompt. When you're not
+sure how to ask for something or how to
+
+506
+00:08:51,030 --> 00:08:51,040
+sure how to ask for something or how to
+ 
+
+507
+00:08:51,040 --> 00:08:53,190
+sure how to ask for something or how to
+improve your prompt, describe to Claude
+
+508
+00:08:53,190 --> 00:08:53,200
+improve your prompt, describe to Claude
+ 
+
+509
+00:08:53,200 --> 00:08:55,030
+improve your prompt, describe to Claude
+your issue or situation and ask it to
+
+510
+00:08:55,030 --> 00:08:55,040
+your issue or situation and ask it to
+ 
+
+511
+00:08:55,040 --> 00:08:56,870
+your issue or situation and ask it to
+make your prompt better or write your
+
+512
+00:08:56,870 --> 00:08:56,880
+make your prompt better or write your
+ 
+
+513
+00:08:56,880 --> 00:08:59,590
+make your prompt better or write your
+prompt for you. I'm trying to get you,
+
+514
+00:08:59,590 --> 00:08:59,600
+prompt for you. I'm trying to get you,
+ 
+
+515
+00:08:59,600 --> 00:09:01,829
+prompt for you. I'm trying to get you,
+Claude, to help me with goal. I'm not
+
+516
+00:09:01,829 --> 00:09:01,839
+Claude, to help me with goal. I'm not
+ 
+
+517
+00:09:01,839 --> 00:09:04,150
+Claude, to help me with goal. I'm not
+sure how to phrase my request to get the
+
+518
+00:09:04,150 --> 00:09:04,160
+sure how to phrase my request to get the
+ 
+
+519
+00:09:04,160 --> 00:09:06,150
+sure how to phrase my request to get the
+best results. Can you help me craft an
+
+520
+00:09:06,150 --> 00:09:06,160
+best results. Can you help me craft an
+ 
+
+521
+00:09:06,160 --> 00:09:08,630
+best results. Can you help me craft an
+effective prompt for this? Here's where
+
+522
+00:09:08,630 --> 00:09:08,640
+effective prompt for this? Here's where
+ 
+
+523
+00:09:08,640 --> 00:09:10,710
+effective prompt for this? Here's where
+Claude and other AI assistants may vary
+
+524
+00:09:10,710 --> 00:09:10,720
+Claude and other AI assistants may vary
+ 
+
+525
+00:09:10,720 --> 00:09:12,389
+Claude and other AI assistants may vary
+most in terms of performance. So, we
+
+526
+00:09:12,389 --> 00:09:12,399
+most in terms of performance. So, we
+ 
+
+527
+00:09:12,399 --> 00:09:13,910
+most in terms of performance. So, we
+suggest you experiment with different
+
+528
+00:09:13,910 --> 00:09:13,920
+suggest you experiment with different
+ 
+
+529
+00:09:13,920 --> 00:09:17,190
+suggest you experiment with different
+models as part of practicing delegation.
+
+530
+00:09:17,190 --> 00:09:17,200
+models as part of practicing delegation.
+ 
+
+531
+00:09:17,200 --> 00:09:19,070
+models as part of practicing delegation.
+Effective prompting is iterative and
+
+532
+00:09:19,070 --> 00:09:19,080
+Effective prompting is iterative and
+ 
+
+533
+00:09:19,080 --> 00:09:21,269
+Effective prompting is iterative and
+experimental. AI systems and best
+
+534
+00:09:21,269 --> 00:09:21,279
+experimental. AI systems and best
+ 
+
+535
+00:09:21,279 --> 00:09:23,509
+experimental. AI systems and best
+practices are constantly evolving. So,
+
+536
+00:09:23,509 --> 00:09:23,519
+practices are constantly evolving. So,
+ 
+
+537
+00:09:23,519 --> 00:09:25,750
+practices are constantly evolving. So,
+what works today may change tomorrow.
+
+538
+00:09:25,750 --> 00:09:25,760
+what works today may change tomorrow.
+ 
+
+539
+00:09:25,760 --> 00:09:27,350
+what works today may change tomorrow.
+Your first attempt won't always yield
+
+540
+00:09:27,350 --> 00:09:27,360
+Your first attempt won't always yield
+ 
+
+541
+00:09:27,360 --> 00:09:29,829
+Your first attempt won't always yield
+the perfect result, and that's expected.
+
+542
+00:09:29,829 --> 00:09:29,839
+the perfect result, and that's expected.
+ 
+
+543
+00:09:29,839 --> 00:09:31,509
+the perfect result, and that's expected.
+When a response isn't quite what you
+
+544
+00:09:31,509 --> 00:09:31,519
+When a response isn't quite what you
+ 
+
+545
+00:09:31,519 --> 00:09:33,670
+When a response isn't quite what you
+need, try refining your approach by
+
+546
+00:09:33,670 --> 00:09:33,680
+need, try refining your approach by
+ 
+
+547
+00:09:33,680 --> 00:09:34,949
+need, try refining your approach by
+playing around with any of the
+
+548
+00:09:34,949 --> 00:09:34,959
+playing around with any of the
+ 
+
+549
+00:09:34,959 --> 00:09:37,350
+playing around with any of the
+techniques we mentioned, such as add
+
+550
+00:09:37,350 --> 00:09:37,360
+techniques we mentioned, such as add
+ 
+
+551
+00:09:37,360 --> 00:09:39,990
+techniques we mentioned, such as add
+more specificity or context. Provide
+
+552
+00:09:39,990 --> 00:09:40,000
+more specificity or context. Provide
+ 
+
+553
+00:09:40,000 --> 00:09:42,790
+more specificity or context. Provide
+examples of your desired output. Break
+
+554
+00:09:42,790 --> 00:09:42,800
+examples of your desired output. Break
+ 
+
+555
+00:09:42,800 --> 00:09:45,670
+examples of your desired output. Break
+the task into smaller steps and try a
+
+556
+00:09:45,670 --> 00:09:45,680
+the task into smaller steps and try a
+ 
+
+557
+00:09:45,680 --> 00:09:47,030
+the task into smaller steps and try a
+different technique or combination of
+
+558
+00:09:47,030 --> 00:09:47,040
+different technique or combination of
+ 
+
+559
+00:09:47,040 --> 00:09:49,030
+different technique or combination of
+techniques. You can also ask for
+
+560
+00:09:49,030 --> 00:09:49,040
+techniques. You can also ask for
+ 
+
+561
+00:09:49,040 --> 00:09:50,870
+techniques. You can also ask for
+variations such as, "Can you give me
+
+562
+00:09:50,870 --> 00:09:50,880
+variations such as, "Can you give me
+ 
+
+563
+00:09:50,880 --> 00:09:53,110
+variations such as, "Can you give me
+three different versions of this?" You
+
+564
+00:09:53,110 --> 00:09:53,120
+three different versions of this?" You
+ 
+
+565
+00:09:53,120 --> 00:09:54,949
+three different versions of this?" You
+can request different formats such as,
+
+566
+00:09:54,949 --> 00:09:54,959
+can request different formats such as,
+ 
+
+567
+00:09:54,959 --> 00:09:56,790
+can request different formats such as,
+"Instead of a paragraph, could you
+
+568
+00:09:56,790 --> 00:09:56,800
+"Instead of a paragraph, could you
+ 
+
+569
+00:09:56,800 --> 00:09:58,070
+"Instead of a paragraph, could you
+present this in an interactive
+
+570
+00:09:58,070 --> 00:09:58,080
+present this in an interactive
+ 
+
+571
+00:09:58,080 --> 00:10:00,310
+present this in an interactive
+artifact?" Note that artifacts are a
+
+572
+00:10:00,310 --> 00:10:00,320
+artifact?" Note that artifacts are a
+ 
+
+573
+00:10:00,320 --> 00:10:01,670
+artifact?" Note that artifacts are a
+unique way that Claude can create
+
+574
+00:10:01,670 --> 00:10:01,680
+unique way that Claude can create
+ 
+
+575
+00:10:01,680 --> 00:10:03,670
+unique way that Claude can create
+outputs that may be easier to understand
+
+576
+00:10:03,670 --> 00:10:03,680
+outputs that may be easier to understand
+ 
+
+577
+00:10:03,680 --> 00:10:05,829
+outputs that may be easier to understand
+or more interesting to digest. You can
+
+578
+00:10:05,829 --> 00:10:05,839
+or more interesting to digest. You can
+ 
+
+579
+00:10:05,839 --> 00:10:07,750
+or more interesting to digest. You can
+also check confidence, such as for
+
+580
+00:10:07,750 --> 00:10:07,760
+also check confidence, such as for
+ 
+
+581
+00:10:07,760 --> 00:10:09,750
+also check confidence, such as for
+factual questions, you can ask, "How
+
+582
+00:10:09,750 --> 00:10:09,760
+factual questions, you can ask, "How
+ 
+
+583
+00:10:09,760 --> 00:10:12,230
+factual questions, you can ask, "How
+confident are you about this answer?"
+
+584
+00:10:12,230 --> 00:10:12,240
+confident are you about this answer?"
+ 
+
+585
+00:10:12,240 --> 00:10:13,829
+confident are you about this answer?"
+You can also reset the conversation
+
+586
+00:10:13,829 --> 00:10:13,839
+You can also reset the conversation
+ 
+
+587
+00:10:13,839 --> 00:10:15,829
+You can also reset the conversation
+entirely. Sometimes starting a fresh
+
+588
+00:10:15,829 --> 00:10:15,839
+entirely. Sometimes starting a fresh
+ 
+
+589
+00:10:15,839 --> 00:10:17,670
+entirely. Sometimes starting a fresh
+conversation gives better results than
+
+590
+00:10:17,670 --> 00:10:17,680
+conversation gives better results than
+ 
+
+591
+00:10:17,680 --> 00:10:19,030
+conversation gives better results than
+trying to correct the conversation
+
+592
+00:10:19,030 --> 00:10:19,040
+trying to correct the conversation
+ 
+
+593
+00:10:19,040 --> 00:10:21,110
+trying to correct the conversation
+that's gone off track. Use each
+
+594
+00:10:21,110 --> 00:10:21,120
+that's gone off track. Use each
+ 
+
+595
+00:10:21,120 --> 00:10:23,269
+that's gone off track. Use each
+interaction as feedback to improve your
+
+596
+00:10:23,269 --> 00:10:23,279
+interaction as feedback to improve your
+ 
+
+597
+00:10:23,279 --> 00:10:25,750
+interaction as feedback to improve your
+next prompt. Over time, you'll develop
+
+598
+00:10:25,750 --> 00:10:25,760
+next prompt. Over time, you'll develop
+ 
+
+599
+00:10:25,760 --> 00:10:27,430
+next prompt. Over time, you'll develop
+an intuition for how to communicate
+
+600
+00:10:27,430 --> 00:10:27,440
+an intuition for how to communicate
+ 
+
+601
+00:10:27,440 --> 00:10:30,230
+an intuition for how to communicate
+effectively with all AI systems. As you
+
+602
+00:10:30,230 --> 00:10:30,240
+effectively with all AI systems. As you
+ 
+
+603
+00:10:30,240 --> 00:10:31,829
+effectively with all AI systems. As you
+apply these techniques in practice,
+
+604
+00:10:31,829 --> 00:10:31,839
+apply these techniques in practice,
+ 
+
+605
+00:10:31,839 --> 00:10:34,389
+apply these techniques in practice,
+here's some guidance to recap. Some
+
+606
+00:10:34,389 --> 00:10:34,399
+here's some guidance to recap. Some
+ 
+
+607
+00:10:34,399 --> 00:10:36,230
+here's some guidance to recap. Some
+patterns consistently work well.
+
+608
+00:10:36,230 --> 00:10:36,240
+patterns consistently work well.
+ 
+
+609
+00:10:36,240 --> 00:10:37,750
+patterns consistently work well.
+Starting with a clear task overview
+
+610
+00:10:37,750 --> 00:10:37,760
+Starting with a clear task overview
+ 
+
+611
+00:10:37,760 --> 00:10:39,430
+Starting with a clear task overview
+statement, including format
+
+612
+00:10:39,430 --> 00:10:39,440
+statement, including format
+ 
+
+613
+00:10:39,440 --> 00:10:41,590
+statement, including format
+specifications and examples, setting
+
+614
+00:10:41,590 --> 00:10:41,600
+specifications and examples, setting
+ 
+
+615
+00:10:41,600 --> 00:10:43,829
+specifications and examples, setting
+explicit constraints or requirements,
+
+616
+00:10:43,829 --> 00:10:43,839
+explicit constraints or requirements,
+ 
+
+617
+00:10:43,839 --> 00:10:45,910
+explicit constraints or requirements,
+providing rich and relevant background
+
+618
+00:10:45,910 --> 00:10:45,920
+providing rich and relevant background
+ 
+
+619
+00:10:45,920 --> 00:10:47,910
+providing rich and relevant background
+information, and common mistakes to
+
+620
+00:10:47,910 --> 00:10:47,920
+information, and common mistakes to
+ 
+
+621
+00:10:47,920 --> 00:10:49,670
+information, and common mistakes to
+avoid are assuming that Claude can read
+
+622
+00:10:49,670 --> 00:10:49,680
+avoid are assuming that Claude can read
+ 
+
+623
+00:10:49,680 --> 00:10:52,150
+avoid are assuming that Claude can read
+your mind, or overloading a single
+
+624
+00:10:52,150 --> 00:10:52,160
+your mind, or overloading a single
+ 
+
+625
+00:10:52,160 --> 00:10:53,829
+your mind, or overloading a single
+prompt or conversation with multiple
+
+626
+00:10:53,829 --> 00:10:53,839
+prompt or conversation with multiple
+ 
+
+627
+00:10:53,839 --> 00:10:56,230
+prompt or conversation with multiple
+unrelated tasks, being too vague about
+
+628
+00:10:56,230 --> 00:10:56,240
+unrelated tasks, being too vague about
+ 
+
+629
+00:10:56,240 --> 00:10:57,910
+unrelated tasks, being too vague about
+what success looks like, and not
+
+630
+00:10:57,910 --> 00:10:57,920
+what success looks like, and not
+ 
+
+631
+00:10:57,920 --> 00:10:59,430
+what success looks like, and not
+providing feedback on previous
+
+632
+00:10:59,430 --> 00:10:59,440
+providing feedback on previous
+ 
+
+633
+00:10:59,440 --> 00:11:01,430
+providing feedback on previous
+responses. To recap, effective
+
+634
+00:11:01,430 --> 00:11:01,440
+responses. To recap, effective
+ 
+
+635
+00:11:01,440 --> 00:11:03,030
+responses. To recap, effective
+communication with AI systems like
+
+636
+00:11:03,030 --> 00:11:03,040
+communication with AI systems like
+ 
+
+637
+00:11:03,040 --> 00:11:04,790
+communication with AI systems like
+Claude combines timeless human
+
+638
+00:11:04,790 --> 00:11:04,800
+Claude combines timeless human
+ 
+
+639
+00:11:04,800 --> 00:11:06,470
+Claude combines timeless human
+communication principles with AI
+
+640
+00:11:06,470 --> 00:11:06,480
+communication principles with AI
+ 
+
+641
+00:11:06,480 --> 00:11:08,630
+communication principles with AI
+specific techniques. The approaches
+
+642
+00:11:08,630 --> 00:11:08,640
+specific techniques. The approaches
+ 
+
+643
+00:11:08,640 --> 00:11:10,470
+specific techniques. The approaches
+we've covered will serve you well across
+
+644
+00:11:10,470 --> 00:11:10,480
+we've covered will serve you well across
+ 
+
+645
+00:11:10,480 --> 00:11:12,470
+we've covered will serve you well across
+different AI systems. These six
+
+646
+00:11:12,470 --> 00:11:12,480
+different AI systems. These six
+ 
+
+647
+00:11:12,480 --> 00:11:13,910
+different AI systems. These six
+principles together with the secret
+
+648
+00:11:13,910 --> 00:11:13,920
+principles together with the secret
+ 
+
+649
+00:11:13,920 --> 00:11:16,310
+principles together with the secret
+weapon of asking Cloud for help form a
+
+650
+00:11:16,310 --> 00:11:16,320
+weapon of asking Cloud for help form a
+ 
+
+651
+00:11:16,320 --> 00:11:17,670
+weapon of asking Cloud for help form a
+solid toolkit for applying the
+
+652
+00:11:17,670 --> 00:11:17,680
+solid toolkit for applying the
+ 
+
+653
+00:11:17,680 --> 00:11:19,790
+solid toolkit for applying the
+description competence to your AI
+
+654
+00:11:19,790 --> 00:11:19,800
+description competence to your AI
+ 
+
+655
+00:11:19,800 --> 00:11:21,910
+description competence to your AI
+interactions. Iteration and practice
+
+656
+00:11:21,910 --> 00:11:21,920
+interactions. Iteration and practice
+ 
+
+657
+00:11:21,920 --> 00:11:24,190
+interactions. Iteration and practice
+here is the key to Swift improvement and
+
+658
+00:11:24,190 --> 00:11:24,200
+here is the key to Swift improvement and
+ 
+
+659
+00:11:24,200 --> 00:11:26,150
+here is the key to Swift improvement and
+mastery. Remember that prompt
+
+660
+00:11:26,150 --> 00:11:26,160
+mastery. Remember that prompt
+ 
+
+661
+00:11:26,160 --> 00:11:28,790
+mastery. Remember that prompt
+engineering is an evolving practice. As
+
+662
+00:11:28,790 --> 00:11:28,800
+engineering is an evolving practice. As
+ 
+
+663
+00:11:28,800 --> 00:11:30,870
+engineering is an evolving practice. As
+models improve, some specific techniques
+
+664
+00:11:30,870 --> 00:11:30,880
+models improve, some specific techniques
+ 
+
+665
+00:11:30,880 --> 00:11:33,750
+models improve, some specific techniques
+become less necessary. However, these
+
+666
+00:11:33,750 --> 00:11:33,760
+become less necessary. However, these
+ 
+
+667
+00:11:33,760 --> 00:11:35,350
+become less necessary. However, these
+principles of good communication are
+
+668
+00:11:35,350 --> 00:11:35,360
+principles of good communication are
+ 
+
+669
+00:11:35,360 --> 00:11:37,269
+principles of good communication are
+still relevant even if the way we apply
+
+670
+00:11:37,269 --> 00:11:37,279
+still relevant even if the way we apply
+ 
+
+671
+00:11:37,279 --> 00:11:39,949
+still relevant even if the way we apply
+them changes. Maintain a spirit of
+
+672
+00:11:39,949 --> 00:11:39,959
+them changes. Maintain a spirit of
+ 
+
+673
+00:11:39,959 --> 00:11:41,990
+them changes. Maintain a spirit of
+experimentation and adapt your approach
+
+674
+00:11:41,990 --> 00:11:42,000
+experimentation and adapt your approach
+ 
+
+675
+00:11:42,000 --> 00:11:45,640
+experimentation and adapt your approach
+based on your results.
+

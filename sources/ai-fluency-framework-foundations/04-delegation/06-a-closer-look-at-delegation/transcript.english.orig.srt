@@ -1,0 +1,1275 @@
+1
+00:00:11,200 --> 00:00:13,270
+
+In this video, we're going to take a
+
+2
+00:00:13,270 --> 00:00:13,280
+In this video, we're going to take a
+ 
+
+3
+00:00:13,280 --> 00:00:15,790
+In this video, we're going to take a
+closer look at the delegation
+
+4
+00:00:15,790 --> 00:00:15,800
+closer look at the delegation
+ 
+
+5
+00:00:15,800 --> 00:00:18,710
+closer look at the delegation
+competency. Remember that AI fluency is
+
+6
+00:00:18,710 --> 00:00:18,720
+competency. Remember that AI fluency is
+ 
+
+7
+00:00:18,720 --> 00:00:20,750
+competency. Remember that AI fluency is
+about working with AI in ways that are
+
+8
+00:00:20,750 --> 00:00:20,760
+about working with AI in ways that are
+ 
+
+9
+00:00:20,760 --> 00:00:25,150
+about working with AI in ways that are
+effective, efficient, ethical, and safe.
+
+10
+00:00:25,150 --> 00:00:25,160
+effective, efficient, ethical, and safe.
+ 
+
+11
+00:00:25,160 --> 00:00:27,830
+effective, efficient, ethical, and safe.
+Delegation is primarily focused on the
+
+12
+00:00:27,830 --> 00:00:27,840
+Delegation is primarily focused on the
+ 
+
+13
+00:00:27,840 --> 00:00:30,070
+Delegation is primarily focused on the
+first two of these. Helping you work
+
+14
+00:00:30,070 --> 00:00:30,080
+first two of these. Helping you work
+ 
+
+15
+00:00:30,080 --> 00:00:33,310
+first two of these. Helping you work
+effectively and efficiently with AI
+
+16
+00:00:33,310 --> 00:00:33,320
+effectively and efficiently with AI
+ 
+
+17
+00:00:33,320 --> 00:00:36,470
+effectively and efficiently with AI
+assistance. At its core, delegation is
+
+18
+00:00:36,470 --> 00:00:36,480
+assistance. At its core, delegation is
+ 
+
+19
+00:00:36,480 --> 00:00:38,869
+assistance. At its core, delegation is
+about deciding what work is to be done,
+
+20
+00:00:38,869 --> 00:00:38,879
+about deciding what work is to be done,
+ 
+
+21
+00:00:38,879 --> 00:00:41,030
+about deciding what work is to be done,
+what work you should do yourself, and
+
+22
+00:00:41,030 --> 00:00:41,040
+what work you should do yourself, and
+ 
+
+23
+00:00:41,040 --> 00:00:43,670
+what work you should do yourself, and
+what work might be better suited to AI.
+
+24
+00:00:43,670 --> 00:00:43,680
+what work might be better suited to AI.
+ 
+
+25
+00:00:43,680 --> 00:00:45,750
+what work might be better suited to AI.
+That might sound simple, but it's
+
+26
+00:00:45,750 --> 00:00:45,760
+That might sound simple, but it's
+ 
+
+27
+00:00:45,760 --> 00:00:48,310
+That might sound simple, but it's
+surprisingly nuanced. Effective
+
+28
+00:00:48,310 --> 00:00:48,320
+surprisingly nuanced. Effective
+ 
+
+29
+00:00:48,320 --> 00:00:51,029
+surprisingly nuanced. Effective
+delegation requires understanding both
+
+30
+00:00:51,029 --> 00:00:51,039
+delegation requires understanding both
+ 
+
+31
+00:00:51,039 --> 00:00:53,430
+delegation requires understanding both
+what you're trying to accomplish and
+
+32
+00:00:53,430 --> 00:00:53,440
+what you're trying to accomplish and
+ 
+
+33
+00:00:53,440 --> 00:00:55,750
+what you're trying to accomplish and
+what you and AI can each realistically
+
+34
+00:00:55,750 --> 00:00:55,760
+what you and AI can each realistically
+ 
+
+35
+00:00:55,760 --> 00:00:58,630
+what you and AI can each realistically
+do. It's about breaking down complex
+
+36
+00:00:58,630 --> 00:00:58,640
+do. It's about breaking down complex
+ 
+
+37
+00:00:58,640 --> 00:01:01,750
+do. It's about breaking down complex
+work into manageable pieces and making
+
+38
+00:01:01,750 --> 00:01:01,760
+work into manageable pieces and making
+ 
+
+39
+00:01:01,760 --> 00:01:04,149
+work into manageable pieces and making
+strategic decisions about who handles
+
+40
+00:01:04,149 --> 00:01:04,159
+strategic decisions about who handles
+ 
+
+41
+00:01:04,159 --> 00:01:07,230
+strategic decisions about who handles
+which part, whether through automation,
+
+42
+00:01:07,230 --> 00:01:07,240
+which part, whether through automation,
+ 
+
+43
+00:01:07,240 --> 00:01:09,070
+which part, whether through automation,
+augmentation, or
+
+44
+00:01:09,070 --> 00:01:09,080
+augmentation, or
+ 
+
+45
+00:01:09,080 --> 00:01:11,109
+augmentation, or
+agency. Here's something that might
+
+46
+00:01:11,109 --> 00:01:11,119
+agency. Here's something that might
+ 
+
+47
+00:01:11,119 --> 00:01:12,789
+agency. Here's something that might
+surprise you.
+
+48
+00:01:12,789 --> 00:01:12,799
+surprise you.
+ 
+
+49
+00:01:12,799 --> 00:01:15,350
+surprise you.
+The cornerstone of good delegation isn't
+
+50
+00:01:15,350 --> 00:01:15,360
+The cornerstone of good delegation isn't
+ 
+
+51
+00:01:15,360 --> 00:01:18,070
+The cornerstone of good delegation isn't
+actually about AI at all. It's about
+
+52
+00:01:18,070 --> 00:01:18,080
+actually about AI at all. It's about
+ 
+
+53
+00:01:18,080 --> 00:01:19,990
+actually about AI at all. It's about
+your own expertise and your own
+
+54
+00:01:19,990 --> 00:01:20,000
+your own expertise and your own
+ 
+
+55
+00:01:20,000 --> 00:01:21,710
+your own expertise and your own
+understanding of what you're trying to
+
+56
+00:01:21,710 --> 00:01:21,720
+understanding of what you're trying to
+ 
+
+57
+00:01:21,720 --> 00:01:24,710
+understanding of what you're trying to
+accomplish. Before involving AI in any
+
+58
+00:01:24,710 --> 00:01:24,720
+accomplish. Before involving AI in any
+ 
+
+59
+00:01:24,720 --> 00:01:27,109
+accomplish. Before involving AI in any
+project, take a moment to answer some
+
+60
+00:01:27,109 --> 00:01:27,119
+project, take a moment to answer some
+ 
+
+61
+00:01:27,119 --> 00:01:28,190
+project, take a moment to answer some
+important
+
+62
+00:01:28,190 --> 00:01:28,200
+important
+ 
+
+63
+00:01:28,200 --> 00:01:30,390
+important
+questions. What exactly are you trying
+
+64
+00:01:30,390 --> 00:01:30,400
+questions. What exactly are you trying
+ 
+
+65
+00:01:30,400 --> 00:01:32,630
+questions. What exactly are you trying
+to accomplish? What are you trying to
+
+66
+00:01:32,630 --> 00:01:32,640
+to accomplish? What are you trying to
+ 
+
+67
+00:01:32,640 --> 00:01:36,230
+to accomplish? What are you trying to
+create or solve? What is your vision or
+
+68
+00:01:36,230 --> 00:01:36,240
+create or solve? What is your vision or
+ 
+
+69
+00:01:36,240 --> 00:01:38,950
+create or solve? What is your vision or
+key project goals? What does success
+
+70
+00:01:38,950 --> 00:01:38,960
+key project goals? What does success
+ 
+
+71
+00:01:38,960 --> 00:01:40,789
+key project goals? What does success
+look like to you?
+
+72
+00:01:40,789 --> 00:01:40,799
+look like to you?
+ 
+
+73
+00:01:40,799 --> 00:01:42,630
+look like to you?
+and ask yourself what kind of thinking
+
+74
+00:01:42,630 --> 00:01:42,640
+and ask yourself what kind of thinking
+ 
+
+75
+00:01:42,640 --> 00:01:45,830
+and ask yourself what kind of thinking
+and work is needed to get there. Are
+
+76
+00:01:45,830 --> 00:01:45,840
+and work is needed to get there. Are
+ 
+
+77
+00:01:45,840 --> 00:01:47,789
+and work is needed to get there. Are
+there areas that are simple but
+
+78
+00:01:47,789 --> 00:01:47,799
+there areas that are simple but
+ 
+
+79
+00:01:47,799 --> 00:01:50,550
+there areas that are simple but
+timeconuming? Areas of uncertainty where
+
+80
+00:01:50,550 --> 00:01:50,560
+timeconuming? Areas of uncertainty where
+ 
+
+81
+00:01:50,560 --> 00:01:52,190
+timeconuming? Areas of uncertainty where
+you could use a trusted thinking
+
+82
+00:01:52,190 --> 00:01:52,200
+you could use a trusted thinking
+ 
+
+83
+00:01:52,200 --> 00:01:54,630
+you could use a trusted thinking
+partner? Areas of ignorance where what
+
+84
+00:01:54,630 --> 00:01:54,640
+partner? Areas of ignorance where what
+ 
+
+85
+00:01:54,640 --> 00:01:57,910
+partner? Areas of ignorance where what
+you need is more data or areas requiring
+
+86
+00:01:57,910 --> 00:01:57,920
+you need is more data or areas requiring
+ 
+
+87
+00:01:57,920 --> 00:02:00,950
+you need is more data or areas requiring
+critical judgment. Every project and
+
+88
+00:02:00,950 --> 00:02:00,960
+critical judgment. Every project and
+ 
+
+89
+00:02:00,960 --> 00:02:03,830
+critical judgment. Every project and
+every domain is different. We can't make
+
+90
+00:02:03,830 --> 00:02:03,840
+every domain is different. We can't make
+ 
+
+91
+00:02:03,840 --> 00:02:06,469
+every domain is different. We can't make
+you an expert in your problem space. But
+
+92
+00:02:06,469 --> 00:02:06,479
+you an expert in your problem space. But
+ 
+
+93
+00:02:06,479 --> 00:02:08,229
+you an expert in your problem space. But
+we can say that without a clear
+
+94
+00:02:08,229 --> 00:02:08,239
+we can say that without a clear
+ 
+
+95
+00:02:08,239 --> 00:02:10,510
+we can say that without a clear
+understanding of your goals and the work
+
+96
+00:02:10,510 --> 00:02:10,520
+understanding of your goals and the work
+ 
+
+97
+00:02:10,520 --> 00:02:13,030
+understanding of your goals and the work
+involved, even the most advanced AI
+
+98
+00:02:13,030 --> 00:02:13,040
+involved, even the most advanced AI
+ 
+
+99
+00:02:13,040 --> 00:02:14,790
+involved, even the most advanced AI
+won't get you where you need to go.
+
+100
+00:02:14,790 --> 00:02:14,800
+won't get you where you need to go.
+ 
+
+101
+00:02:14,800 --> 00:02:16,550
+won't get you where you need to go.
+You'll struggle to effectively work with
+
+102
+00:02:16,550 --> 00:02:16,560
+You'll struggle to effectively work with
+ 
+
+103
+00:02:16,560 --> 00:02:19,990
+You'll struggle to effectively work with
+AI assistants, evaluate their outputs,
+
+104
+00:02:19,990 --> 00:02:20,000
+AI assistants, evaluate their outputs,
+ 
+
+105
+00:02:20,000 --> 00:02:22,510
+AI assistants, evaluate their outputs,
+or know when human intervention is
+
+106
+00:02:22,510 --> 00:02:22,520
+or know when human intervention is
+ 
+
+107
+00:02:22,520 --> 00:02:25,229
+or know when human intervention is
+necessary. The most effective AI
+
+108
+00:02:25,229 --> 00:02:25,239
+necessary. The most effective AI
+ 
+
+109
+00:02:25,239 --> 00:02:27,589
+necessary. The most effective AI
+collaborators are experts in their
+
+110
+00:02:27,589 --> 00:02:27,599
+collaborators are experts in their
+ 
+
+111
+00:02:27,599 --> 00:02:31,589
+collaborators are experts in their
+fields first and AI delegators second.
+
+112
+00:02:31,589 --> 00:02:31,599
+fields first and AI delegators second.
+ 
+
+113
+00:02:31,599 --> 00:02:33,990
+fields first and AI delegators second.
+We call this first concept problem
+
+114
+00:02:33,990 --> 00:02:34,000
+We call this first concept problem
+ 
+
+115
+00:02:34,000 --> 00:02:37,190
+We call this first concept problem
+awareness. the ability to clearly define
+
+116
+00:02:37,190 --> 00:02:37,200
+awareness. the ability to clearly define
+ 
+
+117
+00:02:37,200 --> 00:02:39,750
+awareness. the ability to clearly define
+your goals and understand what work is
+
+118
+00:02:39,750 --> 00:02:39,760
+your goals and understand what work is
+ 
+
+119
+00:02:39,760 --> 00:02:42,910
+your goals and understand what work is
+needed before bringing AI into the
+
+120
+00:02:42,910 --> 00:02:42,920
+needed before bringing AI into the
+ 
+
+121
+00:02:42,920 --> 00:02:45,270
+needed before bringing AI into the
+picture. Beyond understanding your
+
+122
+00:02:45,270 --> 00:02:45,280
+picture. Beyond understanding your
+ 
+
+123
+00:02:45,280 --> 00:02:47,270
+picture. Beyond understanding your
+problem, you also need a working
+
+124
+00:02:47,270 --> 00:02:47,280
+problem, you also need a working
+ 
+
+125
+00:02:47,280 --> 00:02:48,750
+problem, you also need a working
+knowledge of the AI
+
+126
+00:02:48,750 --> 00:02:48,760
+knowledge of the AI
+ 
+
+127
+00:02:48,760 --> 00:02:51,430
+knowledge of the AI
+landscape. Different AI systems offer
+
+128
+00:02:51,430 --> 00:02:51,440
+landscape. Different AI systems offer
+ 
+
+129
+00:02:51,440 --> 00:02:53,990
+landscape. Different AI systems offer
+vastly different capabilities and this
+
+130
+00:02:53,990 --> 00:02:54,000
+vastly different capabilities and this
+ 
+
+131
+00:02:54,000 --> 00:02:57,190
+vastly different capabilities and this
+field evolves almost daily. Effective
+
+132
+00:02:57,190 --> 00:02:57,200
+field evolves almost daily. Effective
+ 
+
+133
+00:02:57,200 --> 00:02:59,270
+field evolves almost daily. Effective
+delegation isn't about finding one
+
+134
+00:02:59,270 --> 00:02:59,280
+delegation isn't about finding one
+ 
+
+135
+00:02:59,280 --> 00:03:01,589
+delegation isn't about finding one
+perfect system. It's about understanding
+
+136
+00:03:01,589 --> 00:03:01,599
+perfect system. It's about understanding
+ 
+
+137
+00:03:01,599 --> 00:03:04,070
+perfect system. It's about understanding
+the unique strengths and limitations of
+
+138
+00:03:04,070 --> 00:03:04,080
+the unique strengths and limitations of
+ 
+
+139
+00:03:04,080 --> 00:03:06,790
+the unique strengths and limitations of
+the various options available to you.
+
+140
+00:03:06,790 --> 00:03:06,800
+the various options available to you.
+ 
+
+141
+00:03:06,800 --> 00:03:08,790
+the various options available to you.
+Have you investigated which models
+
+142
+00:03:08,790 --> 00:03:08,800
+Have you investigated which models
+ 
+
+143
+00:03:08,800 --> 00:03:10,790
+Have you investigated which models
+perform best for the kind of work you
+
+144
+00:03:10,790 --> 00:03:10,800
+perform best for the kind of work you
+ 
+
+145
+00:03:10,800 --> 00:03:13,190
+perform best for the kind of work you
+have in mind? Do you know which AI
+
+146
+00:03:13,190 --> 00:03:13,200
+have in mind? Do you know which AI
+ 
+
+147
+00:03:13,200 --> 00:03:16,309
+have in mind? Do you know which AI
+systems prioritize speed over depth or
+
+148
+00:03:16,309 --> 00:03:16,319
+systems prioritize speed over depth or
+ 
+
+149
+00:03:16,319 --> 00:03:17,869
+systems prioritize speed over depth or
+accuracy over
+
+150
+00:03:17,869 --> 00:03:17,879
+accuracy over
+ 
+
+151
+00:03:17,879 --> 00:03:20,149
+accuracy over
+creativity? This course includes several
+
+152
+00:03:20,149 --> 00:03:20,159
+creativity? This course includes several
+ 
+
+153
+00:03:20,159 --> 00:03:22,070
+creativity? This course includes several
+technical sections that will help you
+
+154
+00:03:22,070 --> 00:03:22,080
+technical sections that will help you
+ 
+
+155
+00:03:22,080 --> 00:03:24,229
+technical sections that will help you
+build this knowledge, but the landscape
+
+156
+00:03:24,229 --> 00:03:24,239
+build this knowledge, but the landscape
+ 
+
+157
+00:03:24,239 --> 00:03:27,110
+build this knowledge, but the landscape
+moves quickly. The best approach is
+
+158
+00:03:27,110 --> 00:03:27,120
+moves quickly. The best approach is
+ 
+
+159
+00:03:27,120 --> 00:03:29,910
+moves quickly. The best approach is
+hands-on. Experiment with different AI
+
+160
+00:03:29,910 --> 00:03:29,920
+hands-on. Experiment with different AI
+ 
+
+161
+00:03:29,920 --> 00:03:32,550
+hands-on. Experiment with different AI
+systems as often as you can and develop
+
+162
+00:03:32,550 --> 00:03:32,560
+systems as often as you can and develop
+ 
+
+163
+00:03:32,560 --> 00:03:35,149
+systems as often as you can and develop
+your own insights based on personal
+
+164
+00:03:35,149 --> 00:03:35,159
+your own insights based on personal
+ 
+
+165
+00:03:35,159 --> 00:03:38,070
+your own insights based on personal
+experience. We call this second concept
+
+166
+00:03:38,070 --> 00:03:38,080
+experience. We call this second concept
+ 
+
+167
+00:03:38,080 --> 00:03:40,470
+experience. We call this second concept
+platform awareness. A working knowledge
+
+168
+00:03:40,470 --> 00:03:40,480
+platform awareness. A working knowledge
+ 
+
+169
+00:03:40,480 --> 00:03:42,789
+platform awareness. A working knowledge
+of available AI systems and their
+
+170
+00:03:42,789 --> 00:03:42,799
+of available AI systems and their
+ 
+
+171
+00:03:42,799 --> 00:03:45,309
+of available AI systems and their
+specific capabilities and
+
+172
+00:03:45,309 --> 00:03:45,319
+specific capabilities and
+ 
+
+173
+00:03:45,319 --> 00:03:48,070
+specific capabilities and
+limitations. Once you understand both
+
+174
+00:03:48,070 --> 00:03:48,080
+limitations. Once you understand both
+ 
+
+175
+00:03:48,080 --> 00:03:50,910
+limitations. Once you understand both
+your problem and the available AI
+
+176
+00:03:50,910 --> 00:03:50,920
+your problem and the available AI
+ 
+
+177
+00:03:50,920 --> 00:03:53,350
+your problem and the available AI
+assistance, the real art of delegation
+
+178
+00:03:53,350 --> 00:03:53,360
+assistance, the real art of delegation
+ 
+
+179
+00:03:53,360 --> 00:03:56,309
+assistance, the real art of delegation
+emerges. thoughtfully distributing work
+
+180
+00:03:56,309 --> 00:03:56,319
+emerges. thoughtfully distributing work
+ 
+
+181
+00:03:56,319 --> 00:03:58,270
+emerges. thoughtfully distributing work
+between human and artificial
+
+182
+00:03:58,270 --> 00:03:58,280
+between human and artificial
+ 
+
+183
+00:03:58,280 --> 00:04:00,470
+between human and artificial
+intelligence to leverage the unique
+
+184
+00:04:00,470 --> 00:04:00,480
+intelligence to leverage the unique
+ 
+
+185
+00:04:00,480 --> 00:04:03,309
+intelligence to leverage the unique
+strengths of each. Ask
+
+186
+00:04:03,309 --> 00:04:03,319
+strengths of each. Ask
+ 
+
+187
+00:04:03,319 --> 00:04:05,750
+strengths of each. Ask
+yourself which specific parts of your
+
+188
+00:04:05,750 --> 00:04:05,760
+yourself which specific parts of your
+ 
+
+189
+00:04:05,760 --> 00:04:08,350
+yourself which specific parts of your
+workflow would benefit from
+
+190
+00:04:08,350 --> 00:04:08,360
+workflow would benefit from
+ 
+
+191
+00:04:08,360 --> 00:04:10,470
+workflow would benefit from
+automation or where would an
+
+192
+00:04:10,470 --> 00:04:10,480
+automation or where would an
+ 
+
+193
+00:04:10,480 --> 00:04:12,789
+automation or where would an
+augmentation approach create more value
+
+194
+00:04:12,789 --> 00:04:12,799
+augmentation approach create more value
+ 
+
+195
+00:04:12,799 --> 00:04:15,789
+augmentation approach create more value
+than either working alone or fully
+
+196
+00:04:15,789 --> 00:04:15,799
+than either working alone or fully
+ 
+
+197
+00:04:15,799 --> 00:04:17,990
+than either working alone or fully
+automating? Are there critical judgment
+
+198
+00:04:17,990 --> 00:04:18,000
+automating? Are there critical judgment
+ 
+
+199
+00:04:18,000 --> 00:04:20,069
+automating? Are there critical judgment
+areas that should remain exclusively
+
+200
+00:04:20,069 --> 00:04:20,079
+areas that should remain exclusively
+ 
+
+201
+00:04:20,079 --> 00:04:23,110
+areas that should remain exclusively
+human and shouldn't be delegated at all?
+
+202
+00:04:23,110 --> 00:04:23,120
+human and shouldn't be delegated at all?
+ 
+
+203
+00:04:23,120 --> 00:04:25,990
+human and shouldn't be delegated at all?
+What routine interactions can AI agents
+
+204
+00:04:25,990 --> 00:04:26,000
+What routine interactions can AI agents
+ 
+
+205
+00:04:26,000 --> 00:04:28,790
+What routine interactions can AI agents
+handle on your behalf? With a clear
+
+206
+00:04:28,790 --> 00:04:28,800
+handle on your behalf? With a clear
+ 
+
+207
+00:04:28,800 --> 00:04:31,430
+handle on your behalf? With a clear
+understanding of both your problem and
+
+208
+00:04:31,430 --> 00:04:31,440
+understanding of both your problem and
+ 
+
+209
+00:04:31,440 --> 00:04:33,990
+understanding of both your problem and
+available AI systems, you can make
+
+210
+00:04:33,990 --> 00:04:34,000
+available AI systems, you can make
+ 
+
+211
+00:04:34,000 --> 00:04:36,550
+available AI systems, you can make
+informed decisions about which aspects
+
+212
+00:04:36,550 --> 00:04:36,560
+informed decisions about which aspects
+ 
+
+213
+00:04:36,560 --> 00:04:39,990
+informed decisions about which aspects
+of work should be automated by AI or
+
+214
+00:04:39,990 --> 00:04:40,000
+of work should be automated by AI or
+ 
+
+215
+00:04:40,000 --> 00:04:41,870
+of work should be automated by AI or
+completed through human AI
+
+216
+00:04:41,870 --> 00:04:41,880
+completed through human AI
+ 
+
+217
+00:04:41,880 --> 00:04:44,550
+completed through human AI
+collaboration or reserved exclusively
+
+218
+00:04:44,550 --> 00:04:44,560
+collaboration or reserved exclusively
+ 
+
+219
+00:04:44,560 --> 00:04:47,749
+collaboration or reserved exclusively
+for human execution or handled by AI
+
+220
+00:04:47,749 --> 00:04:47,759
+for human execution or handled by AI
+ 
+
+221
+00:04:47,759 --> 00:04:50,870
+for human execution or handled by AI
+agents acting on your behalf. We call
+
+222
+00:04:50,870 --> 00:04:50,880
+agents acting on your behalf. We call
+ 
+
+223
+00:04:50,880 --> 00:04:53,670
+agents acting on your behalf. We call
+this third concept task delegation. The
+
+224
+00:04:53,670 --> 00:04:53,680
+this third concept task delegation. The
+ 
+
+225
+00:04:53,680 --> 00:04:55,990
+this third concept task delegation. The
+strategic process of dividing work
+
+226
+00:04:55,990 --> 00:04:56,000
+strategic process of dividing work
+ 
+
+227
+00:04:56,000 --> 00:04:58,350
+strategic process of dividing work
+between humans and
+
+228
+00:04:58,350 --> 00:04:58,360
+between humans and
+ 
+
+229
+00:04:58,360 --> 00:05:02,150
+between humans and
+AI. To recap, delegation involves three
+
+230
+00:05:02,150 --> 00:05:02,160
+AI. To recap, delegation involves three
+ 
+
+231
+00:05:02,160 --> 00:05:05,189
+AI. To recap, delegation involves three
+key elements. Problem awareness,
+
+232
+00:05:05,189 --> 00:05:05,199
+key elements. Problem awareness,
+ 
+
+233
+00:05:05,199 --> 00:05:07,029
+key elements. Problem awareness,
+understanding your goals and the problem
+
+234
+00:05:07,029 --> 00:05:07,039
+understanding your goals and the problem
+ 
+
+235
+00:05:07,039 --> 00:05:10,230
+understanding your goals and the problem
+to be solved. Platform awareness,
+
+236
+00:05:10,230 --> 00:05:10,240
+to be solved. Platform awareness,
+ 
+
+237
+00:05:10,240 --> 00:05:12,350
+to be solved. Platform awareness,
+understanding AI capabilities and
+
+238
+00:05:12,350 --> 00:05:12,360
+understanding AI capabilities and
+ 
+
+239
+00:05:12,360 --> 00:05:15,270
+understanding AI capabilities and
+limitations. And task delegation,
+
+240
+00:05:15,270 --> 00:05:15,280
+limitations. And task delegation,
+ 
+
+241
+00:05:15,280 --> 00:05:17,990
+limitations. And task delegation,
+strategically dividing the work.
+
+242
+00:05:17,990 --> 00:05:18,000
+strategically dividing the work.
+ 
+
+243
+00:05:18,000 --> 00:05:20,990
+strategically dividing the work.
+This competency highlights something
+
+244
+00:05:20,990 --> 00:05:21,000
+This competency highlights something
+ 
+
+245
+00:05:21,000 --> 00:05:23,990
+This competency highlights something
+important. Effective AI collaboration
+
+246
+00:05:23,990 --> 00:05:24,000
+important. Effective AI collaboration
+ 
+
+247
+00:05:24,000 --> 00:05:26,390
+important. Effective AI collaboration
+isn't about handing over the wheel and
+
+248
+00:05:26,390 --> 00:05:26,400
+isn't about handing over the wheel and
+ 
+
+249
+00:05:26,400 --> 00:05:29,189
+isn't about handing over the wheel and
+calling it a day. It's about making
+
+250
+00:05:29,189 --> 00:05:29,199
+calling it a day. It's about making
+ 
+
+251
+00:05:29,199 --> 00:05:32,150
+calling it a day. It's about making
+thoughtful choices and delegating work
+
+252
+00:05:32,150 --> 00:05:32,160
+thoughtful choices and delegating work
+ 
+
+253
+00:05:32,160 --> 00:05:34,550
+thoughtful choices and delegating work
+that leverages the unique strengths of
+
+254
+00:05:34,550 --> 00:05:34,560
+that leverages the unique strengths of
+ 
+
+255
+00:05:34,560 --> 00:05:39,479
+that leverages the unique strengths of
+both human and artificial intelligence.
+
