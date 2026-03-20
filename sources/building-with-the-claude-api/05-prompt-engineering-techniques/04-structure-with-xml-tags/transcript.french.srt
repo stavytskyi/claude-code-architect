@@ -1,0 +1,335 @@
+1
+00:00:00,031 --> 00:00:02,694
+Le prochain sujet que nous allons examiner est l'idée de
+
+2
+00:00:02,734 --> 00:00:05,658
+fournir une structure à votre prompt en utilisant des balises XML.
+
+3
+00:00:06,379 --> 00:00:09,464
+Maintenant, laissez-moi vous donner un peu de contexte à ce sujet. Très
+
+4
+00:00:09,564 --> 00:00:12,307
+souvent, lorsque nous écrivons un prompt, nous allons interpoler une certaine
+
+5
+00:00:12,407 --> 00:00:15,471
+quantité de contenu. Et nous l'avons déjà fait. À l'intérieur
+
+6
+00:00:15,492 --> 00:00:18,315
+de notre exemple, nous avons interpolé des tailles, des poids, des objectifs,
+
+7
+00:00:18,376 --> 00:00:21,021
+et des restrictions. Maintenant, chacune de ces valeurs est plutôt
+
+8
+00:00:21,060 --> 00:00:23,606
+petite, mais il est tout à fait possible que nous puissions
+
+9
+00:00:23,646 --> 00:00:26,150
+éventuellement écrire un prompt où nous devons mettre beaucoup de
+
+10
+00:00:26,251 --> 00:00:28,977
+contenu dans un prompt. Par exemple, examinez
+
+11
+00:00:28,996 --> 00:00:31,582
+le prompt sur le côté droit. Nous pourrions décider de coller
+
+12
+00:00:31,702 --> 00:00:34,487
+20 pages de dossiers de vente et
+
+13
+00:00:34,548 --> 00:00:37,192
+essayer de faire analyser par Claude d'une manière ou d'une autre.
+
+14
+00:00:37,173 --> 00:00:39,896
+Lorsque nous versons beaucoup de contenu dans un prompt, il
+
+15
+00:00:39,996 --> 00:00:42,841
+peut être un peu difficile pour Claude de comprendre exactement
+
+16
+00:00:42,881 --> 00:00:45,404
+quel texte signifie quoi, ou
+
+17
+00:00:45,463 --> 00:00:48,067
+comment le texte est en fait regroupé. Une façon de
+
+18
+00:00:48,088 --> 00:00:50,792
+rendre la structure de notre prompt un peu plus évidente est
+
+19
+00:00:50,851 --> 00:00:53,896
+d'envelopper différentes parties du contenu dans des balises XML.
+
+20
+00:00:53,936 --> 00:00:56,700
+Par exemple, je pourrais fournir un peu
+
+21
+00:00:56,719 --> 00:00:59,564
+plus de structure à ce prompt sur la droite en enveloppant
+
+22
+00:00:59,603 --> 00:01:02,628
+les dossiers de vente ici avec une balise XML
+
+23
+00:01:02,667 --> 00:01:06,754
+de dossiers de vente. Comme
+
+24
+00:01:06,793 --> 00:01:09,396
+ça. Maintenant, il n'y a pas
+
+25
+00:01:09,596 --> 00:01:12,319
+de balise XML officielle appelée spécifiquement dossiers
+
+26
+00:01:12,400 --> 00:01:15,082
+de vente. C'est le nom d'une balise que je viens de
+
+27
+00:01:15,123 --> 00:01:18,085
+créer, qui donnera probablement à Claude un petit aperçu
+
+28
+00:01:18,225 --> 00:01:20,769
+de la nature du contenu qui existe à l'intérieur de ces
+
+29
+00:01:20,828 --> 00:01:24,192
+balises. J'aurais tout aussi bien pu appeler cela des enregistrements,
+
+30
+00:01:25,034 --> 00:01:27,677
+ou même peut-être des données. Mais bien sûr,
+
+31
+00:01:27,697 --> 00:01:30,280
+être un peu plus spécifique ici est certainement
+
+32
+00:01:30,319 --> 00:01:33,123
+mieux. Donc, fournir une balise comme dossiers de vente
+
+33
+00:01:33,362 --> 00:01:35,965
+nous donnerait probablement le meilleur résultat. Maintenant,
+
+34
+00:01:35,986 --> 00:01:38,510
+je veux m'assurer qu'il est vraiment clair pourquoi des balises XML comme
+
+35
+00:01:38,551 --> 00:01:41,495
+celles-ci sont nécessaires. Laissez-moi vous montrer un exemple un peu exagéré.
+
+36
+00:01:41,536 --> 00:01:44,140
+Dans le prompt du côté gauche, j'ai
+
+37
+00:01:44,280 --> 00:01:47,064
+une ligne de début : débuggez mon code ci-dessous en utilisant
+
+38
+00:01:47,105 --> 00:01:50,030
+la documentation fournie. Donc, cela implique
+
+39
+00:01:50,069 --> 00:01:52,614
+deux choses. Cela implique qu'en dessous de cet
+
+40
+00:01:52,814 --> 00:01:55,379
+en-tête ici, j'ai une certaine quantité de code qui
+
+41
+00:01:55,399 --> 00:01:58,003
+a été écrit par moi, qui est buggé, et une certaine quantité
+
+42
+00:01:58,043 --> 00:02:00,567
+de documentation également. Et si vous
+
+43
+00:02:00,608 --> 00:02:03,371
+regardez le code qui est listé ici, il n'est absolument
+
+44
+00:02:03,492 --> 00:02:06,236
+pas très clair quel contenu est le code et
+
+45
+00:02:06,275 --> 00:02:08,799
+quel contenu est la documentation réelle. Une façon de
+
+46
+00:02:08,818 --> 00:02:11,643
+clarifier cela pour Claude serait d'envelopper chaque
+
+47
+00:02:11,723 --> 00:02:14,888
+morceau de code avec des balises XML appropriées. Par
+
+48
+00:02:14,948 --> 00:02:17,510
+exemple, sur le côté droit, je pourrais envelopper mon code avec
+
+49
+00:02:17,550 --> 00:02:20,134
+des balises XML qui disent simplement mon code,
+
+50
+00:02:20,275 --> 00:02:23,019
+en étant très direct et évident, puis le code
+
+51
+00:02:23,058 --> 00:02:26,223
+qui représente une certaine quantité de documentation dans une balise doc,
+
+52
+00:02:26,484 --> 00:02:29,046
+encore une fois, en étant très clair et évident. Maintenant,
+
+53
+00:02:29,187 --> 00:02:31,850
+il est beaucoup plus facile pour Claude de comprendre quel code
+
+54
+00:02:31,890 --> 00:02:34,675
+il essaie de déboguer et quel code fournit une
+
+55
+00:02:34,735 --> 00:02:37,520
+source de documentation. Prenons cette idée
+
+56
+00:02:37,659 --> 00:02:40,424
+de fournir une structure via des balises XML et essayons
+
+57
+00:02:40,443 --> 00:02:42,986
+de l'utiliser pour améliorer notre prompt sur lequel nous travaillions, de retour dans
+
+58
+00:02:43,027 --> 00:02:45,812
+notre notebook. Maintenant, malheureusement dans ce scénario particulier,
+
+59
+00:02:45,852 --> 00:02:48,414
+nous n'avons pas vraiment un gros bloc
+
+60
+00:02:48,596 --> 00:02:51,719
+de contenu que nous devons délimiter d'une quelconque manière.
+
+61
+00:02:51,699 --> 00:02:54,262
+Tout notre contenu interpolé comme la taille, le poids,
+
+62
+00:02:54,282 --> 00:02:56,784
+l'objectif et les restrictions sont suffisamment courts pour que Claude
+
+63
+00:02:56,824 --> 00:03:00,207
+ne sera probablement pas confus par eux de quelque manière que ce soit. Quoi qu'il en soit,
+
+64
+00:03:00,467 --> 00:03:03,090
+nous pouvons toujours utiliser des balises XML pour indiquer clairement que
+
+65
+00:03:03,110 --> 00:03:05,693
+il s'agit d'une sorte d'entrée externe ou peut-être
+
+66
+00:03:05,733 --> 00:03:08,354
+d'informations sur l'athlète qui devraient être prises en compte
+
+67
+00:03:08,395 --> 00:03:10,896
+lors de la génération du plan de repas. Nous pourrions donc décider
+
+68
+00:03:10,917 --> 00:03:13,520
+d'envelopper tout ce bloc ici avec des balises XML
+
+69
+00:03:13,560 --> 00:03:16,122
+qui indiquent clairement qu'il s'agit d'informations
+
+70
+00:03:16,461 --> 00:03:19,044
+sur l'athlète. Je pourrais donc utiliser des balises comme
+
+71
+00:03:19,724 --> 00:03:22,328
+informations sur l'athlète. et
+
+72
+00:03:22,348 --> 00:03:25,010
+ensuite une balise fermante de l'autre côté. Maintenant,
+
+73
+00:03:25,072 --> 00:03:27,794
+essayons de mesurer et de voir si cela a un impact quelconque
+
+74
+00:03:27,974 --> 00:03:30,538
+sur la qualité de la sortie. Je vais donc relancer la
+
+75
+00:03:30,579 --> 00:03:33,902
+cellule, je vais descendre à ma cellule d'évaluation et
+
+76
+00:03:33,983 --> 00:03:36,687
+lancer celle-ci. Et vous vous souviendrez peut-être qu'avant d'ajouter
+
+77
+00:03:36,706 --> 00:03:39,390
+ces balises XML, j'avais un score de 7,3.
+
+78
+00:03:40,472 --> 00:03:43,027
+Voyons donc si nous montons ou descendons. Et j'ai
+
+79
+00:03:43,087 --> 00:03:46,375
+augmenté pas mal. Maintenant, vous
+
+80
+00:03:46,435 --> 00:03:49,140
+ne verrez probablement pas une amélioration aussi importante.
+
+81
+00:03:49,181 --> 00:03:51,787
+Pour rappel, j'utilise un modèle un peu plus simple et basique
+
+82
+00:03:51,926 --> 00:03:54,532
+pour obtenir des retours exagérés
+
+83
+00:03:54,652 --> 00:03:57,338
+dans ces améliorations de prompt. Donc, si vous ne voyez pas
+
+84
+00:03:57,438 --> 00:04:00,485
+une telle augmentation de qualité, c'est tout à fait normal.

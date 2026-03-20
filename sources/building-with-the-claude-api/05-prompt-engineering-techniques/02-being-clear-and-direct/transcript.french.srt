@@ -1,0 +1,175 @@
+1
+00:00:00,031 --> 00:00:02,575
+Avec une note de départ de 2,32, nous
+
+2
+00:00:02,615 --> 00:00:05,160
+ne pouvons certainement que progresser. Donc, dans cet esprit, examinons
+
+3
+00:00:05,179 --> 00:00:07,684
+notre première technique d'ingénierie de prompt que nous allons utiliser
+
+4
+00:00:07,743 --> 00:00:10,810
+pour améliorer notre prompt. Très bien,
+
+5
+00:00:10,849 --> 00:00:13,454
+nous allons discuter de l'idée d'être clair et
+
+6
+00:00:13,554 --> 00:00:16,199
+direct. Ces deux règles parlent en fait
+
+7
+00:00:16,219 --> 00:00:18,821
+de la toute première ligne de votre prompt. La première ligne
+
+8
+00:00:18,841 --> 00:00:21,524
+de votre prompt a tendance à être la plus importante. Dans cette première
+
+9
+00:00:21,585 --> 00:00:24,468
+ligne, vous voulez utiliser un langage simple et direct,
+
+10
+00:00:24,487 --> 00:00:27,771
+en disant à Claude, avec une sorte de verbe d'action, exactement
+
+11
+00:00:27,832 --> 00:00:30,335
+quelle est sa tâche. Par exemple, nous
+
+12
+00:00:30,375 --> 00:00:33,279
+pourrions vouloir que la première ligne d'un prompt soit quelque chose comme "écrire
+
+13
+00:00:33,338 --> 00:00:36,061
+trois paragraphes sur le fonctionnement des panneaux solaires".
+
+14
+00:00:36,042 --> 00:00:38,667
+cela dit à Claude qu'il aura un travail et qu'il utilisera pour écrire
+
+15
+00:00:38,686 --> 00:00:41,732
+ou générer ou créer quelque chose. Cela clarifie également
+
+16
+00:00:41,753 --> 00:00:44,417
+un peu les informations sur la sortie attendue et
+
+17
+00:00:44,438 --> 00:00:47,082
+exactement ce que cette sortie devrait contenir. Donc
+
+18
+00:00:47,122 --> 00:00:49,667
+nous définissons vraiment une action et fournissons une
+
+19
+00:00:49,728 --> 00:00:52,929
+tâche dans cette toute première ligne. Un autre
+
+20
+00:00:52,969 --> 00:00:55,912
+bon exemple serait "identifier trois pays qui utilisent l'énergie géothermique
+
+21
+00:00:55,993 --> 00:00:58,576
+et pour chacun inclure des statistiques de production".
+
+22
+00:00:59,216 --> 00:01:01,780
+Encore une fois, nous disons à Claude de faire quelque chose ou nous lui donnons une
+
+23
+00:01:01,899 --> 00:01:04,483
+tâche immédiate et un peu d'informations sur la
+
+24
+00:01:04,543 --> 00:01:07,144
+sortie attendue. Prenons cette idée d'
+
+25
+00:01:07,185 --> 00:01:09,808
+être clair et direct dans la toute première ligne de notre prompt et
+
+26
+00:01:09,828 --> 00:01:12,590
+voyons si nous pouvons l'utiliser pour améliorer les résultats de notre prompt
+
+27
+00:01:12,650 --> 00:01:15,174
+sur lequel nous travaillons actuellement. En utilisant cette règle que
+
+28
+00:01:15,213 --> 00:01:17,757
+nous venons d'apprendre, je pourrais mettre à jour cette ligne pour dire quelque chose comme,
+
+29
+00:01:18,197 --> 00:01:21,000
+"générer un plan de repas d'une journée,
+
+30
+00:01:21,165 --> 00:01:24,272
+pour un athlète qui
+
+31
+00:01:24,373 --> 00:01:28,203
+respecte ses restrictions alimentaires".
+
+32
+00:01:29,105 --> 00:01:31,611
+Donc, encore une fois, je suis direct en utilisant un verbe d'
+
+33
+00:01:31,691 --> 00:01:34,378
+action au tout début, et puis en langage très simple,
+
+34
+00:01:34,477 --> 00:01:37,926
+je fournis une tâche directe que Claude doit accomplir.
+
+35
+00:01:38,040 --> 00:01:40,584
+Exécutons maintenant à nouveau la cellule pour obtenir notre
+
+36
+00:01:40,603 --> 00:01:43,468
+prompt mis à jour, puis réexécutons l'évaluation elle-même. Et
+
+37
+00:01:43,528 --> 00:01:46,212
+voyons si cela améliore notre score. Et je parie que, comme
+
+38
+00:01:46,231 --> 00:01:48,754
+vous pouvez le deviner, oui, nous allons probablement faire un peu mieux
+
+39
+00:01:48,954 --> 00:01:51,618
+que ce que nous avons fait précédemment. Je pense qu'avant
+
+40
+00:01:51,778 --> 00:01:54,582
+j'avais 2,32, maintenant j'atteins 3,92.
+
+41
+00:01:54,843 --> 00:01:57,587
+Clairement une amélioration, mais
+
+42
+00:01:57,626 --> 00:02:00,189
+toujours pas terrible. Passons donc à la vidéo suivante
+
+43
+00:02:00,430 --> 00:02:02,974
+et examinons notre prochain sujet d'ingénierie de prompt afin
+
+44
+00:02:02,993 --> 00:02:05,296
+d'améliorer encore un peu notre prompt.

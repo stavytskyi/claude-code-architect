@@ -1,0 +1,283 @@
+1
+00:00:00,031 --> 00:00:02,576
+Notre prochain workflow va nous montrer une façon d'améliorer cet
+
+2
+00:00:02,775 --> 00:00:05,561
+outil de marketing sur les réseaux sociaux. Donc une fois de plus, nous allons imaginer
+
+3
+00:00:05,581 --> 00:00:08,086
+qu'un utilisateur va entrer un sujet, nous allons ensuite
+
+4
+00:00:08,125 --> 00:00:10,650
+produire des vidéos d'une manière ou d'une autre, et les publier sur
+
+5
+00:00:10,670 --> 00:00:13,195
+le compte de réseaux sociaux d'un utilisateur. Maintenant, il y a
+
+6
+00:00:13,215 --> 00:00:16,201
+quelque chose auquel je veux vraiment que vous réfléchissiez concernant la génération de scripts
+
+7
+00:00:16,260 --> 00:00:19,065
+. En d'autres termes, le ton et le langage réels
+
+8
+00:00:19,227 --> 00:00:21,903
+utilisés dans ces différentes vidéos. Étant donné deux sujets différents
+
+9
+00:00:21,923 --> 00:00:24,769
+, comme la programmation sur le côté gauche, et
+
+10
+00:00:24,789 --> 00:00:27,315
+peut-être le surf sur le côté droit, nous nous attendrions vraiment
+
+11
+00:00:27,355 --> 00:00:30,060
+à obtenir des scripts vidéo très, très différents
+
+12
+00:00:30,120 --> 00:00:32,786
+en nature. Donc, sur le côté gauche, avec la programmation, nous
+
+13
+00:00:32,805 --> 00:00:35,591
+voudrions obtenir beaucoup d'informations, des définitions soigneusement expliquées
+
+14
+00:00:35,631 --> 00:00:38,357
+, et probablement une vidéo globale
+
+15
+00:00:38,398 --> 00:00:40,963
+qui se veut éducative. Et si
+
+16
+00:00:41,084 --> 00:00:43,668
+un utilisateur entrait le surf comme sujet, nous obtiendrions probablement
+
+17
+00:00:43,689 --> 00:00:46,354
+un script vidéo très différent. Probablement quelque chose
+
+18
+00:00:46,395 --> 00:00:49,021
+qui est beaucoup moins éducatif et qui ne
+
+19
+00:00:49,060 --> 00:00:51,606
+contient pas une longue définition de ce qu'est le surf ou
+
+20
+00:00:51,627 --> 00:00:54,192
+quoi que ce soit de ce genre. Laissez-moi donc vous montrer un workflow que
+
+21
+00:00:54,212 --> 00:00:56,737
+nous pourrions utiliser pour nous assurer qu'un sujet donné
+
+22
+00:00:56,777 --> 00:00:59,404
+résultera en un script vidéo qui correspond bien à la nature de ce
+
+23
+00:00:59,463 --> 00:01:01,987
+sujet. Premièrement, nous nous asseoirions
+
+24
+00:01:02,027 --> 00:01:04,650
+et réfléchirions à tous les genres de vidéos différents que les utilisateurs pourraient
+
+25
+00:01:04,671 --> 00:01:07,555
+nous demander de créer. Donc
+
+26
+00:01:07,575 --> 00:01:10,117
+nous pourrions décider que les sujets que les utilisateurs vont
+
+27
+00:01:10,158 --> 00:01:12,941
+nous donner s'inscriront dans l'une des six genres différents
+
+28
+00:01:12,960 --> 00:01:16,045
+. Divertissement, éducatif, comédie,
+
+29
+00:01:16,185 --> 00:01:19,048
+etc. Donc dans notre exemple ici, la programmation
+
+30
+00:01:19,188 --> 00:01:22,451
+pourrait être éducative et le surf pourrait être du divertissement.
+
+31
+00:01:22,432 --> 00:01:24,995
+Ensuite, pour chacun de ces genres différents, nous pourrions écrire une
+
+32
+00:01:25,055 --> 00:01:27,679
+invite de génération de script. Donc si quelqu'un demande
+
+33
+00:01:27,759 --> 00:01:30,903
+un sujet que nous classons comme éducatif
+
+34
+00:01:30,983 --> 00:01:33,965
+en nature, nous demanderions à Claude d'écrire un script en utilisant
+
+35
+00:01:34,186 --> 00:01:36,730
+cette invite ici. Et l'invite demande à Claude de faire
+
+36
+00:01:36,810 --> 00:01:40,073
+un script clair et engageant avec des exemples intéressants
+
+37
+00:01:40,134 --> 00:01:42,736
+et des questions intéressantes, etc. Si
+
+38
+00:01:42,757 --> 00:01:45,340
+l'utilisateur nous donne le surf comme sujet, nous pourrions le classer
+
+39
+00:01:45,441 --> 00:01:48,144
+comme divertissement. Nous prendrions donc cette invite
+
+40
+00:01:48,165 --> 00:01:50,769
+ici, y mettrions le sujet comme surf et
+
+41
+00:01:50,790 --> 00:01:53,394
+fournirions l'invite complète à Claude et demanderions à Claude d'écrire
+
+42
+00:01:53,474 --> 00:01:56,180
+un script sur le surf qui utilise peut-être un langage tendance
+
+43
+00:01:56,240 --> 00:01:58,865
+et des accroches engageantes, etc. Laissez-moi donc vous montrer
+
+44
+00:01:58,906 --> 00:02:01,551
+ce à quoi ressemblerait tout ce flux en pratique.
+
+45
+00:02:01,531 --> 00:02:04,436
+Nous enverrions initialement une requête à Claude contenant
+
+46
+00:02:04,475 --> 00:02:06,980
+uniquement le sujet entré par l'utilisateur, peut-être quelque chose
+
+47
+00:02:07,021 --> 00:02:09,945
+comme les fonctions Python, et demanderions à Claude de catégoriser
+
+48
+00:02:09,985 --> 00:02:12,550
+ce sujet dans l'une de nos catégories que nous venons
+
+49
+00:02:12,570 --> 00:02:15,115
+de définir. Dans ce scénario, les fonctions Python
+
+50
+00:02:15,436 --> 00:02:18,882
+pourraient être les plus proches de la catégorie éducative.
+
+51
+00:02:18,861 --> 00:02:21,764
+Nous prendrions donc cette réponse de Claude et ferions une requête de suivi
+
+52
+00:02:21,805 --> 00:02:24,366
+demandant à Claude d'écrire
+
+53
+00:02:24,426 --> 00:02:27,050
+un script contenant des informations claires et engageantes
+
+54
+00:02:27,210 --> 00:02:29,973
+sur les fonctions Python, avec des exemples qui font réfléchir
+
+55
+00:02:30,013 --> 00:02:32,594
+. Et ensuite, on obtiendrait probablement
+
+56
+00:02:32,615 --> 00:02:35,217
+un script avec ces différentes qualités et un ton
+
+57
+00:02:35,237 --> 00:02:37,840
+approprié pour une vidéo éducative. Ceci
+
+58
+00:02:37,879 --> 00:02:40,423
+est un exemple de workflow de routage. Dans
+
+59
+00:02:40,483 --> 00:02:43,306
+un workflow de routage, nous allons prendre l'entrée originale de l'utilisateur
+
+60
+00:02:43,586 --> 00:02:46,209
+et la faire passer par une étape de routage. Cette étape de routage
+
+61
+00:02:46,248 --> 00:02:48,993
+sera probablement un appel à Claude lui-même, demandant
+
+62
+00:02:49,375 --> 00:02:51,919
+à Claude de catégoriser l'entrée ou la tâche de l'utilisateur
+
+63
+00:02:51,979 --> 00:02:54,544
+d'une certaine manière. Ensuite, en fonction de la réponse de Claude
+
+64
+00:02:54,883 --> 00:02:57,549
+, nous allons transférer l'entrée de l'utilisateur vers un traitement
+
+65
+00:02:57,609 --> 00:03:00,373
+spécifique. Donc peut-être
+
+66
+00:03:00,413 --> 00:03:03,057
+celui-ci, ou celui-ci, ou celui-ci, et ainsi
+
+67
+00:03:03,117 --> 00:03:05,742
+de suite. Mais probablement un seul de ces trois différents.
+
+68
+00:03:05,723 --> 00:03:08,372
+Chacune de ces options de routage différentes pourrait avoir un workflow différent
+
+69
+00:03:08,453 --> 00:03:11,163
+implémenté à l'intérieur, ou une invite personnalisée
+
+70
+00:03:11,463 --> 00:03:14,114
+ou un ensemble personnalisé d'outils qui sont spécialisés pour
+
+71
+00:03:14,174 --> 00:03:17,185
+gérer la tâche exacte que l'utilisateur demande.

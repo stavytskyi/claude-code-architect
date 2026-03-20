@@ -1,0 +1,783 @@
+1
+00:00:00,031 --> 00:00:02,754
+In diesem Video werden wir uns mit dem nächsten großen Feature innerhalb
+
+2
+00:00:02,794 --> 00:00:05,418
+der MCP-Server, den Ressourcen, beschäftigen. Um
+
+3
+00:00:05,458 --> 00:00:08,282
+Ihnen Ressourcen näherzubringen, werden wir eine weitere
+
+4
+00:00:08,362 --> 00:00:10,904
+Funktion in unserem Projekt implementieren. Hier ist, was wir hinzufügen werden.
+
+5
+00:00:11,346 --> 00:00:13,948
+Ich möchte es einem Benutzer ermöglichen, ein Dokument zu erwähnen,
+
+6
+00:00:14,128 --> 00:00:16,972
+indem er ein @-Symbol und dann den Namen eines Dokuments eingibt.
+
+7
+00:00:17,452 --> 00:00:19,977
+Wenn er dies tut, möchte ich automatisch den
+
+8
+00:00:20,016 --> 00:00:22,660
+Inhalt dieses Dokuments abrufen und ihn in den Prompt einfügen,
+
+9
+00:00:22,699 --> 00:00:25,445
+den wir an Claude senden. Insgesamt gibt es also
+
+10
+00:00:25,464 --> 00:00:28,030
+so etwas wie zwei Aspekte dieser Funktion. Wenn der Benutzer
+
+11
+00:00:28,070 --> 00:00:30,975
+das @-Symbol in der Nachricht eingibt, werden wir automatisch
+
+12
+00:00:31,015 --> 00:00:33,520
+eine Liste aller verschiedenen Dokumente anzeigen, die er erwähnen kann,
+
+13
+00:00:33,640 --> 00:00:36,265
+in einem kleinen Autocomplete-Fenster. Wenn dann
+
+14
+00:00:36,365 --> 00:00:38,890
+ein Benutzer eine Nachricht mit einer Erwähnung darin
+
+15
+00:00:38,951 --> 00:00:41,737
+abschickt, werden wir automatisch den Inhalt dieses Dokuments abrufen
+
+16
+00:00:42,097 --> 00:00:45,023
+und ihn in den Prompt einfügen, den wir an Claude senden.
+
+17
+00:00:45,003 --> 00:00:47,670
+Wenn ein Benutzer zum Beispiel etwas sagt wie: "Was
+
+18
+00:00:47,710 --> 00:00:50,415
+ist in der Datei report.pdf?", dann
+
+19
+00:00:50,435 --> 00:00:52,982
+würde ich einen Prompt wie diesen zusammenstellen und ihn an Claude senden.
+
+20
+00:00:53,323 --> 00:00:55,929
+Wir werden also die Anfrage des Benutzers darin haben und
+
+21
+00:00:55,950 --> 00:00:58,557
+wir werden Claude auch mitteilen, dass der Benutzer möglicherweise
+
+22
+00:00:58,576 --> 00:01:01,965
+auf ein Dokument verwiesen hat und hier ist der Inhalt des Dokuments.
+
+23
+00:01:02,113 --> 00:01:04,816
+Der Ansatz hier, oder die Idee hier ist, dass wir
+
+24
+00:01:04,856 --> 00:01:07,358
+uns nicht darauf verlassen müssen, dass Claude
+
+25
+00:01:07,439 --> 00:01:10,022
+ein Werkzeug verwendet, um herauszufinden, was sich in der Datei
+
+26
+00:01:10,162 --> 00:01:12,704
+report.pdf befindet. Stattdessen kann der Benutzer einfach
+
+27
+00:01:12,784 --> 00:01:15,787
+die Datei vorab erwähnen, und wir werden automatisch
+
+28
+00:01:15,808 --> 00:01:18,311
+einen Kontext im Voraus einfügen. Nun, eine Sache, die ich
+
+29
+00:01:18,430 --> 00:01:20,953
+hier klären möchte, ist, dass wir über zwei
+
+30
+00:01:21,153 --> 00:01:23,837
+unterschiedliche Funktionen sprechen. Die erste Funktion ist, dass wann immer
+
+31
+00:01:23,856 --> 00:01:26,498
+ein Benutzer das @-Symbol eingibt, wir wirklich
+
+32
+00:01:26,558 --> 00:01:29,061
+den MCVP-Server benötigen, der uns eine Liste aller
+
+33
+00:01:29,081 --> 00:01:31,885
+verschiedenen Dokumente liefert, die der Benutzer erwähnen kann.
+
+34
+00:01:31,864 --> 00:01:34,388
+Und der zweite Aspekt ist, dass wann immer ein
+
+35
+00:01:34,728 --> 00:01:37,653
+Benutzer eine Nachricht abschickt, die eine Erwähnung enthält,
+
+36
+00:01:37,694 --> 00:01:40,658
+dann benötigen wir den MCP-Server, der uns den Inhalt eines einzelnen
+
+37
+00:01:40,838 --> 00:01:43,442
+Dokuments liefert. Um diese Informationen von unserem MCP-Server zu erhalten,
+
+38
+00:01:43,563 --> 00:01:46,668
+werden wir Ressourcen nutzen. Ressourcen
+
+39
+00:01:46,707 --> 00:01:49,412
+ermöglichen es unserem MCP-Server, eine gewisse Menge
+
+40
+00:01:49,471 --> 00:01:52,516
+an Daten für den Client bereitzustellen. Wir definieren normalerweise eine Ressource
+
+41
+00:01:52,576 --> 00:01:55,200
+für jeden einzelnen Lese-Vorgang. In
+
+42
+00:01:55,320 --> 00:01:57,924
+unserem Beispiel müssen wir eine Liste von Dokumenten abrufen und
+
+43
+00:01:57,965 --> 00:02:00,468
+den Inhalt eines einzelnen Dokuments lesen. Wir würden also
+
+44
+00:02:00,528 --> 00:02:03,515
+wahrscheinlich zwei separate Ressourcen erstellen. Eine
+
+45
+00:02:03,555 --> 00:02:06,200
+Ressource wäre dafür zuständig, nur eine Liste
+
+46
+00:02:06,240 --> 00:02:08,885
+von Dokumentennamen zurückzugeben, damit wir sie im Autocomplete anzeigen können,
+
+47
+00:02:09,366 --> 00:02:12,212
+und dann würden wir wahrscheinlich eine weitere Ressource erstellen, die
+
+48
+00:02:12,252 --> 00:02:14,818
+den Inhalt eines einzelnen Dokuments basierend auf seiner
+
+49
+00:02:14,877 --> 00:02:17,572
+Dokumenten-ID bereitstellt. Wenn wir diese
+
+50
+00:02:17,611 --> 00:02:20,437
+Ressourcen definieren, werden sie über unseren MCP
+
+51
+00:02:20,497 --> 00:02:23,360
+Client abgerufen. Der gesamte Ablauf, den wir schließlich
+
+52
+00:02:23,401 --> 00:02:25,944
+zusammenstellen werden, wenn ein Benutzer etwas eingibt
+
+53
+00:02:26,044 --> 00:02:28,990
+wie "was ist in der App" und dann vermutlich
+
+54
+00:02:29,030 --> 00:02:31,734
+etwas dort eingibt, sobald er dieses @-Zeichen eingibt,
+
+55
+00:02:31,753 --> 00:02:34,377
+müssen wir eine Liste von Dokumentennamen anzeigen,
+
+56
+00:02:34,418 --> 00:02:37,021
+die im Autocomplete angezeigt werden sollen. Also wird unser
+
+57
+00:02:37,081 --> 00:02:39,826
+Code auf den MCP-Client zugreifen,
+
+58
+00:02:39,847 --> 00:02:42,651
+der dann eine Read-Resource-Anforderung
+
+59
+00:02:42,691 --> 00:02:45,375
+an den MCP-Server senden wird.
+
+60
+00:02:45,354 --> 00:02:47,879
+Innerhalb dieser Read-Resource-Anforderung werden wir
+
+61
+00:02:47,939 --> 00:02:50,625
+etwas namens URI einfügen. Das ist im Wesentlichen
+
+62
+00:02:50,645 --> 00:02:53,189
+die Adresse der Ressource, die wir lesen möchten.
+
+63
+00:02:53,991 --> 00:02:56,575
+Diese URI wird definiert, wenn wir unsere
+
+64
+00:02:56,676 --> 00:02:59,382
+Ressource ursprünglich erstellen. Die URI ist also
+
+65
+00:02:59,542 --> 00:03:02,046
+dort oben. Wenn wir
+
+66
+00:03:02,106 --> 00:03:04,752
+diese Read-Resource-Anforderung senden, wird der MCP-Server
+
+67
+00:03:04,771 --> 00:03:07,538
+sich die genaue URI ansehen, die wir hier eingefügt haben,
+
+68
+00:03:07,578 --> 00:03:10,223
+und dann die Funktion ausführen, die wir
+
+69
+00:03:10,283 --> 00:03:13,008
+dort erstellt haben. Das Ergebnis nehmen und
+
+70
+00:03:13,090 --> 00:03:15,715
+es uns in einer Read-Resource-Result-Nachricht
+
+71
+00:03:15,754 --> 00:03:18,306
+zurücksenden. Wir können dann die Daten darin
+
+72
+00:03:18,346 --> 00:03:21,111
+nehmen und sie in unserem Autocomplete anzeigen oder
+
+73
+00:03:21,331 --> 00:03:24,057
+alles andere damit tun, was wir tun müssen. Es gibt zwei verschiedene
+
+74
+00:03:24,098 --> 00:03:27,063
+Arten von Ressourcen: direkt und als Vorlage. Sie werden
+
+75
+00:03:27,084 --> 00:03:29,849
+direkte Ressourcen auch manchmal als statische
+
+76
+00:03:29,909 --> 00:03:32,514
+Ressourcen bezeichnet. Eine direkte Ressource hat einfach
+
+77
+00:03:32,655 --> 00:03:35,381
+eine statische URI, also ist sie immer genau
+
+78
+00:03:35,401 --> 00:03:38,768
+dieselbe, wie docs, Doppelpunkt, Schrägstrich, Schrägstrich, documents.
+
+79
+00:03:38,747 --> 00:03:41,772
+Eine Ressource als Vorlage hat einen oder mehrere Parameter
+
+80
+00:03:41,872 --> 00:03:44,818
+in ihrer URI. Zum Beispiel könnten wir documents
+
+81
+00:03:44,837 --> 00:03:47,763
+Schrägstrich und dann eine Art Platzhalter hier haben. Also
+
+82
+00:03:47,802 --> 00:03:50,687
+können wir jede beliebige Dokumenten-ID eingeben. Und
+
+83
+00:03:50,706 --> 00:03:53,391
+wenn wir diese Ressource anfordern, wird die Dokumenten-ID
+
+84
+00:03:53,491 --> 00:03:55,996
+dort in der URI automatisch geparst
+
+85
+00:03:56,216 --> 00:03:58,881
+vom Python MCP SDK und
+
+86
+00:03:58,920 --> 00:04:02,105
+als Schlüsselwortargument an unsere Funktion übergeben.
+
+87
+00:04:02,086 --> 00:04:04,788
+Das Schlüsselwortargument hat genau denselben Namen wie jeder
+
+88
+00:04:04,830 --> 00:04:07,473
+String, den Sie dort eingeben. Also Doc ID dort wird
+
+89
+00:04:07,513 --> 00:04:10,135
+Doc ID hier sein. Wie
+
+90
+00:04:10,175 --> 00:04:13,159
+Sie wahrscheinlich erraten können, werden wir Vorlagen-Ressourcen immer dann nutzen,
+
+91
+00:04:13,340 --> 00:04:16,184
+wenn wir etwas mehr Auswahl, Vielfalt
+
+92
+00:04:16,343 --> 00:04:18,987
+oder Anpassung dessen ermöglichen wollen, was jemand
+
+93
+00:04:19,048 --> 00:04:21,670
+von unserem MCP-Server anfordert. Das Implementieren von Ressourcen
+
+94
+00:04:21,711 --> 00:04:24,314
+ist ziemlich einfach. Kehren wir also zu unserem Editor zurück und wir
+
+95
+00:04:24,334 --> 00:04:27,098
+werden gleich einige Ressourcen zu unserem Server hinzufügen.
+
+96
+00:04:27,466 --> 00:04:30,232
+Okay, zurück in meinem Editor, ich finde die Datei MCP
+
+97
+00:04:30,392 --> 00:04:32,918
+Server.py. Ich scrolle dann ein wenig nach unten
+
+98
+00:04:32,937 --> 00:04:35,985
+und suche nach einigen Kommentaren zum Schreiben
+
+99
+00:04:36,004 --> 00:04:39,031
+einer Ressource zur Rückgabe aller Dokumenten-IDs und
+
+100
+00:04:39,072 --> 00:04:41,637
+zum Schreiben einer Ressource zur Rückgabe des Inhalts eines bestimmten
+
+101
+00:04:41,697 --> 00:04:44,262
+Dokuments. Nun, für diese erste hier habe ich
+
+102
+00:04:44,322 --> 00:04:46,846
+den Kommentar Dokument-IDs eingefügt. Denken Sie daran,
+
+103
+00:04:47,007 --> 00:04:49,610
+für uns sind unsere Dokumenten-IDs im Wesentlichen die
+
+104
+00:04:49,690 --> 00:04:52,514
+Namen der Dokumente. Für uns geben wir also wirklich nur
+
+105
+00:04:52,536 --> 00:04:55,100
+diese IDs zurück. Sie dienen dem Zweck des Namens. Das
+
+106
+00:04:55,139 --> 00:04:57,704
+bedeutet, dass wir sie direkt in das Autocomplete-Element einfügen können.
+
+107
+00:04:59,286 --> 00:05:01,850
+Okay, um unsere Ressource zu erstellen, lösche ich
+
+108
+00:05:01,889 --> 00:05:05,305
+das "to do" und füge dann ein MCP.resource ein.
+
+109
+00:05:06,127 --> 00:05:08,930
+Das erste Argument ist die URI für den Zugriff auf
+
+110
+00:05:08,949 --> 00:05:11,793
+diese Sache. Nochmals, es ist quasi äquivalent zu einem Routen-Handler.
+
+111
+00:05:12,413 --> 00:05:14,956
+Ich werde also docs, Doppelpunkt, Schrägstrich
+
+112
+00:05:14,976 --> 00:05:17,600
+Schrägstrich documents verwenden und ich werde auch
+
+113
+00:05:17,620 --> 00:05:20,882
+einen MIME-Typ von application
+
+114
+00:05:21,023 --> 00:05:23,545
+Schrägstrich JSON hinzufügen. Eine Ressource kann
+
+115
+00:05:23,586 --> 00:05:26,689
+beliebige Daten zurückgeben, also kann es reiner Text sein,
+
+116
+00:05:26,709 --> 00:05:29,872
+es kann JSON sein, es können Binärdaten sein, alles.
+
+117
+00:05:30,189 --> 00:05:32,853
+Es liegt an uns, unserem Client einen Hinweis zu geben,
+
+118
+00:05:33,074 --> 00:05:35,677
+welche Art von Daten wir zurückgeben. Um
+
+119
+00:05:35,737 --> 00:05:38,261
+das zu tun, definieren wir diesen MIME-Typ. Ein MIME-
+
+120
+00:05:38,281 --> 00:05:40,944
+Typ von application Schrägstrich JSON ist ein Hinweis für
+
+121
+00:05:40,964 --> 00:05:43,608
+unseren Client, der diese Ressource hier letztendlich anfordern wird,
+
+122
+00:05:43,649 --> 00:05:46,211
+dass wir eine Zeichenkette mit strukturierten JSON-Daten zurücksenden werden. Und
+
+123
+00:05:46,271 --> 00:05:49,115
+somit wäre es an unserem Client, diese Daten zu deserialisieren
+
+124
+00:05:49,156 --> 00:05:51,759
+oder sie in eine brauchbare Datenstruktur umzuwandeln. Unterhalb
+
+125
+00:05:51,800 --> 00:05:54,444
+dieses Dekorators schreibe ich meine Funktion list_docs
+
+126
+00:05:57,242 --> 00:06:00,305
+und ich gebe eine Liste von Strings zurück. Und
+
+127
+00:06:00,326 --> 00:06:04,269
+dann gebe ich darin list_docs keys zurück. Nehmen Sie also einfach alle Schlüssel aus diesem Wörterbuch
+
+128
+00:06:04,288 --> 00:06:06,932
+und wandeln Sie sie in eine Liste um, und ich gebe sie zurück. Nun,
+
+129
+00:06:07,192 --> 00:06:09,714
+Sie werden feststellen, dass wir hier kein spezielles JSON zurückgeben.
+
+130
+00:06:09,754 --> 00:06:12,937
+Mit anderen Worten, wir geben keine Zeichenkette zurück. Das MCP
+
+131
+00:06:12,983 --> 00:06:21,586
+Python SDK wird automatisch alles, was wir zurückgeben, in eine Zeichenkette für uns umwandeln.
+
+132
+00:06:25,100 --> 00:06:27,605
+Okay, kümmern wir uns um unsere zweite Ressource. Ich
+
+133
+00:06:27,625 --> 00:06:30,694
+lösche diesen Kommentar und ersetze ihn durch MCP
+
+134
+00:06:30,913 --> 00:06:33,459
+resource, docs, Doppelpunkt
+
+135
+00:06:33,480 --> 00:06:36,065
+Schrägstrich Schrägstrich documents. Und dieses Mal
+
+136
+00:06:36,107 --> 00:06:38,752
+möchte ich eine Vorlagen-Ressource, weil ich diesen
+
+137
+00:06:38,973 --> 00:06:41,891
+Platzhalter hier einfüge. Und
+
+138
+00:06:41,911 --> 00:06:44,696
+dann als MIME-Typ dieses Mal, nur zur Abwechslung,
+
+139
+00:06:44,716 --> 00:06:47,420
+werde ich reinen Text zurückgeben, weil es nur der Inhalt des Dokuments sein wird.
+
+140
+00:06:47,500 --> 00:06:50,245
+Und ich werde ihn nicht in irgendeine Struktur verpacken. Nun,
+
+141
+00:06:50,404 --> 00:06:53,230
+nur damit Sie es wissen, in einer echten Anwendung würde ich etwas
+
+142
+00:06:53,250 --> 00:06:55,853
+wie das Lesen eines Dokuments wahrscheinlich
+
+143
+00:06:55,954 --> 00:06:58,718
+einen vollständigen Dokumenten-Datensatz zurückgeben. Also eine Art
+
+144
+00:06:58,738 --> 00:07:01,303
+Wörterbuch, das vielleicht die ID, den
+
+145
+00:07:01,343 --> 00:07:03,848
+Inhalt, den Autorennamen, die Autoren-ID und
+
+146
+00:07:03,908 --> 00:07:06,471
+dergleichen enthält. Aber nur der Einfachheit halber werde ich
+
+147
+00:07:06,492 --> 00:07:09,096
+nur den Text des Dokuments zurückgeben, um Ihnen zu zeigen,
+
+148
+00:07:09,115 --> 00:07:11,720
+wie wir normalerweise reinen Text zurückgeben würden. Also
+
+149
+00:07:11,740 --> 00:07:14,463
+in diesem Szenario wäre mein MIME-Typ text plain,
+
+150
+00:07:14,504 --> 00:07:17,288
+und dann mache ich fetch_doc.
+
+151
+00:07:17,611 --> 00:07:22,435
+Ich nehme doc_id, was eine Zeichenkette sein wird, und ich gebe eine Zeichenkette zurück.
+
+152
+00:07:25,500 --> 00:07:28,470
+Nochmals, jeder Name, den Sie dort eingeben, wird als
+
+153
+00:07:28,509 --> 00:07:31,014
+Schlüsselwortargument in Ihrer Funktion erscheinen. Wenn wir
+
+154
+00:07:31,154 --> 00:07:33,678
+zusätzliche Parameter hier einfügen würden,
+
+155
+00:07:33,779 --> 00:07:36,725
+wie zum Beispiel doc_type oder so etwas, würde es
+
+156
+00:07:36,865 --> 00:07:39,449
+einfach als zusätzliches Schlüsselwortargument
+
+157
+00:07:39,470 --> 00:07:42,175
+erscheinen, wie hier. Dann
+
+158
+00:07:42,254 --> 00:07:45,538
+stelle ich zuerst sicher, dass die ID, nach der diese Person
+
+159
+00:07:45,619 --> 00:07:48,283
+fragt, tatsächlich existiert. Wenn also doc
+
+160
+00:07:48,322 --> 00:07:50,987
+ID nicht in docs ist,
+
+161
+00:07:51,107 --> 00:07:53,610
+werde ich einen ValueError mit
+
+162
+00:07:53,630 --> 00:07:56,454
+einem f-String auslösen, der sagt "doc with ID not
+
+163
+00:07:56,535 --> 00:08:00,500
+found". Und wenn wir diesen Check bestehen, gebe ich
+
+164
+00:08:00,560 --> 00:08:03,665
+docs[doc_id] zurück. Und
+
+165
+00:08:07,048 --> 00:08:09,935
+das war's. Versuchen wir nun, diese Dinge im MCP Inspector
+
+166
+00:08:09,975 --> 00:08:12,523
+erneut zu testen. Denken Sie also daran, dass wir im Terminal
+
+167
+00:08:12,543 --> 00:08:15,451
+den Befehl uvrun,
+
+168
+00:08:15,612 --> 00:08:18,740
+MCPDev, MCPServer.py ausführen können.
+
+169
+00:08:20,408 --> 00:08:22,951
+Das startet einen Webserver auf Port 6277
+
+170
+00:08:23,071 --> 00:08:25,654
+oder standardmäßig 6274. Also stelle ich sicher, dass ich ihn
+
+171
+00:08:26,095 --> 00:08:29,079
+in meinem Browser öffne. Hier ist er. Ich klicke auf Verbinden. Dann finde ich
+
+172
+00:08:29,119 --> 00:08:31,942
+Ressourcen. Und dann sollte ich in der Lage sein,
+
+173
+00:08:31,983 --> 00:08:34,667
+alle verfügbaren Ressourcen aufzulisten. Wenn ich
+
+174
+00:08:34,807 --> 00:08:37,309
+Ressourcen aufliste, handelt es sich dabei speziell um statische
+
+175
+00:08:37,330 --> 00:08:40,014
+oder direkte Ressourcen. Also sehe ich nur docs
+
+176
+00:08:40,134 --> 00:08:42,937
+Schrägstrich documents. Und dann kann ich separat
+
+177
+00:08:42,976 --> 00:08:45,804
+alle meine verschiedenen Ressourcentemplates auflisten. Und so sehe ich
+
+178
+00:08:45,865 --> 00:08:48,495
+auch, dass ich eine Ressourcentemplate namens FetchDoc habe.
+
+179
+00:08:52,183 --> 00:08:54,868
+Ich kann zuerst versuchen, die Route /documents
+
+180
+00:08:54,908 --> 00:08:57,491
+hier auszuführen. Sehen wir, was wir zurückbekommen. Das
+
+181
+00:08:57,552 --> 00:09:00,196
+ist die tatsächliche Nachricht, die genaue Struktur, die
+
+182
+00:09:00,235 --> 00:09:02,919
+vom MCP-Server zurückgegeben wird. Sie sehen, dass sie eine Eigenschaft namens text hat, und darin befinden sich alle
+
+183
+00:09:02,940 --> 00:09:05,643
+Daten, die wir als JSON-String serialisiert zurückgeben.
+
+184
+00:09:05,663 --> 00:09:08,447
+Also wäre es wieder an uns in
+
+185
+00:09:08,488 --> 00:09:11,351
+unserer CLI-Anwendung, diesen Text hier zu nehmen und
+
+186
+00:09:11,371 --> 00:09:14,035
+ihn von diesem JSON-String in
+
+187
+00:09:14,135 --> 00:09:16,899
+eine brauchbare Liste von Strings zu deserialisieren. Dann
+
+188
+00:09:16,919 --> 00:09:19,708
+können wir auch fetch_doc testen. Also klicke ich darauf.
+
+189
+00:09:22,893 --> 00:09:25,515
+Ich muss eine doc_id eingeben. Also gebe ich sie ein.
+
+190
+00:09:25,535 --> 00:09:28,558
+Ich möchte die Datei report.pdf lesen
+
+191
+00:09:28,619 --> 00:09:31,162
+und ich führe
+
+192
+00:09:31,182 --> 00:09:33,804
+die Ressource aus. Und jetzt sollte ich den Inhalt
+
+193
+00:09:34,346 --> 00:09:36,889
+dieses bestimmten Dokuments sehen. Und Sie werden feststellen, dass dies
+
+194
+00:09:36,948 --> 00:09:39,591
+ungefähr, nochmals, ich bekomme text plain. Das ist also
+
+195
+00:09:39,631 --> 00:09:42,294
+ein Hinweis für mich, dass dies reiner Text ist. Und ich sollte
+
+196
+00:09:42,355 --> 00:09:44,937
+nicht versuchen, ihn in irgendeiner Weise aus JSON zu deserialisieren.

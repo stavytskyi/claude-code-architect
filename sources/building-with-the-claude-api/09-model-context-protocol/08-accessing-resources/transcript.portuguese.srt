@@ -1,0 +1,363 @@
+1
+00:00:00,031 --> 00:00:02,553
+Definimos dois recursos separados dentro do
+
+2
+00:00:02,573 --> 00:00:05,258
+nosso servidor MCP. Então agora nosso cliente precisa
+
+3
+00:00:05,298 --> 00:00:08,481
+da capacidade de solicitar esses recursos. Para
+
+4
+00:00:08,522 --> 00:00:11,105
+isso, vamos adicionar uma única função dentro
+
+5
+00:00:11,125 --> 00:00:13,628
+do nosso cliente MCP. E lembre-se, este
+
+6
+00:00:13,830 --> 00:00:16,332
+cliente MCP terá alguma funcionalidade que estamos
+
+7
+00:00:16,353 --> 00:00:19,117
+juntando e que será utilizada pelo resto da nossa aplicação.
+
+8
+00:00:19,277 --> 00:00:21,800
+E eu já montei esse código. Então em algum lugar
+
+9
+00:00:21,881 --> 00:00:24,524
+mais dentro deste projeto, algo vai tentar
+
+10
+00:00:24,603 --> 00:00:27,207
+usar esta função que estamos prestes a adicionar ao
+
+11
+00:00:27,248 --> 00:00:29,791
+cliente MCP. Para começar, vou
+
+12
+00:00:29,811 --> 00:00:32,694
+abrir o arquivo do cliente MCP novamente. Vou
+
+13
+00:00:32,713 --> 00:00:35,415
+rolar para baixo e encontrar
+
+14
+00:00:35,976 --> 00:00:38,478
+ler recurso aqui. Então
+
+15
+00:00:38,539 --> 00:00:41,061
+nosso objetivo aqui é ler um recurso particular
+
+16
+00:00:41,082 --> 00:00:43,804
+fazendo uma solicitação ao nosso servidor MCP
+
+17
+00:00:44,185 --> 00:00:46,826
+e então analisar o conteúdo que volta, dependendo do seu
+
+18
+00:00:46,947 --> 00:00:49,509
+tipo MIME e então simplesmente retornar quaisquer dados
+
+19
+00:00:49,549 --> 00:00:52,072
+que recebemos. Então você notará que um argumento
+
+20
+00:00:52,112 --> 00:00:54,634
+para ele é o URI. Este será o URI do
+
+21
+00:00:54,674 --> 00:00:57,256
+recurso que queremos buscar do servidor.
+
+22
+00:00:57,524 --> 00:01:00,109
+Para fazer a solicitação, apenas para que todos
+
+23
+00:01:00,151 --> 00:01:02,656
+os nossos tipos funcionem bem, vamos adicionar duas importações
+
+24
+00:01:03,078 --> 00:01:05,644
+no topo do arquivo. Vou adicionar uma
+
+25
+00:01:05,745 --> 00:01:08,490
+importação para o módulo JSON. E de
+
+26
+00:01:08,671 --> 00:01:11,618
+PyDientTik, vou importar AnyURL.
+
+27
+00:01:14,186 --> 00:01:16,796
+Então voltarei. para
+
+28
+00:01:16,936 --> 00:01:19,521
+nossa função ler recurso. Vou limpar
+
+29
+00:01:19,561 --> 00:01:22,144
+o comentário na instrução de retorno. Então
+
+30
+00:01:22,185 --> 00:01:25,269
+obterei um resultado chamando await. self.
+
+31
+00:01:25,530 --> 00:01:28,134
+session. Eu quero ler recurso. E
+
+32
+00:01:28,153 --> 00:01:31,058
+novamente, isso é realmente apenas para fazer os tipos funcionarem. Estamos
+
+33
+00:01:31,078 --> 00:01:33,582
+colocando um AnyURL com o URI de entrada.
+
+34
+00:01:33,703 --> 00:01:37,007
+Então
+
+35
+00:01:37,048 --> 00:01:41,052
+vou pegar desse resultado. resposta
+
+36
+00:01:41,112 --> 00:01:43,736
+ou, com licença, resultado.conteúdos
+
+37
+00:01:43,995 --> 00:01:46,558
+em zero. E eu quero deixar isso claro
+
+38
+00:01:46,578 --> 00:01:49,302
+aqui por que adicionamos isso. Então, há um momento atrás dentro
+
+39
+00:01:49,341 --> 00:01:52,004
+do nosso inspetor, vimos a resposta que recebemos. Então
+
+40
+00:01:52,025 --> 00:01:54,647
+esta é essencialmente essa variável de resultado. Resultado
+
+41
+00:01:54,768 --> 00:01:57,271
+tem uma lista de conteúdos. E haverá
+
+42
+00:01:57,290 --> 00:01:59,974
+uma lista de elementos lá dentro. Nós realmente só nos importamos com
+
+43
+00:01:59,995 --> 00:02:02,998
+o primeiro. Então eu quero pegar o primeiro dicionário.
+
+44
+00:02:03,018 --> 00:02:05,740
+Quero acessar a propriedade tipo e o tipo MIME
+
+45
+00:02:05,781 --> 00:02:08,384
+. Eu quero especificamente o tipo MIME porque
+
+46
+00:02:08,444 --> 00:02:11,348
+isso me ajudará a entender que tipo de dados recebemos. Se
+
+47
+00:02:11,409 --> 00:02:14,174
+for JSON, então quero ter certeza de que analiso o texto
+
+48
+00:02:14,313 --> 00:02:16,877
+como JSON e retorno esse resultado. Então deixe-me mostrar
+
+49
+00:02:16,897 --> 00:02:19,622
+a vocês como faremos isso. Vou adicionar um
+
+50
+00:02:19,662 --> 00:02:23,927
+if isinstance(resource.contents[0],
+
+51
+00:02:23,989 --> 00:02:27,713
+ResourceTypeText) e
+
+52
+00:02:28,675 --> 00:02:31,401
+resource.mime_type ==
+
+53
+00:02:31,862 --> 00:02:34,628
+"application/json": # Esta é a nossa dica.
+
+54
+00:02:34,748 --> 00:02:37,756
+Se o servidor nos disse que está
+
+55
+00:02:37,855 --> 00:02:40,420
+nos devolvendo algum JSON, precisamos ter certeza de que analisamos
+
+56
+00:02:40,461 --> 00:02:43,427
+o conteúdo de texto como JSON. Então
+
+57
+00:02:43,467 --> 00:02:46,052
+eu retornarei, nesse caso, json.loads(resource.text).
+
+58
+00:02:46,092 --> 00:02:50,201
+E então, caso contrário, se não entrarmos nessa instrução if e retornarmos
+
+59
+00:02:50,991 --> 00:02:53,735
+cedo, quero apenas retornar resource.text.
+
+60
+00:02:53,794 --> 00:02:57,558
+Então, neste cenário, estaríamos retornando o texto como texto simples
+
+61
+00:02:58,240 --> 00:03:00,862
+ou não analisando nada. Então este seria realmente
+
+62
+00:03:00,902 --> 00:03:03,605
+o caso em que recebemos o conteúdo de um único
+
+63
+00:03:03,645 --> 00:03:06,368
+documento. Tudo bem, então
+
+64
+00:03:06,409 --> 00:03:08,972
+isso deve ser tudo. Temos nosso recurso de leitura
+
+65
+00:03:09,012 --> 00:03:11,996
+pronto. Agora, novamente, quero lembrar você, eu
+
+66
+00:03:12,056 --> 00:03:14,560
+sei que disse isso várias vezes, mas quero lembrar você porque eu
+
+67
+00:03:14,841 --> 00:03:17,502
+acho que pode estar um pouco confuso. O código que estamos
+
+68
+00:03:17,522 --> 00:03:20,145
+escrevendo dentro do cliente MCP está sendo usado de vários
+
+69
+00:03:20,186 --> 00:03:22,989
+outros lugares dentro desta base de código. Então
+
+70
+00:03:23,109 --> 00:03:25,611
+em algum lugar nesta base de código, chamaremos aquela
+
+71
+00:03:25,692 --> 00:03:28,314
+função que acabamos de montar para obter a lista de nomes de documentos
+
+72
+00:03:28,375 --> 00:03:31,138
+e então obter o conteúdo de um documento
+
+73
+00:03:31,177 --> 00:03:34,080
+para colocar em um prompt. Então, neste ponto,
+
+74
+00:03:34,401 --> 00:03:37,003
+tudo deve funcionar essencialmente porque o resto do trabalho já foi
+
+75
+00:03:40,067 --> 00:03:42,828
+feito para nós. Então, com isso em mente, vamos
+
+76
+00:03:42,867 --> 00:03:45,751
+voltar ao nosso terminal e testar nossa aplicação CLI
+
+77
+00:03:45,790 --> 00:03:49,894
+novamente e ver se este recurso de menção funciona. Ok,
+
+78
+00:03:49,913 --> 00:03:52,977
+então de volta aqui, farei `uvicorn main:app --reload` e agora poderei dizer algo
+
+79
+00:03:53,257 --> 00:03:55,979
+como o que está em e lá
+
+80
+00:03:56,020 --> 00:03:58,521
+aí está, vejo minha lista de recursos e posso usar a tecla de seta
+
+81
+00:03:58,562 --> 00:04:01,284
+para rolar. Uma vez que estou em um recurso,
+
+82
+00:04:01,305 --> 00:04:04,026
+como gosto, vou apenas pressionar espaço e ele inserirá
+
+83
+00:04:04,067 --> 00:04:09,912
+esse recurso. Então, o que está em Report.pdf? E agora, posso dizer a você
+
+84
+00:04:10,432 --> 00:04:13,037
+que tudo está funcionando como esperado aqui. Em outras
+
+85
+00:04:13,076 --> 00:04:18,166
+palavras, o conteúdo deste documento está sendo enviado para o Claude dentro do prompt. Então, se eu enviar isso,
+
+86
+00:04:21,754 --> 00:04:24,579
+devo ver uma resposta imediata e ela me dirá o que está dentro
+
+87
+00:04:24,699 --> 00:04:27,305
+do Report PDF. Então, desta vez, o Claude não
+
+88
+00:04:27,406 --> 00:04:29,930
+precisou usar uma ferramenta para ler o conteúdo
+
+89
+00:04:29,971 --> 00:04:32,937
+do documento. Tudo bem, então esses são os recursos.
+
+90
+00:04:33,137 --> 00:04:35,682
+Novamente, usamos recursos para expor alguma
+
+91
+00:04:35,783 --> 00:04:38,487
+quantidade de informação do nosso servidor MCP.

@@ -1,0 +1,323 @@
+1
+00:00:00,993 --> 00:00:03,576
+Vamos fazer um exercício rápido apenas para garantir que tudo esteja
+
+2
+00:00:03,636 --> 00:00:06,139
+fazendo sentido até agora. Neste exercício, vamos
+
+3
+00:00:06,160 --> 00:00:08,682
+construir um chatbot bem pequeno que vai rodar
+
+4
+00:00:08,723 --> 00:00:11,606
+no nosso Jupyter Notebook. É assim que ele vai funcionar. Sempre que
+
+5
+00:00:11,627 --> 00:00:14,230
+executarmos uma célula, vamos solicitar ao usuário que insira
+
+6
+00:00:14,330 --> 00:00:17,094
+algum texto usando a função de entrada integrada.
+
+7
+00:00:17,695 --> 00:00:20,277
+Em seguida, pegaremos o que quer que o usuário insira e o adicionaremos
+
+8
+00:00:20,338 --> 00:00:22,961
+a uma lista de mensagens. Depois pegaremos a lista de mensagens e
+
+9
+00:00:23,021 --> 00:00:25,705
+a enviaremos para a API através do uso da nossa função de chat
+
+10
+00:00:25,786 --> 00:00:28,649
+que acabamos de montar. Isso nos dará algum feedback
+
+11
+00:00:28,731 --> 00:00:31,373
+do Claude, ou seja, algum texto gerado. Vamos pegar
+
+12
+00:00:31,394 --> 00:00:34,478
+esse texto gerado e adicioná-lo à nossa lista de mensagens.
+
+13
+00:00:34,539 --> 00:00:37,082
+Imprimiremos esse texto gerado e, em seguida, repetiremos o loop e
+
+14
+00:00:37,122 --> 00:00:39,786
+voltaremos ao passo um para que repitamos todo o processo
+
+15
+00:00:39,906 --> 00:00:42,411
+novamente. Vou mostrar como esta coisa
+
+16
+00:00:42,451 --> 00:00:45,073
+deve funcionar muito rapidamente. Então, eu já coloquei
+
+17
+00:00:45,154 --> 00:00:47,697
+uma solução. Eu a escondi dentro desta célula,
+
+18
+00:00:48,218 --> 00:00:50,780
+e vou executar esta célula novamente só para que você veja como pretendo
+
+19
+00:00:50,801 --> 00:00:53,404
+que esta coisa funcione. Então, sempre que eu executar a célula, eu
+
+20
+00:00:53,444 --> 00:00:56,228
+imediatamente solicitarei ao usuário algumas entradas usando
+
+21
+00:00:56,268 --> 00:00:58,831
+a função de entrada integrada. E mostrarei como usá-la em um momento,
+
+22
+00:00:58,890 --> 00:01:01,393
+caso você não esteja familiarizado com ela. Depois, eu
+
+23
+00:01:01,414 --> 00:01:03,957
+vou inserir algo como "qual é um mais um?".
+
+24
+00:01:05,236 --> 00:01:07,843
+Deverei ver minha mensagem impressa imediatamente, e depois
+
+25
+00:01:07,942 --> 00:01:10,590
+deverei usar a função de chat para obter uma resposta do Claude e
+
+26
+00:01:10,631 --> 00:01:13,138
+imprimi-la também. E então serei solicitado novamente
+
+27
+00:01:13,177 --> 00:01:15,885
+para adicionar mais texto. Então, agora eu poderia dizer algo como
+
+28
+00:01:16,566 --> 00:01:19,361
+"adicione a essa resposta". E
+
+29
+00:01:19,382 --> 00:01:22,147
+então devo ver que estou mantendo o histórico ou o contexto
+
+30
+00:01:22,188 --> 00:01:24,915
+da minha conversa. Então, agora devo receber uma resposta de volta
+
+31
+00:01:25,275 --> 00:01:27,820
+dizendo que adicionar dois à resposta anterior
+
+32
+00:01:27,881 --> 00:01:30,387
+deve resultar em quatro. E novamente, isso deve continuar
+
+33
+00:01:30,427 --> 00:01:33,093
+infinitamente até que eu interrompa o processo
+
+34
+00:01:33,414 --> 00:01:36,019
+clicando no botão de interrupção aqui e pressionando
+
+35
+00:01:36,039 --> 00:01:38,543
+escape. Agora, como mencionei, se
+
+36
+00:01:38,563 --> 00:01:41,171
+você não estiver familiarizado com a função de entrada integrada, não há problema.
+
+37
+00:01:41,271 --> 00:01:44,177
+Vou dar uma pequena dica agora e garantir que
+
+38
+00:01:44,198 --> 00:01:46,765
+fique bem claro o que queremos fazer. Então, vou colar um pouco de
+
+39
+00:01:46,805 --> 00:01:50,233
+código que você pode usar como um pequeno modelo. Tudo
+
+40
+00:01:50,274 --> 00:01:53,180
+bem, então aqui está a estrutura geral que queremos usar.
+
+41
+00:01:53,262 --> 00:01:55,965
+Queremos inicializar uma lista inicial
+
+42
+00:01:56,004 --> 00:01:58,569
+de mensagens que começará completamente vazia. E então nós
+
+43
+00:01:58,588 --> 00:02:01,753
+teremos um loop `while True` que será executado para sempre. E
+
+44
+00:02:01,793 --> 00:02:04,456
+então dentro do loop `while`, vamos pedir ao usuário para inserir
+
+45
+00:02:04,596 --> 00:02:07,719
+algum texto, usando, novamente, a função de entrada
+
+46
+00:02:07,780 --> 00:02:10,503
+integrada. Sempre que o usuário digitar na entrada exibida,
+
+47
+00:02:10,604 --> 00:02:13,647
+ela será atribuída a esta variável `user_input`. E
+
+48
+00:02:13,668 --> 00:02:16,211
+então eu coloquei alguns comentários aqui para guiá-lo através das etapas do que
+
+49
+00:02:16,251 --> 00:02:18,866
+precisamos fazer. Tudo bem, então vá em frente e
+
+50
+00:02:19,026 --> 00:02:21,609
+pause o vídeo aqui. Eu encorajaria você a tentar este exercício.
+
+51
+00:02:21,688 --> 00:02:24,312
+Caso contrário, fique por perto e nós
+
+52
+00:02:24,352 --> 00:02:26,933
+revisaremos uma solução agora. Então, vamos lá.
+
+53
+00:02:26,954 --> 00:02:29,537
+Para implementar o resto disso, realmente só precisamos seguir os diferentes comentários
+
+54
+00:02:29,597 --> 00:02:32,159
+que coloquei aqui. A primeira coisa que faremos é pegar
+
+55
+00:02:34,901 --> 00:02:37,884
+essa entrada do usuário e adicioná-la à nossa lista de mensagens usando
+
+56
+00:02:37,925 --> 00:02:40,448
+a função `add_user_message` que acabamos de montar
+
+57
+00:02:40,487 --> 00:02:43,330
+há um momento. Então, vou chamar `add_user_
+
+58
+00:02:43,591 --> 00:02:46,373
+message`. Vou passar a lista de mensagens e
+
+59
+00:02:46,413 --> 00:02:49,340
+minha entrada do usuário. Então,
+
+60
+00:02:49,360 --> 00:02:53,008
+vou chamar o Claude usando a função de chat integrada e
+
+61
+00:02:53,049 --> 00:02:55,615
+passarei minha lista de mensagens. Isso me dará
+
+62
+00:02:55,634 --> 00:02:58,420
+alguma resposta. Vou pegar
+
+63
+00:02:58,461 --> 00:03:01,127
+essa resposta e adicioná-la como uma mensagem de assistente
+
+64
+00:03:01,268 --> 00:03:03,834
+à minha lista de mensagens. Então, `add_assistant_
+
+65
+00:03:03,993 --> 00:03:07,134
+message`. Assim,
+
+66
+00:03:07,194 --> 00:03:09,840
+e então só preciso imprimir o texto gerado.
+
+67
+00:03:09,900 --> 00:03:12,844
+E opcionalmente, posso colocar alguns delimitadores
+
+68
+00:03:13,365 --> 00:03:15,929
+na forma de pequenos traços. Apenas para garantir que fique claro
+
+69
+00:03:16,009 --> 00:03:18,753
+para quem estiver usando esta aplicação que ela está sendo gerada
+
+70
+00:03:18,933 --> 00:03:21,538
+pela nossa IA. Então, imprimirei um
+
+71
+00:03:21,579 --> 00:03:24,223
+traço, traço, traço. E
+
+72
+00:03:24,323 --> 00:03:26,986
+entre dois deles, imprimirei minha resposta
+
+73
+00:03:27,448 --> 00:03:31,153
+que recebi. E é isso. Então,
+
+74
+00:03:31,193 --> 00:03:34,132
+agora para testar isso, vou executar a célula. E
+
+75
+00:03:34,171 --> 00:03:36,716
+então eu devo ver alguma saída aqui embaixo da célula depois
+
+76
+00:03:36,756 --> 00:03:39,740
+de começar a conversar com o Claude. Então, vou perguntar ao Claude "qual é
+
+77
+00:03:39,900 --> 00:03:42,462
+um mais um?". E receberei minha resposta
+
+78
+00:03:42,522 --> 00:03:46,008
+de volta, e mais dois. E
+
+79
+00:03:46,068 --> 00:03:48,871
+devo ver que adicionar dois a um mais um deve nos dar quatro.
+
+80
+00:03:49,572 --> 00:03:53,937
+Tudo bem, muito bom. Então, aí está nossa implementação muito simples
+
+81
+00:03:53,977 --> 00:03:55,378
+de um chatbot em loop.

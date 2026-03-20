@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Agents and workflows",
+  "section_index": 11,
+  "lesson_number": 80,
+  "lesson_index_in_section": 5,
+  "title": "Environment inspection",
+  "lesson_type": "video",
+  "lesson_id": "287798",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287798",
+  "saved_at": "2026-03-19T18:15:57.629Z",
+  "media_id": "ynbin0iz",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "When building AI agents, one crucial concept often gets overlooked: environment inspection. Claude operates blindly - it needs to be able to observe and understand the results of its actions to work effectively. Why Environment Inspection Matters Think about how Claude works with computer use. Every time Claude performs an action like typing text or clicking a button, it immediately receives a screenshot to understand what happened. This isn't just a nice-to-have feature - it's essential. From C",
+  "video": {
+    "duration": 185,
+    "poster": "https://cdn.jwplayer.com/v2/media/ynbin0iz/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/6svQd0aV.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/aMejI0dn.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/uyO833x1.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/VR8v4vOy.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/OEEiXCN6.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/VxLnz2B9.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/86LYlMeK.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/ynbin0iz-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/ynbin0iz.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ynbin0iz-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 3154881
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ynbin0iz-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 3483601
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ynbin0iz-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 4084114
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ynbin0iz-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 5352984
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ynbin0iz-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 2631284
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ynbin0iz-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 6992084
+      }
+    ]
+  }
+}

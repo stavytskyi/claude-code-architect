@@ -1,0 +1,579 @@
+1
+00:00:00,031 --> 00:00:02,794
+Zeit, die Hände schmutzig zu machen mit Prompt Caching. Ich habe
+
+2
+00:00:02,835 --> 00:00:05,339
+ein neues Notebook namens 003 Caching erstellt.
+
+3
+00:00:05,660 --> 00:00:08,423
+Sie finden es natürlich an diesen Vortrag angehängt. Innen
+
+4
+00:00:08,484 --> 00:00:11,148
+hier finden Sie einen Abschnitt namens Prompt mit 6K
+
+5
+00:00:11,169 --> 00:00:14,032
+Tokens. Das soll also als System-Prompt dienen.
+
+6
+00:00:14,374 --> 00:00:16,937
+Wir werden es gleich benutzen. Außerdem gibt es einen
+
+7
+00:00:17,057 --> 00:00:19,621
+Abschnitt für das Tool-Schema. Er hat mehrere verschiedene Tool-Schemata, die
+
+8
+00:00:19,641 --> 00:00:22,166
+man darin finden kann. Alle diese verschiedenen Tool-Schemata zusammen ergeben
+
+9
+00:00:22,185 --> 00:00:25,431
+insgesamt etwa 1,7.000 Tokens.
+
+10
+00:00:25,411 --> 00:00:28,015
+Wir werden daran arbeiten, unsere Chat-Funktion zu aktualisieren,
+
+11
+00:00:28,414 --> 00:00:31,079
+die sich in der Zelle hier oben befindet, genannt Hilfsfunktionen. Wir
+
+12
+00:00:31,099 --> 00:00:33,942
+werden sicherstellen, dass unsere Chat-Funktion immer Prompt
+
+13
+00:00:33,982 --> 00:00:36,726
+Caching für unsere Tool-Schemata und unseren System-Prompt
+
+14
+00:00:36,767 --> 00:00:39,290
+standardmäßig aktiviert. Lassen Sie mich Ihnen zeigen, wie Sie das
+
+15
+00:00:39,310 --> 00:00:42,134
+tun würden. In der Zelle für die Hilfsfunktionen scrolle ich
+
+16
+00:00:42,174 --> 00:00:44,719
+nach unten zu unserer Chat-Funktion. Hier ist sie, gleich
+
+17
+00:00:44,738 --> 00:00:47,362
+hier. Ich scrolle etwas weiter nach unten und Sie werden feststellen,
+
+18
+00:00:47,482 --> 00:00:50,106
+dass ich zwei To-do-Elemente hinzugefügt habe. Erstens,
+
+19
+00:00:50,447 --> 00:00:53,290
+wenn eine Tool-Liste angegeben ist, möchte ich immer
+
+20
+00:00:53,331 --> 00:00:56,195
+die Liste der Tools cachen. Zweitens, wenn wir einen System-Prompt
+
+21
+00:00:56,255 --> 00:00:59,200
+angeben, möchte ich auch diesen cachen. Denken Sie
+
+22
+00:00:59,240 --> 00:01:01,823
+daran, dass wir mehrere verschiedene Cache-Breakpoints innerhalb
+
+23
+00:01:01,902 --> 00:01:04,466
+einer einzigen Anfrage haben können. Wenn wir also beides übergeben,
+
+24
+00:01:04,566 --> 00:01:07,150
+einen System-Prompt und eine Liste von Tools, setzen wir zwei
+
+25
+00:01:07,271 --> 00:01:09,915
+verschiedene Cache-Breakpoints. Kümmern wir uns zuerst
+
+26
+00:01:09,935 --> 00:01:12,570
+um das Caching unserer Liste von Tools. Um
+
+27
+00:01:12,611 --> 00:01:15,234
+dies zu tun, müssen wir, denken Sie daran, das allerletzte
+
+28
+00:01:15,355 --> 00:01:17,878
+Tool-Schema ändern, das wir an Claude übergeben.
+
+29
+00:01:18,257 --> 00:01:21,022
+Wir müssen insbesondere das Feld „Cache-Steuerung“
+
+30
+00:01:21,061 --> 00:01:23,584
+hinzufügen. Aber wir könnten so etwas tun. Wir könnten einfach sagen: Tools, minus
+
+31
+00:01:23,605 --> 00:01:26,447
+eins und dann ein Cache-Steuerungsfeld
+
+32
+00:01:26,588 --> 00:01:29,412
+mit dem Typ "ephemeral" darauf setzen.
+
+33
+00:01:29,632 --> 00:01:33,436
+So. Das funktioniert zwar, ist aber nicht
+
+34
+00:01:33,417 --> 00:01:35,998
+die beste Programmiertechnik. Wie Sie sehen, wird dies
+
+35
+00:01:36,058 --> 00:01:38,701
+unser Tool-Schema tatsächlich ändern, indem das Cache-Steuerungsfeld
+
+36
+00:01:38,781 --> 00:01:41,625
+hinzugefügt wird. Es könnte Szenarien in
+
+37
+00:01:41,665 --> 00:01:44,266
+unserer Anwendung geben, in denen wir später beschließen,
+
+38
+00:01:44,346 --> 00:01:46,969
+die Reihenfolge unserer Tool-Schemata zu ändern, die wir übergeben. Und wenn
+
+39
+00:01:47,030 --> 00:01:49,572
+wir dies tun, würden wir dann mehrere verschiedene Cache-Breakpoints
+
+40
+00:01:49,611 --> 00:01:52,135
+in unserem Tool-Schema haben, was
+
+41
+00:01:52,234 --> 00:01:54,757
+vielleicht nicht genau das ist, was wir wollen. Eine etwas
+
+42
+00:01:54,856 --> 00:01:57,439
+bessere Methode dafür wäre,
+
+43
+00:01:57,459 --> 00:02:00,061
+zuerst eine Kopie unserer Tool-Liste zu erstellen.
+
+44
+00:02:00,102 --> 00:02:03,204
+Dann klonen wir das letzte Tool-Schema darin
+
+45
+00:02:03,185 --> 00:02:05,688
+und fügen ihm das Cache-Steuerungsfeld hinzu.
+
+46
+00:02:05,707 --> 00:02:08,311
+Lassen Sie mich sehen, wie das geht. Ich werde eine neue Variable
+
+47
+00:02:08,431 --> 00:02:11,193
+namens `tools_clone` erstellen, die durch Aufrufen von `tools.copy` entsteht.
+
+48
+00:02:11,253 --> 00:02:14,457
+Das ist also eine vollständige Kopie der Liste. Als Nächstes
+
+49
+00:02:14,798 --> 00:02:17,381
+kopiere ich das allerletzte Tool darin.
+
+50
+00:02:17,520 --> 00:02:23,407
+Dann füge ich das Cache-Steuerungsfeld zum
+
+51
+00:02:23,427 --> 00:02:26,031
+letzten Tool-Schema hinzu.
+
+52
+00:02:26,091 --> 00:02:30,710
+Das wird vom Typ "ephemeral" sein.
+
+53
+00:02:30,729 --> 00:02:33,556
+Dann überschreibe ich das letzte Element in
+
+54
+00:02:33,584 --> 00:02:38,287
+`tools_clone` mit der Tool-Schema-Kopie, die
+
+55
+00:02:38,287 --> 00:02:40,913
+ich gerade erstellt habe. `tools.clone`
+
+56
+00:02:40,932 --> 00:02:44,163
+bei Index -1 ist das letzte Tool. Und
+
+57
+00:02:44,483 --> 00:02:47,449
+ich weise meine `tools_clone` dem
+
+58
+00:02:47,468 --> 00:02:50,473
+Tool-Schema zu. Um es hier noch einmal kurz
+
+59
+00:02:50,514 --> 00:02:53,038
+zu wiederholen, diese gesamte Kopierlogik, die ich hier habe,
+
+60
+00:02:53,057 --> 00:02:55,703
+ist nicht unbedingt erforderlich. Sie ist nur gute Praxis, wieder,
+
+61
+00:02:55,742 --> 00:02:58,527
+falls wir jemals beschließen, unsere Tool-Liste zu ändern
+
+62
+00:02:58,568 --> 00:03:01,151
+zu einem bestimmten Zeitpunkt. Als Nächstes kümmern wir uns um die zweite
+
+63
+00:03:01,312 --> 00:03:04,116
+Aufgabe. Wenn wir also einen System-Prompt übergeben,
+
+64
+00:03:04,157 --> 00:03:06,900
+möchte ich sicherstellen, dass wir immer einen Cache-Breakpoint darauf setzen. Um
+
+65
+00:03:06,919 --> 00:03:10,002
+dies zu tun, entferne ich den Kommentar. Ich
+
+66
+00:03:10,043 --> 00:03:12,545
+ersetze `system` durch eine Liste. Wir werden
+
+67
+00:03:12,586 --> 00:03:15,169
+hier einen Textblock einfügen. Es wird
+
+68
+00:03:15,229 --> 00:03:17,812
+ein Dictionary sein mit einem Typ `text`,
+
+69
+00:03:17,831 --> 00:03:20,414
+einer Text-Prompt-Variable `system` und dann schließlich
+
+70
+00:03:21,836 --> 00:03:24,560
+ein Cache-Steuerungstyp
+
+71
+00:03:24,599 --> 00:03:28,204
+`ephemeral`. Und das ist alles. Okay,
+
+72
+00:03:28,243 --> 00:03:33,848
+führen wir nun die Zelle aus. Wir gehen ganz nach unten
+
+73
+00:03:33,867 --> 00:03:36,498
+und testen dieses Caching, das wir eingerichtet haben. Dort
+
+74
+00:03:36,881 --> 00:03:39,816
+unten ganz am Ende habe ich bereits eine Liste von Tools definiert. Das
+
+75
+00:03:39,855 --> 00:03:42,961
+sind Tool-Schemata, die in der Zelle direkt darüber definiert sind. Wir
+
+76
+00:03:43,043 --> 00:03:46,408
+haben auch diesen sehr großen System-Prompt hier
+
+77
+00:03:46,429 --> 00:03:49,054
+im Code. Versuchen wir also zuerst einfach,
+
+78
+00:03:49,354 --> 00:03:52,139
+nichts überhaupt zu übergeben. Also keine Tool-Liste, kein Prompt
+
+79
+00:03:52,341 --> 00:03:55,006
+überhaupt. Wir werden nur sehen, wie viele Tokens verwendet werden, um die Nachricht "Was ist eins plus eins?" zu verarbeiten
+
+80
+00:03:55,045 --> 00:03:57,550
+und eine Antwort zu generieren. Wenn ich das also ausführe, bekomme ich
+
+81
+00:03:57,670 --> 00:04:00,316
+eine Ausgabe zurück und wir können feststellen, dass ein `usage`-Feld vorhanden ist.
+
+82
+00:04:00,355 --> 00:04:03,100
+Es sieht so aus, als hätten wir 14 Tokens gesendet
+
+83
+00:04:03,121 --> 00:04:05,686
+und 11 zurückerhalten. Versuchen wir nun,
+
+84
+00:04:05,725 --> 00:04:08,951
+unsere Liste von Tools hinzuzufügen. Wenn
+
+85
+00:04:09,051 --> 00:04:11,736
+ich das hinzufüge und dies ausführe, werden wir nun
+
+86
+00:04:11,896 --> 00:04:15,022
+ein sehr anderes `usage`-Feld sehen. Jetzt
+
+87
+00:04:15,043 --> 00:04:17,588
+hat unser `usage` `cache_creation_input_tokens`
+
+88
+00:04:17,608 --> 00:04:20,507
+von 1700. Das bedeutet, dass Claude gesehen hat,
+
+89
+00:04:20,547 --> 00:04:23,290
+dass wir unsere Schemata cachen wollen. Also
+
+90
+00:04:23,470 --> 00:04:26,052
+hat es insgesamt etwa 1700 Tokens in den Cache geschrieben.
+
+91
+00:04:26,091 --> 00:04:28,694
+Wenn wir nun eine Folgeanfrage machen,
+
+92
+00:04:28,713 --> 00:04:31,476
+sofort, ohne etwas daran zu ändern, werden wir
+
+93
+00:04:31,617 --> 00:04:34,338
+sehen, dass wir eine bestimmte Anzahl von Tokens aus unserem Cache lesen werden. Also
+
+94
+00:04:34,439 --> 00:04:37,442
+jetzt haben wir einen `cache_read`
+
+95
+00:04:37,461 --> 00:04:40,163
+von 1700. Das bedeutet, dass wir unsere Schemata erfolgreich
+
+96
+00:04:40,264 --> 00:04:42,786
+im Cache gespeichert und dann zu einem späteren Zeitpunkt abgerufen haben.
+
+97
+00:04:42,826 --> 00:04:45,509
+Wenn wir nun unsere Benutzernachricht hier in irgendeiner Weise ändern,
+
+98
+00:04:45,608 --> 00:04:48,391
+vielleicht indem wir das Fragezeichen am Ende löschen,
+
+99
+00:04:48,411 --> 00:04:50,973
+und dies dann erneut ausführen, werden wir immer noch
+
+100
+00:04:51,014 --> 00:04:53,557
+aus dem Cache lesen, denn denken Sie daran, die Caching-Reihenfolge ist die Liste
+
+101
+00:04:53,716 --> 00:04:56,240
+der Tools, dann unser System-Prompt und dann unsere verschiedenen
+
+102
+00:04:56,283 --> 00:04:59,244
+Nachrichten. Wir lesen also immer noch aus dem Cache, wie
+
+103
+00:04:59,283 --> 00:05:01,947
+dort. Wenn wir jedoch eines
+
+104
+00:05:01,987 --> 00:05:04,571
+unserer Tools in irgendeiner Weise ändern,
+
+105
+00:05:04,610 --> 00:05:07,113
+ungültig machen wir den Cache. Wenn ich also zu meiner
+
+106
+00:05:07,153 --> 00:05:09,937
+Liste von Tools gehe, ändere ich die
+
+107
+00:05:10,057 --> 00:05:12,581
+Beschreibung des allerersten Tools. Ich entferne das
+
+108
+00:05:12,600 --> 00:05:15,144
+'s' im Wort 'ads'. Fügen wir also jetzt eine spezifische
+
+109
+00:05:15,204 --> 00:05:17,862
+Dauer hinzu. Wenn ich das nun ausführe,
+
+110
+00:05:17,944 --> 00:05:20,492
+habe ich mein Tool-Schema geändert. Und das bedeutet, dass
+
+111
+00:05:20,834 --> 00:05:23,846
+der Cache-Breakpoint, den wir auf alle unsere verschiedenen Tools angewendet haben,
+
+112
+00:05:23,886 --> 00:05:26,540
+nicht mehr gilt. Wenn ich die Zelle ganz unten erneut ausführe,
+
+113
+00:05:27,000 --> 00:05:29,584
+werden wir einen aktualisierten Wert für `usage` sehen. Also
+
+114
+00:05:29,624 --> 00:05:32,288
+haben wir jetzt wieder einen Cache-Schreibvorgang. Kein Lesen mehr. Wir sind zurück
+
+115
+00:05:32,627 --> 00:05:35,351
+zum Schreiben, weil wir eine Liste von Tools gesendet haben, die
+
+116
+00:05:35,391 --> 00:05:37,935
+aus Sicht von Claude komplett anders ist.
+
+117
+00:05:38,074 --> 00:05:40,598
+Okay, versuchen wir nun, unseren System-Prompt hinzuzufügen. Ich
+
+118
+00:05:40,838 --> 00:05:43,401
+gehe zu unserer Chat-Funktion und füge `system_prompt` hinzu. Also jetzt, wenn wir
+
+119
+00:05:43,422 --> 00:04:50,973
+diese Anfrage stellen, denken Sie an die Reihenfolge des Cachings: Tools,
+
+120
+00:04:51,014 --> 00:04:53,557
+dann der System-Prompt und dann unsere Liste von Nachrichten.
+
+121
+00:04:53,716 --> 00:04:56,240
+Da wir unsere Liste von Tools unverändert lassen,
+
+122
+00:04:56,283 --> 00:04:59,244
+aber den System-Prompt ändern, erwarte ich eine partielle
+
+123
+00:04:59,283 --> 00:05:01,947
+Cache-Lesung und dann gleichzeitig einen Cache-Schreibvorgang.
+
+124
+00:05:01,987 --> 00:05:04,571
+Die Cache-Lesung, die wir sehen werden, ist, weil wir dieselbe Liste von Tools verwenden. Und
+
+125
+00:05:04,610 --> 00:05:07,113
+der Cache-Schreibvorgang erfolgt, weil wir einen neuen
+
+126
+00:05:07,153 --> 00:05:09,937
+Cache-Breakpoint senden, indem wir diesen neuen Prompt senden.
+
+127
+00:05:10,057 --> 00:05:12,581
+Ich werde dies also ausführen. Und jetzt sollten wir eine
+
+128
+00:05:12,600 --> 00:05:15,144
+sehen, da ist sie, eine Cache-Lesung von 1700 und ein
+
+129
+00:05:15,204 --> 00:05:17,862
+Cache-Schreibvorgang von 6,3.
+
+130
+00:05:17,944 --> 00:05:20,492
+Genau wie bei unserer Tool-Liste, wenn wir zu unserem System-Prompt
+
+131
+00:05:20,834 --> 00:05:23,846
+gehen und diesen Prompt in irgendeiner Weise ändern, vielleicht
+
+132
+00:05:23,886 --> 00:05:26,540
+indem wir einfach das Wort "builder" am Ende hier entfernen
+
+133
+00:05:26,579 --> 00:05:29,584
+und dann diese Zelle erneut ausführen. Nun, wieder, aus Sicht
+
+134
+00:05:29,624 --> 00:05:32,288
+von Claude, wenn wir eine weitere Anfrage senden,
+
+135
+00:05:32,627 --> 00:05:35,351
+wird dies ein komplett anderer System-Prompt sein.
+
+136
+00:05:35,391 --> 00:05:37,935
+Wir werden also alle bisherigen Cache-Daten bezüglich des System-Prompts verlieren. Also sende ich
+
+137
+00:05:38,074 --> 00:05:40,598
+dies nun erneut, und wir werden wieder eine Cache-Lesung
+
+138
+00:05:40,838 --> 00:05:43,401
+von etwa 1,7 sehen. Da
+
+139
+00:05:43,495 --> 00:05:46,081
+ist sie. Und dann schreiben wir wieder diesen brandneuen
+
+140
+00:05:46,065 --> 00:05:49,110
+System-Prompt, also das sind weitere 6,3.
+
+141
+00:05:49,596 --> 00:05:52,302
+Okay, meine Freunde, das ist Prompt Caching. Wieder einmal
+
+142
+00:05:52,322 --> 00:05:55,148
+werden Sie sehr oft Prompt Caching verwenden, wann immer Sie identische Inhalte senden,
+
+143
+00:05:55,809 --> 00:05:58,434
+sei es in Form derselben
+
+144
+00:05:58,473 --> 00:06:01,139
+Liste von Nachrichten, derselben Tool-Schemata oder desselben
+
+145
+00:06:01,480 --> 00:06:04,685
+System-Prompts.

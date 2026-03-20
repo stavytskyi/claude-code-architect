@@ -1,0 +1,739 @@
+1
+00:00:00,031 --> 00:00:02,899
+Como vimos anteriormente en este módulo, normalmente
+
+2
+00:00:02,919 --> 00:00:05,567
+ustedes, como desarrolladores, crean todas las herramientas diferentes
+
+3
+00:00:05,607 --> 00:00:08,275
+que queremos pasarle a Claude. Pero hay una herramienta
+
+4
+00:00:08,455 --> 00:00:11,143
+a la que Claude tiene acceso por defecto. Esta
+
+5
+00:00:11,202 --> 00:00:13,730
+se llama la herramienta Editor de Texto, y está integrada
+
+6
+00:00:13,750 --> 00:00:16,536
+directamente en Claude. Esta herramienta le da a Claude
+
+7
+00:00:16,676 --> 00:00:19,361
+una amplia variedad de habilidades relacionadas con casi
+
+8
+00:00:19,420 --> 00:00:22,065
+todo lo que puedes hacer dentro de un editor de texto estándar.
+
+9
+00:00:22,204 --> 00:00:24,807
+Así, por ejemplo, esta herramienta le da a Claude
+
+10
+00:00:24,827 --> 00:00:27,611
+la capacidad de abrir archivos o directorios
+
+11
+00:00:27,692 --> 00:00:30,275
+y leer su contenido. Puede echar un vistazo a rangos específicos
+
+12
+00:00:30,495 --> 00:00:33,140
+de texto dentro de un archivo. Puede
+
+13
+00:00:33,179 --> 00:00:35,683
+añadir o reemplazar texto dentro de un archivo. Puede crear
+
+14
+00:00:35,764 --> 00:00:38,426
+archivos nuevos. Puede hacer deshacer. Esencialmente,
+
+15
+00:00:38,648 --> 00:00:41,731
+todo lo que harías dentro de un editor de texto normal.
+
+16
+00:00:41,712 --> 00:00:44,256
+Por lo tanto, esto amplía drásticamente las capacidades de Claude y
+
+17
+00:00:44,396 --> 00:00:46,941
+casi desde el principio le da a Claude
+
+18
+00:00:46,960 --> 00:00:50,225
+la capacidad de actuar como ingeniero de software. Ahora,
+
+19
+00:00:50,406 --> 00:00:53,110
+comprender la herramienta Editor de Texto es un poco
+
+20
+00:00:53,151 --> 00:00:56,055
+confuso, así que quiero mostrarles un par de diagramas diferentes
+
+21
+00:00:56,216 --> 00:00:58,761
+y aclarar qué hace esta herramienta para ustedes y
+
+22
+00:00:58,801 --> 00:01:01,304
+qué tenemos que hacer nosotros para realmente hacer
+
+23
+00:01:01,384 --> 00:01:04,250
+uso de ella dentro de un proyecto. Así que lo primero que hay que entender
+
+24
+00:01:04,329 --> 00:01:07,115
+aquí es que solo la parte del esquema JSON
+
+25
+00:01:07,296 --> 00:01:09,861
+está realmente integrada en Claude. Y
+
+26
+00:01:09,900 --> 00:01:12,506
+déjenme aclarar a qué me refiero con eso. Recuerden
+
+27
+00:01:12,546 --> 00:01:15,132
+que cuando queremos utilizar herramientas, realmente tenemos que crear
+
+28
+00:01:15,171 --> 00:01:17,897
+dos cosas separadas. Primero, en el lado izquierdo,
+
+29
+00:01:18,016 --> 00:01:20,561
+tenemos que escribir la especificación del esquema JSON. Esto
+
+30
+00:01:20,641 --> 00:01:23,265
+se le proporciona a Claude y le informa sobre alguna
+
+31
+00:01:23,346 --> 00:01:25,868
+herramienta que puede usar y todos los argumentos diferentes que
+
+32
+00:01:25,909 --> 00:01:28,671
+la herramienta requiere. Y luego, en el lado derecho, nosotros
+
+33
+00:01:28,712 --> 00:01:31,314
+tenemos que escribir una implementación de función de herramienta
+
+34
+00:01:31,674 --> 00:01:34,298
+para emparejarla con ese esquema JSON. Estas eran
+
+35
+00:01:34,338 --> 00:01:36,981
+funciones reales implementadas dentro de nuestra base de código
+
+36
+00:01:37,022 --> 00:01:39,525
+que serían llamadas en algún momento cuando
+
+37
+00:01:39,605 --> 00:01:42,328
+Claude quisiera usar nuestra herramienta. Así que realmente
+
+38
+00:01:42,367 --> 00:01:44,870
+tuvimos que escribir ambos lados aquí. Tuvimos que hacer tanto el esquema JSON
+
+39
+00:01:44,891 --> 00:01:48,355
+como la implementación de la función de herramienta.
+
+40
+00:01:48,334 --> 00:01:51,078
+Así que cuando usamos la herramienta Editor de Texto,
+
+41
+00:01:51,518 --> 00:01:54,061
+lo único que se nos proporciona o se integra en Claude es el esquema JSON.
+
+42
+00:01:54,260 --> 00:01:56,802
+Ese es el conjunto de instrucciones que le dice a Claude
+
+43
+00:01:56,843 --> 00:01:59,626
+cómo usar esta herramienta. Ustedes
+
+44
+00:01:59,786 --> 00:02:02,569
+tienen que proporcionar una implementación real
+
+45
+00:02:02,608 --> 00:02:05,111
+para manejar todas las solicitudes de Claude para usar la herramienta
+
+46
+00:02:05,152 --> 00:02:07,853
+Editor de Texto. Eso no existe. Es algo
+
+47
+00:02:07,953 --> 00:02:10,597
+que tienen que escribir dentro de nuestra base de código.
+
+48
+00:02:10,616 --> 00:02:13,599
+Así que en otras palabras, cada vez que Claude decida decir,
+
+49
+00:02:16,403 --> 00:02:19,489
+tal vez crear un nuevo archivo, y nos envíe una
+
+50
+00:02:19,649 --> 00:02:22,212
+parte de uso de herramienta que diga, quiero crear
+
+51
+00:02:22,233 --> 00:02:25,057
+un nuevo archivo, tenemos que proporcionar una función real
+
+52
+00:02:25,318 --> 00:02:27,981
+que realmente cree un nuevo archivo en algún lugar de nuestro
+
+53
+00:02:28,021 --> 00:02:30,706
+disco duro. Así que usar la herramienta Editor de Texto
+
+54
+00:02:30,866 --> 00:02:33,450
+no es gratis, por así decirlo. Requiere un poco
+
+55
+00:02:33,491 --> 00:02:36,175
+de esfuerzo de nuestra parte porque tenemos que escribir un par
+
+56
+00:02:36,254 --> 00:02:38,836
+de funciones diferentes. Ahora, vayamos a
+
+57
+00:02:38,895 --> 00:02:41,561
+un notebook de Jupyter, y demostraremos el uso de esta herramienta
+
+58
+00:02:41,661 --> 00:02:44,224
+y echaremos un vistazo a cómo escribiríamos algunas de estas funciones diferentes.
+
+59
+00:02:44,264 --> 00:02:46,829
+De vuelta aquí, estoy dentro de un nuevo notebook
+
+60
+00:02:46,949 --> 00:02:49,633
+llamado 005 Editor de Texto. Como siempre,
+
+61
+00:02:49,733 --> 00:02:52,356
+pueden encontrar este notebook adjunto a esta conferencia. Dentro
+
+62
+00:02:52,396 --> 00:02:54,961
+de este notebook, hay mucho del mismo código auxiliar con el que
+
+63
+00:02:54,981 --> 00:02:57,605
+hemos estado trabajando hasta ahora. Pero si echan un vistazo a la tercera
+
+64
+00:02:57,686 --> 00:03:00,530
+celda, que tiene un comentario en la parte superior, implementación
+
+65
+00:03:00,590 --> 00:03:03,395
+de la herramienta Editor de Texto, verán que hay una cantidad tremenda
+
+66
+00:03:03,414 --> 00:03:06,057
+de código dentro de aquí. Así que esta es una clase
+
+67
+00:03:06,098 --> 00:03:08,641
+que preparé con anticipación. Contiene todas las funciones diferentes
+
+68
+00:03:08,701 --> 00:03:11,365
+que se requieren para usar la herramienta Editor de Texto. Así que
+
+69
+00:03:11,504 --> 00:03:14,008
+en otras palabras, esta clase proporciona esta pieza del rompecabezas.
+
+70
+00:03:14,027 --> 00:03:16,550
+Recuerden, les dije hace un momento
+
+71
+00:03:16,592 --> 00:03:19,335
+que tenemos que escribir código para manejar todas las solicitudes de Claude
+
+72
+00:03:19,375 --> 00:03:21,877
+para usar la herramienta Editor de Texto. Yo escribí ese código
+
+73
+00:03:21,918 --> 00:03:24,842
+para ustedes dentro de esta clase en particular. Dentro
+
+74
+00:03:24,861 --> 00:03:27,465
+de esta clase, notarán que hay algunos métodos, si bajan
+
+75
+00:03:27,504 --> 00:03:30,068
+un poco, como ver, que se puede usar para ver el
+
+76
+00:03:30,108 --> 00:03:33,032
+contenido de un archivo o directorio. También hay
+
+77
+00:03:33,712 --> 00:03:36,217
+una función de reemplazo de cadenas, que reemplazará una
+
+78
+00:03:36,276 --> 00:03:39,122
+cadena dentro de un archivo. Hay una función para crear
+
+79
+00:03:39,141 --> 00:03:41,746
+un archivo y así sucesivamente. Así que todo ya ha sido
+
+80
+00:03:41,786 --> 00:03:44,289
+proporcionado para ustedes dentro de esta clase. Voy a
+
+81
+00:03:44,310 --> 00:03:46,873
+contraer esta celda. Y lo siguiente que quiero señalarles
+
+82
+00:03:46,913 --> 00:03:49,478
+es la celda con el comentario de crear el esquema del editor de texto
+
+83
+00:03:49,497 --> 00:03:52,162
+basado en la versión del modelo que se está utilizando. Ahora, esto
+
+84
+00:03:52,181 --> 00:03:54,686
+es donde las cosas se vuelven un poco confusas. Así que déjenme muy rápidamente
+
+85
+00:03:54,725 --> 00:03:57,330
+mostrarles un diagrama para ayudarles a entender lo que está sucediendo aquí.
+
+86
+00:03:57,310 --> 00:03:59,914
+He repetido varias veces que el esquema de esta herramienta de editor de texto
+
+87
+00:03:59,974 --> 00:04:02,519
+ya está integrado en Claude, y no tenemos
+
+88
+00:04:02,558 --> 00:04:05,123
+que incluirlo. Eso es en gran medida cierto,
+
+89
+00:04:05,243 --> 00:04:07,808
+pero también hay una pequeña advertencia aquí, algo para hacerlo
+
+90
+00:04:07,868 --> 00:04:10,713
+un poco confuso. Cuando hacemos nuestra solicitud
+
+91
+00:04:10,813 --> 00:04:13,318
+a Claude, y queremos usar esta herramienta de editor de texto,
+
+92
+00:04:13,399 --> 00:04:15,962
+necesitamos incluir un esquema muy,
+
+93
+00:04:16,002 --> 00:04:18,708
+muy pequeño. Así que necesitamos enviar un esquema que
+
+94
+00:04:18,747 --> 00:04:21,593
+se verá así. El tipo exacto de cadena que ponemos aquí, notan cómo tiene una fecha,
+
+95
+00:04:21,812 --> 00:04:24,458
+va a cambiar dependiendo de la versión exacta de Claude
+
+96
+00:04:24,497 --> 00:04:27,262
+que estemos utilizando. Así que dentro de esta función, estoy
+
+97
+00:04:27,283 --> 00:04:32,773
+comprobando si están utilizando Claude 3.7 Sonnet. Y si lo están,
+
+98
+00:04:32,992 --> 00:04:35,596
+voy a devolver ese esquema que
+
+99
+00:04:35,658 --> 00:04:38,182
+tiene una fecha de esa. Y si están utilizando
+
+100
+00:04:38,221 --> 00:04:41,086
+Claude 3.5, tendrá una fecha ligeramente diferente.
+
+101
+00:04:41,067 --> 00:04:43,692
+Así que tendrán una fecha ligeramente diferente
+
+102
+00:04:43,831 --> 00:04:46,476
+dependiendo de la versión exacta del modelo. Cuando
+
+103
+00:04:46,516 --> 00:04:49,062
+enviamos este esquema muy pequeño a Claude, será
+
+104
+00:04:49,221 --> 00:04:52,028
+ampliado automáticamente a un esquema mucho, mucho más grande.
+
+105
+00:04:52,327 --> 00:04:54,892
+Que se ve un poco así. Así que Claude
+
+106
+00:04:54,932 --> 00:04:57,458
+verá que incluimos este pequeño
+
+107
+00:04:57,637 --> 00:05:00,343
+esquema de punto de partida que tiene un nombre de editor de reemplazo de cadena.
+
+108
+00:05:00,723 --> 00:05:03,750
+Y también notará el tipo exacto que estamos poniendo allí.
+
+109
+00:05:03,730 --> 00:05:06,293
+Entonces, detrás de escena, podemos imaginar que este pequeño
+
+110
+00:05:06,334 --> 00:05:08,838
+esquema se reemplaza con este mucho más grande. Que
+
+111
+00:05:08,879 --> 00:05:11,624
+detalla mucha información a Claude sobre exactamente
+
+112
+00:05:11,663 --> 00:05:14,247
+cómo usar la herramienta Editor de Texto. Ahora
+
+113
+00:05:14,267 --> 00:05:17,033
+que tenemos una idea un poco mejor de lo que está sucediendo aquí, me gustaría
+
+114
+00:05:17,052 --> 00:05:19,557
+darles una demostración rápida de lo que puede hacer la herramienta Editor de Texto.
+
+115
+00:05:19,596 --> 00:05:22,461
+Dentro del mismo directorio que mi notebook,
+
+116
+00:05:22,581 --> 00:05:25,607
+crearé un nuevo archivo llamado main.py. Y
+
+117
+00:05:25,687 --> 00:05:28,451
+dentro de él, crearé una función muy simple llamada
+
+118
+00:05:28,531 --> 00:05:31,115
+greeting. que imprimirá hola
+
+119
+00:05:31,355 --> 00:05:34,038
+allí, así. Luego me aseguraré de guardar el archivo.
+
+120
+00:05:34,699 --> 00:05:37,221
+Luego volveré a mi notebook y en la parte inferior
+
+121
+00:05:37,242 --> 00:05:39,783
+he añadido una celda que va a
+
+122
+00:05:39,923 --> 00:05:42,807
+añadir un mensaje de usuario vacío y luego enviar la lista de mensajes
+
+123
+00:05:42,927 --> 00:05:45,629
+a run conversation. Le pediré a Claude
+
+124
+00:05:45,810 --> 00:05:48,372
+que abra el archivo main.py y simplemente
+
+125
+00:05:48,413 --> 00:05:51,035
+me diga qué hay dentro de este archivo. Así que le pediré
+
+126
+00:05:51,095 --> 00:05:53,858
+a Claude que abra el archivo .slash
+
+127
+00:05:54,057 --> 00:05:57,942
+main.py y resuma su contenido.
+
+128
+00:05:58,081 --> 00:06:00,721
+Luego lo ejecutaré. Y
+
+129
+00:06:00,761 --> 00:06:03,286
+dentro de la respuesta, podemos ver que Claude sí
+
+130
+00:06:03,326 --> 00:06:05,850
+obtuvo el contenido de ese archivo. Y será
+
+131
+00:06:05,870 --> 00:06:08,514
+un resumen de lo que está sucediendo allí. Si echamos un vistazo
+
+132
+00:06:08,574 --> 00:06:11,420
+a la lista de mensajes, veremos que obtenemos un bloque
+
+133
+00:06:11,500 --> 00:06:14,547
+de uso de herramienta aquí, donde Claude está pidiendo ver
+
+134
+00:06:14,586 --> 00:06:17,230
+el contenido del archivo main.py. El
+
+135
+00:06:17,290 --> 00:06:19,814
+código dentro de esa clase de herramienta Editor de Texto que
+
+136
+00:06:19,853 --> 00:06:22,458
+les mostré hace un momento recibirá ese comando. Abrirá
+
+137
+00:06:22,478 --> 00:06:25,100
+el archivo automáticamente, y luego enviará ese contenido
+
+138
+00:06:25,161 --> 00:06:27,903
+de vuelta a Claude. Podemos ver el contenido aquí.
+
+139
+00:06:27,963 --> 00:06:30,666
+Ahora, en este punto, podrían preguntarse por qué
+
+140
+00:06:30,726 --> 00:06:33,250
+existe la herramienta de edición de texto. En otras palabras, ¿qué hace
+
+141
+00:06:33,269 --> 00:06:36,053
+realmente por nosotros? ¿Qué funcionalidad ofrece realmente además
+
+142
+00:06:36,113 --> 00:06:38,757
+del hecho obvio de que puede trabajar de alguna manera con archivos en el sistema de archivos?
+
+143
+00:06:38,776 --> 00:06:41,380
+Bueno, lo más probable es que ahora mismo
+
+144
+00:06:41,420 --> 00:06:43,944
+estén utilizando un editor de código que tiene un asistente de IA muy
+
+145
+00:06:43,985 --> 00:06:46,629
+avanzado integrado. Y pueden pedirle a ese asistente
+
+146
+00:06:46,689 --> 00:06:49,233
+que refactorice archivos o cree archivos
+
+147
+00:06:49,334 --> 00:06:52,158
+o haga cualquier otra cosa. Resulta que podemos replicar en gran medida
+
+148
+00:06:52,199 --> 00:06:54,802
+toda la funcionalidad de su editor de código avanzado
+
+149
+00:06:54,882 --> 00:06:57,406
+simplemente utilizando esta herramienta de edición de texto.
+
+150
+00:06:57,947 --> 00:07:00,612
+Así que, por ejemplo, voy a actualizar el prompt que le estoy enviando
+
+151
+00:07:00,632 --> 00:07:04,017
+a Claude. Le pediré a Claude que abra ese archivo
+
+152
+00:07:03,997 --> 00:07:06,701
+y escriba una función para
+
+153
+00:07:06,882 --> 00:07:09,805
+calcular pi con cinco decimales.
+
+154
+00:07:10,646 --> 00:07:13,449
+Y luego, después de hacerlo, le pediré a Claude que luego
+
+155
+00:07:13,490 --> 00:07:16,334
+cree un archivo test.py para
+
+156
+00:07:16,394 --> 00:07:19,677
+probar su implementación. Ejecutaré
+
+157
+00:07:19,798 --> 00:07:22,641
+esto. Después de que la solicitud se complete,
+
+158
+00:07:22,742 --> 00:07:25,685
+me desplazaré hacia abajo hasta la lista de mensajes que se intercambiaron.
+
+159
+00:07:25,665 --> 00:07:28,891
+Así que aquí abajo, tengo mi mensaje inicial del usuario, luego
+
+160
+00:07:28,930 --> 00:07:31,636
+nuestro mensaje del asistente, en el que Claude decide usar la
+
+161
+00:07:31,755 --> 00:07:34,519
+herramienta Editor de Texto, y específicamente, quiere intentar ver
+
+162
+00:07:34,560 --> 00:07:37,144
+un archivo. Luego le enviamos el contenido de ese archivo.
+
+163
+00:07:37,605 --> 00:07:40,529
+Claude luego dice, OK, genial. Sé lo que hay en este archivo. Voy
+
+164
+00:07:40,569 --> 00:07:43,175
+a intentar reemplazar su contenido escribiendo nuevo
+
+165
+00:07:43,214 --> 00:07:45,778
+contenido. Así que podemos ver aquí la
+
+166
+00:07:45,819 --> 00:07:49,024
+implementación real de cálculo de pi.
+
+167
+00:07:49,004 --> 00:07:51,627
+Luego, si vamos un poco más abajo, respondemos
+
+168
+00:07:51,668 --> 00:07:54,290
+y decimos que hicimos la actualización del archivo con éxito.
+
+169
+00:07:54,812 --> 00:07:57,596
+Claude intentará entonces crear el archivo test.py
+
+170
+00:07:57,636 --> 00:08:00,399
+y escribir texto en él, específicamente algunas
+
+171
+00:08:00,439 --> 00:08:03,483
+pruebas para probar la implementación que acaba de crear. Podemos
+
+172
+00:08:03,524 --> 00:08:06,067
+verificar que todo esto sucedió al echar un vistazo
+
+173
+00:08:06,107 --> 00:08:09,011
+al archivo main.py recién actualizado. Así que
+
+174
+00:08:09,050 --> 00:08:11,995
+veremos ahora una implementación para calcular pi, y
+
+175
+00:08:12,016 --> 00:08:14,718
+luego un archivo test.py adjunto también, donde
+
+176
+00:08:14,738 --> 00:08:17,244
+tenemos algunas pruebas. Así que una vez más, usando
+
+177
+00:08:17,305 --> 00:08:20,012
+esta herramienta, podemos aproximar muy fácilmente un editor de código bastante
+
+178
+00:08:20,052 --> 00:08:22,559
+avanzado. Y quizás piensen,
+
+179
+00:08:22,579 --> 00:08:25,286
+bueno, ¿por qué no uso mi editor de código? Bueno,
+
+180
+00:08:25,326 --> 00:08:28,074
+probablemente habrá algunos escenarios en algunas aplicaciones diferentes
+
+181
+00:08:28,095 --> 00:08:31,062
+en las que trabajen, donde querrán editar algunos archivos
+
+182
+00:08:31,202 --> 00:08:33,769
+dentro de algún sistema de archivos, o algo similar, donde
+
+183
+00:08:33,791 --> 00:08:36,398
+no tienen realmente acceso a un editor de código nativo y con todas las funciones.
+
+184
+00:08:36,457 --> 00:08:38,985
+Y este sería un escenario en el que querrían
+
+185
+00:08:39,024 --> 00:08:41,150
+utilizar la herramienta de edición de texto.

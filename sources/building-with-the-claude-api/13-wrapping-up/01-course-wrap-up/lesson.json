@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Wrapping up!",
+  "section_index": 13,
+  "lesson_number": 84,
+  "lesson_index_in_section": 1,
+  "title": "Course Wrap Up",
+  "lesson_type": "video",
+  "lesson_id": "287802",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287802",
+  "saved_at": "2026-03-19T18:15:57.637Z",
+  "media_id": "FlKckv4Z",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Course Wrap Up This video is still being processed. Please check back later and refresh the page. Uh oh! Something went wrong, please try again.",
+  "video": {
+    "duration": 192,
+    "poster": "https://cdn.jwplayer.com/v2/media/FlKckv4Z/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/3eEQvWuu.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/okkUKI9l.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/tnXMGKKc.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/cS0S25GW.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/mkE5tPEG.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/sTCiUBdo.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ZL3gVUED.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/FlKckv4Z-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/FlKckv4Z.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/FlKckv4Z-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 3128757
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/FlKckv4Z-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 3315483
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/FlKckv4Z-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 3642186
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/FlKckv4Z-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 4355809
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/FlKckv4Z-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 2724289
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/FlKckv4Z-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 5332343
+      }
+    ]
+  }
+}

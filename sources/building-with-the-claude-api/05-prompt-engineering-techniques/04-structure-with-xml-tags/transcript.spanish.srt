@@ -1,0 +1,335 @@
+1
+00:00:00,031 --> 00:00:02,694
+El siguiente tema que vamos a examinar es la idea de
+
+2
+00:00:02,734 --> 00:00:05,658
+proporcionar estructura en tu prompt usando etiquetas XML.
+
+3
+00:00:06,379 --> 00:00:09,464
+Ahora, déjenme darles un poco de contexto sobre esto. Muy
+
+4
+00:00:09,564 --> 00:00:12,307
+a menudo, cuando escribimos un prompt, vamos a interpolar alguna
+
+5
+00:00:12,407 --> 00:00:15,471
+cantidad de contenido en él. Y ya lo hemos estado haciendo. Dentro
+
+6
+00:00:15,492 --> 00:00:18,315
+de nuestro ejemplo, hemos estado interpolando algunas alturas, peso, objetivo,
+
+7
+00:00:18,376 --> 00:00:21,021
+y restricciones. Ahora, cada uno de estos valores es bastante
+
+8
+00:00:21,060 --> 00:00:23,606
+pequeño, pero es completamente posible que podamos
+
+9
+00:00:23,646 --> 00:00:26,150
+eventualmente escribir un prompt en el que necesitemos poner una gran
+
+10
+00:00:26,251 --> 00:00:28,977
+cantidad de contenido. Por ejemplo, examine
+
+11
+00:00:28,996 --> 00:00:31,582
+el prompt en el lado derecho. Podríamos decidir pegar
+
+12
+00:00:31,702 --> 00:00:34,487
+20 páginas de registros de ventas y
+
+13
+00:00:34,548 --> 00:00:37,192
+tratar de que Claude las analice de alguna manera.
+
+14
+00:00:37,173 --> 00:00:39,896
+Cuando volcamos una gran cantidad de contenido en un prompt, puede
+
+15
+00:00:39,996 --> 00:00:42,841
+ser un poco difícil para Claude averiguar exactamente
+
+16
+00:00:42,881 --> 00:00:45,404
+qué texto significa qué o
+
+17
+00:00:45,463 --> 00:00:48,067
+cómo el texto está realmente agrupado. Una forma en que
+
+18
+00:00:48,088 --> 00:00:50,792
+podemos hacer que la estructura de nuestro prompt sea un poco más obvia es
+
+19
+00:00:50,851 --> 00:00:53,896
+envolviendo diferentes partes de contenido en etiquetas XML.
+
+20
+00:00:53,936 --> 00:00:56,700
+Así que, por ejemplo, podría proporcionar un poco
+
+21
+00:00:56,719 --> 00:00:59,564
+más de estructura a este prompt de la derecha envolviendo
+
+22
+00:00:59,603 --> 00:01:02,628
+los registros de ventas aquí con una etiqueta XML
+
+23
+00:01:02,667 --> 00:01:06,754
+de registros de ventas. Así
+
+24
+00:01:06,793 --> 00:01:09,396
+es. Ahora, no hay
+
+25
+00:01:09,596 --> 00:01:12,319
+ninguna etiqueta XML oficial llamada específicamente registros
+
+26
+00:01:12,400 --> 00:01:15,082
+de ventas. Este es el nombre de una etiqueta que acabo de
+
+27
+00:01:15,123 --> 00:01:18,085
+inventar que probablemente le dará a Claude un poco de información
+
+28
+00:01:18,225 --> 00:01:20,769
+sobre la naturaleza del contenido que existe dentro de estas
+
+29
+00:01:20,828 --> 00:01:24,192
+etiquetas. Bien podría haber llamado a esto registros,
+
+30
+00:01:25,034 --> 00:01:27,677
+o quizás incluso datos. Pero, por supuesto,
+
+31
+00:01:27,697 --> 00:01:30,280
+ser un poco más específico aquí es definitivamente
+
+32
+00:01:30,319 --> 00:01:33,123
+mejor. Así que proporcionar una etiqueta de algo como registros de ventas
+
+33
+00:01:33,362 --> 00:01:35,965
+probablemente nos daría el mejor resultado. Ahora
+
+34
+00:01:35,986 --> 00:01:38,510
+quiero asegurarme de que quede muy claro por qué son necesarias las etiquetas XML como
+
+35
+00:01:38,551 --> 00:01:41,495
+estas. Así que permítanme mostrarles un ejemplo un poco exagerado.
+
+36
+00:01:41,536 --> 00:01:44,140
+En el prompt del lado izquierdo, tengo
+
+37
+00:01:44,280 --> 00:01:47,064
+una línea principal que dice depura mi código a continuación usando
+
+38
+00:01:47,105 --> 00:01:50,030
+la documentación proporcionada. Así que este tipo de implica
+
+39
+00:01:50,069 --> 00:01:52,614
+dos cosas. Implica que debajo de esta
+
+40
+00:01:52,814 --> 00:01:55,379
+declaración de encabezado aquí, tengo alguna cantidad de código que
+
+41
+00:01:55,399 --> 00:01:58,003
+fue escrito por mí, que tiene errores, y alguna cantidad
+
+42
+00:01:58,043 --> 00:02:00,567
+de documentación también. Y si
+
+43
+00:02:00,608 --> 00:02:03,371
+solo miran el código que está listado aquí, no está absolutamente
+
+44
+00:02:03,492 --> 00:02:06,236
+nada claro qué contenido es el código y
+
+45
+00:02:06,275 --> 00:02:08,799
+qué contenido es la documentación real. Una forma en que
+
+46
+00:02:08,818 --> 00:02:11,643
+podríamos aclarar esto a Claude sería envolviendo cada
+
+47
+00:02:11,723 --> 00:02:14,888
+fragmento de código con etiquetas XML apropiadas. Por
+
+48
+00:02:14,948 --> 00:02:17,510
+ejemplo, en el lado derecho, podría envolver mi código con
+
+49
+00:02:17,550 --> 00:02:20,134
+etiquetas XML que simplemente digan mi código,
+
+50
+00:02:20,275 --> 00:02:23,019
+siendo muy directo y obvio, y luego el código
+
+51
+00:02:23,058 --> 00:02:26,223
+que representa alguna cantidad de documentación en una etiqueta de documentación,
+
+52
+00:02:26,484 --> 00:02:29,046
+de nuevo, siendo muy claro y obvio. Ahora
+
+53
+00:02:29,187 --> 00:02:31,850
+es mucho más fácil para Claude entender qué código
+
+54
+00:02:31,890 --> 00:02:34,675
+está tratando de depurar y qué código proporciona alguna
+
+55
+00:02:34,735 --> 00:02:37,520
+fuente de documentación. Tomemos esta idea
+
+56
+00:02:37,659 --> 00:02:40,424
+de proporcionar estructura a través de etiquetas XML e intentemos
+
+57
+00:02:40,443 --> 00:02:42,986
+usarla para mejorar nuestro prompt en el que estamos trabajando de nuevo en
+
+58
+00:02:43,027 --> 00:02:45,812
+nuestro notebook. Ahora, desafortunadamente en este escenario en particular,
+
+59
+00:02:45,852 --> 00:02:48,414
+realmente no tenemos un gran bloque
+
+60
+00:02:48,596 --> 00:02:51,719
+de contenido que realmente necesitemos delimitar de alguna manera.
+
+61
+00:02:51,699 --> 00:02:54,262
+Todo nuestro contenido interpolado como la altura, peso,
+
+62
+00:02:54,282 --> 00:02:56,784
+objetivo y restricciones son suficientemente cortos como para que Claude
+
+63
+00:02:56,824 --> 00:03:00,207
+probablemente no se confunda por ellos de ninguna manera. Sin embargo,
+
+64
+00:03:00,467 --> 00:03:03,090
+aún podemos usar algunas etiquetas XML para dejar muy claro que
+
+65
+00:03:03,110 --> 00:03:05,693
+esto es algún tipo de entrada externa o tal vez
+
+66
+00:03:05,733 --> 00:03:08,354
+alguna información sobre el atleta que debe ser considerada
+
+67
+00:03:08,395 --> 00:03:10,896
+al generar el plan de comidas. Así que podríamos decidir
+
+68
+00:03:10,917 --> 00:03:13,520
+envolver todo este bloque aquí con algunas etiquetas XML
+
+69
+00:03:13,560 --> 00:03:16,122
+que dejen muy claro que esta es información
+
+70
+00:03:16,461 --> 00:03:19,044
+sobre el atleta. Así que podría poner etiquetas como
+
+71
+00:03:19,724 --> 00:03:22,328
+información del atleta. Y
+
+72
+00:03:22,348 --> 00:03:25,010
+luego una etiqueta de cierre al otro lado. Ahora
+
+73
+00:03:25,072 --> 00:03:27,794
+vamos a intentar medir y ver si esto tiene algún tipo de impacto
+
+74
+00:03:27,974 --> 00:03:30,538
+en la calidad del resultado. Así que voy a volver a ejecutar el
+
+75
+00:03:30,579 --> 00:03:33,902
+bloque, bajaré a mi bloque de evaluación y
+
+76
+00:03:33,983 --> 00:03:36,687
+ejecutaré este. Y entonces quizás recuerden que antes de añadir
+
+77
+00:03:36,706 --> 00:03:39,390
+esas etiquetas XML, tenía una puntuación de 7.3.
+
+78
+00:03:40,472 --> 00:03:43,027
+Así que veamos si sube o baja. Y
+
+79
+00:03:43,087 --> 00:03:46,375
+termino subiendo bastante. Ahora,
+
+80
+00:03:46,435 --> 00:03:49,140
+probablemente no verán una mejora tan grande. Como
+
+81
+00:03:49,181 --> 00:03:51,787
+recordatorio, estoy usando un modelo un poco más simple y básico
+
+82
+00:03:51,926 --> 00:03:54,532
+solo para obtener resultados exagerados
+
+83
+00:03:54,652 --> 00:03:57,338
+en estas mejoras del prompt. Así que si no ven
+
+84
+00:03:57,438 --> 00:04:00,485
+un salto de calidad tan grande, está totalmente bien.

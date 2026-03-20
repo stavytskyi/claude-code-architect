@@ -1,0 +1,871 @@
+1
+00:00:00,031 --> 00:00:02,613
+Para que você tenha alguma experiência prática com Claude Code, eu
+
+2
+00:00:02,673 --> 00:00:05,317
+criei um pequeno projeto para trabalharmos. Você deverá encontrar
+
+3
+00:00:05,338 --> 00:00:08,201
+o código-fonte deste projeto em um arquivo zip anexado a esta aula.
+
+4
+00:00:08,641 --> 00:00:11,244
+Eu encorajo você a baixar este zip, extrair seus
+
+5
+00:00:11,304 --> 00:00:13,807
+conteúdos e, em seguida, iniciar seu editor de código dentro deste
+
+6
+00:00:13,887 --> 00:00:16,692
+novo diretório de projeto. Eu já abri o projeto dentro
+
+7
+00:00:16,711 --> 00:00:19,335
+do meu editor. E assim que você tiver o projeto aberto, você pode
+
+8
+00:00:19,375 --> 00:00:21,897
+ficar tentado a olhar através do conteúdo do projeto e talvez fazer
+
+9
+00:00:21,917 --> 00:00:24,420
+um pouco de configuração, que é descrita dentro do
+
+10
+00:00:24,460 --> 00:00:26,972
+arquivo ReadMe. Mas antes de fazer isso, há
+
+11
+00:00:26,992 --> 00:00:29,495
+algo importante que eu gostaria que você entendesse sobre
+
+12
+00:00:29,556 --> 00:00:32,139
+o Claude Code. Claude Code não é
+
+13
+00:00:32,238 --> 00:00:34,761
+uma ferramenta que apenas escreverá código para você.
+
+14
+00:00:35,301 --> 00:00:37,804
+Naturalmente, ele absolutamente pode, mas essa não é a única coisa
+
+15
+00:00:37,823 --> 00:00:40,426
+que o Claude Code representa. Em vez disso, você realmente quer
+
+16
+00:00:40,466 --> 00:00:43,088
+ver o Claude Code como outro engenheiro que está
+
+17
+00:00:43,189 --> 00:00:45,851
+trabalhando neste projeto junto com você. Cada
+
+18
+00:00:45,911 --> 00:00:48,494
+tarefa que você normalmente faria em um projeto normal pode
+
+19
+00:00:48,554 --> 00:00:51,137
+realmente ser totalmente delegada ao Claude. Então,
+
+20
+00:00:51,156 --> 00:00:53,979
+isso inclui tudo, desde a configuração inicial de um projeto
+
+21
+00:00:54,340 --> 00:00:57,442
+até o design de novas funcionalidades, implantação e suporte.
+
+22
+00:00:58,148 --> 00:01:00,731
+Ao longo deste projeto, vamos alavancar
+
+23
+00:01:00,771 --> 00:01:03,673
+o Claude intensamente para nos auxiliar em várias etapas. Nós
+
+24
+00:01:03,694 --> 00:01:06,316
+usaremos o Claude para configurar o projeto para nós, para
+
+25
+00:01:06,376 --> 00:01:09,219
+planejar uma nova funcionalidade, escrever testes e código, e
+
+26
+00:01:09,260 --> 00:01:11,843
+depois, em um projeto ligeiramente diferente, mostrarei como
+
+27
+00:01:11,882 --> 00:01:14,566
+podemos usar o Claude Code para descobrir automaticamente e
+
+28
+00:01:14,686 --> 00:01:17,368
+corrigir erros em um ambiente de produção. Então,
+
+29
+00:01:17,528 --> 00:01:20,091
+vamos começar. De volta ao meu editor, vou
+
+30
+00:01:20,111 --> 00:01:22,694
+abrir meu terminal e então iniciar o Claude
+
+31
+00:01:22,754 --> 00:01:25,438
+Code lá executando Claude.
+
+32
+00:01:26,227 --> 00:01:28,971
+Então, assim que eu tiver isso aberto, vou inserir minha primeira diretiva
+
+33
+00:01:29,012 --> 00:01:31,777
+para o Claude. Vou pedir para ele ler o conteúdo do
+
+34
+00:01:31,796 --> 00:01:34,421
+arquivo ReadMe e passar por todas as
+
+35
+00:01:34,540 --> 00:01:37,045
+diretrizes de configuração que estão listadas aqui. Eu
+
+36
+00:01:37,064 --> 00:01:39,748
+pedirei ao Claude para ler o conteúdo do arquivo ReadMe e
+
+37
+00:01:39,868 --> 00:01:42,433
+executar essas diretrizes de configuração listadas nele. Claude
+
+38
+00:01:42,453 --> 00:01:45,177
+então usará uma variedade de ferramentas diferentes para ler esse arquivo
+
+39
+00:01:45,277 --> 00:01:47,900
+e então executar uma série de comandos diferentes. Ele criará
+
+40
+00:01:47,941 --> 00:01:50,444
+um novo ambiente virtual, ativará o ambiente e
+
+41
+00:01:50,504 --> 00:01:53,040
+instalará algumas dependências. Assim que isso for concluído,
+
+42
+00:01:53,120 --> 00:01:56,063
+executaremos um comando que ajudará o Claude a ter uma melhor compreensão
+
+43
+00:01:56,144 --> 00:01:59,188
+do nosso projeto. Faremos isso executando o comando init.
+
+44
+00:01:59,367 --> 00:02:01,992
+Este é um comando que executaremos dentro
+
+45
+00:02:02,031 --> 00:02:04,594
+do próprio Claude Code. Quando você executa este comando,
+
+46
+00:02:04,954 --> 00:02:07,838
+o Claude escaneará automaticamente sua base de código para entender
+
+47
+00:02:07,879 --> 00:02:10,481
+a arquitetura geral do seu projeto, estilo de codificação e
+
+48
+00:02:10,542 --> 00:02:13,165
+assim por diante. Uma vez concluído, o Claude escreverá
+
+49
+00:02:13,186 --> 00:02:17,211
+todas as suas descobertas em um arquivo especial chamado Claude.MD.
+
+50
+00:02:17,191 --> 00:02:20,056
+Sempre que executarmos o Claude novamente no futuro, este arquivo
+
+51
+00:02:20,096 --> 00:02:22,879
+será incluído automaticamente como contexto. E
+
+52
+00:02:22,900 --> 00:02:26,086
+só para você saber, existem três arquivos Claude diferentes: Projeto
+
+53
+00:02:26,145 --> 00:02:28,789
+Local e Usuário. Veremos algumas referências a eles
+
+54
+00:02:28,849 --> 00:02:31,814
+em um minuto. Então discutiremos do que se trata tudo isso. Sempre que
+
+55
+00:02:31,854 --> 00:02:34,519
+você executa este comando init, você também pode adicionar
+
+56
+00:02:34,620 --> 00:02:37,223
+algumas diretivas especiais para algumas áreas para o Claude
+
+57
+00:02:37,264 --> 00:02:39,888
+focar. Então, vamos tentar isso agora e
+
+58
+00:02:39,967 --> 00:02:42,514
+ver o que é gerado para o nosso projeto. Eu vou
+
+59
+00:02:42,534 --> 00:02:45,068
+executar o comando init, e quando eu o fizer, vou passar algumas
+
+60
+00:02:45,108 --> 00:02:47,921
+instruções especiais. Vou pedir ao Claude para incluir
+
+61
+00:02:47,981 --> 00:02:53,056
+algumas notas detalhadas sobre a definição de ferramentas MCP. Assim que
+
+62
+00:02:53,116 --> 00:02:55,879
+estiver tudo pronto, vou dar uma olhada no arquivo Claude.md recém-gerado.
+
+63
+00:02:56,039 --> 00:02:58,622
+Este é um resumo do
+
+64
+00:02:58,682 --> 00:03:01,344
+que o Claude pensa sobre nossa base de código. No topo, ele listará
+
+65
+00:03:01,405 --> 00:03:04,407
+alguns comandos importantes que ele pode precisar executar no futuro. Nós
+
+66
+00:03:04,427 --> 00:03:07,031
+teremos uma lista sobre nosso estilo de codificação que usamos nesta
+
+67
+00:03:07,070 --> 00:03:09,652
+base de projeto. E então, como solicitei especialmente, ele
+
+68
+00:03:09,733 --> 00:03:12,515
+também incluiu algumas informações sobre a definição de ferramentas MCP.
+
+69
+00:03:12,556 --> 00:03:15,098
+Como mencionei um momento atrás, este arquivo será
+
+70
+00:03:15,118 --> 00:03:17,920
+incluído como contexto para o Claude em qualquer solicitação de acompanhamento
+
+71
+00:03:17,941 --> 00:03:20,604
+que fizermos no futuro. Agora, os projetos
+
+72
+00:03:20,806 --> 00:03:23,532
+mudam com o tempo. Podemos mudar nosso estilo de codificação
+
+73
+00:03:23,651 --> 00:03:26,359
+ou adicionar alguns comandos adicionais. Portanto, se isso acontecer,
+
+74
+00:03:26,659 --> 00:03:29,485
+podemos editar manualmente este arquivo muito facilmente, ou
+
+75
+00:03:29,526 --> 00:03:32,413
+podemos optar por reexecutar o comando init. Se
+
+76
+00:03:32,453 --> 00:03:35,180
+você reexecutar este comando, o Claude atualizará o conteúdo
+
+77
+00:03:35,240 --> 00:03:38,045
+do arquivo Claude.md. Finalmente, como um atalho muito
+
+78
+00:03:38,086 --> 00:03:40,890
+pequeno, podemos colocar um sinal de cerquilha e
+
+79
+00:03:40,911 --> 00:03:43,796
+então digitar alguma nota específica que queremos que seja anexada
+
+80
+00:03:43,817 --> 00:03:46,360
+aos conteúdos desse arquivo. Assim, podemos usar isso como
+
+81
+00:03:46,401 --> 00:03:49,045
+uma ferramenta para dar direções muito específicas e pequenas ao Claude
+
+82
+00:03:49,266 --> 00:03:51,850
+que serão incluídas em todas as solicitações futuras. Então,
+
+83
+00:03:51,872 --> 00:03:54,395
+para mim, posso adicionar uma diretiva aqui que diz algo
+
+84
+00:03:54,475 --> 00:03:57,741
+como "sempre aplique tipos apropriados
+
+85
+00:03:58,082 --> 00:04:00,907
+aos argumentos de função".
+
+86
+00:04:01,310 --> 00:04:04,056
+E se eu executar isso, serei perguntado onde quero adicionar
+
+87
+00:04:04,097 --> 00:04:06,604
+esta pequena nota. É aqui que vemos que a memória do Projeto
+
+88
+00:04:06,743 --> 00:04:09,471
+Local e do Usuário aparece. No meu caso,
+
+89
+00:04:09,531 --> 00:04:12,056
+esta é uma nota que quero compartilhar com todos que estão trabalhando
+
+90
+00:04:12,076 --> 00:04:14,644
+neste projeto, então a adicionarei à memória do Projeto.
+
+91
+00:04:15,939 --> 00:04:18,802
+Depois de adicionar isso, posso verificar o conteúdo do meu arquivo Claude.md
+
+92
+00:04:18,824 --> 00:04:21,406
+e, em algum lugar em Estilo de Código
+
+93
+00:04:21,427 --> 00:04:24,089
+ou talvez no final, provavelmente verei a nota que acabei de adicionar. Neste ponto, temos
+
+94
+00:04:24,149 --> 00:04:26,733
+adicionado um novo arquivo ao nosso projeto, e este projeto
+
+95
+00:04:26,752 --> 00:04:29,536
+está sendo gerenciado pelo Git. Então, normalmente, abriríamos
+
+96
+00:04:29,797 --> 00:04:32,439
+nosso terminal, adicionaríamos este novo arquivo que acabamos de
+
+97
+00:04:32,480 --> 00:04:35,023
+criar ao Git, e então confirmaríamos essas alterações. Nós
+
+98
+00:04:35,062 --> 00:04:37,766
+poderíamos fazer tudo isso manualmente, mas seria muito mais rápido se apenas
+
+99
+00:04:37,807 --> 00:04:40,410
+pedíssemos ao Claude para fazer isso por nós. Então, pedirei ao Claude
+
+100
+00:04:40,550 --> 00:04:43,134
+para adicionar e confirmar todas as alterações.
+
+101
+00:04:43,175 --> 00:04:45,906
+Claude então dará uma olhada em todas as diferentes alterações que fizemos no
+
+102
+00:04:45,907 --> 00:04:49,077
+código-fonte, escreverá uma mensagem de commit descritiva,
+
+103
+00:04:49,117 --> 00:04:51,627
+e confirmará esses arquivos. Em seguida, eu
+
+104
+00:04:51,968 --> 00:04:54,509
+gostaria de mostrar algumas técnicas para aumentar a eficácia do Claude
+
+105
+00:04:54,528 --> 00:04:57,233
+ao escrever código. Adicionaremos uma nova funcionalidade a
+
+106
+00:04:57,355 --> 00:05:00,040
+este projeto. Como lembrete, este projeto é um servidor MCP muito
+
+107
+00:05:00,079 --> 00:05:02,704
+pequeno e simples. Nós
+
+108
+00:05:02,764 --> 00:05:05,288
+pediremos ao Claude para adicionar uma nova ferramenta ao servidor
+
+109
+00:05:05,329 --> 00:05:08,095
+que lerá um documento Word ou um arquivo PDF
+
+110
+00:05:08,355 --> 00:05:11,040
+e converterá o conteúdo para Markdown. Agora, nós
+
+111
+00:05:11,440 --> 00:05:14,005
+absolutamente poderíamos apenas digitar instruções para
+
+112
+00:05:14,245 --> 00:05:16,769
+isso para o Claude, algo como "crie uma ferramenta de conversão de
+
+113
+00:05:16,829 --> 00:05:19,334
+documento Word mais arquivo PDF para Markdown". Mas
+
+114
+00:05:19,353 --> 00:05:22,317
+antes de fazer isso, quero que você saiba que podemos aumentar
+
+115
+00:05:22,579 --> 00:05:25,202
+dramaticamente a eficácia do Claude colocando
+
+116
+00:05:25,223 --> 00:05:27,766
+um pouco mais de esforço. Então, deixe-me mostrar como.
+
+117
+00:05:27,807 --> 00:05:31,172
+Pense no Claude Code como um multiplicador de esforço.
+
+118
+00:05:31,151 --> 00:05:33,918
+Se você colocar um pouco de esforço em como você instrui o Claude,
+
+119
+00:05:34,379 --> 00:05:37,144
+você obterá resultados significativamente melhores. Eu vou
+
+120
+00:05:37,444 --> 00:05:40,069
+mostrar duas fluxos de trabalho diferentes, duas maneiras diferentes
+
+121
+00:05:40,089 --> 00:05:42,754
+de instruir o Claude sobre como abordar uma tarefa. Ambos
+
+122
+00:05:42,935 --> 00:05:45,922
+esses fluxos de trabalho exigem um pouco de esforço de sua parte,
+
+123
+00:05:45,961 --> 00:05:48,807
+mas eles permitem que o Claude lide com problemas muito mais complexos.
+
+124
+00:05:49,209 --> 00:05:51,713
+Neste primeiro fluxo de trabalho, nós
+
+125
+00:05:54,302 --> 00:05:57,005
+vamos passar por três etapas distintas. Primeiro, nós
+
+126
+00:05:57,045 --> 00:05:59,771
+identificaremos algumas áreas de nossa base de código que sabemos serem
+
+127
+00:05:59,850 --> 00:06:02,714
+relevantes para uma funcionalidade em que estamos tentando trabalhar. Nós
+
+128
+00:06:02,735 --> 00:06:05,420
+então pediremos ao Claude para ler e analisar especificamente
+
+129
+00:06:05,439 --> 00:06:07,944
+esses arquivos. Segundo, diremos
+
+130
+00:06:08,004 --> 00:06:10,548
+ao Claude sobre a funcionalidade que queremos construir e pediremos que ele
+
+131
+00:06:10,767 --> 00:06:13,312
+planeje uma solução. Assim, as etapas que realmente
+
+132
+00:06:13,351 --> 00:06:15,875
+seguiremos para implementar qualquer funcionalidade ou problema que você esteja
+
+133
+00:06:15,896 --> 00:06:18,500
+tentando resolver. E então, finalmente, após o Claude
+
+134
+00:06:18,540 --> 00:06:21,247
+ter passado por essa etapa de planejamento, pediremos ao Claude para realmente
+
+135
+00:06:21,267 --> 00:06:23,793
+implementar essas soluções. Deixe-me mostrar como
+
+136
+00:06:23,833 --> 00:06:26,639
+faríamos isso para nossa funcionalidade específica de adicionar uma nova
+
+137
+00:06:26,699 --> 00:06:29,586
+ferramenta de conversão de documentos. Então,
+
+138
+00:06:29,665 --> 00:06:32,473
+primeiro, vou percorrer minha base de código e identificar alguns arquivos relevantes diferentes.
+
+139
+00:06:32,512 --> 00:06:35,098
+Você notará que há um diretório Tools,
+
+140
+00:06:35,338 --> 00:06:38,504
+e dentro dele há um arquivo Math.py. Este
+
+141
+00:06:38,564 --> 00:06:41,310
+é um exemplo de uma ferramenta que já foi montada. Então,
+
+142
+00:06:41,331 --> 00:06:44,016
+este pode ser um arquivo relevante para a funcionalidade que
+
+143
+00:06:44,076 --> 00:06:46,581
+estamos tentando construir, apenas porque dá ao Claude uma
+
+144
+00:06:46,620 --> 00:06:49,505
+ideia melhor de como criar uma ferramenta.
+
+145
+00:06:49,485 --> 00:06:52,670
+Segundo, podemos pedir ao Claude para dar uma olhada no arquivo Document.py,
+
+146
+00:06:52,711 --> 00:06:55,754
+que inclui uma função muito útil,
+
+147
+00:06:56,115 --> 00:06:58,759
+binary_document_to_markdown. Então, isso receberá
+
+148
+00:06:58,798 --> 00:07:01,523
+alguma quantidade de dados binários e a converterá para markdown.
+
+149
+00:07:02,184 --> 00:07:04,766
+Então, podemos dizer ao Claude para olhar esses arquivos, e
+
+150
+00:07:04,826 --> 00:07:07,451
+o Claude terá uma ideia melhor de como escrever uma ferramenta em primeiro
+
+151
+00:07:07,511 --> 00:07:10,896
+lugar, e depois como realmente fazer a conversão. Então,
+
+152
+00:07:10,915 --> 00:07:13,620
+vou adicionar algumas instruções ao Claude e
+
+153
+00:07:13,660 --> 00:07:16,624
+pedir para ele apenas ler o conteúdo desses arquivos.
+
+154
+00:07:16,790 --> 00:07:19,355
+Em seguida, vou pedir ao Claude para planejar a implementação de
+
+155
+00:07:19,415 --> 00:07:22,262
+uma nova ferramenta chamada Document Path to Markdown, que
+
+156
+00:07:22,283 --> 00:07:24,788
+receberá um caminho para um documento PDF ou Word,
+
+157
+00:07:25,230 --> 00:07:27,815
+lerá o arquivo, converterá o conteúdo para Markdown e retornará os
+
+158
+00:07:27,836 --> 00:07:30,341
+resultados. Também direi ao Claude especificamente
+
+159
+00:07:30,482 --> 00:07:33,148
+para apenas planejar a funcionalidade e não escrever nenhum código ainda.
+
+160
+00:07:33,187 --> 00:07:35,725
+Em resposta, o Claude nos dará um
+
+161
+00:07:35,766 --> 00:07:38,428
+plano bastante detalhado que passará por
+
+162
+00:07:38,449 --> 00:07:41,271
+algumas etapas diferentes que serão necessárias para implementar tudo isso.
+
+163
+00:07:41,331 --> 00:07:43,935
+Finalmente, pedirei ao Claude para implementar
+
+164
+00:07:43,954 --> 00:07:46,956
+este plano. Ele primeiro atualizará o arquivo document.py,
+
+165
+00:07:46,976 --> 00:07:49,480
+o que está definitivamente correto. Em seguida, ele
+
+166
+00:07:49,500 --> 00:07:52,021
+atualizará o arquivo main.py, o que também é bom.
+
+167
+00:07:52,403 --> 00:07:55,045
+E então, finalmente, ele criará um teste para esta nova ferramenta.
+
+168
+00:07:55,925 --> 00:07:58,728
+Em seguida, ele executará a suíte de testes e garantirá que o teste realmente
+
+169
+00:07:58,829 --> 00:08:01,480
+passe. Você notará que na mensagem de resumo,
+
+170
+00:08:01,560 --> 00:08:04,184
+o Claude também me diz que adicionou tratamento de erros para
+
+171
+00:08:04,283 --> 00:08:06,786
+tipos de arquivo inexistentes ou não suportados, o que foi
+
+172
+00:08:06,927 --> 00:08:09,449
+definitivamente apropriado, mesmo que não tenha sido algo
+
+173
+00:08:09,490 --> 00:08:12,334
+que eu pedi explicitamente em minha descrição
+
+174
+00:08:12,374 --> 00:08:15,057
+dessa funcionalidade. Eu gostaria de mostrar outra maneira que
+
+175
+00:08:15,098 --> 00:08:17,781
+poderíamos ter pedido ao Claude para implementar esta funcionalidade. Antes
+
+176
+00:08:17,860 --> 00:08:20,584
+de mostrar esta alternativa, vou pedir ao Claude para remover
+
+177
+00:08:20,625 --> 00:08:23,267
+todo o código que ele acabou de escrever, guardando essas
+
+178
+00:08:23,327 --> 00:08:26,069
+alterações. Agora estou de volta a uma tela limpa
+
+179
+00:08:26,129 --> 00:08:28,769
+onde não tenho nada relacionado a essa nova funcionalidade
+
+180
+00:08:28,869 --> 00:08:31,492
+que foi implementada. A segunda técnica
+
+181
+00:08:31,512 --> 00:08:34,416
+que exploraremos é um fluxo de trabalho de desenvolvimento guiado por testes.
+
+182
+00:08:35,015 --> 00:08:37,599
+Novamente, isso requer mais esforço de sua parte no início,
+
+183
+00:08:37,899 --> 00:08:40,802
+mas aumenta dramaticamente a eficácia do Claude. Com
+
+184
+00:08:40,841 --> 00:08:43,644
+este fluxo de trabalho, pediremos novamente ao Claude para olhar algum contexto relevante.
+
+185
+00:08:43,705 --> 00:08:46,707
+Então, antes de escrever qualquer código,
+
+186
+00:08:46,927 --> 00:08:49,429
+pediremos ao Claude para pensar em alguns testes diferentes
+
+187
+00:08:49,570 --> 00:08:52,332
+que ele poderia escrever relacionados à nossa funcionalidade. Em seguida,
+
+188
+00:08:52,513 --> 00:08:55,255
+selecionaremos os testes mais relevantes e pediremos ao Claude
+
+189
+00:08:55,296 --> 00:08:57,960
+para implementá-los. Finalmente, depois que tivermos
+
+190
+00:08:58,019 --> 00:09:00,566
+alguns testes funcionando, pediremos ao Claude
+
+191
+00:09:00,745 --> 00:09:03,451
+para escrever uma solução e escrever código até
+
+192
+00:09:03,491 --> 00:09:06,018
+que os testes realmente passem. Então, deixe-me mostrar
+
+193
+00:09:06,038 --> 00:09:08,764
+como essa abordagem realmente se pareceria para a mesma funcionalidade exata,
+
+194
+00:09:08,803 --> 00:09:11,429
+uma onde estamos construindo uma ferramenta que vai
+
+195
+00:09:11,470 --> 00:09:14,014
+ler um documento do nosso disco rígido e
+
+196
+00:09:14,075 --> 00:09:16,836
+converter seu conteúdo para Markdown. Primeiro,
+
+197
+00:09:16,956 --> 00:09:19,761
+vou executar o comando /clear. Isso
+
+198
+00:09:19,802 --> 00:09:22,808
+irá limpar meu histórico de conversas com o Claude, essencialmente
+
+199
+00:09:22,849 --> 00:09:25,495
+resetando seu contexto. Neste caso, estou fazendo
+
+200
+00:09:25,514 --> 00:09:28,621
+isso apenas para que ele não copie sua solução anterior. Então,
+
+201
+00:09:28,662 --> 00:09:32,028
+pedirei ao Claude para ler aqueles dois arquivos relevantes novamente.
+
+202
+00:09:32,009 --> 00:09:34,692
+Em seguida, adicionarei instruções muito claras para pensar
+
+203
+00:09:34,833 --> 00:09:37,518
+em alguns testes que ele poderia escrever para avaliar esta nova funcionalidade
+
+204
+00:09:37,557 --> 00:09:40,363
+que queremos construir. Novamente, pedirei especificamente
+
+205
+00:09:40,383 --> 00:09:42,947
+para ele não escrever nenhum código ainda. As
+
+206
+00:09:42,966 --> 00:09:45,591
+sugestões que recebo de volta são realmente boas. Agora, eu não
+
+207
+00:09:45,610 --> 00:09:48,375
+quero me preocupar com os testes 6, 7 e 8 porque
+
+208
+00:09:48,416 --> 00:09:51,019
+eles são um pouco mais especializados além do que
+
+209
+00:09:51,039 --> 00:09:53,865
+estamos fazendo agora. Então, pedirei ao Claude para implementar apenas
+
+210
+00:09:54,125 --> 00:10:01,317
+os testes de um a cinco. Agora
+
+211
+00:10:01,357 --> 00:10:03,921
+passaremos para a última etapa, onde pediremos ao Claude para escrever
+
+212
+00:10:03,961 --> 00:10:13,412
+algum código para fazer esses testes passarem. Muito
+
+213
+00:10:13,451 --> 00:10:16,075
+bem, todos os testes passam. Agora, antes de prosseguir,
+
+214
+00:10:16,154 --> 00:10:18,738
+quero apenas lembrá-lo mais uma vez que o Claude Code
+
+215
+00:10:18,778 --> 00:10:21,480
+é realmente um multiplicador de esforço. Você pode
+
+216
+00:10:21,520 --> 00:10:24,283
+colocar direções muito simples, e o Claude fará o seu melhor. Mas
+
+217
+00:10:24,344 --> 00:10:27,106
+você pode aumentar drasticamente a eficácia do Claude colocando
+
+218
+00:10:27,148 --> 00:10:29,370
+um pouco de esforço de sua parte também.

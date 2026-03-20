@@ -1,0 +1,435 @@
+1
+00:00:00,031 --> 00:00:02,613
+Lasst uns dein Wissen über Prompt Engineering testen, indem wir
+
+2
+00:00:02,633 --> 00:00:05,256
+eine kurze Übung durchgehen. Für diese Übung
+
+3
+00:00:05,315 --> 00:00:08,458
+habe ich ein neues Notebook namens 003\_ erstellt
+
+4
+00:00:08,499 --> 00:00:11,060
+Übung. Du musst dieses nicht herunterladen.
+
+5
+00:00:11,160 --> 00:00:13,763
+Alles, was ich getan habe, ist, die Aufgabenbeschreibung, die
+
+6
+00:00:13,884 --> 00:00:16,606
+Prompt-Input-Spezifikation zu ersetzen und dann
+
+7
+00:00:16,646 --> 00:00:19,309
+einige der zusätzlichen Kriterien hier unten anzupassen. Wenn du also möchtest,
+
+8
+00:00:19,428 --> 00:00:21,931
+kannst du manuell all die Sachen in dem Notebook ändern, aus dem
+
+9
+00:00:21,971 --> 00:00:24,754
+du gerade arbeitest, oder alternativ einfach dieses 003
+
+10
+00:00:25,013 --> 00:00:28,097
+Übung herunterladen und aufholen, wo genau ich bin.
+
+11
+00:00:28,077 --> 00:00:30,942
+Dein Ziel in dieser Übung ist es, einen bestehenden
+
+12
+00:00:31,001 --> 00:00:33,646
+Prompt zu verbessern, indem du alle Prompt-Engineering-Themen verwendest, die wir
+
+13
+00:00:33,725 --> 00:00:36,250
+in diesem Modul gelernt haben. Der Datensatz, mit dem du
+
+14
+00:00:36,310 --> 00:00:38,835
+arbeiten wirst, wird eine Reihe von
+
+15
+00:00:38,975 --> 00:00:41,679
+Textpassagen aus einem wissenschaftlichen
+
+16
+00:00:41,798 --> 00:00:44,404
+Artikel erstellen. Das Ziel deines Prompts ist es,
+
+17
+00:00:44,543 --> 00:00:47,148
+diese Textpassage aufzunehmen und alle
+
+18
+00:00:47,188 --> 00:00:49,752
+Themen daraus in ein JSON-Array
+
+19
+00:00:49,771 --> 00:00:52,335
+von Strings zu extrahieren. Und wenn ich Thema sage, meine ich eigentlich nur
+
+20
+00:00:52,396 --> 00:00:54,960
+nun, worüber handelt dieser Artikel?
+
+21
+00:00:55,360 --> 00:00:57,966
+Wenn es sich also um einen Artikel über zum Beispiel Solarpaneele handelt, würde ich
+
+22
+00:00:57,985 --> 00:01:00,792
+gerne ein JSON-Array von Strings zurückbekommen, das
+
+23
+00:01:01,353 --> 00:01:04,037
+Solarpaneele enthält, nur mit allen anderen Themen,
+
+24
+00:01:04,197 --> 00:01:06,923
+die in diesem Text erwähnt werden. Die einzige
+
+25
+00:01:06,962 --> 00:01:09,628
+Eingabe für den Prompt ist die Eigenschaft Inhalt.
+
+26
+00:01:09,868 --> 00:01:12,608
+Das ist also ein Absatz Text. Nun,
+
+27
+00:01:12,909 --> 00:01:15,751
+in meinem Notebook, das ich jetzt geöffnet habe, habe ich bereits
+
+28
+00:01:15,792 --> 00:01:18,594
+die Zelle ausgeführt und einen Datensatz generiert. Ich
+
+29
+00:01:18,615 --> 00:01:21,198
+habe bereits einen Start-Prompt für
+
+30
+00:01:21,259 --> 00:01:24,281
+dich zusammengestellt, und im Moment ist es ein sehr schlechter Prompt, der definitiv
+
+31
+00:01:24,382 --> 00:01:27,025
+ein ganzes Stück verbessert werden kann. Also mach weiter
+
+32
+00:01:27,165 --> 00:01:29,929
+und spiele mit diesem Prompt herum und nutze einige der verschiedenen Techniken,
+
+33
+00:01:29,948 --> 00:01:32,652
+die wir gelernt haben. Um deinen Fortschritt zu bewerten,
+
+34
+00:01:33,013 --> 00:01:35,676
+führe die Zelle hier unten aus. Ich habe bereits
+
+35
+00:01:35,695 --> 00:01:38,299
+ein paar zusätzliche Kriterien aufgenommen, um sicherzustellen, dass du sozusagen
+
+36
+00:01:38,459 --> 00:01:41,066
+das richtige Ergebnis erzielst. Denk daran,
+
+37
+00:01:41,227 --> 00:01:43,790
+wenn du die Auswertung durchführst, kannst du jederzeit
+
+38
+00:01:43,831 --> 00:01:46,834
+die Datei report.html öffnen und dir ein besseres Verständnis
+
+39
+00:01:46,875 --> 00:01:49,558
+davon verschaffen, was vor sich geht. Standardmäßig mit diesem wirklich
+
+40
+00:01:49,578 --> 00:01:52,281
+einfachen Prompt habe ich eine Durchschnittsnote von 2,8.
+
+41
+00:01:52,662 --> 00:01:55,305
+Ich hoffe also, dass wir diese Durchschnittsnote zumindest
+
+42
+00:01:55,346 --> 00:01:58,510
+über sieben oder so bringen können. Wie
+
+43
+00:01:58,609 --> 00:02:01,334
+immer ermutige ich dich, das Video hier anzuhalten und
+
+44
+00:02:01,394 --> 00:02:04,378
+diese Übung auszuprobieren. Wenn du stattdessen dabei bleiben möchtest, werde ich
+
+45
+00:02:04,397 --> 00:02:07,120
+sofort eine Lösung besprechen.
+
+46
+00:02:07,162 --> 00:02:09,837
+Okay, um das zu lösen, wissen wir
+
+47
+00:02:09,897 --> 00:02:12,479
+ohne jeden Zweifel, dass all die Arbeit, die wir leisten werden, auf diese Variable hier konzentriert ist. Wir müssen
+
+48
+00:02:15,182 --> 00:02:17,985
+diesen Prompt irgendwie verbessern, um bessere
+
+49
+00:02:18,126 --> 00:02:20,769
+Ausgaben zu erhalten. Das Erste, was wir hier tun könnten, ist,
+
+50
+00:02:20,808 --> 00:02:23,491
+sicherzustellen, dass du die Auswertung mindestens einmal ausführst, um
+
+51
+00:02:23,532 --> 00:02:26,235
+diese Datei output.html zu generieren. Und
+
+52
+00:02:26,254 --> 00:02:28,978
+wenn du diese Datei erstellt hast, würde ich dich ermutigen, sie zu öffnen und
+
+53
+00:02:29,018 --> 00:02:31,540
+sich die Gründe anzusehen, warum die
+
+54
+00:02:31,661 --> 00:02:34,437
+Ausgabe so schlecht bewertet wurde. Du wirst ein gemeinsames Thema zwischen jedem dieser
+
+55
+00:02:34,457 --> 00:02:36,961
+feststellen. Ein wirklich
+
+56
+00:02:37,002 --> 00:02:39,506
+gemeinsames Thema, das wir sofort sehen können, ist, dass sie
+
+57
+00:02:39,566 --> 00:02:42,169
+ihm die Tatsache nicht gefällt, dass wir kein JSON
+
+58
+00:02:42,229 --> 00:02:44,834
+Array von Strings zurückgeben. Um dieses Problem zu lösen, lass uns
+
+59
+00:02:44,913 --> 00:02:47,677
+diese Technik nutzen, einfach und direkt zu sein
+
+60
+00:02:47,698 --> 00:02:50,260
+in unserem Prompt. Wenn wir erwarten, ein JSON-Array
+
+61
+00:02:50,282 --> 00:02:52,925
+von Strings zurückzubekommen, das alle Themen aus diesem Inhalt enthält,
+
+62
+00:02:53,325 --> 00:02:55,990
+dann müssen wir sehr einfach und direkt mit Claude sein
+
+63
+00:02:56,069 --> 00:02:58,633
+und ihm genau sagen, was wir wollen. Ich werde also
+
+64
+00:02:58,734 --> 00:03:01,838
+die erste Zeile des Prompts hier aktualisieren und sage: Extrahiere
+
+65
+00:03:02,219 --> 00:03:04,824
+Schlüsselthemen, die in einem Absatz
+
+66
+00:03:05,044 --> 00:03:08,631
+von Text aus einer wissenschaftlichen Zeitschrift
+
+67
+00:03:09,331 --> 00:03:12,176
+erwähnt werden, in ein JSON-Array von Strings
+
+68
+00:03:13,218 --> 00:03:15,782
+so einfach wie möglich formuliert und so direkt wie
+
+69
+00:03:15,843 --> 00:03:18,360
+möglich. Und sofort, wenn ich
+
+70
+00:03:18,400 --> 00:03:21,223
+den Prompt mit der Auswertung erneut ausführe,
+
+71
+00:03:21,264 --> 00:03:24,449
+werde ich sehen, dass ich fast sofort eine schockierende 9,5 erreiche.
+
+72
+00:03:24,468 --> 00:03:26,972
+Ich habe es nicht wirklich erwartet, dass es so gut läuft, weil es noch einige andere Techniken gibt,
+
+73
+00:03:27,012 --> 00:03:29,575
+die wir hier ausprobieren könnten. Aber wenn wir uns den Bericht jetzt
+
+74
+00:03:32,159 --> 00:03:35,223
+ansehen, bekomme ich definitiv dieses JSON zurück, das
+
+75
+00:03:35,484 --> 00:03:38,108
+all die verschiedenen erwähnten Themen enthält. Und es sieht so aus, als ob
+
+76
+00:03:38,147 --> 00:03:41,012
+der Modellbewerter mit dieser Ausgabe extrem zufrieden ist.
+
+77
+00:03:41,717 --> 00:03:44,421
+Nun, ich möchte es hier nicht belassen. Offensichtlich
+
+78
+00:03:44,461 --> 00:03:46,965
+gibt es einige andere Techniken, die wir hinzufügen können, um sicherzustellen,
+
+79
+00:03:46,985 --> 00:03:49,588
+dass wir die richtige Art von Ausgabe erhalten. Die nächste
+
+80
+00:03:49,628 --> 00:03:52,192
+Technik, die wir hinzufügen könnten, ist, unseren
+
+81
+00:03:52,211 --> 00:03:55,456
+Prompt durch die Verwendung von XML-Tags etwas besser zu strukturieren.
+
+82
+00:03:55,477 --> 00:03:58,180
+Vor und nach dem Inhalt, den wir hier interpolieren werden, füge ich einige XML-Tags hinzu
+
+83
+00:04:01,163 --> 00:04:03,927
+und gebe ihnen einfach den Namen Text.
+
+84
+00:04:05,174 --> 00:04:07,679
+In diesem Fall nenne ich diese Tags
+
+85
+00:04:07,739 --> 00:04:10,444
+Text, weil ich mich zuvor auf einen Text bezogen habe
+
+86
+00:04:10,564 --> 00:04:13,371
+in der ersten Zeile des Prompts. So haben wir jetzt
+
+87
+00:04:13,411 --> 00:04:15,937
+eine etwas klarere Verbindung zwischen
+
+88
+00:04:15,977 --> 00:04:18,482
+unserer Erwähnung eines Textabschnitts hier und
+
+89
+00:04:18,601 --> 00:04:21,329
+unserer Bereitstellung des Textes hier. Eine weitere
+
+90
+00:04:21,410 --> 00:04:23,954
+Verbesserung, die wir hinzufügen könnten, ist, sehr spezifisch
+
+91
+00:04:24,074 --> 00:04:26,658
+zu sein, was wir von Claude erwarten. Ich könnte eine
+
+92
+00:04:26,678 --> 00:04:29,463
+Reihe von Schritten einfügen, denen Claude folgen soll. Lass uns
+
+93
+00:04:29,485 --> 00:04:32,088
+das ausprobieren. Ich könnte sagen, folge diesen Schritten
+
+94
+00:04:32,589 --> 00:04:35,115
+und liste dann genau auf, was Claude tun soll,
+
+95
+00:04:35,194 --> 00:04:38,199
+Schritt für Schritt. Wir könnten also sagen:
+
+96
+00:04:38,240 --> 00:04:40,964
+untersuche den bereitgestellten
+
+97
+00:04:40,985 --> 00:04:44,059
+Text genau. Identifiziere
+
+98
+00:04:44,079 --> 00:04:46,983
+jedes Thema, füge
+
+99
+00:04:47,103 --> 00:04:49,627
+jedes Thema zu einem JSON-Array hinzu
+
+100
+00:04:49,668 --> 00:04:52,591
+und antworte dann schließlich mit dem JSON-Array. Gib keinen
+
+101
+00:04:52,672 --> 00:04:55,175
+anderen Text oder Kommentar. Nun,
+
+102
+00:04:55,315 --> 00:04:58,300
+wenn du auch ein Beispiel mit One-Shot- oder Multi-Shot-Prompting hinzufügen möchtest, kannst du das natürlich gerne tun.
+
+103
+00:05:03,567 --> 00:05:06,151
+Aber wir haben bereits ziemlich gute Ergebnisse,
+
+104
+00:05:06,512 --> 00:05:09,357
+daher denke ich, dass das wahrscheinlich genug ist. Ich werde weiterlesen
+
+105
+00:05:09,396 --> 00:05:12,319
+zu diesem Prompt. Ich werde dann die Auswertung
+
+106
+00:05:12,360 --> 00:05:15,047
+erneut ausführen und erhalte wieder eine 9,5.
+
+107
+00:05:15,367 --> 00:05:17,913
+Daher würde ich sagen, dass dies ein ziemlich starker Prompt ist und ich
+
+108
+00:05:17,934 --> 00:05:20,560
+würde ihm definitiv vertrauen, eine Liste von Themen
+
+109
+00:05:20,682 --> 00:05:21,603
+aus einem Artikel zu extrahieren.

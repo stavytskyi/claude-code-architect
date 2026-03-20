@@ -1,0 +1,131 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Tool use with Claude",
+  "section_index": 6,
+  "lesson_number": 42,
+  "lesson_index_in_section": 12,
+  "title": "The web search tool",
+  "lesson_type": "video",
+  "lesson_id": "287755",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287755",
+  "saved_at": "2026-03-19T18:15:57.526Z",
+  "media_id": "e28I99Xg",
+  "downloads": [
+    "006_web_search.ipynb",
+    "006_web_search_complete.ipynb"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Important note: Your organization must enable the Web Search tool in the settings console before using it. You can find this setting here: https://console.anthropic.com/settings/privacy Claude includes a built-in web search tool that lets it search the internet for current or specialized information to answer user questions. Unlike other tools where you need to provide the implementation, Claude handles the entire search process automatically - you just need to provide a simple schema to enable ",
+  "video": {
+    "duration": 433,
+    "poster": "https://cdn.jwplayer.com/v2/media/e28I99Xg/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/MBIB1z2G.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/iyb7AlLi.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/6JLkzF0y.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/urNH0fRm.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/eqE86iGo.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/yzeySMvh.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Q9LkVlOu.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/e28I99Xg-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/e28I99Xg.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/e28I99Xg-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 8728434
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/e28I99Xg-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 10540497
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/e28I99Xg-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 13319218
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/e28I99Xg-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 21543389
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/e28I99Xg-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 6137968
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/e28I99Xg-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 33302064
+      }
+    ]
+  }
+}

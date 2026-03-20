@@ -1,0 +1,419 @@
+1
+00:00:00,031 --> 00:00:03,013
+A próxima parte do protocolo de contexto de modelo que vamos investigar
+
+2
+00:00:03,133 --> 00:00:05,636
+é o cliente. O propósito do cliente é
+
+3
+00:00:05,657 --> 00:00:08,259
+fornecer um meio de comunicação entre o seu servidor
+
+4
+00:00:08,400 --> 00:00:10,923
+e um servidor MCP. Este cliente vai
+
+5
+00:00:10,942 --> 00:00:13,726
+ser o seu ponto de acesso a todas as ferramentas implementadas por esse servidor.
+
+6
+00:00:14,446 --> 00:00:16,969
+Agora, MCP é agnóstico ao transporte. Isso
+
+7
+00:00:17,070 --> 00:00:19,632
+é um termo sofisticado que apenas diz que o cliente e o
+
+8
+00:00:19,672 --> 00:00:22,216
+servidor podem se comunicar por uma variedade de diferentes
+
+9
+00:00:22,256 --> 00:00:25,179
+protocolos. Uma maneira muito comum de rodar um servidor MCP
+
+10
+00:00:25,199 --> 00:00:28,003
+atualmente é na mesma máquina física que o
+
+11
+00:00:28,062 --> 00:00:30,727
+cliente MCP. E se essas duas coisas estiverem rodando
+
+12
+00:00:30,827 --> 00:00:33,369
+na mesma máquina, então elas podem se comunicar através de I/O padrão.
+
+13
+00:00:33,509 --> 00:00:36,094
+E é isso que vamos configurar
+
+14
+00:00:36,253 --> 00:00:38,796
+mais tarde nesta seção. Existem,
+
+15
+00:00:38,856 --> 00:00:41,359
+no entanto, outras maneiras de conectar o cliente MCP
+
+16
+00:00:41,479 --> 00:00:44,024
+com o servidor MCP. Então eles também podem se conectar
+
+17
+00:00:44,084 --> 00:00:46,667
+via HTTP ou WebSockets ou
+
+18
+00:00:46,686 --> 00:00:49,731
+qualquer uma de uma série de outras variedades ou técnicas.
+
+19
+00:00:50,284 --> 00:00:52,793
+Uma vez que uma conexão tenha sido formada entre o cliente e o
+
+20
+00:00:52,834 --> 00:00:55,404
+servidor, eles se comunicam trocando mensagens.
+
+21
+00:00:56,085 --> 00:00:58,996
+As mensagens exatas permitidas são todas definidas dentro
+
+22
+00:00:59,057 --> 00:01:01,792
+da especificação MCP. Alguns dos tipos de mensagem
+
+23
+00:01:01,813 --> 00:01:04,495
+em que nós vamos focar são a solicitação de listagem de ferramentas
+
+24
+00:01:04,615 --> 00:01:07,239
+e o resultado de listagem de ferramentas.
+
+25
+00:01:08,099 --> 00:01:10,804
+Como você adivinhou, a solicitação de listagem de ferramentas é enviada do cliente
+
+26
+00:01:10,823 --> 00:01:13,647
+para o servidor e pede ao servidor para listar todas as diferentes ferramentas
+
+27
+00:01:13,686 --> 00:01:16,290
+que ele fornece. O servidor então responderia com
+
+28
+00:01:16,390 --> 00:01:18,953
+uma mensagem de resultado de listagem de ferramentas, que contém
+
+29
+00:01:18,972 --> 00:01:21,596
+uma lista de todas as diferentes ferramentas que ele pode fornecer.
+
+30
+00:01:22,016 --> 00:01:24,618
+Outros dois tipos comuns de mensagem que veremos são
+
+31
+00:01:24,659 --> 00:01:27,683
+a solicitação de chamada de ferramenta e o resultado de chamada de ferramenta.
+
+32
+00:01:27,662 --> 00:01:30,236
+A primeira pedirá ao servidor para executar uma ferramenta com alguns
+
+33
+00:01:30,277 --> 00:01:33,272
+argumentos particulares, e a segunda conterá o resultado
+
+34
+00:01:33,493 --> 00:01:36,045
+da execução da ferramenta. Agora, neste ponto
+
+35
+00:01:36,185 --> 00:01:38,728
+do tempo, temos essa ideia de um servidor e
+
+36
+00:01:38,849 --> 00:01:41,534
+um cliente. Mas suspeito que provavelmente
+
+37
+00:01:41,593 --> 00:01:44,558
+não está muito claro como tudo isso realmente funciona junto. Então
+
+38
+00:01:44,819 --> 00:01:47,362
+é o que vamos fazer no restante deste vídeo. Nós
+
+39
+00:01:47,403 --> 00:01:50,468
+vamos percorrer um exemplo de chamada entre
+
+40
+00:01:50,487 --> 00:01:53,091
+um monte de coisas diferentes. Então será um processo um tanto envolvido.
+
+41
+00:01:53,132 --> 00:01:55,956
+Mas vamos imaginar a comunicação que ocorre entre
+
+42
+00:01:55,975 --> 00:01:59,120
+um usuário ou um servidor que estamos montando.
+
+43
+00:01:59,100 --> 00:02:01,828
+Um cliente MCP, o servidor MCP, GitHub
+
+44
+00:02:01,968 --> 00:02:04,957
+como algum provedor ao qual estamos tentando acessar dados, e
+
+45
+00:02:05,018 --> 00:02:08,266
+Claude. Então, vamos começar. Novamente, Stephen Grider, a primeira
+
+46
+00:02:08,287 --> 00:02:10,974
+coisa que esperaríamos acontecer é um usuário enviar alguma consulta
+
+47
+00:02:11,074 --> 00:02:13,581
+ou pergunta ao nosso servidor, como quais repositórios
+
+48
+00:02:13,663 --> 00:02:16,307
+eu tenho? Neste ponto, caberia ao nosso servidor
+
+49
+00:02:16,528 --> 00:02:19,073
+fazer uma solicitação ao Claude. Mas nessa
+
+50
+00:02:19,133 --> 00:02:21,777
+solicitação, queremos listar todas as diferentes ferramentas que Claude tem
+
+51
+00:02:21,818 --> 00:02:24,562
+acesso. Então, antes que nosso servidor possa fazer a solicitação
+
+52
+00:02:24,603 --> 00:02:27,568
+ao Claude, ele primeiro passará por um pequeno desvio
+
+53
+00:02:27,788 --> 00:02:30,293
+através do cliente MCP e do servidor. Então, é o que
+
+54
+00:02:30,312 --> 00:02:32,818
+acontece. O servidor perceberá que ele
+
+55
+00:02:32,899 --> 00:02:35,484
+precisa ver uma lista de ferramentas para enviar
+
+56
+00:02:35,524 --> 00:02:38,069
+ao Claude, juntamente com a consulta do usuário. Então, ele
+
+57
+00:02:38,090 --> 00:02:40,917
+pedirá ao cliente MCP para obter uma lista de ferramentas. O
+
+58
+00:02:40,997 --> 00:02:43,682
+cliente MCP, por sua vez, enviará uma solicitação de listagem de ferramentas
+
+59
+00:02:43,723 --> 00:02:46,269
+ao servidor, e o servidor
+
+60
+00:02:46,389 --> 00:02:49,155
+responderá com um resultado de listagem de ferramentas.
+
+61
+00:02:49,134 --> 00:02:51,858
+Agora que nosso cliente MCP tem uma lista das ferramentas,
+
+62
+00:02:52,199 --> 00:02:54,842
+ele fornecerá essa lista de ferramentas de volta ao servidor. E
+
+63
+00:02:54,861 --> 00:02:57,604
+agora nosso servidor tem tudo o que precisa para fazer uma solicitação inicial
+
+64
+00:02:57,664 --> 00:03:00,408
+ao Claude. Ele tem tanto a mensagem original
+
+65
+00:03:00,468 --> 00:03:03,032
+do usuário quanto uma lista de ferramentas para incluir.
+
+66
+00:03:03,772 --> 00:03:06,616
+Então nosso servidor pode fazer uma solicitação ao Claude com essa consulta
+
+67
+00:03:06,776 --> 00:03:09,299
+e o conjunto de ferramentas. Claude vai dar uma olhada
+
+68
+00:03:09,378 --> 00:03:12,362
+nas ferramentas e perceber, sabe de uma coisa, para responder
+
+69
+00:03:12,423 --> 00:03:15,105
+à pergunta original do usuário aqui, eu realmente quero
+
+70
+00:03:15,145 --> 00:03:17,971
+chamar uma ferramenta. Então Claude responderia
+
+71
+00:03:18,211 --> 00:03:20,796
+com alguma parte da mensagem de uso da ferramenta. Neste
+
+72
+00:03:20,818 --> 00:03:23,524
+ponto, nosso servidor perceberá que Claude quer
+
+73
+00:03:23,584 --> 00:03:26,150
+executar uma ferramenta. Mas nosso servidor não está mais
+
+74
+00:03:26,189 --> 00:03:29,015
+realmente encarregado de executar nenhuma ferramenta. Em vez disso,
+
+75
+00:03:29,036 --> 00:03:32,524
+nossas ferramentas serão executadas pelo servidor MCP.
+
+76
+00:03:32,503 --> 00:03:35,146
+Então, para executar a ferramenta que Claude está pedindo,
+
+77
+00:03:35,206 --> 00:03:38,030
+nosso servidor pedirá ao cliente MCP
+
+78
+00:03:38,090 --> 00:03:40,671
+para executar uma ferramenta com alguns argumentos particulares que foram
+
+79
+00:03:40,692 --> 00:03:43,395
+fornecidos por Claude. O cliente MCP, no entanto,
+
+80
+00:03:43,435 --> 00:03:46,418
+não executa a ferramenta. Ele enviará uma solicitação de chamada de ferramenta
+
+81
+00:03:46,457 --> 00:03:49,461
+ao servidor MCP. O
+
+82
+00:03:49,561 --> 00:03:52,123
+servidor MCP receberá essa solicitação e fará
+
+83
+00:03:52,144 --> 00:03:55,086
+uma solicitação de acompanhamento ao GitHub. Então
+
+84
+00:03:55,106 --> 00:03:57,870
+aqui é onde realmente obteríamos uma lista de repositórios
+
+85
+00:03:57,909 --> 00:04:00,551
+que pertencem a este usuário em particular. O GitHub
+
+86
+00:04:00,573 --> 00:04:03,915
+responderia com essa lista de repositórios. Então
+
+87
+00:04:03,955 --> 00:04:06,538
+o servidor MCP encapsularia esses dados
+
+88
+00:04:06,639 --> 00:04:09,241
+dentro de um resultado de chamada de ferramenta e enviaria
+
+89
+00:04:09,282 --> 00:04:12,085
+de volta ao cliente MCP. Então o MCP
+
+90
+00:04:12,125 --> 00:04:14,907
+cliente, por sua vez, entregaria o resultado ao nosso servidor.
+
+91
+00:04:15,788 --> 00:04:18,291
+Agora nosso servidor tem a lista de repositórios
+
+92
+00:04:19,233 --> 00:04:21,995
+e ele pode fazer uma solicitação de acompanhamento ao Claude com
+
+93
+00:04:22,036 --> 00:04:24,699
+a parte do resultado da ferramenta dentro de uma mensagem de usuário.
+
+94
+00:04:24,738 --> 00:04:27,262
+Então este resultado da ferramenta incluiria a lista
+
+95
+00:04:27,302 --> 00:04:29,865
+de repositórios que Claude estava pedindo.
+
+96
+00:04:30,300 --> 00:04:33,108
+E agora Claude tem todas as informações que precisa para formular
+
+97
+00:04:33,187 --> 00:04:35,774
+uma resposta final. Então ele escreverá algum texto
+
+98
+00:04:35,834 --> 00:04:38,461
+como seus repositórios são, e então enviará isso de volta
+
+99
+00:04:38,482 --> 00:04:41,127
+ao nosso servidor, e nosso servidor o enviará de volta ao nosso
+
+100
+00:04:41,228 --> 00:04:43,875
+usuário. Certo, então este fluxo,
+
+101
+00:04:44,055 --> 00:04:46,882
+sim, é bastante complicado. A razão pela qual eu quero
+
+102
+00:04:46,903 --> 00:04:49,468
+mostrar isso é que veremos todas essas peças diferentes
+
+103
+00:04:49,490 --> 00:04:52,055
+enquanto você e eu começamos a implementar nosso próprio
+
+104
+00:04:52,115 --> 00:04:54,622
+cliente MCP personalizado e servidor MCP
+
+105
+00:04:54,682 --> 00:04:56,427
+um pouco mais tarde.

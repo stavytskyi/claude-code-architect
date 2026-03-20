@@ -1,0 +1,411 @@
+1
+00:00:00,031 --> 00:00:02,677
+Vamos fazer um exercício bem rápido só para ter certeza
+
+2
+00:00:02,717 --> 00:00:05,242
+de que a ideia de sequências de parada e pré-enchimento de mensagens estão
+
+3
+00:00:05,302 --> 00:00:07,868
+super claras. Então, neste exercício, eu gostaria que você
+
+4
+00:00:07,908 --> 00:00:10,734
+escrevesse o código exato que eu tenho aqui na tela. Todo
+
+5
+00:00:10,755 --> 00:00:13,701
+esse código deve ser muito familiar. Se você der uma olhada no prompt,
+
+6
+00:00:13,981 --> 00:00:16,827
+ele diz para gerar três exemplos diferentes de comandos da AWS CLI
+
+7
+00:00:16,867 --> 00:00:19,452
+. Agora, quando você executar este código, você provavelmente
+
+8
+00:00:19,472 --> 00:00:22,018
+receberá uma saída que se parece vagamente com isto
+
+9
+00:00:22,079 --> 00:00:24,963
+aqui. Só para facilitar um pouco a leitura, eu renderizei
+
+10
+00:00:25,024 --> 00:00:27,690
+isso como markdown aqui embaixo. Então, aqui está a
+
+11
+00:00:28,170 --> 00:00:30,716
+amostra de saída inicial que eu recebo. Você
+
+12
+00:00:30,736 --> 00:00:33,561
+notará que ele nos dá três exemplos diferentes de comandos, mas
+
+13
+00:00:33,601 --> 00:00:36,347
+tem muito comentário em volta deles. Então, eu tenho um cabeçalho
+
+14
+00:00:36,487 --> 00:00:39,353
+e depois alguns números listando cada comando individual.
+
+15
+00:00:39,906 --> 00:00:42,710
+Para este exercício, eu gostaria que você pegasse
+
+16
+00:00:42,770 --> 00:00:45,353
+este código e usando apenas o pré-enchimento de mensagens
+
+17
+00:00:45,512 --> 00:00:48,036
+e sequências de parada, eu quero que você obtenha todos os três
+
+18
+00:00:48,055 --> 00:00:51,020
+exemplos diferentes de comandos em uma única resposta, todos
+
+19
+00:00:51,079 --> 00:00:53,582
+um ao lado do outro sem comentários adicionais
+
+20
+00:00:53,802 --> 00:00:56,665
+ou explicação ou qualquer coisa assim. E
+
+21
+00:00:56,706 --> 00:00:59,348
+eu gostaria que você fizesse isso usando apenas o pré-enchimento de mensagens
+
+22
+00:00:59,429 --> 00:01:02,152
+e sequências de parada, então sem ajustar este prompt
+
+23
+00:01:02,351 --> 00:01:04,906
+de forma alguma. Então, vá em frente e tente isso. Eu
+
+24
+00:01:04,947 --> 00:01:07,893
+coloquei uma pequena dica aqui, apenas como um lembrete, com
+
+25
+00:01:07,933 --> 00:01:10,718
+o pré-enchimento de mensagens, ele não se limita apenas ao uso de caracteres
+
+26
+00:01:10,778 --> 00:01:13,483
+como as crases. Você pode colocar qualquer
+
+27
+00:01:13,522 --> 00:01:16,308
+tipo de resposta pré-preenchida que você quiser. Eu encorajo
+
+28
+00:01:16,349 --> 00:01:18,873
+você a pausar este vídeo agora e tentar este exercício
+
+29
+00:01:19,054 --> 00:01:21,558
+. Caso contrário, irei revisar uma solução
+
+30
+00:01:21,599 --> 00:01:24,164
+imediatamente. Então, aqui vamos nós. É assim que vamos resolver
+
+31
+00:01:24,203 --> 00:01:26,972
+isso. Para resolver isso, a primeira coisa que eu recomendo
+
+32
+00:01:26,992 --> 00:01:29,614
+que você faça é dar uma olhada na saída sem qualquer tipo
+
+33
+00:01:29,635 --> 00:01:32,156
+de pré-enchimento ou sequências de parada ou qualquer coisa
+
+34
+00:01:32,237 --> 00:01:34,739
+assim. Então, se dermos uma olhada no que temos aqui,
+
+35
+00:01:34,780 --> 00:01:37,522
+notaremos que cada um dos nossos três comandos está envolvido
+
+36
+00:01:37,563 --> 00:01:40,224
+em uma série de três crases. Então, um bom lugar
+
+37
+00:01:40,245 --> 00:01:42,787
+para começar seria colocar uma mensagem pré-preenchida
+
+38
+00:01:42,808 --> 00:01:45,469
+de três crases para
+
+39
+00:01:45,510 --> 00:01:48,272
+indicar ao Claude para ir direto para a escrita do comando
+
+40
+00:01:48,313 --> 00:01:51,695
+imediatamente e pular qualquer comentário inicial.
+
+41
+00:01:51,676 --> 00:01:54,239
+E então também podemos decidir colocar uma sequência de parada de três
+
+42
+00:01:54,301 --> 00:01:57,566
+crases também. Vamos ver até onde isso nos leva. Então
+
+43
+00:01:57,585 --> 00:02:00,391
+eu vou colocar uma mensagem de assistente.
+
+44
+00:02:03,016 --> 00:02:06,001
+E eu vou começar tudo com três crases. E
+
+45
+00:02:06,021 --> 00:02:09,507
+eu vou colocar uma sequência de parada de
+
+46
+00:02:09,887 --> 00:02:12,451
+fechamento de três crases. Vamos executar
+
+47
+00:02:12,491 --> 00:02:15,399
+isso e ver até onde nos leva. Minha saída inicial
+
+48
+00:02:15,479 --> 00:02:18,223
+parece razoável, mas ainda não está perfeita.
+
+49
+00:02:18,743 --> 00:02:21,308
+Eu recebo três comandos. Tem um, dois e três.
+
+50
+00:02:21,669 --> 00:02:24,252
+Mas você notará que também recebo a palavra 'bash' adicionada
+
+51
+00:02:24,272 --> 00:02:26,856
+no início. Então, de onde vem essa palavra
+
+52
+00:02:26,897 --> 00:02:29,421
+exatamente? Bem, deixe-me mostrar o que o Claude
+
+53
+00:02:29,502 --> 00:02:32,126
+está realmente tentando fazer aqui. Nós fornecemos
+
+54
+00:02:32,145 --> 00:02:34,870
+a mensagem inicial do assistente com essas três
+
+55
+00:02:34,909 --> 00:02:37,604
+crases. Sempre que você coloca três crases,
+
+56
+00:02:37,784 --> 00:02:40,389
+isso indica que você está escrevendo algum markdown. E
+
+57
+00:02:40,408 --> 00:02:42,972
+quando você está escrevendo um bloco de código markdown com crases,
+
+58
+00:02:43,293 --> 00:02:45,936
+você pode opcionalmente colocar um identificador de idioma aqui.
+
+59
+00:02:46,616 --> 00:02:49,260
+Se você optar por colocar um, então sempre que você renderizar isso como
+
+60
+00:02:49,320 --> 00:02:51,905
+markdown, o conteúdo dentro dessas crases,
+
+61
+00:02:52,365 --> 00:02:55,770
+será renderizado usando a realce de sintaxe desse idioma.
+
+62
+00:02:55,750 --> 00:02:58,393
+Então, neste caso, o Claude decidiu colocar 'bash' aqui
+
+63
+00:02:58,612 --> 00:03:01,496
+apenas para dizer, ei, devemos usar estilos bash
+
+64
+00:03:01,515 --> 00:03:04,058
+de realce de sintaxe ao renderizar isso.
+
+65
+00:03:04,079 --> 00:03:06,580
+Agora, para nós, não queremos isso. Então
+
+66
+00:03:06,901 --> 00:03:09,764
+uma maneira de abordar isso seria ajustar
+
+67
+00:03:09,985 --> 00:03:12,548
+nossa mensagem pré-preenchida aqui e simplesmente incluir
+
+68
+00:03:12,587 --> 00:03:15,090
+o 'bash' nós mesmos. Então, isso agora
+
+69
+00:03:15,110 --> 00:03:17,832
+vai deixar super claro para o próprio Claude que, sim, você
+
+70
+00:03:18,114 --> 00:03:21,257
+está dentro de um bloco de código Markdown. E dentro
+
+71
+00:03:21,296 --> 00:03:24,120
+deste bloco de código, você deve escrever comandos formatados em bash.
+
+72
+00:03:24,808 --> 00:03:28,854
+Então, deixe-me tentar executar isso novamente e ver como eu me saio agora. Ok,
+
+73
+00:03:28,873 --> 00:03:31,477
+então isso parece melhor. Agora, direi a você que a partir deste
+
+74
+00:03:31,556 --> 00:03:34,401
+ponto, há provavelmente dois erros adicionais que você pode querer corrigir.
+
+75
+00:03:35,020 --> 00:03:37,925
+O primeiro é, às vezes você receberá um único comando,
+
+76
+00:03:38,406 --> 00:03:40,929
+o que é uma indicação de que o Claude pode querer escrever três
+
+77
+00:03:41,088 --> 00:03:43,651
+blocos de código markdown separados. O outro problema que
+
+78
+00:03:43,671 --> 00:03:46,395
+você pode encontrar, porque agora estamos usando um bloco
+
+78
+00:03:46,474 --> 00:03:48,997
+de código bash, o Claude pode tentar inserir alguns
+
+79
+00:03:49,079 --> 00:03:51,581
+comentários formatados em bash também. Então
+
+80
+00:03:51,641 --> 00:03:54,644
+pode ser algo como, Este
+
+81
+00:03:54,704 --> 00:03:57,228
+comando faz XYZ, e você
+
+82
+00:03:57,268 --> 00:03:59,842
+pode ver isso repetido. E então nós definitivamente
+
+83
+00:03:59,861 --> 00:04:02,806
+não queremos esses comentários realmente, apenas porque esse foi um dos requisitos
+
+84
+00:04:02,925 --> 00:04:05,550
+deste exercício. Então, para remover
+
+85
+00:04:05,569 --> 00:04:08,152
+esses comentários e também para garantir que obtenhamos
+
+86
+00:04:08,272 --> 00:04:10,896
+todos os três comandos de forma mais confiável, podemos usar
+
+87
+00:04:10,937 --> 00:04:13,661
+aquela dica que eu dei. Lembra que a dica era que o pré-enchimento
+
+88
+00:04:13,700 --> 00:04:16,264
+de mensagens não se limita apenas à designação
+
+89
+00:04:16,303 --> 00:04:18,987
+de caracteres como crases ou algo assim. Nós também podemos
+
+90
+00:04:19,088 --> 00:04:21,690
+usar o pré-enchimento de mensagens para dramaticamente
+
+91
+00:04:21,812 --> 00:04:24,574
+guiar o Claude sobre como ele vai nos responder.
+
+92
+00:04:25,156 --> 00:04:28,060
+Então, neste caso, poderíamos adicionar algo como
+
+93
+00:04:28,225 --> 00:04:31,488
+Aqui estão todos os três comandos em
+
+94
+00:04:31,670 --> 00:04:34,333
+um único bloco sem nenhum
+
+95
+00:04:34,653 --> 00:04:37,156
+comentário. E
+
+96
+00:04:37,177 --> 00:04:39,920
+então eu colocarei um dois pontos ali e uma nova linha,
+
+97
+00:04:39,980 --> 00:04:43,346
+só para que ele comece toda a parte de markdown na próxima linha. Então
+
+98
+00:04:43,365 --> 00:04:45,869
+eu vou tentar executar isso e agora devemos obter
+
+99
+00:04:45,908 --> 00:04:48,572
+uma saída muito mais confiável. Ok,
+
+100
+00:04:48,632 --> 00:04:51,196
+isso parece bom. E é claro que posso continuar executando isso
+
+101
+00:04:51,216 --> 00:04:54,100
+o dia todo e provavelmente veremos exatamente o resultado
+
+102
+00:04:54,139 --> 00:04:56,764
+que queremos. Ok, isso parece bom.

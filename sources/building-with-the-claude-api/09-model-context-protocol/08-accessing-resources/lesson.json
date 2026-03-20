@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Model Context Protocol",
+  "section_index": 9,
+  "lesson_number": 67,
+  "lesson_index_in_section": 8,
+  "title": "Accessing resources",
+  "lesson_type": "video",
+  "lesson_id": "287783",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287783",
+  "saved_at": "2026-03-19T18:15:57.595Z",
+  "media_id": "fgaF4wQr",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Resources in MCP allow your server to expose data that can be directly included in prompts, rather than requiring tool calls to access information. This creates a more efficient way to provide context to AI models like Claude. Understanding Resource Requests When you've defined resources on your MCP server, your client needs a way to request and use them. The client acts as a bridge between your application and the MCP server, handling the communication and data parsing automatically. The flow i",
+  "video": {
+    "duration": 278,
+    "poster": "https://cdn.jwplayer.com/v2/media/fgaF4wQr/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Qj0bvojJ.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/V1B8xn5O.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/TiVgaBkU.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Q04T9gcw.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/GQTuNu7Y.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/vV9oObgl.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/2HQZ0SsK.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/fgaF4wQr-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/fgaF4wQr.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/fgaF4wQr-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 5202952
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/fgaF4wQr-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 6106650
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/fgaF4wQr-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 7438330
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/fgaF4wQr-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 11171175
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/fgaF4wQr-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 3948021
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/fgaF4wQr-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 16441248
+      }
+    ]
+  }
+}

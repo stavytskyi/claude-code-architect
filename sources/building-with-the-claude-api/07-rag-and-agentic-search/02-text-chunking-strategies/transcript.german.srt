@@ -1,0 +1,1079 @@
+1
+00:00:00,031 --> 00:00:02,595
+In diesem Video und den nächsten paar Videos werden wir
+
+2
+00:00:02,616 --> 00:00:05,480
+beginnen, unseren eigenen benutzerdefinierten RAG-Workflow zu implementieren
+
+3
+00:00:05,801 --> 00:00:08,406
+in einer Reihe von verschiedenen Notebooks. Wir werden zuerst
+
+4
+00:00:08,426 --> 00:00:10,949
+uns darauf konzentrieren, das einfachste grundlegende RAG-Setup
+
+5
+00:00:10,990 --> 00:00:13,734
+zu erstellen, das wir machen können, und dann werden wir einige zusätzliche
+
+6
+00:00:13,775 --> 00:00:16,640
+Schritte im Laufe der Zeit hinzufügen. Zur Erinnerung: Eine typische
+
+7
+00:00:16,681 --> 00:00:19,568
+RAG-Pipeline sieht ungefähr so aus, um die Dinge
+
+8
+00:00:19,609 --> 00:00:22,315
+wirklich zu vereinfachen. Wir nehmen ein Quelldokument, teilen es
+
+9
+00:00:22,336 --> 00:00:24,903
+in Textblöcke auf, und dann, wenn ein Benutzer uns
+
+10
+00:00:25,044 --> 00:00:28,012
+eine Frage stellt, finden wir einen relevanten Textblock,
+
+11
+00:00:28,032 --> 00:00:31,100
+fügen ihn in einen Prompt ein, und das ist so ziemlich alles.
+
+12
+00:00:31,080 --> 00:00:34,003
+Schritt eins dieses gesamten Ablaufs ist es, ein Quelldokument zu nehmen
+
+13
+00:00:34,404 --> 00:00:36,947
+und es in Textblöcke aufzuteilen. Und ob Sie es glauben oder
+
+14
+00:00:36,987 --> 00:00:39,630
+nicht, dieser Prozess, ein Dokument zu nehmen und es
+
+15
+00:00:39,670 --> 00:00:42,192
+in separate Blöcke aufzuteilen, ist einer der komplexeren
+
+16
+00:00:42,213 --> 00:00:45,094
+Schritte der gesamten RAG-Pipeline. Einfach weil
+
+17
+00:00:45,136 --> 00:00:47,917
+die Art und Weise, wie wir unser Dokument aufteilen, einen riesigen
+
+18
+00:00:48,058 --> 00:00:50,962
+Einfluss auf die Qualität unserer RAG-Pipeline hat. Und
+
+19
+00:00:50,981 --> 00:00:53,524
+ich möchte Ihnen gleich ein Beispiel geben, damit Sie verstehen,
+
+20
+00:00:53,564 --> 00:00:56,148
+warum das so ist. Sehen Sie sich also
+
+21
+00:00:56,167 --> 00:00:58,813
+dieses Quelldokument an. Es sind nur ein paar kleine Zeilen,
+
+22
+00:00:59,454 --> 00:01:01,959
+und es soll eine Art Bericht eines Unternehmens
+
+23
+00:01:02,158 --> 00:01:04,724
+oder etwas Ähnliches darstellen. Und wenn man es
+
+24
+00:01:04,765 --> 00:01:07,530
+schnell durchliest, sehen wir, dass es wirklich drei allgemeine Bereiche gibt.
+
+25
+00:01:08,090 --> 00:01:10,656
+Wir haben eine Kopfzeile, wir haben einen Abschnitt über medizinische Forschung,
+
+26
+00:01:10,796 --> 00:01:13,783
+und dann einen Abschnitt über Software-Engineering. Nun,
+
+27
+00:01:13,843 --> 00:01:16,388
+es gibt viele Möglichkeiten, wie wir dieses Ding in
+
+28
+00:01:16,427 --> 00:01:18,992
+separate Blöcke aufteilen könnten, aber ich schlage einfach eine Möglichkeit vor. Ich sage
+
+29
+00:01:19,391 --> 00:01:22,096
+für jede Art von eigenständiger Zeile in diesem Dokument
+
+30
+00:01:22,117 --> 00:01:24,781
+werden wir einen separaten Block erstellen. Wir würden also ungefähr fünf separate
+
+31
+00:01:24,801 --> 00:01:27,344
+Blöcke wie die hier sehen. Wenn Sie jeden dieser
+
+32
+00:01:27,385 --> 00:01:30,129
+verschiedenen Blöcke betrachten, werden Sie etwas wirklich Interessantes bemerken.
+
+33
+00:01:30,109 --> 00:01:32,774
+Der dritte Textblock hier handelt
+
+34
+00:01:32,813 --> 00:01:35,399
+vollständig von medizinischer Forschung. Darum geht es in diesem Text. Er war
+
+35
+00:01:35,519 --> 00:01:38,162
+Teil des Abschnitts über medizinische Forschung. Aber er enthält
+
+36
+00:01:38,203 --> 00:01:41,067
+das Wort "Bug". Also, auf einer allgemeineren Ebene
+
+37
+00:01:41,207 --> 00:01:43,793
+könnte man, wenn man nur diesen Absatz betrachtet, sagen
+
+38
+00:01:43,933 --> 00:01:46,737
+er handelt fast schon von Software-Engineering, nur
+
+39
+00:01:46,778 --> 00:01:49,721
+weil er das Wort "Bug" enthält. Und ebenso
+
+40
+00:01:49,763 --> 00:01:52,406
+haben wir hier unten den Abschnitt Software-Engineering, und
+
+41
+00:01:52,427 --> 00:01:55,591
+darin befindet sich der Begriff "infektiöse Vektoren". "Infektiöse
+
+42
+00:01:55,652 --> 00:01:58,256
+Vektoren" ist eher ein medizinischer Begriff. Also
+
+43
+00:01:58,316 --> 00:02:00,900
+haben wir wieder einen Abschnitt, der von Software-Engineering handelt,
+
+44
+00:02:01,322 --> 00:02:04,466
+aber die Sprache darin handelt irgendwie von medizinischer Forschung.
+
+45
+00:02:05,287 --> 00:02:08,052
+Nun wollen wir, dass Sie darüber nachdenken, was passieren würde, wenn wir diese
+
+46
+00:02:08,152 --> 00:02:11,337
+Blöcke nehmen und sie in unsere RAG-Pipeline einfügen.
+
+47
+00:02:11,318 --> 00:02:13,841
+Stellen wir uns vor, ein Benutzer stellt eine Frage wie:
+
+48
+00:02:14,181 --> 00:02:17,044
+Wie viele Bugs haben die Ingenieure dieses Jahr behoben? Also
+
+49
+00:02:17,084 --> 00:02:19,687
+jetzt wäre unsere Aufgabe als Teil der RAG-Pipeline
+
+50
+00:02:19,706 --> 00:02:22,229
+die Textblöcke zu finden, die für die Frage des Benutzers
+
+51
+00:02:22,269 --> 00:02:25,353
+am relevantesten sind. Nun,
+
+52
+00:02:25,372 --> 00:02:28,395
+der Benutzer sprach von Bugs. Also, nun,
+
+53
+00:02:28,675 --> 00:02:32,039
+auf den ersten Blick scheint dieser Textblock hier relevant zu sein,
+
+54
+00:02:32,060 --> 00:02:34,622
+nur weil er das Wort "Bug" enthält. Also könnten wir
+
+55
+00:02:34,662 --> 00:02:37,185
+beschließen, diesen Textblock zu nehmen und ihn
+
+56
+00:02:37,224 --> 00:02:40,228
+als Kontext in den gesamten Prompt einzufügen.
+
+57
+00:02:40,207 --> 00:02:43,012
+Und wie Sie sofort sehen können, ist das ein großer Fehler.
+
+58
+00:02:43,592 --> 00:02:46,336
+Der Benutzer möchte etwas über Software-Engineering aus dem Bericht
+
+59
+00:02:46,395 --> 00:02:48,899
+verstehen. Also wollten wir diesen Abschnitt unbedingt,
+
+60
+00:02:49,179 --> 00:02:51,983
+aber wir haben fälschlicherweise etwas über medizinische Forschung
+
+61
+00:02:52,103 --> 00:02:54,866
+bekommen. Dies ist also ein Beispiel
+
+62
+00:02:55,106 --> 00:02:57,610
+dafür, wie eine Chunking-Strategie leicht
+
+63
+00:02:57,969 --> 00:03:00,633
+große Fehler und sehr schlechte Kontext-Einfügungen
+
+64
+00:03:00,894 --> 00:03:03,677
+in Ihren Prompt einführen kann. Um dieses Problem zu lösen, werden wir viel
+
+65
+00:03:03,717 --> 00:03:06,360
+Zeit damit verbringen, darüber nachzudenken, wie wir unser ursprüngliches
+
+66
+00:03:06,401 --> 00:03:09,625
+Quelldokument nehmen und es in verschiedene Textblöcke aufteilen.
+
+67
+00:03:10,026 --> 00:03:12,652
+In diesem Video werden wir drei verschiedene Chunking-Strategien
+
+68
+00:03:12,733 --> 00:03:15,560
+oder Methoden behandeln, um unser Dokument
+
+69
+00:03:15,620 --> 00:03:18,206
+in separate Textblöcke aufzuteilen, von denen jede einige
+
+70
+00:03:18,306 --> 00:03:20,812
+Funktionen oder Techniken zur Bewältigung des Problems enthält, das
+
+71
+00:03:20,832 --> 00:03:24,080
+wir gerade gesehen haben. Wir werden also die größenbasierte,
+
+72
+00:03:24,100 --> 00:03:27,207
+strukturbasierte und semantische Basierung diskutieren.
+
+73
+00:03:27,272 --> 00:03:29,915
+Die erste, die wir behandeln werden, ist die größenbasierte Chunking.
+
+74
+00:03:30,377 --> 00:03:32,979
+Hier nehmen wir unser großes Dokument, also einen großen
+
+75
+00:03:33,039 --> 00:03:35,802
+Textblock, und teilen ihn in eine Anzahl von Zeichenketten
+
+76
+00:03:36,122 --> 00:03:38,786
+gleicher Länge auf. Dies ist bei weitem die
+
+77
+00:03:39,086 --> 00:03:41,588
+einfachste Technik zur Implementierung und, in einigen Fällen, auch
+
+78
+00:03:41,649 --> 00:03:44,793
+wahrscheinlich diejenige, die Sie am häufigsten in Produktionsumgebungen sehen werden.
+
+79
+00:03:45,493 --> 00:03:48,257
+Schauen wir uns also an, wie größenbasierte Chunking funktioniert. Mit
+
+80
+00:03:48,456 --> 00:03:51,219
+größenbasierter Chunking nehmen wir unser ursprüngliches Dokument und
+
+81
+00:03:51,259 --> 00:03:53,763
+teilen es in eine Anzahl von Zeichenketten
+
+82
+00:03:53,823 --> 00:03:56,425
+mehr oder weniger gleicher Länge auf. In unserem speziellen Fall
+
+83
+00:03:56,507 --> 00:03:59,711
+haben wir ein Quelldokument mit etwa 325 Zeichen.
+
+84
+00:04:00,292 --> 00:04:02,794
+Wir könnten uns also entscheiden, es willkürlich zu teilen
+
+85
+00:04:02,835 --> 00:04:05,538
+in drei separate Blöcke. Und das bedeutet, jeder
+
+86
+00:04:05,598 --> 00:04:08,262
+Block hätte etwa 108 Zeichen oder so.
+
+87
+00:04:09,203 --> 00:04:11,746
+Wir könnten also die ersten 108 Zeichen nehmen,
+
+88
+00:04:11,967 --> 00:04:14,650
+sie in Block 1 packen, die nächsten 108 in Block
+
+89
+00:04:14,669 --> 00:04:17,613
+2, und das für das gesamte Dokument wiederholen.
+
+90
+00:04:17,728 --> 00:04:20,355
+Eine sehr einfache Technik, aber sie hat sofort
+
+91
+00:04:20,377 --> 00:04:23,064
+einen großen Nachteil. Und das ist, dass jeder Block
+
+92
+00:04:23,245 --> 00:04:25,851
+wahrscheinlich einige abgeschnittene Wörter enthält.
+
+93
+00:04:25,932 --> 00:04:28,821
+Man sieht sofort, dass der erste Block das
+
+94
+00:04:28,860 --> 00:04:32,752
+Wort "significant" enthält, das abgeschnitten wird. Also, nur "significant"
+
+95
+00:04:32,771 --> 00:04:35,418
+wichtiger Teil im ersten Block und dann endet das Wort im nächsten
+
+96
+00:04:35,538 --> 00:04:38,043
+Block. Zusätzlich fehlt jedem Block
+
+97
+00:04:38,083 --> 00:04:40,608
+der Kontext. Zum Beispiel der dritte Block
+
+98
+00:04:40,649 --> 00:04:43,696
+hier enthält leider nicht wirklich die Abschnittsüberschrift,
+
+99
+00:04:43,755 --> 00:04:46,341
+die direkt darüber stand. Und diese Abschnittsüberschrift hätte
+
+100
+00:04:46,360 --> 00:04:49,067
+viel Kontext darüber geliefert, worum es in diesem Text
+
+101
+00:04:49,086 --> 00:04:51,793
+wirklich geht. Um also
+
+102
+00:04:51,812 --> 00:04:54,755
+dieses Problem zu lösen, das sofort auftritt, wenn man größenbasierte
+
+103
+00:04:54,815 --> 00:04:57,637
+Chunking verwendet, können wir eine Überlappungsstrategie implementieren.
+
+104
+00:04:58,238 --> 00:05:01,382
+Eine Überlappungsstrategie bedeutet, dass wir immer noch größenbasierte
+
+105
+00:05:01,422 --> 00:05:04,504
+Chunking verwenden, aber wir fügen auch ein wenig Überlappung
+
+106
+00:05:04,644 --> 00:05:07,208
+aus den benachbarten Blöcken hinzu. Zum Beispiel haben wir
+
+107
+00:05:07,247 --> 00:05:09,810
+den ursprünglichen Block 1 hier, aber wir
+
+108
+00:05:09,870 --> 00:05:12,372
+könnten beschließen, nur eine Anzahl von Zeichen aus
+
+109
+00:05:12,392 --> 00:05:14,975
+dem nächsten Block unten hinzuzufügen. In diesem Fall könnten wir
+
+110
+00:05:15,016 --> 00:05:17,517
+den Rest des Wortes "significant" plus das Ende
+
+111
+00:05:17,557 --> 00:05:20,081
+dieses gesamten Satzes einfügen. Wir hätten also
+
+112
+00:05:20,341 --> 00:05:22,903
+einen Block, der so aussieht, der etwas mehr Bedeutung hat
+
+113
+00:05:22,963 --> 00:05:25,526
+und ihm. Und dann für Block 2 hätten wir immer noch
+
+114
+00:05:25,586 --> 00:05:28,249
+den Hauptteil hier, aber wir würden eine Überlappung von einer gewissen Anzahl von Zeichen
+
+115
+00:05:28,309 --> 00:05:30,930
+von vor dem Block und nach dem Block
+
+116
+00:05:31,012 --> 00:05:33,514
+hinzufügen. Mit dieser Strategie hätten wir also eine beträchtliche Menge an dupliziertem
+
+117
+00:05:33,553 --> 00:05:36,557
+Text. Zum Beispiel haben wir in diesem Fall Abschnitt
+
+118
+00:05:36,576 --> 00:05:39,600
+1 medizinische Forschung im zweiten Block, und das
+
+119
+00:05:39,620 --> 00:05:42,343
+wurde auch im ersten Block enthalten.
+
+120
+00:05:42,362 --> 00:05:44,925
+Es gibt also eine Duplizierung von Text, aber der Vorteil
+
+121
+00:05:47,610 --> 00:05:50,295
+hier ist, dass jeder Textblock im Allgemeinen ein wenig
+
+122
+00:05:50,314 --> 00:05:52,819
+mehr Kontext bereitgestellt bekommt. Die
+
+123
+00:05:52,860 --> 00:05:55,786
+nächste Art von Strategie, die Sie sehen werden, ist die strukturbasierte
+
+124
+00:05:55,906 --> 00:05:58,451
+Chunking. Hier teilen wir den
+
+125
+00:05:58,471 --> 00:06:00,995
+Text basierend auf der Gesamtstruktur unseres
+
+126
+00:06:01,036 --> 00:06:03,940
+Dokuments auf. Wir könnten versuchen, Überschriften oder Absätze
+
+127
+00:06:04,002 --> 00:06:06,666
+oder allgemeine Abschnitte zu finden und diese als Trennlinien
+
+128
+00:06:06,726 --> 00:06:09,372
+für jeden Block zu verwenden. Die Implementierung dieser Chunking-Strategie
+
+129
+00:06:09,392 --> 00:06:12,057
+mit unserem Dokument wäre sehr einfach, da unser Dokument
+
+130
+00:06:12,119 --> 00:06:14,684
+mit Markdown-Syntax geschrieben ist. Wir wissen das, weil es die
+
+131
+00:06:14,744 --> 00:06:17,470
+kleinen Rautezeichen hier hat, die doppelten Hashes
+
+132
+00:06:17,509 --> 00:06:20,214
+für jeden Abschnitt. Wir könnten also nach diesen kleinen
+
+133
+00:06:20,334 --> 00:06:23,000
+Rautezeichen suchen und dann sagen, dass jedes Mal, wenn wir dieses
+
+134
+00:06:23,040 --> 00:06:25,906
+Symbol sehen, dies bedeutet, dass wir einen brandneuen Abschnitt beginnen. Also
+
+135
+00:06:25,925 --> 00:06:28,471
+könnten wir sehr einfach etwas Code schreiben, um programmatisch nach
+
+136
+00:06:28,630 --> 00:06:31,235
+den doppelten Hash-Zeichen zu trennen. Und wir würden einige
+
+137
+00:06:31,336 --> 00:06:33,841
+gut formatierte Abschnitte erhalten, wie die hier. Nun,
+
+138
+00:06:33,860 --> 00:06:36,605
+das mag wie eine fantastische Strategie klingen, aber leider
+
+139
+00:06:36,646 --> 00:06:39,971
+begünstigt die Realität dies nicht so oft.
+
+140
+00:06:39,951 --> 00:06:42,495
+In vielen Fällen werden Sie versuchen, Dokumente zu verarbeiten,
+
+141
+00:06:42,535 --> 00:06:45,459
+die überhaupt nicht mit Markdown-Syntax formatiert sind. Sie
+
+142
+00:06:45,499 --> 00:06:48,101
+könnten einfache PDF-Dokumente sein, die nur
+
+143
+00:06:48,221 --> 00:06:50,764
+reinen Text enthalten, in welchem Fall Sie diese
+
+144
+00:06:50,805 --> 00:06:53,447
+klar abgegrenzten Abschnitte nicht erhalten. Also
+
+145
+00:06:53,487 --> 00:06:56,050
+auch wenn diese Technik großartig erscheint, kann die Implementierung
+
+146
+00:06:56,170 --> 00:06:58,834
+wirklich schwierig sein, besonders wenn Sie keine Garantien
+
+147
+00:06:58,915 --> 00:07:01,458
+bezüglich der Struktur Ihrer
+
+148
+00:07:01,478 --> 00:07:04,040
+Dokumente haben. Die letzte Chunking-Strategie, die wir
+
+149
+00:07:04,081 --> 00:07:06,865
+diskutieren werden, ist die semantische Basierung. Hier
+
+150
+00:07:06,906 --> 00:07:09,471
+können Sie Ihren gesamten Text nehmen, ihn in
+
+151
+00:07:09,490 --> 00:07:12,154
+Sätze oder Abschnitte aufteilen und dann eine Art
+
+152
+00:07:12,214 --> 00:07:14,939
+natürlichsprachliche Verarbeitungstechnik verwenden, um herauszufinden,
+
+153
+00:07:15,000 --> 00:07:17,805
+wie verwandt jeder aufeinanderfolgende Satz ist.
+
+154
+00:07:17,785 --> 00:07:20,389
+Sie werden dann Ihre Blöcke aus Gruppen
+
+155
+00:07:20,509 --> 00:07:23,173
+dieser irgendwie verwandten Sätze oder Abschnitte aufbauen.
+
+156
+00:07:23,774 --> 00:07:26,478
+Wie Sie schon an der Beschreibung erkennen, ist dies bei weitem
+
+157
+00:07:26,557 --> 00:07:29,101
+definitiv eine fortgeschrittenere Technik, daher werden wir
+
+158
+00:07:29,122 --> 00:07:31,947
+die tatsächliche Implementierung nicht zu genau betrachten. Der
+
+159
+00:07:32,026 --> 00:07:34,610
+einzige Grund, warum ich es überhaupt erwähne, ist, um deutlich zu machen, dass
+
+160
+00:07:34,870 --> 00:07:37,634
+es wirklich keine feste, endliche Anzahl von Chunking-Strategien gibt. Es gibt wirklich eine unendliche Anzahl von
+
+161
+00:07:37,675 --> 00:07:40,218
+Möglichkeiten, wie wir entscheiden können, unseren Text aufzuteilen. Und
+
+162
+00:07:40,278 --> 00:07:42,963
+daher hängt die Entscheidung, welche Methode Sie verwenden, wirklich von Ihrem
+
+163
+00:07:42,983 --> 00:07:45,872
+spezifischen Anwendungsfall ab und von den Garantien, die Sie bezüglich
+
+164
+00:07:45,913 --> 00:07:48,641
+der Dokumente haben, die Sie verarbeiten möchten. Nun,
+
+165
+00:07:48,661 --> 00:07:51,884
+bevor wir weitermachen, möchte ich ein sehr kurzes Beispiel mit Ihnen durchgehen.
+
+166
+00:07:52,004 --> 00:07:54,668
+Ich habe ein Jupyter-Notebook vorbereitet,
+
+167
+00:07:54,728 --> 00:07:57,291
+das drei verschiedene Chunking-Strategien implementiert hat.
+
+168
+00:07:57,492 --> 00:08:00,196
+Ich ermutige Sie daher, ein Notebook namens 001
+
+169
+00:08:00,235 --> 00:08:03,019
+Chunking zu finden. Stellen Sie außerdem sicher, dass Sie die begleitende
+
+170
+00:08:03,439 --> 00:08:06,564
+Datei report.md herunterladen und
+
+171
+00:08:06,605 --> 00:08:09,108
+sie im selben Verzeichnis wie dieses Notebook platzieren. Diese report.md
+
+172
+00:08:09,127 --> 00:08:12,432
+Datei enthält einen kleinen fiktiven Bericht,
+
+173
+00:08:12,473 --> 00:08:15,216
+den wir zu Testzwecken verwenden werden, während
+
+174
+00:08:15,276 --> 00:08:17,779
+wir lernen, wie man eine RAG-Pipeline implementiert. Also
+
+175
+00:08:17,819 --> 00:08:20,886
+finden Sie hier drin ein paar verschiedene Zellen. Die erste
+
+176
+00:08:20,925 --> 00:08:23,632
+enthält eine Beispielimplementierung für das Chunking
+
+177
+00:08:23,672 --> 00:08:26,237
+nach Zeichen. Dies ist also eine Implementierung, die auf
+
+178
+00:08:26,336 --> 00:08:29,403
+der größenbasierten Strategie basiert, bei der wir
+
+179
+00:08:29,463 --> 00:08:32,009
+unseren Text in Zeichenketten gleicher Länge aufteilen, die
+
+180
+00:08:32,048 --> 00:08:34,774
+auch eine gewisse Überlappung aufweisen.
+
+181
+00:08:34,855 --> 00:08:37,539
+Sie werden feststellen, dass die Argumente der Text, die
+
+182
+00:08:37,739 --> 00:08:40,383
+Größe jedes Blocks und dann eine gewisse Anzahl von Block-
+
+183
+00:08:40,482 --> 00:08:43,067
+Überlappung sind. Also nochmals, das ist die Anzahl der Zeichen, die wir auf
+
+184
+00:08:43,246 --> 00:08:45,851
+beiden Seiten des Blocks haben wollen. Die nächste Zelle zeigt,
+
+185
+00:08:45,895 --> 00:08:48,460
+wie wir nach Sätzen chunking könnten. Also eine sehr ähnliche Idee,
+
+186
+00:08:48,559 --> 00:08:51,464
+aber jetzt verwende ich einen regulären Ausdruck, um
+
+187
+00:08:51,559 --> 00:08:54,264
+den Text in einzelne Sätze aufzuteilen, und dann
+
+188
+00:08:54,304 --> 00:08:56,807
+wird jeder Block aus einer bestimmten Anzahl von Sätzen
+
+189
+00:08:56,928 --> 00:08:59,572
+gebildet, optional mit einer kleinen Überlappung auf jeder Seite.
+
+190
+00:08:59,893 --> 00:09:03,038
+Und schließlich, wenn wir sehr starke Garantien
+
+191
+00:09:03,018 --> 00:09:05,602
+bezüglich der Struktur unseres Dokuments und seines genauen Inhalts haben,
+
+192
+00:09:05,844 --> 00:09:09,029
+könnten wir versuchen, nach Abschnitt zu chunking. Dies wäre
+
+193
+00:09:09,049 --> 00:09:11,615
+ein Beispiel für strukturbasierte Chunking. Also
+
+194
+00:09:11,635 --> 00:09:14,642
+in diesem Beispiel sucht es nach einem Zeilenumbruchzeichen und
+
+195
+00:09:14,701 --> 00:09:17,466
+dann zwei Rautezeichen und dann einem Leerzeichen. Und das
+
+196
+00:09:17,508 --> 00:09:20,052
+ist unser Trennkriterium. Wir würden also
+
+197
+00:09:20,092 --> 00:09:22,677
+etwas wie eine Zusammenfassung des Managements erhalten.
+
+198
+00:09:22,717 --> 00:09:25,221
+Das wäre der erste Block. Nun, technisch gesehen der zweite, dies
+
+199
+00:09:25,422 --> 00:09:28,066
+wäre der erste Block hier oben. Aber dann hätten wir alles
+
+200
+00:09:28,086 --> 00:09:30,609
+in der Zusammenfassung bis zum Inhaltsverzeichnis, das
+
+201
+00:09:30,649 --> 00:09:33,373
+unseren zweiten Block beginnen würde.
+
+202
+00:09:33,393 --> 00:09:36,177
+Und dann wäre der nächste Block die Methodik und dann Abschnitt
+
+203
+00:09:36,196 --> 00:09:39,065
+eins und so weiter. Dies würde uns die beste Formatierung
+
+204
+00:09:39,106 --> 00:09:42,527
+für jeden Block geben, da jeder Block genau
+
+205
+00:09:42,567 --> 00:09:45,072
+einen Abschnitt enthalten würde, aber es funktioniert wirklich nur, weil
+
+206
+00:09:45,111 --> 00:09:47,756
+wir eine Garantie für die Struktur des Dokuments haben. Wir
+
+207
+00:09:47,817 --> 00:09:50,783
+wissen, dass es Markdown ist, und wir wissen, dass wir nur
+
+208
+00:09:50,863 --> 00:09:53,528
+diese neue Zeile, Raute, Raute, Leerzeichen sehen werden,
+
+209
+00:09:53,567 --> 00:09:56,394
+wenn ein neuer Abschnitt beginnt. Testen wir das jetzt
+
+210
+00:09:56,453 --> 00:09:59,219
+mal alle drei schnell. Also zurück in meinem
+
+211
+00:09:59,399 --> 00:10:01,942
+Notebook, ich gehe zur letzten Zelle und
+
+212
+00:10:01,984 --> 00:10:04,508
+probiere zuerst das Chunking nach Zeichen aus. Also
+
+213
+00:10:04,528 --> 00:10:07,331
+öffne ich die Datei, hole den gesamten Text daraus. Ich werde
+
+214
+00:10:07,393 --> 00:10:09,897
+nach Zeichen chunking und drucke dann jeden Block mit
+
+215
+00:10:09,917 --> 00:10:12,500
+einem kleinen Trennzeichen dazwischen aus. Also
+
+216
+00:10:12,541 --> 00:10:15,065
+starte ich das und ich sehe, dass wir hier unseren ersten Block bekommen,
+
+217
+00:10:15,085 --> 00:10:17,730
+den zweiten und so weiter. Und sofort sehen Sie, dass
+
+218
+00:10:17,750 --> 00:10:20,357
+die Standardeinstellungen keine sehr guten Blöcke ergeben.
+
+219
+00:10:20,418 --> 00:10:23,205
+Die Standardeinstellungen sind also
+
+220
+00:10:23,245 --> 00:10:25,971
+eine Blocklänge von 150 mit einer Überlappung
+
+221
+00:10:25,990 --> 00:10:28,597
+von 20. In diesem Fall bietet jeder Block
+
+222
+00:10:28,738 --> 00:10:32,307
+nicht viel Sinn. Was macht dieser Satz hier wirklich für uns? Und können wir ihn
+
+223
+00:10:32,287 --> 00:10:35,052
+wirklich nutzen, um eine Benutzerfrage zu beantworten?
+
+224
+00:10:35,091 --> 00:10:37,657
+Ich weiß es nicht, vielleicht nicht. Also könnten wir beschließen, unsere
+
+225
+00:10:37,736 --> 00:10:40,302
+Standardeinstellungen hier drastisch zu ändern. Vielleicht
+
+226
+00:10:40,322 --> 00:10:43,467
+möchte ich eine Blocklänge von 500 mit
+
+227
+00:10:43,769 --> 00:10:46,553
+einer Überlappung von 150. Mal sehen, ob das uns
+
+228
+00:10:46,594 --> 00:10:49,720
+etwas Besseres liefert. Okay, das ist etwas
+
+229
+00:10:49,799 --> 00:10:52,445
+besser als das, was wir vorher hatten. Also kann ich jetzt
+
+230
+00:10:52,485 --> 00:10:55,246
+die Bildung von tatsächlichen einzelnen Abschnitten erkennen,
+
+231
+00:10:55,267 --> 00:10:57,769
+die uns ein wenig Information geben. Sie werden auch sehr schnell die Überlappungen bemerken.
+
+232
+00:10:57,789 --> 00:11:00,673
+Also sehe ich "addressing complex challenges".
+
+233
+00:11:00,714 --> 00:11:03,596
+Es stellt sich heraus, dass genau dieser Satz
+
+234
+00:11:03,657 --> 00:11:06,480
+im vorherigen Block enthalten ist. Das ist also ein Beispiel
+
+235
+00:11:06,520 --> 00:11:09,445
+für die Überlappung, die wir erhalten.
+
+236
+00:11:10,005 --> 00:11:12,509
+Okay, als nächstes probieren wir unsere zweite Strategie, die
+
+237
+00:11:12,548 --> 00:11:15,131
+Chunking nach Sätzen ist. Und
+
+238
+00:11:15,172 --> 00:11:18,796
+noch einmal, ich verwende die Standardargumente. Und
+
+239
+00:11:18,817 --> 00:11:21,707
+dieses hier sieht tatsächlich ziemlich gut aus. Dies sollte uns standardmäßig fünf
+
+240
+00:11:21,807 --> 00:11:24,778
+Sätze in jedem Block mit einer Satz-
+
+241
+00:11:24,839 --> 00:11:27,799
+Überlappung liefern. Und wir verwenden einen regulären Ausdruck
+
+242
+00:11:27,840 --> 00:11:30,806
+, um jeden Satz zu trennen. Es kann also Fälle geben, in denen ein Satz nicht korrekt getrennt wird. Aber auf den ersten
+
+243
+00:11:30,865 --> 00:11:33,610
+Blick, ja, ich würde sagen, das sieht ziemlich gut aus. Jeder Block scheint
+
+244
+00:11:33,650 --> 00:11:36,537
+uns eine solide Menge an Informationen zu liefern. Und
+
+245
+00:11:36,557 --> 00:11:39,142
+dann schließlich können wir das Chunking nach Abschnitt ausprobieren.
+
+246
+00:11:39,162 --> 00:11:41,726
+Nun führe ich das aus. Und jetzt sehen wir, dass der erste
+
+247
+00:11:41,767 --> 00:11:44,611
+Block nicht viele nützliche Informationen enthält, aber
+
+248
+00:11:44,652 --> 00:11:47,658
+alles danach ist wirklich, wirklich stark, weil wir jedes Mal genau einen Abschnitt
+
+249
+00:11:47,677 --> 00:11:50,302
+erhalten. Ich bekomme nur die Zusammenfassung, und
+
+250
+00:11:50,322 --> 00:11:52,677
+dann das Inhaltsverzeichnis, und dann Abschnitt eins, Abschnitt
+
+251
+00:11:52,777 --> 00:11:55,246
+zwei, Abschnitt drei und so weiter. Also noch einmal,
+
+252
+00:11:55,307 --> 00:11:58,073
+welche Strategie Sie verwenden, hängt vollständig
+
+253
+00:11:58,214 --> 00:12:00,759
+von der Art Ihres Dokuments ab und von den Garantien, die Sie bezüglich
+
+254
+00:12:00,801 --> 00:12:03,306
+seiner Struktur haben. Für
+
+255
+00:12:03,366 --> 00:12:06,092
+uns sieht das Chunking nach Abschnitt fantastisch aus. Aber
+
+256
+00:12:06,113 --> 00:12:08,719
+wenn wir erwarten, vom Benutzer bereitgestellte Dokumente zu erhalten, bei denen
+
+257
+00:12:08,778 --> 00:12:11,287
+es keine Garantien bezüglich der Formatierung jedes Dokuments gibt,
+
+258
+00:12:11,326 --> 00:12:14,210
+dann wird die Verwendung von Chunking nach Abschnitt wahrscheinlich nicht
+
+259
+00:12:14,270 --> 00:12:16,854
+langfristig funktionieren. In
+
+260
+00:12:17,014 --> 00:12:19,957
+diesem Fall könnten wir auf Chunking nach Satz zurückgreifen. Aber
+
+261
+00:12:20,197 --> 00:12:23,201
+selbst das funktioniert möglicherweise nicht sehr gut. Stellen Sie sich
+
+262
+00:12:23,442 --> 00:12:26,105
+vor, wir versuchen, benutzergesteuerten Code zu chunking, zum Beispiel.
+
+263
+00:12:26,125 --> 00:12:28,870
+Nun, wenn wir versuchen, Code in einzelne
+
+264
+00:12:28,951 --> 00:12:31,773
+Sätze zu zerlegen, werden wir wahrscheinlich viele unerwartete
+
+265
+00:12:31,812 --> 00:12:34,395
+Ergebnisse erzielen, weil Code häufig Perioden
+
+266
+00:12:34,416 --> 00:12:36,921
+an sehr unerwarteten Stellen enthält. Also
+
+267
+00:12:36,961 --> 00:12:39,927
+könnte das bedeuten, dass wir einfach auf den alten zuverlässigen
+
+268
+00:12:39,947 --> 00:12:42,772
+Standard zurückfallen, nämlich Chunking nach Zeichen. Chunking
+
+269
+00:12:42,872 --> 00:12:45,577
+nach Zeichen garantiert keine optimalen Ergebnisse, aber
+
+270
+00:12:45,617 --> 00:12:48,479
+es funktioniert in den meisten Fällen und wird einigermaßen gut funktionieren.

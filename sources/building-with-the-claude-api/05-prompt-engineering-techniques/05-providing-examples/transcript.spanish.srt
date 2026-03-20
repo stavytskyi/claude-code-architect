@@ -1,0 +1,563 @@
+1
+00:00:00,031 --> 00:00:02,794
+Estoy muy entusiasmado con esta próxima técnica de ingeniería de prompts
+
+2
+00:00:02,815 --> 00:00:05,899
+que vamos a discutir, porque es probablemente una de las más efectivas
+
+3
+00:00:05,939 --> 00:00:08,942
+que vas a encontrar. Es la idea de proporcionar ejemplos
+
+4
+00:00:09,063 --> 00:00:11,586
+dentro de tu prompt. Esto a menudo se conoce
+
+5
+00:00:11,627 --> 00:00:14,451
+como "one-shot" o "multi-shot prompting",
+
+6
+00:00:14,730 --> 00:00:17,554
+dependiendo de si estás proporcionando solo un ejemplo o múltiples
+
+7
+00:00:17,594 --> 00:00:20,379
+ejemplos. Entender este concepto es definitivamente más fácil
+
+8
+00:00:20,458 --> 00:00:23,141
+si echas un vistazo a un ejemplo, así que hagámoslo de inmediato.
+
+9
+00:00:23,643 --> 00:00:26,286
+Considera el prompt en el lado derecho. Le estoy pidiendo a Claude que
+
+10
+00:00:26,387 --> 00:00:28,890
+categorice el sentimiento de un tweet.
+
+11
+00:00:28,870 --> 00:00:31,713
+Para ser claros, cuando decimos sentimiento, nos referimos a algo así como, ¿es
+
+12
+00:00:31,754 --> 00:00:34,459
+esto feliz o positivo en naturaleza
+
+13
+00:00:34,639 --> 00:00:37,222
+o infeliz o negativo? En esta
+
+14
+00:00:37,423 --> 00:00:39,966
+instancia en particular, proporcioné un tweet de entrada
+
+15
+00:00:39,987 --> 00:00:42,551
+de, sí, claro, esa fue la mejor
+
+16
+00:00:42,631 --> 00:00:45,816
+película que he visto desde "Plan 9 del espacio exterior".
+
+17
+00:00:45,795 --> 00:00:48,460
+Ahora, si no lo sabes, "Plan 9 del espacio exterior" es
+
+18
+00:00:48,540 --> 00:00:51,265
+una película famosamente mala. Así que si alguien
+
+19
+00:00:51,286 --> 00:00:53,929
+twitteara algo como esto, probablemente estaría siendo
+
+20
+00:00:54,070 --> 00:00:56,674
+sarcástico y probablemente no le gustó la
+
+21
+00:00:56,695 --> 00:00:59,219
+película que acaba de ver. Así que probablemente querríamos
+
+22
+00:00:59,259 --> 00:01:01,783
+clasificar el tweet como negativo. Pero
+
+23
+00:01:01,904 --> 00:01:04,808
+Claude podría tener algún problema para categorizar esto. Una
+
+24
+00:01:04,849 --> 00:01:07,754
+forma de resolver el problema sería usando "multi-shot prompting".
+
+25
+00:01:08,174 --> 00:01:10,941
+Así que aquí es cómo lo arreglaríamos. Tomaríamos nuestro
+
+26
+00:01:11,180 --> 00:01:13,722
+prompt inicial que tenemos en el lado izquierdo y le añadiríamos
+
+27
+00:01:13,882 --> 00:01:16,426
+algunos ejemplos, que he añadido en la mitad inferior del
+
+28
+00:01:16,465 --> 00:01:19,308
+prompt aquí mismo. Para añadir un ejemplo,
+
+29
+00:01:19,409 --> 00:01:22,251
+le diremos directamente a Claude que estamos a punto de
+
+30
+00:01:22,290 --> 00:01:24,974
+darle una entrada de ejemplo y una respuesta ideal,
+
+31
+00:01:25,174 --> 00:01:27,796
+en un mundo ideal y perfecto. Casi
+
+32
+00:01:27,855 --> 00:01:30,578
+siempre envolveremos estas entradas y salidas dentro de algunas etiquetas
+
+33
+00:01:30,618 --> 00:01:33,501
+XML, solo para estructurar mejor nuestro prompt y hacerlo súper
+
+34
+00:01:33,522 --> 00:01:36,164
+claro para Claude sobre el propósito del par entrada y salida.
+
+35
+00:01:36,343 --> 00:01:38,888
+Así que en este ejemplo en particular, he
+
+36
+00:01:38,927 --> 00:01:41,552
+dado una entrada de muestra de "gran partido
+
+37
+00:01:41,591 --> 00:01:44,397
+esta noche", que diría que es definitivamente positiva en naturaleza.
+
+38
+00:01:44,936 --> 00:01:47,561
+Así que justo después de eso, pondría una salida ideal de
+
+39
+00:01:47,682 --> 00:01:50,266
+simplemente "positivo". Esto le da a Claude un
+
+40
+00:01:50,406 --> 00:01:53,129
+ejemplo objetivo concreto de cómo lidiar
+
+41
+00:01:53,290 --> 00:01:55,855
+con algún tipo de entrada. Así que ahora Claude sabe que
+
+42
+00:01:55,894 --> 00:01:58,459
+si alguna vez ve algún tipo de entrada como esta en el
+
+43
+00:01:58,478 --> 00:02:01,362
+futuro, bueno, probablemente debería etiquetarla como positiva
+
+44
+00:02:01,664 --> 00:02:04,572
+porque así es como se hizo en el pasado. Podemos
+
+45
+00:02:04,593 --> 00:02:07,215
+hacer uso del "multi-shot prompting", ahí es donde
+
+46
+00:02:07,236 --> 00:02:10,058
+proporcionamos múltiples ejemplos diferentes cuando
+
+47
+00:02:10,098 --> 00:02:13,242
+queremos manejar casos extremos. Y tratar con tweets sarcásticos
+
+48
+00:02:13,282 --> 00:02:15,824
+como este es definitivamente un caso extremo que
+
+49
+00:02:15,865 --> 00:02:18,669
+queremos resaltar a Claude. Al añadir
+
+50
+00:02:18,729 --> 00:02:21,371
+ejemplos que resalten casos extremos, añade algo de
+
+51
+00:02:21,451 --> 00:02:24,114
+contexto a Claude y dile que preste especial
+
+52
+00:02:24,155 --> 00:02:26,736
+atención a ciertos escenarios. Así que, por ejemplo,
+
+53
+00:02:26,836 --> 00:02:29,721
+podríamos decir, ten especial cuidado con los tweets que contienen
+
+54
+00:02:29,760 --> 00:02:32,463
+algo de sarcasmo, y luego proporciona un ejemplo inmediato
+
+55
+00:02:32,544 --> 00:02:35,187
+de ello. Así que ahora, en este caso, tengo
+
+56
+00:02:35,228 --> 00:02:37,854
+un tweet de ejemplo o una entrada de muestra de, oh
+
+57
+00:02:37,894 --> 00:02:40,459
+sí, realmente necesito un retraso de vuelo esta noche, excelente.
+
+58
+00:02:41,020 --> 00:02:43,626
+Si no entendieras el concepto de sarcasmo, esto parecería
+
+59
+00:02:43,686 --> 00:02:46,251
+un tweet con sentimiento positivo. Pero, por supuesto,
+
+60
+00:02:46,412 --> 00:02:48,937
+probablemente podemos entender que esto es sarcasmo y entonces
+
+61
+00:02:49,037 --> 00:02:51,984
+probablemente sea negativo. Una vez más, Claude
+
+62
+00:02:52,003 --> 00:02:54,568
+puede echar un vistazo a este ejemplo al evaluar nuestra
+
+63
+00:02:54,609 --> 00:02:57,495
+entrada proporcionada aquí arriba, la entrada original, y
+
+64
+00:02:57,534 --> 00:03:00,061
+Claude tendrá una mejor oportunidad de reconocer que, oh
+
+65
+00:03:00,080 --> 00:03:02,806
+sí, esto parece que también es sarcasmo, esto también
+
+66
+00:03:02,846 --> 00:03:05,723
+es probablemente negativo en naturaleza. Ahora,
+
+67
+00:03:05,985 --> 00:03:08,650
+el "multi-shot prompting" como este se puede usar no solo
+
+68
+00:03:08,689 --> 00:03:11,395
+para capturar casos extremos o dar un poco más de claridad
+
+69
+00:03:11,435 --> 00:03:13,979
+a Claude, sino también para ayudar a Claude a entender
+
+70
+00:03:14,019 --> 00:03:16,544
+formatos de salida más complejos. Así que si
+
+71
+00:03:16,584 --> 00:03:19,269
+alguna vez necesitas generar un objeto JSON que sea bastante
+
+72
+00:03:19,368 --> 00:03:22,114
+complejo en naturaleza, podrías proporcionar una entrada de muestra
+
+73
+00:03:22,213 --> 00:03:24,838
+y una salida de ejemplo y mostrar
+
+74
+00:03:24,878 --> 00:03:27,663
+ese tipo de estructura JSON compleja a Claude.
+
+75
+00:03:27,644 --> 00:03:30,266
+Y ahora tendrá una mejor idea de la estructura exacta
+
+76
+00:03:30,326 --> 00:03:33,009
+de salida que busca. Proporcionar ejemplos
+
+77
+00:03:33,050 --> 00:03:35,552
+es especialmente efectivo cuando estás haciendo evaluaciones de prompts
+
+78
+00:03:35,673 --> 00:03:38,376
+como las que estamos haciendo actualmente. Recuerda que cada vez que
+
+79
+00:03:38,415 --> 00:03:41,159
+ejecutas una evaluación de prompt usando nuestro pequeño marco
+
+80
+00:03:41,180 --> 00:03:44,062
+dentro del notebook, crea un archivo HTML en el mismo directorio.
+
+81
+00:03:44,584 --> 00:03:47,387
+Así que podemos buscar en este archivo hasta que encontremos un 10 perfecto,
+
+82
+00:03:47,407 --> 00:03:50,090
+o esperemos que solo un caso de prueba
+
+83
+00:03:50,110 --> 00:03:52,612
+con una puntuación bastante alta. Si me desplazo,
+
+84
+00:03:53,032 --> 00:03:55,676
+encontraré un 10 aquí. Ahora,
+
+85
+00:03:55,736 --> 00:03:58,280
+es posible que no tengas ningún 10 en tu salida. Si no los tienes,
+
+86
+00:03:58,319 --> 00:04:01,002
+está totalmente bien. Solo intenta encontrar el registro con la puntuación más alta.
+
+87
+00:04:01,864 --> 00:04:04,447
+Así que este es un ejemplo de dónde tuvimos una entrada y
+
+88
+00:04:04,567 --> 00:04:07,169
+una salida que fue evaluada como bastante
+
+89
+00:04:07,289 --> 00:04:10,152
+buena por nuestro evaluador de modelos. Así que
+
+90
+00:04:10,173 --> 00:04:12,675
+podríamos decidir proporcionar esto como un ejemplo dentro de
+
+91
+00:04:12,716 --> 00:04:15,258
+nuestro prompt. Y con suerte, eso guiará a Claude a
+
+92
+00:04:15,319 --> 00:04:18,322
+producir salidas que se parezcan a esto un poco más a menudo.
+
+93
+00:04:19,264 --> 00:04:21,829
+Probemos esto. Voy a copiar esta entrada
+
+94
+00:04:21,848 --> 00:04:24,612
+de aquí. Vuelvo a mi prompt.
+
+95
+00:04:25,394 --> 00:04:28,459
+Me voy a desplazar debajo de la sección de directrices. Y
+
+96
+00:04:28,478 --> 00:04:31,324
+le voy a decir explícitamente a Claude que estoy a punto de proporcionarle
+
+97
+00:04:31,343 --> 00:04:33,867
+un ejemplo que contendrá una entrada de muestra
+
+98
+00:04:34,187 --> 00:04:36,752
+y una salida ideal. Así que diré aquí hay
+
+99
+00:04:36,771 --> 00:04:39,295
+un ejemplo con
+
+100
+00:04:39,375 --> 00:04:41,959
+una entrada de muestra y una salida ideal.
+
+101
+00:04:42,300 --> 00:04:45,045
+Luego pondré mi entrada de muestra
+
+102
+00:04:45,185 --> 00:04:51,521
+dentro de etiquetas XML. y
+
+103
+00:04:51,620 --> 00:04:57,175
+una salida ideal. Y
+
+104
+00:04:57,255 --> 00:04:59,822
+dentro de esas etiquetas, voy a volver y copiar
+
+105
+00:04:59,882 --> 00:05:02,730
+pegar la salida de aquí. Voy a
+
+106
+00:05:02,750 --> 00:05:05,377
+pegarla así y
+
+107
+00:05:05,416 --> 00:05:08,086
+corregir algo de indentación. Antes
+
+108
+00:05:08,127 --> 00:05:10,629
+de volver a ejecutar nuestra evaluación, hay una última cosa que quiero mostrarte.
+
+109
+00:05:10,829 --> 00:05:13,392
+Este último paso es completamente opcional, pero personalmente he
+
+110
+00:05:13,432 --> 00:05:16,055
+tenido mucho éxito con él. A menudo es muy
+
+111
+00:05:16,115 --> 00:05:18,718
+beneficioso ayudar a Claude a entender exactamente por qué
+
+112
+00:05:18,759 --> 00:05:21,380
+esta es la salida ideal. Si volvemos a
+
+113
+00:05:21,440 --> 00:05:24,024
+nuestro informe, recuerda que tenemos esta última columna aquí
+
+114
+00:05:24,064 --> 00:05:26,586
+que explica exactamente por qué el evaluador pensó que
+
+115
+00:05:26,607 --> 00:05:29,110
+esta era una salida ideal. Así que podemos copiar
+
+116
+00:05:29,269 --> 00:05:32,112
+solo la primera mitad de algún mensaje aquí donde
+
+117
+00:05:32,132 --> 00:05:35,255
+dice o enumera por qué esta es una buena respuesta.
+
+118
+00:05:36,603 --> 00:05:39,245
+Lo llevo de vuelta, y luego debajo de la etiqueta de cierre
+
+119
+00:05:39,406 --> 00:05:41,968
+de salida ideal, podríamos pegar ese
+
+120
+00:05:42,028 --> 00:05:44,569
+razonamiento. Y luego tal vez actualizar la gramática un poco
+
+121
+00:05:44,589 --> 00:05:47,132
+para decir, este plan de comidas de ejemplo
+
+122
+00:05:47,192 --> 00:05:49,875
+está bien estructurado, etc. Así que ahora Claude tiene una mejor idea
+
+123
+00:05:50,014 --> 00:05:52,617
+de exactamente por qué esto se considera una salida ideal.
+
+124
+00:05:52,718 --> 00:05:55,459
+Y reforzará mejor la idea de que
+
+125
+00:05:55,500 --> 00:05:58,523
+Claude necesita devolver una salida bien estructurada
+
+126
+00:05:58,682 --> 00:06:01,264
+que contenga información detallada sobre las opciones de alimentos
+
+127
+00:06:01,485 --> 00:06:04,367
+y las cantidades, y lo más importante, que coincida
+
+128
+00:06:04,387 --> 00:06:07,754
+con los objetivos y restricciones del atleta. Ok,
+
+129
+00:06:07,774 --> 00:06:10,285
+así que ahora ejecutemos esa celda y
+
+130
+00:06:10,305 --> 00:06:13,838
+luego volvamos a ejecutar nuestra evaluación y veamos cómo estamos. Así que
+
+131
+00:06:13,858 --> 00:06:16,369
+voy a volver a ejecutar esto y ¿vamos a subir
+
+132
+00:06:16,389 --> 00:06:18,994
+o bajar? Terminamos subiendo
+
+133
+00:06:19,033 --> 00:06:22,278
+un poco hasta 7.96. Bueno,
+
+134
+00:06:22,358 --> 00:06:24,901
+vamos a ir resumiendo. Como recordatorio, esta técnica se
+
+135
+00:06:24,980 --> 00:06:27,744
+denomina a menudo "one-shot" o "multi-shot prompting".
+
+136
+00:06:28,305 --> 00:06:30,927
+"One-shot" es cuando proporcionas un solo ejemplo, "multi-shot"
+
+137
+00:06:30,968 --> 00:06:33,490
+es cuando proporcionas múltiples ejemplos. Y esta
+
+138
+00:06:33,550 --> 00:06:36,074
+es una técnica que usarás muy a menudo cada vez que
+
+139
+00:06:36,093 --> 00:06:38,637
+quieras asegurarte de que Claude maneje casos extremos, o
+
+140
+00:06:38,737 --> 00:06:41,380
+especialmente cuando quieras que Claude se asegure de que coincida
+
+141
+00:06:41,401 --> 00:06:43,362
+con algún tipo de formato de salida complejo.

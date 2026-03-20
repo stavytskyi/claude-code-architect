@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Accessing Claude with the API",
+  "section_index": 3,
+  "lesson_number": 10,
+  "lesson_index_in_section": 8,
+  "title": "Temperature",
+  "lesson_type": "video",
+  "lesson_id": "287728",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287728",
+  "saved_at": "2026-03-19T18:15:57.440Z",
+  "media_id": "D87GKJt3",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Temperature is a powerful parameter that controls how predictable or creative Claude's responses will be. Understanding how to use it effectively can dramatically improve your AI applications. How Claude Generates Text Before diving into temperature, it helps to understand Claude's text generation process. When you send Claude a prompt like \"What do you think?\", it goes through three key steps: Tokenization - Breaking your input into smaller chunks Prediction - Calculating probabilities for poss",
+  "video": {
+    "duration": 367,
+    "poster": "https://cdn.jwplayer.com/v2/media/D87GKJt3/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/jXouuQJg.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/B16mWUYi.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Q5MkDgP4.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/KpxoQrio.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/bQBdS5Qk.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/YH3E1jxL.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ZddPoxVI.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/D87GKJt3-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/D87GKJt3.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/D87GKJt3-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 6304427
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/D87GKJt3-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 6963665
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/D87GKJt3-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 8013373
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/D87GKJt3-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 10738246
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/D87GKJt3-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 5208243
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/D87GKJt3-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 14381640
+      }
+    ]
+  }
+}

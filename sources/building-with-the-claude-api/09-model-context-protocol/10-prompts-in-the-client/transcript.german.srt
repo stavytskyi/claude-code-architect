@@ -1,0 +1,247 @@
+1
+00:00:00,031 --> 00:00:02,593
+Unsere letzte große Aufgabe ist die Implementierung einiger Funktionen
+
+2
+00:00:02,673 --> 00:00:05,296
+innerhalb unseres MCP-Clients, die es uns ermöglichen,
+
+3
+00:00:05,355 --> 00:00:07,918
+alle verschiedenen Prompts aufzulisten, die im MCP
+
+4
+00:00:07,937 --> 00:00:10,461
+Server definiert sind, und auch einen bestimmten Prompt
+
+5
+00:00:10,820 --> 00:00:13,663
+mit einigen interpolierten Variablen zu erhalten. Also
+
+6
+00:00:13,704 --> 00:00:16,245
+implementieren wir zuerst „list prompts“. Ich werde den
+
+7
+00:00:16,385 --> 00:00:19,009
+Kommentar löschen und ihn durch ein Ergebnis ersetzen, das
+
+8
+00:00:19,088 --> 00:00:21,631
+ist await, self, session,
+
+9
+00:00:22,411 --> 00:00:24,974
+list prompts, und dann werde ich
+
+10
+00:00:25,254 --> 00:00:28,097
+result.prompts zurückgeben. Und das ist im Grunde alles.
+
+11
+00:00:28,481 --> 00:00:31,027
+Und dann „get prompt“. Nun, um klarzustellen, wenn wir einen
+
+12
+00:00:31,068 --> 00:00:34,094
+einzelnen Prompt abrufen, erhalten wir eine bestimmte Anzahl von Argumenten.
+
+13
+00:00:34,636 --> 00:00:37,201
+Diese Argumente werden schließlich innerhalb
+
+14
+00:00:37,341 --> 00:00:40,069
+unserer Prompt-Funktion erscheinen. So zum Beispiel, innerhalb
+
+15
+00:00:40,109 --> 00:00:43,095
+einer „format document“-Funktion hier erwarten wir, ein Dokument
+
+16
+00:00:43,256 --> 00:00:45,831
+ID zu erhalten. Innerhalb dieses Args-
+
+17
+00:00:45,972 --> 00:00:48,594
+Dictionaries ist die Erwartung, dass ein Dokument-
+
+18
+00:00:48,695 --> 00:00:51,258
+ID-Schlüssel vorhanden ist. Und das wird übergeben
+
+19
+00:00:51,298 --> 00:00:53,881
+an die entsprechende Funktion hier. Und dann erhalten wir diesen
+
+20
+00:00:53,941 --> 00:00:56,543
+Wert, der in den Prompt selbst interpoliert wird. Also
+
+21
+00:00:56,603 --> 00:00:59,347
+innerhalb der „get prompt“-Funktion erhalte ich ein Ergebnis
+
+22
+00:01:00,307 --> 00:01:03,692
+von self.session.get
+
+23
+00:01:03,951 --> 00:01:06,515
+prompt. Ich werde den Prompt-Namen übergeben. Das ist der
+
+24
+00:01:06,575 --> 00:01:09,097
+Name des Prompts, den ich abrufen möchte. Und dann gebe ich die
+
+25
+00:01:09,218 --> 00:01:12,123
+Argumente. Und dann gebe ich result.
+
+26
+00:01:12,164 --> 00:01:14,769
+messages zurück. Das sind also die zurückkommenden
+
+27
+00:01:14,829 --> 00:01:17,396
+Nachrichten. Sie bilden eine Art Konversation, die wir
+
+28
+00:01:17,475 --> 00:01:20,102
+direkt an Claude weiterleiten wollen. Und das
+
+29
+00:01:20,183 --> 00:01:22,789
+ist alles. Das ist alles, was wir für unseren Client tun müssen. Also
+
+30
+00:01:22,828 --> 00:01:26,156
+können wir das jetzt im CLI selbst testen. Ich
+
+31
+00:01:26,197 --> 00:01:30,733
+wechsle zurück, starte das Projekt erneut. Und
+
+32
+00:01:30,772 --> 00:01:33,337
+jetzt, wenn ich hier einen Schrägstrich eingebe, sehe ich, dass ich
+
+33
+00:01:33,358 --> 00:01:36,143
+auf diesen „format“-Befehl zugreifen kann. „Format“
+
+34
+00:01:36,162 --> 00:01:39,087
+ist wirklich nur der Name des Prompts, den wir aufrufen werden.
+
+35
+00:01:39,608 --> 00:01:42,253
+Wenn ich diesen auswähle und dann die Leertaste drücke, werde ich
+
+36
+00:01:42,272 --> 00:01:44,938
+dann aufgefordert, eines der verschiedenen Dokumente auszuwählen, und
+
+37
+00:01:44,977 --> 00:01:47,983
+ich wähle „plan.md“. Ich drücke Enter.
+
+38
+00:01:48,688 --> 00:01:51,191
+Und dann nehmen wir diesen gesamten Prompt, wirklich nur
+
+39
+00:01:51,251 --> 00:01:53,834
+diese einzelne Benutzernachricht und leiten sie direkt
+
+40
+00:01:53,956 --> 00:01:56,938
+an Claude weiter. Claude hat also jetzt die Anweisungen,
+
+41
+00:01:57,200 --> 00:02:00,082
+ein Dokument in Markdown-Syntax neu zu formatieren.
+
+42
+00:02:00,504 --> 00:02:03,046
+Und es hat auch die ID des Dokuments erhalten, das
+
+43
+00:02:03,087 --> 00:02:05,650
+wir neu formatieren möchten. Das erste, was es hier tun muss,
+
+44
+00:02:05,670 --> 00:02:08,193
+ist, den Inhalt dieses Dokuments abzurufen. Und es
+
+45
+00:02:08,213 --> 00:02:10,917
+wird dies tun, indem es das „Git document“-Tool verwendet.
+
+46
+00:02:10,896 --> 00:02:13,861
+Und dann wird Claude schließlich mit der Markdown-Version
+
+47
+00:02:13,901 --> 00:02:16,787
+dieses Dokuments antworten. Hier ist also das Dokument
+
+48
+00:02:16,847 --> 00:02:20,293
+mit einer Menge Markdown-Syntax darin. Alles
+
+49
+00:02:20,312 --> 00:02:22,856
+klar, da dies anscheinend gut funktioniert hat, lass uns eine kurze
+
+50
+00:02:22,917 --> 00:02:25,442
+Zusammenfassung der Prompts machen und sicherstellen, dass wir verstehen, worum es bei ihnen
+
+51
+00:02:25,481 --> 00:02:28,106
+geht. Wir beginnen damit, einen Prompt zu schreiben, der eine gewisse Relevanz
+
+52
+00:02:28,247 --> 00:02:30,812
+für den Zweck unseres MCP-Servers hat. In unserem Fall
+
+53
+00:02:30,894 --> 00:02:33,560
+haben wir einen Dokumentenserver erstellt. Daher ist eine gewisse Funktionalität
+
+54
+00:02:33,620 --> 00:02:36,486
+oder etwas über das Umschreiben eines Dokuments in einem anderen
+
+55
+00:02:36,608 --> 00:02:39,153
+Stil sinnvoll, denke ich.
+
+56
+00:02:39,174 --> 00:02:41,680
+Sobald wir unseren Prompt zusammengestellt haben, definieren wir einen Prompt
+
+57
+00:02:41,659 --> 00:02:44,266
+innerhalb des MCP-Servers. Und dann kann unser Client
+
+58
+00:02:44,348 --> 00:02:46,995
+jederzeit nach diesem Prompt fragen. Wenn
+
+59
+00:02:47,195 --> 00:02:50,144
+wir nach dem Prompt fragen, geben wir eine bestimmte Anzahl von Argumenten an,
+
+60
+00:02:50,183 --> 00:02:53,231
+die dieser Prompt-Funktion
+
+61
+00:02:53,573 --> 00:02:56,221
+hier als Schlüsselwortargumente übergeben werden. Und dann kann unsere Funktion
+
+62
+00:02:56,241 --> 00:02:59,049
+diese Schlüsselwortargumente innerhalb des Prompts selbst nutzen.

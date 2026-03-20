@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Model Context Protocol",
+  "section_index": 9,
+  "lesson_number": 66,
+  "lesson_index_in_section": 7,
+  "title": "Defining resources",
+  "lesson_type": "video",
+  "lesson_id": "287782",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287782",
+  "saved_at": "2026-03-19T18:15:57.592Z",
+  "media_id": "zUd3OYzJ",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Resources in MCP servers allow you to expose data to clients, similar to GET request handlers in a typical HTTP server. They're perfect for scenarios where you need to fetch information rather than perform actions. Understanding Resources Through an Example Let's say you want to build a document mention feature where users can type @document_name to reference files. This requires two operations: Getting a list of all available documents (for autocomplete) Fetching the contents of a specific docu",
+  "video": {
+    "duration": 585,
+    "poster": "https://cdn.jwplayer.com/v2/media/zUd3OYzJ/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/7xHgruMa.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/GJkutDsM.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/EMSszi3H.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/c9oRx7fN.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ZucEumva.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/mob4Hpx0.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/XSkqMbAo.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/zUd3OYzJ-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/zUd3OYzJ.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/zUd3OYzJ-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 10268749
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/zUd3OYzJ-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 11532292
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/zUd3OYzJ-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 13729080
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/zUd3OYzJ-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 19310251
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/zUd3OYzJ-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 8304958
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/zUd3OYzJ-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 27044443
+      }
+    ]
+  }
+}

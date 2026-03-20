@@ -1,0 +1,607 @@
+1
+00:00:00,031 --> 00:00:02,794
+É hora de colocar a mão na massa com o cache de prompts. Eu criei
+
+2
+00:00:02,835 --> 00:00:05,339
+um novo notebook chamado 003 caching.
+
+3
+00:00:05,660 --> 00:00:08,423
+Vocês, claro, o encontrarão anexado a esta aula. Dentro
+
+4
+00:00:08,484 --> 00:00:11,148
+daqui, vocês encontrarão uma seção chamada prompt com 6K
+
+5
+00:00:11,169 --> 00:00:14,032
+tokens. Então, isso serve como um prompt de sistema.
+
+6
+00:00:14,374 --> 00:00:16,937
+Vamos usá-lo em um momento. Além disso, há uma
+
+7
+00:00:17,057 --> 00:00:19,621
+seção de esquema de ferramentas. Ela tem vários esquemas de ferramentas
+
+8
+00:00:19,641 --> 00:00:22,166
+diferentes para encontrar dentro dela. Todos esses esquemas de ferramentas diferentes juntos
+
+9
+00:00:22,185 --> 00:00:25,431
+somam cerca de 1,7K tokens.
+
+10
+00:00:25,411 --> 00:00:28,015
+Vamos trabalhar para atualizar nossa função de chat,
+
+11
+00:00:28,414 --> 00:00:31,079
+que está dentro da célula aqui em cima chamada funções auxiliares. Vamos
+
+12
+00:00:31,099 --> 00:00:33,942
+garantir que nossa função de chat sempre habilite o cache de prompts
+
+13
+00:00:33,982 --> 00:00:36,726
+para nossos esquemas de ferramentas e nosso prompt de sistema
+
+14
+00:00:36,767 --> 00:00:39,290
+por padrão. Então, deixe-me mostrar como vocês fariam
+
+15
+00:00:39,310 --> 00:00:42,134
+isso. Dentro da célula de funções auxiliares, eu vou
+
+16
+00:00:42,174 --> 00:00:44,719
+rolar para baixo até nossa função de chat. Aqui está ela.
+
+17
+00:00:44,738 --> 00:00:47,362
+Vou rolar um pouco mais para baixo e vocês notarão que
+
+18
+00:00:47,482 --> 00:00:50,106
+adicionei dois itens de "a fazer". Primeiro,
+
+19
+00:00:50,447 --> 00:00:53,290
+se uma lista de ferramentas for fornecida, quero sempre cachear
+
+20
+00:00:53,331 --> 00:00:56,195
+a lista de ferramentas. Segundo, se fornecermos um prompt de sistema,
+
+21
+00:00:56,255 --> 00:00:59,200
+quero cachear isso também. Lembrem-se
+
+22
+00:00:59,240 --> 00:01:01,823
+que podemos ter vários pontos de interrupção de cache diferentes dentro
+
+23
+00:01:01,902 --> 00:01:04,466
+de uma única solicitação. Então, se acabarmos passando ambos,
+
+24
+00:01:04,566 --> 00:01:07,150
+um prompt de sistema e uma lista de ferramentas, definiremos dois
+
+25
+00:01:07,271 --> 00:01:09,915
+pontos de interrupção de cache diferentes. Vamos primeiro cuidar
+
+26
+00:01:09,935 --> 00:01:12,570
+do cache da nossa lista de ferramentas. Agora,
+
+27
+00:01:12,611 --> 00:01:15,234
+para fazer isso, lembrem-se, precisamos modificar o último
+
+28
+00:01:15,355 --> 00:01:17,878
+esquema de ferramenta que passamos para o Claude.
+
+29
+00:01:18,257 --> 00:01:21,022
+Precisamos, em particular, adicionar o campo de controle de cache. Mas
+
+30
+00:01:21,061 --> 00:01:23,584
+poderíamos fazer algo assim. Poderíamos apenas dizer ferramentas,
+
+31
+00:01:23,605 --> 00:01:26,447
+menos um, e então definir um campo de controle de cache
+
+32
+00:01:26,588 --> 00:01:29,412
+nele do tipo efêmero.
+
+33
+00:01:29,632 --> 00:01:33,436
+Assim. Como definitivamente funciona, mas não é
+
+34
+00:01:33,417 --> 00:01:35,998
+a melhor técnica de codificação. Veem, isso
+
+35
+00:01:36,058 --> 00:01:38,701
+modificaria nosso esquema de ferramentas adicionando o controle de cache
+
+36
+00:01:38,781 --> 00:01:41,625
+nele. Pode haver algum cenário em
+
+37
+00:01:41,665 --> 00:01:44,266
+nossa aplicação onde decidimos mais tarde mudar
+
+38
+00:01:44,346 --> 00:01:46,969
+a ordem dos nossos esquemas de ferramentas que estamos passando. E se
+
+39
+00:01:47,030 --> 00:01:49,572
+fizéssemos isso, acabaríamos com vários pontos de interrupção de cache diferentes
+
+40
+00:01:49,611 --> 00:01:52,135
+sendo definidos em nosso esquema de ferramentas, o que
+
+41
+00:01:52,234 --> 00:01:54,757
+talvez não seja exatamente o que desejamos. Então, uma maneira
+
+42
+00:01:54,856 --> 00:01:57,439
+um pouco melhor de fazer isso seria
+
+43
+00:01:57,459 --> 00:02:00,061
+primeiro criar uma cópia da nossa lista de ferramentas.
+
+44
+00:02:00,102 --> 00:02:03,204
+Então clonaremos o último esquema de ferramenta lá dentro
+
+45
+00:02:03,185 --> 00:02:05,688
+e adicionaremos o campo de controle de cache a ele. Então,
+
+46
+00:02:05,707 --> 00:02:08,311
+deixe-me ver como fazer isso. Vou criar uma nova variável
+
+47
+00:02:08,431 --> 00:02:11,193
+chamada clone de ferramentas, que virá da chamada tools.copy.
+
+48
+00:02:11,253 --> 00:02:14,457
+Isso fará uma cópia total da lista. Em seguida,
+
+49
+00:02:14,798 --> 00:02:17,381
+copiarei a última ferramenta lá dentro. Eu
+
+50
+00:02:17,520 --> 00:02:23,407
+então adicionarei o campo de controle de cache
+
+51
+00:02:23,427 --> 00:02:26,031
+ao último esquema de ferramenta. Então,
+
+52
+00:02:26,091 --> 00:02:30,710
+isso será do tipo efêmero.
+
+53
+00:02:30,729 --> 00:02:33,556
+Então
+
+54
+00:02:35,341 --> 00:02:38,247
+substituirei o último elemento dentro de clone de ferramentas
+
+55
+00:02:38,287 --> 00:02:40,913
+com a cópia do esquema de ferramenta que
+
+56
+00:02:40,932 --> 00:02:44,163
+acabei de fazer. Ferramentas.clone
+
+57
+00:02:44,483 --> 00:02:47,449
+em menos um será a última ferramenta. E
+
+58
+00:02:47,468 --> 00:02:50,473
+atribuirei meu clone de ferramentas ao
+
+59
+00:02:50,514 --> 00:02:53,038
+programa de ferramentas. Agora, apenas para repetir aqui rapidamente,
+
+60
+00:02:53,057 --> 00:02:55,703
+toda essa lógica de cópia que tenho aqui dentro não é
+
+61
+00:02:55,742 --> 00:02:58,527
+estritamente necessária. É apenas uma boa prática, novamente,
+
+62
+00:02:58,568 --> 00:03:01,151
+caso decidamos mudar nossa lista de ferramentas
+
+63
+00:03:01,312 --> 00:03:04,116
+em algum momento. Em seguida, cuidaremos da segunda
+
+64
+00:03:04,157 --> 00:03:06,900
+tarefa a fazer. Então, se passarmos um prompt de sistema, eu
+
+65
+00:03:06,919 --> 00:03:10,002
+quero garantir que sempre definimos um ponto de interrupção de cache nele. Para
+
+66
+00:03:10,043 --> 00:03:12,545
+fazer isso, vou remover o comentário. Eu
+
+67
+00:03:12,586 --> 00:03:15,169
+substituirei o sistema por uma lista. Vamos colocar
+
+68
+00:03:15,229 --> 00:03:17,812
+dentro dela um bloco de texto. Então, será
+
+69
+00:03:17,831 --> 00:03:20,414
+um dicionário com um tipo de texto,
+
+70
+00:03:21,836 --> 00:03:24,560
+o texto do sistema, e então finalmente
+
+71
+00:03:24,599 --> 00:03:28,204
+um tipo de controle de cache
+
+72
+00:03:29,872 --> 00:03:33,848
+efêmero. E é isso. Tudo bem,
+
+73
+00:03:33,867 --> 00:03:36,498
+então vamos rodar a célula. Vamos descer até o final
+
+74
+00:03:36,881 --> 00:03:39,816
+e testar esse cache que configuramos. Então,
+
+75
+00:03:39,855 --> 00:03:42,961
+aqui embaixo, eu já defini uma lista de ferramentas. Estes
+
+76
+00:03:43,043 --> 00:03:46,408
+são esquemas de ferramentas definidos na célula logo acima. Nós também
+
+77
+00:03:46,429 --> 00:03:49,054
+temos aquele prompt de sistema de código muito grande aqui
+
+78
+00:03:49,354 --> 00:03:52,139
+. Então, vamos primeiro tentar apenas passar
+
+79
+00:03:52,341 --> 00:03:55,006
+nada. Então, nenhuma lista de ferramentas, nenhum prompt
+
+80
+00:03:55,045 --> 00:03:57,550
+de qualquer tipo. Vamos apenas ver o número de tokens que são
+
+81
+00:03:57,670 --> 00:04:00,316
+usados para processar a mensagem de "quanto é um mais um" e
+
+82
+00:04:00,355 --> 00:04:03,100
+gerar uma resposta. Então, se eu rodar isso, eu
+
+83
+00:04:03,121 --> 00:04:05,686
+receberei uma saída e podemos notar que há um campo de uso
+
+84
+00:04:05,725 --> 00:04:08,951
+dentro dele. Então, parece que enviamos 14 tokens
+
+85
+00:04:09,051 --> 00:04:11,736
+e recebemos 11. Vamos agora tentar adicionar
+
+86
+00:04:11,896 --> 00:04:15,022
+nossa lista de ferramentas. Então,
+
+87
+00:04:15,043 --> 00:04:17,588
+quando eu adicionar isso e rodar, nós agora
+
+88
+00:04:17,608 --> 00:04:20,507
+veremos um campo de uso muito diferente. Agora
+
+89
+00:04:20,547 --> 00:04:23,290
+nosso uso tem um cache de criação de tokens de entrada
+
+90
+00:04:23,470 --> 00:04:26,052
+de 1700. Isso significa que o Claude viu
+
+91
+00:04:26,091 --> 00:04:28,694
+que queremos cachear nossos esquemas. Então,
+
+92
+00:04:28,713 --> 00:04:31,476
+ele escreveu no cache um total de cerca de 1700
+
+93
+00:04:31,617 --> 00:04:34,338
+tokens. Então, se fizermos uma solicitação de acompanhamento
+
+94
+00:04:34,439 --> 00:04:37,442
+imediatamente, sem mudar nada nela, nós
+
+95
+00:04:37,461 --> 00:04:40,163
+veremos que agora leremos uma certa quantidade de tokens
+
+96
+00:04:40,264 --> 00:04:42,786
+do nosso cache. Então, agora temos uma leitura de cache
+
+97
+00:04:42,826 --> 00:04:45,509
+de 1700. Isso significa que nós armazenamos com sucesso
+
+98
+00:04:45,608 --> 00:04:48,391
+nossos esquemas no cache e então os recuperamos
+
+99
+00:04:48,411 --> 00:04:50,973
+em algum momento no futuro. Agora, se
+
+100
+00:04:51,014 --> 00:04:53,557
+mudarmos nossa mensagem de usuário aqui de alguma forma,
+
+101
+00:04:53,716 --> 00:04:56,240
+talvez excluindo o ponto de interrogação no final,
+
+102
+00:04:56,680 --> 00:04:59,244
+e rodarmos novamente, ainda leremos
+
+103
+00:04:59,283 --> 00:05:01,947
+do cache porque a ordem de cache é a lista
+
+104
+00:05:01,987 --> 00:05:04,571
+de ferramentas, depois nosso prompt de sistema e depois nossas diferentes
+
+105
+00:05:04,610 --> 00:05:07,113
+mensagens. Então, ainda leremos do cache como
+
+106
+00:05:07,153 --> 00:05:09,937
+assim. No entanto, se mudarmos
+
+107
+00:05:10,057 --> 00:05:12,581
+nossas ferramentas de qualquer forma,
+
+108
+00:05:12,600 --> 00:05:15,144
+nós invalidaremos o cache. Então, se eu for para minha
+
+109
+00:05:15,204 --> 00:05:17,862
+lista de ferramentas, vou mudar a
+
+110
+00:05:17,944 --> 00:05:20,492
+descrição na primeira ferramenta. Vou remover o
+
+111
+00:05:20,834 --> 00:05:23,846
+"S" da palavra "anúncios". Então, vamos apenas adicionar uma especificada
+
+112
+00:05:23,886 --> 00:05:26,540
+duração. Agora, se eu rodar a célula,
+
+113
+00:05:27,000 --> 00:05:29,584
+mudei meu esquema de ferramentas. E isso significa que
+
+114
+00:05:29,624 --> 00:05:32,288
+o ponto de interrupção de cache que aplicamos a todas as nossas diferentes ferramentas
+
+115
+00:05:32,627 --> 00:05:35,351
+não será mais aplicável. Se eu rodar a célula do final novamente,
+
+116
+00:05:35,391 --> 00:05:37,935
+veremos um valor atualizado
+
+117
+00:05:38,074 --> 00:05:40,598
+de uso. Então, agora teremos uma escrita de cache
+
+118
+00:05:40,838 --> 00:05:43,401
+novamente. Então, não estamos mais lendo, estamos de volta a
+
+119
+00:05:43,422 --> 00:05:46,026
+escrever porque enviamos uma lista de ferramentas que,
+
+120
+00:05:46,065 --> 00:05:49,110
+quanto ao Claude diz respeito, é completamente diferente.
+
+121
+00:05:49,596 --> 00:05:52,302
+Tudo bem, então vamos adicionar nosso prompt de sistema. Eu
+
+122
+00:05:52,322 --> 00:05:55,148
+vou para nossa função de chat e adicionarei o prompt de código
+
+123
+00:05:55,809 --> 00:05:58,434
+do sistema. Então, agora, quando fizermos
+
+124
+00:05:58,473 --> 00:06:01,139
+esta solicitação, lembrem-se da ordem de cache, são as ferramentas,
+
+125
+00:06:01,480 --> 00:06:04,685
+depois o prompt de sistema e depois nossa lista de mensagens.
+
+126
+00:06:04,665 --> 00:06:07,529
+Como estamos deixando nossa lista de ferramentas completamente idêntica,
+
+127
+00:06:07,870 --> 00:06:10,494
+mas estamos mudando o prompt de sistema, eu esperaria ver
+
+128
+00:06:10,533 --> 00:06:13,117
+uma leitura parcial do cache e depois uma escrita
+
+129
+00:06:13,237 --> 00:06:15,781
+do cache ao mesmo tempo. A leitura do cache que veremos
+
+130
+00:06:15,800 --> 00:06:18,725
+é porque estamos utilizando a mesma lista de ferramentas. E
+
+131
+00:06:18,745 --> 00:06:21,428
+a escrita no cache é porque estamos enviando um novo
+
+132
+00:06:21,509 --> 00:06:24,392
+ponto de interrupção de cache enviando este novo prompt.
+
+133
+00:06:24,932 --> 00:06:27,466
+Então, vou rodar isso. E agora devemos ver,
+
+134
+00:06:28,245 --> 00:06:31,329
+aí está, uma leitura de cache de 1700 e uma
+
+135
+00:06:31,569 --> 00:06:34,851
+escrita de cache de 6.3. Agora,
+
+136
+00:06:35,012 --> 00:06:37,634
+assim como nossa lista de ferramentas, se formos ao nosso prompt
+
+137
+00:06:37,673 --> 00:06:40,617
+de sistema e mudarmos este prompt de qualquer forma, talvez
+
+138
+00:06:40,677 --> 00:06:43,278
+removendo a palavra "builder" no final
+
+139
+00:06:43,439 --> 00:06:46,261
+e depois rodando aquela célula novamente. Agora, novamente, quanto
+
+140
+00:06:46,341 --> 00:06:49,103
+ao Claude diz respeito, se enviarmos outra solicitação,
+
+141
+00:06:49,223 --> 00:06:51,985
+este será um prompt de sistema completamente diferente.
+
+142
+00:06:52,005 --> 00:06:54,588
+Então, perderemos todos os dados de cache que tínhamos
+
+143
+00:06:54,648 --> 00:06:57,180
+anteriormente em torno do prompt de sistema. Então, agora vou enviar
+
+144
+00:06:57,220 --> 00:07:00,648
+isso novamente, e veremos novamente um cache
+
+145
+00:07:00,668 --> 00:07:03,233
+lido de cerca de 1.7. Aí
+
+146
+00:07:03,495 --> 00:07:06,081
+está. E então estamos novamente escrevendo este novo
+
+147
+00:07:06,100 --> 00:07:09,548
+prompt de sistema, então são mais 6.3. Tudo
+
+148
+00:07:09,610 --> 00:07:12,175
+bem, meus amigos, isso é o cache de prompt. Novamente, vocês
+
+149
+00:07:12,196 --> 00:07:14,721
+muitas vezes usarão o cache de prompt sempre que estiverem enviando
+
+150
+00:07:14,802 --> 00:07:17,408
+conteúdo idêntico, seja na forma da mesma
+
+151
+00:07:17,427 --> 00:07:20,254
+lista de mensagens, os mesmos esquemas de ferramentas ou o mesmo
+
+152
+00:07:20,334 --> 00:07:21,197
+prompt de sistema.

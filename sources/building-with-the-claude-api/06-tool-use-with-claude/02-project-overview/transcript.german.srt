@@ -1,0 +1,199 @@
+1
+00:00:00,031 --> 00:00:02,553
+Um mehr über Tools zu lernen, setzen wir uns ein kleines
+
+2
+00:00:02,573 --> 00:00:05,117
+Ziel. Dies wird ein kleines Projekt, das wir in einem
+
+3
+00:00:05,157 --> 00:00:07,700
+Jupyter Notebook implementieren werden. Wir werden versuchen,
+
+4
+00:00:07,740 --> 00:00:10,282
+Claude beizubringen, wie man Erinnerungen einrichtet,
+
+5
+00:00:10,622 --> 00:00:13,326
+die zu einem zukünftigen Zeitpunkt erfolgen. Dies
+
+6
+00:00:13,406 --> 00:00:15,909
+wird von uns die Implementierung mehrerer verschiedener Tools erfordern.
+
+7
+00:00:16,349 --> 00:00:18,871
+Und im Moment werden wir uns nur auf ein Tool nach dem anderen konzentrieren,
+
+8
+00:00:19,272 --> 00:00:22,096
+aber seid euch bewusst, dass wir uns schließlich mit mehreren
+
+9
+00:00:22,135 --> 00:00:24,940
+Tools beschäftigen müssen. Ich möchte also schließlich in der Lage sein,
+
+10
+00:00:24,960 --> 00:00:27,504
+eine Nachricht an Claude zu senden, wie zum Beispiel: Richte eine Erinnerung
+
+11
+00:00:27,605 --> 00:00:30,169
+für meinen Arzttermin ein, eine Woche ab Donnerstag.
+
+12
+00:00:30,789 --> 00:00:33,354
+Und ich möchte, dass Claude mit etwas wie: Okay,
+
+13
+00:00:33,515 --> 00:00:36,460
+ich erinnere dich zu diesem Zeitpunkt daran, antwortet. Wenn
+
+14
+00:00:36,500 --> 00:00:39,365
+Sie diese Aufgabe zum ersten Mal betrachten, denken Sie vielleicht, sie sei wirklich einfach,
+
+15
+00:00:39,646 --> 00:00:42,490
+aber es stellt sich heraus, dass es tatsächlich mehrere verschiedene Herausforderungen
+
+16
+00:00:42,530 --> 00:00:45,195
+gibt, die wir angehen müssen, und wir werden all diese durch die Verwendung von Tools lösen.
+
+17
+00:00:45,295 --> 00:00:48,191
+So insbesondere,
+
+18
+00:00:48,451 --> 00:00:51,033
+Claude kennt das aktuelle Datum. Mit anderen Worten,
+
+19
+00:00:51,154 --> 00:00:53,856
+wenn Sie jetzt einen Prompt öffnen, könnten Sie ihn fragen, welches das aktuelle Datum ist
+
+20
+00:00:53,896 --> 00:00:56,479
+und er wird Ihnen eine exakt korrekte Antwort geben.
+
+21
+00:00:57,079 --> 00:00:59,923
+Claude kennt jedoch nicht immer die genaue Uhrzeit
+
+22
+00:01:00,043 --> 00:01:02,725
+des Tages. Wenn wir also Claude bitten würden, etwas wie
+
+23
+00:01:03,186 --> 00:01:05,849
+eine Erinnerung für 24 Stunden ab jetzt einzurichten,
+
+24
+00:01:05,890 --> 00:01:08,533
+und erwarten, dass es genau
+
+25
+00:01:08,552 --> 00:01:11,174
+24 Stunden sind, versteht Claude nicht wirklich,
+
+26
+00:01:11,194 --> 00:01:14,018
+was 24 Stunden ab jetzt bedeutet, weil es die aktuelle Uhrzeit nicht kennt.
+
+27
+00:01:14,058 --> 00:01:16,661
+Zweitens
+
+28
+00:01:16,680 --> 00:01:19,343
+verarbeitet Claude keine Zeitadditionen immer perfekt.
+
+29
+00:01:19,823 --> 00:01:23,707
+Wenn ich es also fragen würde: Was ist 379 Tage
+
+30
+00:01:23,748 --> 00:01:27,430
+nach dem 13. Januar 1973? Claude
+
+31
+00:01:27,570 --> 00:01:30,353
+wird Ihnen sehr oft die richtige Antwort geben, aber manchmal
+
+32
+00:01:30,394 --> 00:01:32,936
+wird es die Addition falsch machen. Und
+
+33
+00:01:33,016 --> 00:01:35,599
+schließlich weiß Claude einfach nicht, was es bedeutet, eine Erinnerung
+
+34
+00:01:35,659 --> 00:01:38,221
+einzurichten, es hat kein Konzept dafür. Es kennt
+
+35
+00:01:38,481 --> 00:01:41,043
+konzeptionell, was das Einrichten einer Erinnerung ist, aber es gibt
+
+36
+00:01:41,084 --> 00:01:43,605
+keinen Mechanismus innerhalb von Claude, um Erinnerungen
+
+37
+00:01:43,626 --> 00:01:46,188
+in der Zukunft einzurichten. Um jedes
+
+38
+00:01:46,209 --> 00:01:49,034
+dieser Probleme zu lösen, werden wir ein dediziertes Tool erstellen.
+
+39
+00:01:49,515 --> 00:01:52,120
+Wir haben also drei Probleme hier. Wir werden drei
+
+40
+00:01:52,239 --> 00:01:54,823
+separate Tools erstellen, eines nach dem anderen. Hier ist, was
+
+41
+00:01:54,843 --> 00:01:57,509
+jedes Tool tun wird. Wir werden ein sehr
+
+42
+00:01:57,569 --> 00:02:00,132
+einfaches Tool haben, mit dem wir beginnen werden. Es wird
+
+43
+00:02:00,153 --> 00:02:02,798
+uns helfen zu verstehen, worum es beim Tool-Aufruf geht. Seine
+
+44
+00:02:02,938 --> 00:02:05,561
+einzige Aufgabe ist es, das aktuelle Datum und die aktuelle Uhrzeit zu erhalten. Also
+
+45
+00:02:05,602 --> 00:02:08,266
+das bedeutet das aktuelle Datum plus die aktuelle Uhrzeit.
+
+46
+00:02:08,247 --> 00:02:10,840
+Das zweite Tool, das wir erstellen, wird eine Dauer zu einem Datum und einer Uhrzeit addieren.
+
+47
+00:02:10,961 --> 00:02:13,513
+Dies wird es uns ermöglichen,
+
+48
+00:02:13,533 --> 00:02:16,045
+etwas wie: Nimm das aktuelle Datum und füge 20 Tage hinzu,
+
+49
+00:02:16,066 --> 00:02:18,699
+und frage, welcher Tag das Ergebnis sein wird. Und dann schließlich werden wir
+
+50
+00:00:21,715 --> 00:00:23,201
+auch ein Tool zum Einrichten von Erinnerungen erstellen.

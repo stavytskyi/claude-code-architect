@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Anthropic apps - Claude Code and computer use",
+  "section_index": 10,
+  "lesson_number": 72,
+  "lesson_index_in_section": 1,
+  "title": "Anthropic apps",
+  "lesson_type": "video",
+  "lesson_id": "287787",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287787",
+  "saved_at": "2026-03-19T18:15:57.607Z",
+  "media_id": "RDrbOkSe",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "In this module, we'll explore two powerful applications built by Anthropic: Claude Code and Computer Use. These aren't just useful tools on their own - they're perfect examples of AI agents in action. By understanding how they work, you'll get a solid foundation for building your own agents later. Our Plan We'll follow a progression that builds your understanding step by step: Claude Code - Start with this agentic coding assistant that runs in your terminal Computer Use - Explore this set of too",
+  "video": {
+    "duration": 43,
+    "poster": "https://cdn.jwplayer.com/v2/media/RDrbOkSe/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ftezzLKt.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ytJfC0J7.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/GGIVS1om.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/7xIbeyPG.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/JHV9rPkt.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/KrmAVn6l.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ZSrPfoNG.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/RDrbOkSe-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/RDrbOkSe.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/RDrbOkSe-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 735816
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/RDrbOkSe-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 818836
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/RDrbOkSe-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 934712
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/RDrbOkSe-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 1229885
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/RDrbOkSe-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 614386
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/RDrbOkSe-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 1696623
+      }
+    ]
+  }
+}

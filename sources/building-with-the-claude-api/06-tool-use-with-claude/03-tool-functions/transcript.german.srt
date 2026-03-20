@@ -1,0 +1,447 @@
+1
+00:00:00,031 --> 00:00:02,533
+Lass uns mit unserem ersten Tool beginnen, das es Claude ermöglicht,
+
+2
+00:00:02,555 --> 00:00:05,298
+das aktuelle Datum und die aktuelle Uhrzeit abzurufen. Bevor
+
+3
+00:00:05,317 --> 00:00:08,102
+wir weitergehen, möchte ich, dass Sie wissen, dass ich ein neues Notizbuch erstellt habe,
+
+4
+00:00:08,162 --> 00:00:11,006
+das Sie verwenden können. Dieses Notizbuch heißt 001
+
+5
+00:00:11,066 --> 00:00:13,990
+Tools und ist an diesen Vortrag angehängt. Innerhalb
+
+6
+00:00:14,031 --> 00:00:16,553
+dieses Notizbuchs finden Sie viel von dem Code, den wir bereits geschrieben haben
+
+7
+00:00:16,594 --> 00:00:19,198
+im Kurs. Ich habe jedoch auch eine
+
+8
+00:00:19,217 --> 00:00:21,800
+neue Zelle hier unten hinzugefügt, mit dem Titel Tools und
+
+9
+00:00:21,841 --> 00:00:24,405
+Schemas. In dieser Zelle habe ich eine enorme
+
+10
+00:00:24,425 --> 00:00:27,109
+Menge an Boilerplate-Code eingefügt, nur um uns ein wenig Zeit zu sparen
+
+11
+00:00:27,169 --> 00:00:29,692
+später. Insbesondere finden Sie die Funktion `add
+
+12
+00:00:29,711 --> 00:00:32,213
+duration to date time`, die Sie
+
+13
+00:00:32,234 --> 00:00:35,057
+etwas später verwenden werden. Ich ermutige Sie daher noch einmal, das
+
+14
+00:00:35,097 --> 00:00:37,679
+Notizbuch herunterzuladen, das an diesen Vortrag angehängt ist, und es als
+
+15
+00:00:37,700 --> 00:00:40,302
+Ausgangspunkt zu verwenden. Alles klar. Also,
+
+16
+00:00:40,542 --> 00:00:43,125
+wir konzentrieren uns nun erneut auf die Implementierung dieses ersten Tools,
+
+17
+00:00:43,286 --> 00:00:45,828
+nämlich das Abrufen des aktuellen Datums und der Uhrzeit. Ich werde
+
+18
+00:00:45,847 --> 00:00:48,371
+Sie Schritt für Schritt durch diesen gesamten Prozess führen. Wir werden
+
+19
+00:00:48,390 --> 00:00:50,893
+viel Code in unserem Notizbuch schreiben, und wir werden
+
+20
+00:00:50,914 --> 00:00:53,676
+keine der Hilfsfunktionen verwenden, die wir darin eingerichtet haben.
+
+21
+00:00:53,695 --> 00:00:56,319
+Die Funktionen wie `add user message` und `add assistant message`
+
+22
+00:00:56,359 --> 00:00:58,881
+und so weiter. Der Grund dafür ist, dass Sie sehen werden, dass wir
+
+23
+00:00:58,921 --> 00:01:01,566
+diese Funktionen ein wenig refaktorisieren müssen, um
+
+24
+00:01:01,625 --> 00:01:04,450
+sie an Tools anzupassen. Anstatt zu versuchen, die Aktualisierung
+
+25
+00:01:04,471 --> 00:01:06,993
+dieser Hilfsfunktionen und das Erlernen von Tools gleichzeitig zu kombinieren,
+
+26
+00:01:07,034 --> 00:01:09,778
+was sehr verwirrend wäre. Wir werden uns stattdessen darauf konzentrieren,
+
+27
+00:01:09,978 --> 00:01:12,522
+einen Tool-Aufruf zu tätigen, ohne so viele
+
+28
+00:01:12,561 --> 00:01:15,426
+Hilfsfunktionen wie möglich zu verwenden. OK,
+
+29
+00:01:15,445 --> 00:01:18,019
+dann legen wir los. Ich habe diesen gesamten
+
+30
+00:01:18,058 --> 00:01:20,701
+Prozess in mehrere Schritte unterteilt. Schritt eins,
+
+31
+00:01:20,822 --> 00:01:23,564
+immer wenn wir ein Tool in unsere Implementierung aufnehmen, ist es,
+
+32
+00:01:23,605 --> 00:01:26,287
+eine Tool-Funktion zu schreiben. Eine Tool-Funktion
+
+33
+00:01:26,308 --> 00:01:29,111
+ist eine normale Python-Funktion, die automatisch ausgeführt wird,
+
+34
+00:01:29,150 --> 00:01:31,873
+wenn Claude entscheidet, dass es zusätzliche Informationen abrufen muss,
+
+35
+00:01:31,953 --> 00:01:34,697
+um dem Benutzer auf irgendeine Weise zu helfen. Ich habe ein Beispiel
+
+36
+00:01:34,757 --> 00:01:37,620
+für eine mögliche Tool-Funktion auf der rechten Seite, namens
+
+37
+00:01:37,819 --> 00:01:40,522
+`get weather`. Claude könnte diese
+
+38
+00:01:40,643 --> 00:01:43,171
+Tool-Funktion nutzen, um das aktuelle Wetter an einem
+
+39
+00:01:43,212 --> 00:01:45,828
+bestimmten Ort auf der Welt abzurufen. Nun gibt es
+
+40
+00:01:45,888 --> 00:01:48,483
+ein paar Best Practices für Tool-Funktionen. Erstens,
+
+41
+00:01:48,503 --> 00:01:51,706
+wir wollen immer gut benannte und beschreibende
+
+42
+00:01:51,807 --> 00:01:54,390
+Argumente verwenden. Also die eigentliche Funktion selbst und die
+
+43
+00:01:57,013 --> 00:01:59,677
+Argumente, die sie empfängt, sollten vernünftigerweise gut benannt sein
+
+44
+00:02:00,057 --> 00:02:03,061
+und uns zumindest einen Hinweis auf ihren Zweck geben. Zweitens,
+
+45
+00:02:03,180 --> 00:02:05,903
+wir wollen diese Eingaben validieren und einen Fehler auslösen, wenn
+
+46
+00:02:06,084 --> 00:02:08,687
+etwas mit der Eingabe selbst nicht stimmt. Wenn wir also zum Beispiel
+
+47
+00:02:08,967 --> 00:02:11,711
+keinen Standort erhalten oder der Standort
+
+48
+00:02:11,770 --> 00:02:15,134
+ein leerer String ist, möchten wir sofort einen Fehler auslösen.
+
+49
+00:02:15,115 --> 00:02:17,639
+Und schließlich, wenn wir einen Fehler auslösen, wollen wir
+
+50
+00:02:17,680 --> 00:02:20,346
+sicherstellen, dass er eine aussagekräftige Fehlermeldung enthält.
+
+51
+00:02:20,926 --> 00:02:23,513
+In einigen Fällen, wenn Claude versucht, eine Tool-Funktion
+
+52
+00:02:23,573 --> 00:02:26,157
+aufzurufen und dies zu einem Fehler führt, wird Claude
+
+53
+00:02:26,177 --> 00:02:28,764
+die genaue Fehlermeldung sehen. Und Claude
+
+54
+00:02:28,783 --> 00:02:31,509
+könnte entscheiden, Ihre Tool-Funktion erneut aufzurufen und
+
+55
+00:02:31,550 --> 00:02:34,094
+sie auf eine etwas andere Weise aufzurufen, die versucht, diesen
+
+56
+00:02:34,134 --> 00:02:36,838
+Fehler zu korrigieren. Sie können sich also zum Beispiel vorstellen, dass, wenn
+
+57
+00:02:36,938 --> 00:02:39,580
+Claude versucht, diese `get weather`-Funktion aufzurufen, und
+
+58
+00:02:39,600 --> 00:02:42,182
+dabei einen leeren String übergibt, die Validierungsprüfung
+
+59
+00:02:42,263 --> 00:02:44,846
+ganz oben fehlschlägt und wir einen Fehler auslösen würden.
+
+60
+00:02:44,966 --> 00:02:47,788
+Claude würde die Fehlermeldung "Standort
+
+61
+00:02:47,867 --> 00:02:50,409
+darf nicht leer sein" sehen. Und Claude
+
+62
+00:02:50,449 --> 00:02:53,112
+könnte dann beschließen, diese Tool-Funktion erneut aufzurufen und
+
+63
+00:02:53,193 --> 00:02:55,735
+sicherzustellen, dass kein leerer String mehr übergeben wird. Alles klar, also
+
+64
+00:02:55,754 --> 00:02:58,377
+gehen wir zurück zu unserem Notizbuch, und wir werden unsere erste
+
+65
+00:02:58,537 --> 00:03:01,120
+Tool-Funktion zusammenstellen. Denken Sie daran, das Ziel des Tools, das wir
+
+66
+00:03:01,139 --> 00:03:04,021
+zusammenstellen, ist es, das aktuelle Datum und die Uhrzeit abzurufen.
+
+67
+00:03:04,002 --> 00:03:06,706
+Also, hier zurück, werde ich eine
+
+68
+00:03:06,747 --> 00:03:09,412
+neue Zelle ganz unten hinzufügen und ich werde eine neue
+
+69
+00:03:09,431 --> 00:03:12,237
+Funktion namens `get current date time` definieren.
+
+70
+00:03:13,139 --> 00:03:16,125
+Diese wird ein Argument erhalten, das ich `date_format` nennen werde.
+
+71
+00:03:16,705 --> 00:03:19,411
+Ich werde ihm einen Standardwert geben. Es wird eine etwas
+
+72
+00:03:19,471 --> 00:03:22,697
+komplizierte Zeichenfolge sein. Ich werde `%`
+
+73
+00:03:22,978 --> 00:03:25,723
+eigentlich Großbuchstaben `Y`, `%` Kleinbuchstaben `M`,
+
+74
+00:03:25,703 --> 00:03:28,545
+`%` Kleinbuchstaben `d` und dann ein Leerzeichen einfügen,
+
+75
+00:03:29,366 --> 00:03:31,889
+`%` Großbuchstaben `H`, Doppelpunkt `%`
+
+76
+00:03:32,129 --> 00:03:36,134
+Kleinbuchstaben `M`, Doppelpunkt `%` Kleinbuchstaben `S` einfügen.
+
+77
+00:03:36,155 --> 00:03:38,657
+Diese Zeichenfolge ist etwas kompliziert, daher würde ich Sie ermutigen,
+
+78
+00:03:38,698 --> 00:03:41,260
+das Video hier zu pausieren und die
+
+79
+00:03:41,320 --> 00:03:44,044
+Zeichenfolge, die Sie eingegeben haben, genau zu überprüfen und sicherzustellen, dass sie mit der meinen übereinstimmt.
+
+80
+00:03:45,284 --> 00:03:48,087
+Dann werde ich innerhalb dieser Funktion die aktuelle Datum und Uhrzeit abrufen und sie so formatieren, dass sie
+
+81
+00:03:48,108 --> 00:03:50,691
+mit dieser `date_format`-Zeichenfolge übereinstimmt. Ich werde also
+
+82
+00:03:53,495 --> 00:03:56,890
+`datetime.now().strftime` zurückgeben, ich werde die
+
+83
+00:03:56,951 --> 00:03:59,514
+`date_format` übergeben. Also als schnelles Beispiel
+
+84
+00:03:59,594 --> 00:04:02,438
+dafür, wie wir diese Funktion tatsächlich verwenden würden, könnten wir `get`
+
+85
+00:04:02,579 --> 00:04:05,182
+`current date time` aufrufen. Und wenn wir sie einfach so ausführen würden,
+
+86
+00:04:05,342 --> 00:04:07,846
+bekämen wir ein Datum und eine Uhrzeit im Format
+
+87
+00:04:07,887 --> 00:04:10,449
+Jahr, Monat, Tag, Stunde, Minute, Sekunde zurück.
+
+88
+00:04:10,490 --> 00:04:13,253
+Oder alternativ könnte ich eine benutzerdefinierte
+
+89
+00:04:13,854 --> 00:04:16,377
+Datumformat-Zeichenfolge wie `%`
+
+90
+00:04:16,398 --> 00:04:18,920
+Großbuchstaben `H`, Doppelpunkt `%` Kleinbuchstaben `M` eingeben.
+
+91
+00:04:19,382 --> 00:04:22,103
+Und das wird nur die Stunde und Minute unserer
+
+92
+00:04:22,124 --> 00:04:24,625
+aktuellen Uhrzeit ausgeben. Eine gute Verbesserung dieser Funktion wäre es,
+
+93
+00:04:24,887 --> 00:04:27,528
+eine Validierung des `date_format`-Arguments hinzuzufügen.
+
+94
+00:04:27,548 --> 00:04:30,230
+Leider können wir die genaue
+
+95
+00:04:30,831 --> 00:04:33,613
+Struktur nicht sehr einfach validieren, um sicherzustellen, dass dies ein gültiges Format für Datumsformatierer ist.
+
+96
+00:04:33,673 --> 00:04:36,437
+Aber wir können zumindest prüfen, ob
+
+97
+00:04:36,476 --> 00:04:39,098
+wir keine leere Zeichenfolge übergeben. Also
+
+98
+00:04:39,139 --> 00:04:41,860
+könnte ich hier eine kleine Validierung hinzufügen mit
+
+99
+00:04:41,940 --> 00:04:44,442
+`if not date_format:`.
+
+100
+00:04:44,502 --> 00:04:47,466
+Und wenn wir diese Validierungsprüfung nicht bestehen, könnte ich einen `ValueError` auslösen
+
+101
+00:04:47,446 --> 00:04:50,598
+und sagen, etwas wie "Datumformat
+
+102
+00:04:50,759 --> 00:04:53,370
+darf nicht leer sein." Also
+
+103
+00:04:53,550 --> 00:04:56,889
+wenn ich nun versuche, `get current date time` mit einer leeren
+
+104
+00:04:56,930 --> 00:05:02,242
+Zeichenfolge aufzurufen, würde ich eine Fehlermeldung erhalten, die mir sagt:
+
+105
+00:05:02,283 --> 00:05:04,848
+"Datumformat darf nicht leer sein." Ehrlich gesagt,
+
+106
+00:05:04,867 --> 00:05:07,473
+ist es eher unwahrscheinlich, dass Claude diesen Fehler macht, indem er
+
+107
+00:05:07,774 --> 00:05:10,360
+hier eine leere Zeichenfolge übergibt, aber
+
+108
+00:05:10,420 --> 00:05:13,026
+zumindest für den unwahrscheinlichen Fall, dass dies geschieht, geben wir ein
+
+109
+00:05:13,127 --> 00:05:15,673
+Signal an Claude zurück und sagen ihm quasi, wie
+
+110
+00:05:15,733 --> 00:05:18,399
+er den Fehler beheben kann. Er kann versuchen, `get current`
+
+111
+00:05:18,439 --> 00:05:21,225
+`date time` erneut aufzurufen und sicherzustellen, dass er ein `date_format` übergibt,
+
+112
+00:05:21,264 --> 00:05:22,447
+das nicht leer ist.

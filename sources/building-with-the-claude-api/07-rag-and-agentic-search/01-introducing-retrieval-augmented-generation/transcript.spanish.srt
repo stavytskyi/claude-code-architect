@@ -1,0 +1,491 @@
+1
+00:00:00,031 --> 00:00:02,536
+En este módulo, vamos a hablar muchísimo
+
+2
+00:00:02,576 --> 00:00:05,142
+sobre una técnica a la que nos referimos como generación
+
+3
+00:00:05,282 --> 00:00:07,828
+aumentada por recuperación, o RAG, para abreviar.
+
+4
+00:00:08,609 --> 00:00:11,435
+En este video en particular, quiero darte una idea muy sólida
+
+5
+00:00:11,554 --> 00:00:14,201
+de qué trata la RAG. Para ayudarte a entender
+
+6
+00:00:14,260 --> 00:00:17,027
+la RAG, vamos a repasar un ejemplo muy rápido.
+
+7
+00:00:17,327 --> 00:00:20,050
+Así que quiero que imagines que tienes un documento financiero
+
+8
+00:00:20,231 --> 00:00:23,294
+muy extenso, como el que se ve en el lado derecho.
+
+9
+00:00:23,333 --> 00:00:25,916
+Podría haber una cantidad tremenda de texto en él. Podría
+
+10
+00:00:25,955 --> 00:00:28,759
+tener entre, quién sabe, cien a mil
+
+11
+00:00:28,818 --> 00:00:31,501
+páginas. Y podríamos querer preguntarle a Claude,
+
+12
+00:00:31,702 --> 00:00:34,384
+preguntas muy específicas sobre áreas muy específicas
+
+13
+00:00:34,484 --> 00:00:37,006
+del documento. Por ejemplo, podríamos querer hacer una
+
+14
+00:00:37,067 --> 00:00:39,929
+pregunta como, ¿qué factores de riesgo tiene esta empresa?
+
+15
+00:00:39,969 --> 00:00:42,612
+Ahora, presumiblemente, este documento podría tener
+
+16
+00:00:42,692 --> 00:00:45,274
+alguna información relevante en su interior. Así que
+
+17
+00:00:45,314 --> 00:00:47,817
+necesitamos resolver un problema muy fundamental aquí. ¿Cómo
+
+18
+00:00:47,838 --> 00:00:50,640
+sacamos información de este documento y la ponemos en Claude
+
+19
+00:00:50,979 --> 00:00:53,502
+para que pueda ayudarnos a responder nuestra pregunta?
+
+20
+00:00:53,542 --> 00:00:57,006
+Quiero mostrarte dos formas posibles en las que podríamos resolver este problema.
+
+21
+00:00:57,026 --> 00:00:59,628
+Así que la opción número uno, podríamos tomar todo
+
+22
+00:00:59,648 --> 00:01:02,469
+el texto de este documento y simplemente colocarlo directamente
+
+23
+00:01:02,490 --> 00:01:05,433
+en un prompt, como el que ves en el lado derecho. Así que
+
+24
+00:01:05,453 --> 00:01:08,155
+podríamos pedirle a Claude que responda a la pregunta de un usuario, luego
+
+25
+00:01:08,174 --> 00:01:10,757
+pondremos la pregunta del usuario, y luego tomaremos todo el
+
+26
+00:01:10,798 --> 00:01:13,659
+texto del documento y lo pondremos también en el prompt.
+
+27
+00:01:14,719 --> 00:01:17,424
+Ahora, esta quizás no sea la mejor solución.
+
+28
+00:01:17,944 --> 00:01:20,448
+Podría funcionar, también podría no hacerlo. Solo para
+
+29
+00:01:20,468 --> 00:01:23,013
+que sepas, hay un límite estricto en la cantidad de texto que podemos
+
+30
+00:01:23,052 --> 00:01:25,816
+enviar a Claude. Así que si este documento es realmente,
+
+31
+00:01:25,856 --> 00:01:28,540
+realmente largo y tomamos todo el texto de él y enviamos todo
+
+32
+00:01:28,581 --> 00:01:31,105
+el texto a Claude, podríamos terminar recibiendo inmediatamente
+
+33
+00:01:31,144 --> 00:01:33,728
+un error, lo que significa que, de entrada, esta
+
+34
+00:01:33,769 --> 00:01:36,352
+solución no funcionaría si nuestro documento es realmente,
+
+35
+00:01:36,373 --> 00:01:39,028
+realmente largo. El segundo problema con este enfoque
+
+36
+00:01:39,248 --> 00:01:42,153
+es que Claude se vuelve un poco menos eficaz a medida que
+
+37
+00:01:42,194 --> 00:01:44,700
+tu prompt se alarga. Así que si empiezas a poner
+
+38
+00:01:44,719 --> 00:01:47,706
+una cantidad tremenda de texto en un prompt, Claude
+
+39
+00:01:47,725 --> 00:01:50,391
+tendrá más dificultades para entender exactamente lo que
+
+40
+00:01:50,432 --> 00:01:52,998
+quieres y responder tu pregunta porque hay simplemente
+
+41
+00:01:53,097 --> 00:01:56,463
+una cantidad tremenda de información dentro del prompt. Y
+
+42
+00:01:56,504 --> 00:01:59,028
+finalmente, los prompts más grandes cuestan más
+
+43
+00:01:59,067 --> 00:02:01,572
+dinero de procesar y tardan más en procesarse.
+
+44
+00:02:02,013 --> 00:02:04,537
+Así que también hay una carga financiera aquí y una
+
+45
+00:02:04,897 --> 00:02:07,441
+carga en la experiencia del usuario porque solo tienen que esperar
+
+46
+00:02:07,460 --> 00:02:10,586
+más tiempo para obtener una respuesta. Así que
+
+47
+00:02:10,686 --> 00:02:13,270
+la opción número uno podría funcionar en algunos escenarios, en
+
+48
+00:02:13,289 --> 00:02:16,414
+otros escenarios, podría fallar por completo. Así que
+
+49
+00:02:16,435 --> 00:02:19,748
+en ese punto, veamos la opción número dos. La opción
+
+50
+00:02:19,769 --> 00:02:22,373
+número dos es un poco más compleja. Así que la opción
+
+51
+00:02:22,394 --> 00:02:25,018
+número dos tiene dos pasos separados. En el paso
+
+52
+00:02:25,157 --> 00:02:27,701
+uno, sacaremos todo el texto del documento y
+
+53
+00:02:27,782 --> 00:02:30,425
+lo dividiremos en pequeños fragmentos. Luego,
+
+54
+00:02:30,467 --> 00:02:32,991
+cada vez que un usuario haga una pregunta, tomaremos
+
+55
+00:02:33,031 --> 00:02:35,794
+su pregunta y la pondremos en el prompt como antes.
+
+56
+00:02:36,295 --> 00:02:39,000
+Pero también haremos un pequeño paso adicional. Vamos a
+
+57
+00:02:39,020 --> 00:02:41,584
+examinar la pregunta del usuario muy de cerca. Y
+
+58
+00:02:41,604 --> 00:02:44,168
+encontraremos un fragmento de texto que parezca
+
+59
+00:02:44,429 --> 00:02:47,112
+ser el más relevante para la pregunta del usuario.
+
+60
+00:02:47,092 --> 00:02:49,796
+En este caso, si un usuario nos pregunta qué riesgo
+
+61
+00:02:49,877 --> 00:02:52,662
+enfrenta esta empresa, y tenemos un fragmento de texto
+
+62
+00:02:52,701 --> 00:02:55,325
+justo aquí que parece tratar sobre factores de riesgo,
+
+63
+00:02:55,346 --> 00:02:57,870
+entonces tomaremos ese fragmento de texto y lo incluiremos
+
+64
+00:02:57,930 --> 00:03:00,594
+dentro del prompt. Así que
+
+65
+00:03:00,634 --> 00:03:03,218
+ahora estamos enfocando toda la atención de Claude en este
+
+66
+00:03:03,239 --> 00:03:06,144
+pequeño fragmento del documento financiero general.
+
+67
+00:03:06,584 --> 00:03:09,108
+Y esperamos que Claude pueda hacer un trabajo mucho mejor respondiendo
+
+68
+00:03:09,128 --> 00:03:11,832
+la pregunta del usuario que antes, cuando estábamos simplemente poniendo
+
+69
+00:03:11,853 --> 00:03:14,417
+todo el texto del documento en el prompt.
+
+70
+00:03:15,781 --> 00:03:18,746
+Así que la opción número dos tiene un conjunto distinto de ventajas
+
+71
+00:03:18,885 --> 00:03:21,409
+y desventajas. Las ventajas aquí son que
+
+72
+00:03:21,509 --> 00:03:25,116
+Claude puede centrarse solo en el contenido relevante. En segundo lugar,
+
+73
+00:03:25,477 --> 00:03:28,040
+esto puede escalar a documentos muy, muy grandes
+
+74
+00:03:28,100 --> 00:03:30,645
+con una tremenda cantidad de páginas. Y
+
+75
+00:03:30,685 --> 00:03:33,209
+también funciona si tenemos múltiples documentos. Podemos
+
+76
+00:03:33,248 --> 00:03:35,993
+tomar todos estos documentos diferentes, separarlos en fragmentos,
+
+77
+00:03:36,153 --> 00:03:38,677
+y luego, una vez más, solo incluir los fragmentos relevantes
+
+78
+00:03:38,698 --> 00:03:41,556
+para la pregunta del usuario dentro de un prompt. Esta
+
+79
+00:03:41,597 --> 00:03:44,580
+técnica generalmente también resulta en prompts mucho más pequeños, lo que
+
+80
+00:03:44,661 --> 00:03:47,264
+significa que tardará menos tiempo en ejecutarse y costará
+
+81
+00:03:47,284 --> 00:03:49,907
+mucho menos. Pero también hay
+
+82
+00:03:50,008 --> 00:03:53,293
+algunas grandes desventajas en este enfoque. En primer
+
+83
+00:03:53,413 --> 00:03:56,116
+lugar, hay mucha más complejidad.
+
+84
+00:03:56,637 --> 00:03:59,259
+Esto requiere un paso de preprocesamiento, donde sacamos todo
+
+85
+00:03:59,300 --> 00:04:02,084
+el texto del documento y lo dividimos en
+
+86
+00:04:02,123 --> 00:04:04,955
+fragmentos. También tenemos que encontrar alguna forma
+
+87
+00:04:05,116 --> 00:04:08,122
+de buscar en todos estos fragmentos para encontrar los más relevantes
+
+88
+00:04:08,263 --> 00:04:10,788
+para la pregunta del usuario, e incluso necesitamos definir
+
+89
+00:04:10,829 --> 00:04:13,394
+qué significa ser relevante para la pregunta del usuario.
+
+90
+00:04:14,056 --> 00:04:16,620
+Cuando encontramos algunos fragmentos relevantes y los incluimos en el
+
+91
+00:04:16,661 --> 00:04:19,166
+prompt, realmente no hay garantía de que contengan
+
+92
+00:04:19,206 --> 00:04:22,153
+todo el contexto que Claude necesita para responder
+
+93
+00:04:22,192 --> 00:04:24,819
+la pregunta. Si el usuario pregunta qué riesgo enfrenta esta
+
+94
+00:04:24,880 --> 00:04:27,569
+empresa e incluimos solo la sección de factores de riesgo,
+
+95
+00:04:27,608 --> 00:04:30,358
+eso podría incluir otra área importante
+
+96
+00:04:30,418 --> 00:04:33,146
+del documento, tal vez la perspectiva estratégica, donde algunos
+
+97
+00:04:33,185 --> 00:04:35,884
+de esos riesgos se abordan de alguna manera. Y
+
+98
+00:04:35,904 --> 00:04:38,487
+finalmente, hay muchas maneras diferentes en que podemos dividir
+
+99
+00:04:38,507 --> 00:04:41,012
+el texto. Así que podríamos tomar todo el texto del
+
+100
+00:04:41,052 --> 00:04:43,814
+documento y dividirlo en porciones iguales.
+
+101
+00:04:44,495 --> 00:04:47,019
+O podríamos recorrer el documento y encontrar todos
+
+102
+00:04:47,038 --> 00:04:49,541
+estos diferentes encabezados y decir que para cada encabezado,
+
+103
+00:04:49,581 --> 00:04:52,505
+haremos un nuevo fragmento. Así que podríamos tener el fragmento uno y
+
+104
+00:04:52,545 --> 00:04:55,490
+luego el dos y luego el tres en algún lugar más abajo. Hay
+
+105
+00:04:55,550 --> 00:04:58,213
+muchas formas diferentes en que podemos definir qué es un fragmento.
+
+106
+00:04:58,814 --> 00:05:01,416
+Y por lo tanto, tenemos que hacer un poco de evaluación y decidir
+
+107
+00:05:01,437 --> 00:05:05,201
+qué técnica es la mejor para nuestra aplicación particular.
+
+108
+00:05:05,502 --> 00:05:08,666
+Así que, como quizás adivines, la opción número dos es
+
+109
+00:05:08,706 --> 00:05:12,033
+la RAG. Es generación aumentada por recuperación. Como
+
+110
+00:05:12,072 --> 00:05:14,677
+acabamos de discutir, la RAG tiene muchas grandes
+
+111
+00:05:14,776 --> 00:05:17,562
+ventajas y muchas grandes desventajas también. Hay
+
+112
+00:05:17,581 --> 00:05:20,206
+muchos desafíos técnicos a su alrededor. Requiere
+
+113
+00:05:20,225 --> 00:05:22,850
+un paso de preprocesamiento. También tenemos que encontrar algún
+
+114
+00:05:22,870 --> 00:05:25,375
+tipo de mecanismo de búsqueda para encontrar esos fragmentos relevantes.
+
+115
+00:05:25,774 --> 00:05:28,360
+Tenemos que dividir los documentos en fragmentos. En general, hay simplemente
+
+116
+00:05:28,379 --> 00:05:31,425
+mucho más trabajo que en la opción número uno. Así que
+
+117
+00:05:31,466 --> 00:05:34,451
+cada vez que estemos considerando implementar RAG en una aplicación,
+
+118
+00:05:34,752 --> 00:05:37,336
+realmente tenemos que analizar todos estos pasos diferentes y averiguar
+
+119
+00:05:37,396 --> 00:05:40,101
+si es adecuada o no para nuestro caso de uso particular.
+
+120
+00:05:41,324 --> 00:05:43,928
+Muy bien, así que ahora tenemos una comprensión muy, muy general
+
+121
+00:05:44,029 --> 00:05:46,714
+de qué trata la RAG. Empecemos
+
+122
+00:05:46,735 --> 00:05:49,459
+a ver la implementación real de este proceso
+
+123
+00:05:49,800 --> 00:05:50,562
+en un momento.

@@ -1,0 +1,615 @@
+1
+00:00:00,031 --> 00:00:02,653
+Ensuite, nous devons implémenter notre validateur de code.
+
+2
+00:00:02,714 --> 00:00:05,216
+Notre validateur de code va prendre une sortie du modèle et s'assurer
+
+3
+00:00:05,277 --> 00:00:07,799
+que nous obtenons uniquement du Python pur,
+
+4
+00:00:07,820 --> 00:00:10,843
+du JSON ou une expression régulière sans aucune explication.
+
+5
+00:00:11,423 --> 00:00:14,006
+De plus, nous devons également nous assurer que nous avons une
+
+6
+00:00:14,047 --> 00:00:17,111
+syntaxe valide pour quel que soit le type de code que nous avons obtenu.
+
+7
+00:00:17,131 --> 00:00:19,774
+Vous pourriez être curieux de savoir comment nous allons valider
+
+8
+00:00:19,814 --> 00:00:22,597
+la syntaxe du Python, par exemple ? Eh bien,
+
+9
+00:00:22,838 --> 00:00:25,620
+nous utilisons une petite astuce pour cela. Nous allons définir
+
+10
+00:00:25,780 --> 00:00:28,585
+trois fonctions d'aide, l'une s'appellera Valider
+
+11
+00:00:28,605 --> 00:00:31,228
+JSON, une autre Valider Python, et une autre
+
+12
+00:00:31,268 --> 00:00:33,970
+Valider RegX. Ensuite, à l'intérieur de chacune d'elles,
+
+13
+00:00:34,192 --> 00:00:36,875
+nous allons prendre la sortie que nous avons obtenue du modèle et essayer
+
+14
+00:00:36,914 --> 00:00:39,578
+soit de la parser en tant que JSON, nous allons essayer
+
+15
+00:00:39,637 --> 00:00:42,362
+de la parser en tant qu'arbre syntaxique abstrait
+
+16
+00:00:42,381 --> 00:00:45,265
+Python ou AST, ou nous allons essayer de la compiler
+
+17
+00:00:45,304 --> 00:00:47,948
+en tant qu'expression régulière. Et pour chacune
+
+18
+00:00:47,969 --> 00:00:50,652
+d'elles, si nous réussissons à parser ou à charger ou
+
+19
+00:00:50,713 --> 00:00:53,517
+quoi que ce soit d'autre, nous retournerons un score de 10.
+
+20
+00:00:54,036 --> 00:00:56,540
+Sinon, si nous obtenons une erreur lors de cette opération de parsing,
+
+21
+00:00:56,820 --> 00:00:59,706
+nous supposerons que nous avons complètement échoué la vérification de syntaxe et retournerons
+
+22
+00:00:59,725 --> 00:01:02,329
+un zéro. Il y a une autre chose à
+
+23
+00:01:02,368 --> 00:01:04,873
+prendre en compte ici. Afin de savoir lequel de ces différents
+
+24
+00:01:05,173 --> 00:01:07,876
+validateurs ou de ces fonctions de notation, nous
+
+25
+00:01:07,936 --> 00:01:10,480
+avons besoin que notre ensemble de données de cas de test inclue le
+
+26
+00:01:10,581 --> 00:01:13,344
+format attendu pour chaque sortie.
+
+27
+00:01:13,786 --> 00:01:16,950
+Donc, en d'autres termes, ici dans notre ensemble de données,
+
+28
+00:01:16,930 --> 00:01:19,593
+pour ma première tâche, pour moi du moins, j'attendais
+
+29
+00:01:19,632 --> 00:01:22,135
+d'obtenir une fonction Python, puis du JSON et
+
+30
+00:01:22,156 --> 00:01:24,798
+ensuite une expression régulière. Nous devons donc mettre à jour notre ensemble de données
+
+31
+00:01:24,858 --> 00:01:27,501
+pour inclure quelque chose comme une clé de format qui indiquera,
+
+32
+00:01:27,561 --> 00:01:30,704
+hé, cette sortie devrait probablement être en Python. Celle-ci
+
+33
+00:01:30,784 --> 00:01:33,507
+devrait être en JSON et celle-ci
+
+34
+00:01:33,768 --> 00:01:36,551
+une expression régulière. Bien sûr, je pourrais modifier ce fichier manuellement,
+
+35
+00:01:36,870 --> 00:01:39,433
+mais à la place, nous allons mettre à jour notre invite qui génère
+
+36
+00:01:39,513 --> 00:01:42,316
+notre ensemble de données afin de pouvoir générer à terme des ensembles
+
+37
+00:01:42,397 --> 00:01:45,134
+de données vraiment volumineux à des fins de test. Au total,
+
+38
+00:01:45,373 --> 00:01:47,878
+pour faire tout cela, il y a plusieurs étapes à
+
+39
+00:01:47,918 --> 00:01:50,421
+suivre. Donc, juste pour vous aider à comprendre le côté code
+
+40
+00:01:50,441 --> 00:01:52,944
+et à garder tout en ligne, j'ai élaboré cette courte
+
+41
+00:01:53,025 --> 00:01:55,548
+liste d'éléments que nous allons parcourir. Notre premier
+
+42
+00:01:55,649 --> 00:01:58,552
+élément, ajouter des fonctions pour valider le JSON, le Python,
+
+43
+00:01:58,673 --> 00:02:01,256
+et les expressions régulières. Pour cela, je vais revenir
+
+44
+00:02:01,316 --> 00:02:04,131
+sur mon notebook. Je vais trouver la cellule d'exécution
+
+45
+00:02:04,311 --> 00:02:06,995
+des cas de test. Je vais ajouter une nouvelle cellule juste
+
+46
+00:02:07,036 --> 00:02:09,838
+au-dessus. Et ensuite, à l'intérieur, je vais ajouter ces trois
+
+47
+00:02:09,979 --> 00:02:12,543
+fonctions que vous venez de voir dans ce diagramme. Une fois
+
+48
+00:02:12,582 --> 00:02:15,687
+encore, pour gagner un peu de temps, je vais les coller ici. Vous
+
+49
+00:02:15,706 --> 00:02:18,290
+pouvez toujours copier le code complet de la version terminée
+
+50
+00:02:18,330 --> 00:02:21,014
+de ce notebook. Donc, en haut de la cellule,
+
+51
+00:02:21,215 --> 00:02:23,838
+j'importe ces deux modules d'aide. J'ai ensuite les
+
+52
+00:02:23,979 --> 00:02:27,442
+trois fonctions de validation différentes que nous venons de voir. Et
+
+53
+00:02:27,461 --> 00:02:30,064
+en bas, j'ai une fonction assez générale
+
+54
+00:02:30,104 --> 00:02:32,608
+pour déterminer quelle de ces différentes fonctions de validation
+
+55
+00:02:32,729 --> 00:02:35,651
+utiliser. Donc, j'ai "grade syntax" ici. Cela
+
+56
+00:02:35,671 --> 00:02:38,475
+va regarder le cas de test. Il
+
+57
+00:02:38,496 --> 00:02:41,019
+va regarder le format en particulier. Nous devons donc nous assurer
+
+58
+00:02:41,058 --> 00:02:43,701
+que nos cas de test ont cette propriété de format que j'ai mentionnée
+
+59
+00:02:43,741 --> 00:02:46,264
+il y a un instant. Et ensuite, en fonction de cela, nous allons
+
+60
+00:02:46,284 --> 00:02:49,663
+appeler la fonction de format appropriée. OK,
+
+61
+00:02:49,682 --> 00:02:52,305
+c'est la première étape. Maintenant, la deuxième étape, nous
+
+62
+00:02:52,344 --> 00:02:55,268
+devons mettre à jour notre ensemble de données pour nous assurer d'inclure cette clé
+
+63
+00:02:55,348 --> 00:02:57,991
+de format. Donc, pour cela, nous allons remonter
+
+64
+00:02:58,031 --> 00:03:00,673
+un peu et
+
+65
+00:03:00,752 --> 00:03:03,295
+trouver notre ensemble de données.
+
+66
+00:03:04,576 --> 00:03:07,360
+La voici. Donc,
+
+67
+00:03:07,419 --> 00:03:10,223
+"générer l'ensemble de données" et je vais ajouter à
+
+68
+00:03:10,263 --> 00:03:13,025
+la sortie d'exemple. Sur la tâche, je vais
+
+69
+00:03:13,044 --> 00:03:15,907
+ajouter une virgule à la toute fin et j'ajouterai une clé
+
+70
+00:03:15,948 --> 00:03:18,551
+de format. Et à l'intérieur, nous dirons simplement
+
+71
+00:03:18,652 --> 00:03:21,537
+JSON ou Python ou
+
+72
+00:03:21,597 --> 00:03:24,723
+RegX. C'est tout ce que nous avons à faire. Donc,
+
+73
+00:03:24,763 --> 00:03:28,288
+maintenant, si je réexécute cette cellule et
+
+74
+00:03:28,367 --> 00:03:31,092
+la cellule en dessous qui génère réellement l'ensemble de données,
+
+75
+00:03:31,133 --> 00:03:34,618
+voilà. Maintenant, nous allons retourner à notre fichier de données.
+
+76
+00:03:37,870 --> 00:03:40,536
+Et je verrai, oui, j'ai bien eu le format à l'intérieur.
+
+77
+00:03:40,975 --> 00:03:43,562
+Et il semble qu'il corresponde parfaitement à la tâche. Donc,
+
+78
+00:03:43,602 --> 00:03:46,307
+la première tâche est de créer une configuration JSON, obtenu
+
+79
+00:03:46,328 --> 00:03:49,092
+du JSON, écrire du Python, obtenu du Python, et
+
+80
+00:03:49,133 --> 00:03:51,799
+ensuite écrire une expression régulière, et j'ai obtenu l'expression régulière.
+
+81
+00:03:53,622 --> 00:03:57,318
+OK, passons à l'étape numéro trois. Maintenant,
+
+82
+00:03:57,337 --> 00:04:00,282
+c'est nous allons mettre à jour notre brouillon de modèle d'invite,
+
+83
+00:04:00,302 --> 00:04:03,348
+juste pour nous assurer qu'il est bien clair que nous voulons uniquement du JSON,
+
+84
+00:04:03,467 --> 00:04:06,092
+du Python ou une expression régulière. Parce qu'actuellement, notre brouillon
+
+85
+00:04:06,152 --> 00:04:08,978
+d'invite dit juste, oui, essayez de résoudre la tâche. Donc,
+
+86
+00:04:09,138 --> 00:04:12,022
+inévitablement, nous obtiendrons du contenu non JSON
+
+87
+00:04:12,103 --> 00:04:14,826
+ou non Python et nous échouerons toujours
+
+88
+00:04:15,147 --> 00:04:17,711
+la validation effective. Nous allons donc simplement donner un
+
+89
+00:04:17,771 --> 00:04:20,416
+petit coup de pouce à notre invite, lui donner un peu de travail que nous savons
+
+90
+00:04:20,456 --> 00:04:23,622
+qu'elle doit faire. Donc, pour l'étape trois,
+
+91
+00:04:23,720 --> 00:04:26,262
+nous allons revenir à notre exécution d'invite, qui est où
+
+92
+00:04:26,302 --> 00:04:29,185
+se trouve notre brouillon d'invite. Et
+
+93
+00:04:29,206 --> 00:04:31,728
+je vais modifier l'invite juste un peu. Je vais
+
+94
+00:04:31,749 --> 00:04:35,173
+ajouter quelques notes, et je lui demanderai de répondre
+
+95
+00:04:35,372 --> 00:04:38,877
+uniquement avec du Python, du JSON,
+
+96
+00:04:39,879 --> 00:04:43,523
+ou une expression régulière simple. Et
+
+97
+00:04:43,543 --> 00:04:46,125
+ne pas ajouter de commentaires,
+
+98
+00:04:47,107 --> 00:04:49,889
+ou de commentaire, ou
+
+99
+00:04:49,930 --> 00:04:52,738
+d'explication. Ensuite,
+
+100
+00:04:52,838 --> 00:04:55,362
+je vais m'assurer que nous obtenons juste
+
+101
+00:04:55,403 --> 00:04:58,048
+ce contenu brut qui nous intéresse vraiment. Et encore une fois, pour ce faire,
+
+102
+00:04:58,108 --> 00:05:00,692
+nous utiliserons un message d'assistant pré-rempli
+
+103
+00:05:01,274 --> 00:05:03,858
+avec une séquence d'arrêt. Donc,
+
+104
+00:05:03,918 --> 00:05:06,684
+j'ajouterai un message d'assistant
+
+105
+00:05:06,704 --> 00:05:09,762
+ici. Dans
+
+106
+00:05:09,802 --> 00:05:12,747
+mon message d'assistant, dans ce cas, je peux mettre trois
+
+107
+00:05:12,807 --> 00:05:15,492
+guillemets inversés, et puis généralement, comme nous l'avons vu précédemment,
+
+108
+00:05:15,812 --> 00:05:18,315
+nous pourrions mettre quelque chose comme JSON ou
+
+109
+00:05:18,355 --> 00:05:21,180
+Bash ou Python ici. Mais
+
+110
+00:05:21,319 --> 00:05:23,843
+dans ce cas particulier, nous ne connaissons pas à l'avance
+
+111
+00:05:23,923 --> 00:05:26,668
+le format exact que nous nous attendons à obtenir.
+
+112
+00:05:26,687 --> 00:05:29,872
+Nous ne savons pas si nous allons obtenir du Python, du JSON ou du RegX.
+
+113
+00:05:29,853 --> 00:05:32,355
+Donc, une petite astuce, une petite solution
+
+114
+00:05:32,437 --> 00:05:34,959
+de contournement, nous pourrions simplement mettre "code" et cela
+
+115
+00:05:34,980 --> 00:05:37,564
+pré-remplit le message de l'assistant et dit à Claude, hé,
+
+116
+00:05:37,584 --> 00:05:40,266
+tu vas mettre du code ici sans que nous ayons
+
+117
+00:05:40,307 --> 00:05:43,170
+à dire spécifiquement que ce sera du Python ou du JSON
+
+118
+00:05:43,250 --> 00:05:45,814
+ou du RegX. J'ajouterai ensuite
+
+119
+00:05:45,875 --> 00:05:50,060
+la séquence d'arrêt de fermeture avec
+
+120
+00:05:50,161 --> 00:05:52,704
+des guillemets inversés comme ceci. Enfin, nous devons réellement
+
+121
+00:05:52,884 --> 00:05:55,507
+fusionner les scores de notre validateur de modèle et du validateur
+
+122
+00:05:55,548 --> 00:05:58,108
+de code. Donc, pour cela, retour
+
+123
+00:05:58,149 --> 00:06:01,334
+à ici, je vais faire défiler à nouveau et
+
+124
+00:06:01,394 --> 00:06:04,757
+nous trouverons notre fonction d'exécution
+
+125
+00:06:04,778 --> 00:06:07,302
+d'évaluation. C'est donc là que nous exécutons notre
+
+126
+00:06:07,362 --> 00:06:09,904
+validateur de modèle. Juste en dessous, je vais mettre en place
+
+127
+00:06:09,944 --> 00:06:12,608
+le validateur de syntaxe, ou code validator,
+
+128
+00:06:12,749 --> 00:06:15,531
+comme vous préférez l'appeler. Donc, je dirai que mon score de syntaxe
+
+129
+00:06:15,552 --> 00:06:18,656
+est "grade syntax".
+
+130
+00:06:18,677 --> 00:06:22,105
+Nous devons passer la sortie. Et
+
+131
+00:06:22,125 --> 00:06:24,668
+notre cas de test. Et puis enfin,
+
+132
+00:06:24,749 --> 00:06:27,754
+nous allons fusionner le score de syntaxe avec le score
+
+133
+00:06:27,774 --> 00:06:30,276
+du modèle. Je vais d'abord renommer "score" ici
+
+134
+00:06:30,297 --> 00:06:33,822
+en "score du modèle", juste pour être clair. Et
+
+135
+00:06:33,882 --> 00:06:36,446
+je vais prendre la moyenne de ces deux scores. Donc,
+
+136
+00:06:36,466 --> 00:06:39,009
+je dirai que le score sera "score du modèle"
+
+137
+00:06:39,170 --> 00:06:41,973
+plus "score de syntaxe" divisé
+
+138
+00:06:42,014 --> 00:06:44,581
+par deux. Et ce sera
+
+139
+00:06:44,661 --> 00:06:47,226
+tout. C'est donc tout ce qu'il a fallu pour ajouter un peu de
+
+140
+00:06:47,286 --> 00:06:49,812
+validation de code. La dernière chose à faire est de tester
+
+141
+00:06:49,951 --> 00:06:52,456
+tout cela. Pour ce faire, nous allons descendre un peu
+
+142
+00:06:52,497 --> 00:06:55,223
+ici. Juste en dessous de la fonction d'évaluation, c'est là que nous appelons
+
+143
+00:06:55,262 --> 00:06:57,807
+l'évaluation et
+
+144
+00:06:57,867 --> 00:07:00,372
+calculons notre score moyen global. Je vais donc réexécuter
+
+145
+00:07:00,392 --> 00:07:02,978
+ceci et rappelez-vous qu'il faut généralement un bon nombre de secondes
+
+146
+00:07:03,038 --> 00:07:05,612
+pour se terminer. Et après une courte pause, j'obtiens
+
+147
+00:07:05,651 --> 00:07:08,735
+un score final de 8,166. Alors
+
+148
+00:07:08,776 --> 00:07:11,839
+la question est, est-ce que c'est bien ou pas ? Eh bien,
+
+149
+00:07:11,860 --> 00:07:14,442
+la vraie réponse est que nous ne savons tout simplement pas. La
+
+150
+00:07:14,564 --> 00:07:17,107
+seule façon de le savoir est si nous essayons maintenant de changer notre
+
+151
+00:07:17,166 --> 00:07:19,949
+invite et quelqu'un d'autre et espérons obtenir un meilleur score. Donc,
+
+152
+00:07:19,970 --> 00:07:22,574
+essayons un exercice dans la prochaine vidéo où nous
+
+153
+00:07:22,613 --> 00:07:25,377
+allons essayer de changer un peu notre invite et espérons améliorer
+
+154
+00:07:25,437 --> 00:07:26,158
+notre score.

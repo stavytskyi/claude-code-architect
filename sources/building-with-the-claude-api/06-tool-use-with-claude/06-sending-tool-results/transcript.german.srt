@@ -1,0 +1,5523 @@
+1
+00:00:00,031 --> 00:00:02,573
+Weiter zu Schritt vier, wo wir die Tool-Funktion ausführen, die Claude
+
+2
+00:00:02,615 --> 00:00:05,118
+uns gebeten hat auszuführen. Denken Sie daran, im letzten Schritt haben wir
+
+3
+00:00:05,158 --> 00:00:07,862
+eine Antwort von Claude erhalten, die einen Tool-Use-Block enthielt.
+
+4
+00:00:07,961 --> 00:00:10,464
+Lassen Sie uns das schnell in unserem Notebook ausgeben.
+
+5
+00:00:10,505 --> 00:00:13,490
+Also zurück hier, denken Sie daran, wir haben diese Antwortvariable
+
+6
+00:00:13,509 --> 00:00:16,373
+genommen. Ich gehe runter, erstelle eine neue Zelle und
+
+7
+00:00:16,434 --> 00:00:19,077
+gebe die Antwort aus. Jetzt erhalten wir hier drin
+
+8
+00:00:19,137 --> 00:00:21,861
+eine Nachricht, die eine Content-Eigenschaft hat, und der zweite
+
+9
+00:00:22,021 --> 00:00:24,644
+Block in dieser Liste ist ein Tool-Use-Block.
+
+10
+00:00:25,146 --> 00:00:28,550
+Um also darauf zuzugreifen, würde ich response.content
+
+11
+00:00:28,811 --> 00:00:31,329
+[1] machen. Dann hier drin,
+
+12
+00:00:31,469 --> 00:00:34,116
+haben wir ein Eingabefeld. Das sind die Eingaben
+
+13
+00:00:34,176 --> 00:00:36,765
+oder die Argumente, die Claude uns fordert, in die
+
+14
+00:00:36,884 --> 00:00:39,732
+Funktion get current date time zu übergeben. Um also dieses Wörterbuch
+
+15
+00:00:39,773 --> 00:00:42,441
+da zu bekommen, würden wir .input anhängen.
+
+16
+00:00:43,179 --> 00:00:45,802
+Wenn wir jetzt .input anhängen, erhalten Sie möglicherweise hier
+
+17
+00:00:45,884 --> 00:00:48,506
+einen Typfehler. Wir werden Typfehler ignorieren,
+
+18
+00:00:48,807 --> 00:00:51,371
+nur in diesem Video und kommen sehr, sehr schnell zurück und
+
+19
+00:00:51,470 --> 00:00:54,014
+beheben alle Typfehler. Aber nur damit Sie es wissen, wenn Sie irgendwelche Typfehler
+
+20
+00:00:54,073 --> 00:00:57,359
+sehen, ist das in diesem Video völlig in Ordnung. Ignorieren Sie sie einfach für jetzt. Also
+
+21
+00:00:57,399 --> 00:00:59,942
+ist jetzt unser Ziel, dieses Wörterbuch hier
+
+22
+00:00:59,981 --> 00:01:02,686
+zu nehmen und es unserer Funktion get current date time zu übergeben.
+
+23
+00:01:03,267 --> 00:01:05,969
+Nur eine Sache, auf die man hier achten muss. Denken Sie an unsere Funktion get current
+
+24
+00:01:06,129 --> 00:01:08,989
+date time, die hier oben definiert ist.
+
+25
+00:01:09,049 --> 00:01:11,572
+Sie nimmt kein Wörterbuch entgegen. Sie nimmt ein
+
+26
+00:01:11,712 --> 00:01:14,256
+Schlüsselwortargument date format entgegen. Also
+
+27
+00:01:14,316 --> 00:01:16,819
+um dieses Wörterbuch in eine Liste von Schlüsselwortargumenten zu konvertieren
+
+28
+00:01:16,900 --> 00:01:19,724
+und sie auf die Funktion anzuwenden, hier ist, was wir tun würden. Ich
+
+29
+00:01:19,743 --> 00:01:22,888
+werde sie get current date time Sternchen Sternchen nennen
+
+30
+00:01:23,088 --> 00:01:25,793
+und response.content[1].
+
+31
+00:01:25,772 --> 00:01:28,417
+Und wenn ich das jetzt ausführe, erhalte ich meine aktuelle Uhrzeit
+
+32
+00:01:28,456 --> 00:01:31,320
+in der realen Welt zurück. Für mich ist das 241 oder 1441.
+
+33
+00:01:32,322 --> 00:01:34,966
+Abgesehen von dem Typfehler, den wir beheben müssen, war das
+
+34
+00:01:35,027 --> 00:01:38,070
+ziemlich einfach. Lassen Sie uns nun zu Schritt fünf übergehen. Also
+
+35
+00:01:38,212 --> 00:01:41,016
+in Schritt fünf werden wir nun eine Folgeanfrage
+
+36
+00:01:41,156 --> 00:01:43,920
+an Claude senden. Diese Anfrage wird unsere vollständige
+
+37
+00:01:44,000 --> 00:01:46,543
+Konversationshistorie enthalten. Also haben wir unsere ursprüngliche
+
+38
+00:01:46,644 --> 00:01:49,268
+Benutzernachricht. Sie hat die Assistentennachricht, die wir gerade
+
+39
+00:01:49,328 --> 00:01:51,852
+mit einem Tool-Use-Block verarbeitet haben. Und jetzt
+
+40
+00:01:51,891 --> 00:01:54,396
+werden wir am Ende noch eine Benutzernachricht anhängen,
+
+41
+00:01:54,436 --> 00:01:57,039
+die eine neue Art von Block hat, die wir noch nicht gesehen haben, namens Tool-Result-Block.
+
+42
+00:01:57,078 --> 00:01:59,942
+Lassen Sie mich Ihnen erklären, wie dieser Block funktioniert. Der
+
+43
+00:02:00,063 --> 00:02:03,287
+Tool-Result-Block wird innerhalb einer Benutzernachricht platziert.
+
+44
+00:02:03,347 --> 00:02:05,930
+Das Tool-Ergebnis enthält das Ergebnis der Ausführung eines Tools.
+
+45
+00:02:05,950 --> 00:02:08,955
+Wir nehmen also im Wesentlichen alles, was wir von der Tool-Funktion erhalten, die wir gerade aufgerufen haben, und füttern
+
+46
+00:02:09,155 --> 00:02:11,818
+es direkt zurück in Claude. Der Tool-Result-Block
+
+47
+00:02:11,878 --> 00:02:14,662
+wird ein paar verschiedene Schlüssel darin haben. Und es ist
+
+48
+00:02:14,722 --> 00:02:17,265
+wichtig, dass Sie genau verstehen, was diese Schlüssel tun.
+
+49
+00:02:17,306 --> 00:02:19,868
+Der erste ist wahrscheinlich am schwierigsten zu verstehen, die Tool-Use-ID.
+
+50
+00:02:20,008 --> 00:02:22,812
+Lassen Sie mich Ihnen also sehr schnell erzählen, worum es bei der Tool-Use-ID geht. Ich möchte, dass Sie sich für einen Moment vorstellen, dass
+
+51
+00:02:22,793 --> 00:02:25,637
+wir ein neues Tool namens Rechner erstellen. Und dieses
+
+52
+00:02:25,817 --> 00:02:28,439
+Tool ist dazu gedacht, einen mathematischen Ausdruck auszuwerten. Und
+
+53
+00:02:28,479 --> 00:02:31,104
+dann sendet vielleicht ein Benutzer eine Nachricht wie: Was sind
+
+54
+00:02:31,144 --> 00:02:33,787
+10 plus 10? Auch, was sind 30 plus 30? In
+
+55
+00:02:33,926 --> 00:02:36,670
+diesem Fall möchte Claude vielleicht zwei separate Aufrufe an den
+
+56
+00:02:36,691 --> 00:02:39,554
+Rechner tätigen. Einen Aufruf, um 10 plus 10 zu lösen,
+
+57
+00:02:39,574 --> 00:02:43,019
+und einen zweiten, um 30 plus 30 zu lösen. Um
+
+58
+00:02:43,038 --> 00:02:45,562
+das zu tun, wird Claude mit einer Assistentennachricht antworten, die
+
+59
+00:02:45,622 --> 00:02:48,284
+mehrere Tool-Use-Blöcke enthält. Also
+
+60
+00:02:48,425 --> 00:02:51,212
+haben wir vielleicht Tool-Use-Block eins hier, wo der Ausdruck, den wir auswerten müssen, 10 plus 10 ist. Und
+
+61
+00:02:52,546 --> 00:02:55,310
+dann im zweiten haben wir vielleicht den Ausdruck 30 plus 30. Wir würden dann unser Rechner-Tool
+
+62
+00:02:55,330 --> 00:02:58,713
+zweimal ausführen, einmal für diesen Ausdruck und einmal für diesen
+
+63
+00:02:58,753 --> 00:03:01,456
+Ausdruck. Und dann würden wir eine Folgeanfrage zurücksenden
+
+64
+00:03:01,496 --> 00:03:04,280
+an Claude. Innerhalb unserer Folgeanfrage würden wir
+
+65
+00:03:04,319 --> 00:03:07,004
+eine Benutzernachricht mit zwei separaten Tool-Result-Blöcken einfügen. Also
+
+66
+00:03:07,143 --> 00:03:09,928
+hätten wir Tool-Result-Eins und Tool-Result-Zwei. Nun, wenn wir diese zurück an Claude senden,
+
+67
+00:03:10,147 --> 00:03:12,931
+muss Claude in der Lage sein herauszufinden, welches Ergebnis zu welcher
+
+68
+00:03:13,052 --> 00:03:15,595
+Anfrage gehört. Wir haben also Anfrage eins und Anfrage zwei,
+
+69
+00:03:15,636 --> 00:03:18,419
+und dann Ergebnis eins und Ergebnis zwei. Claude
+
+70
+00:03:18,439 --> 00:03:21,243
+möchte sich nicht nur darauf verlassen, dass diese Dinge in
+
+71
+00:03:21,284 --> 00:03:23,787
+der gleichen Reihenfolge sortiert sind. Stattdessen wird es IDs verwenden.
+
+72
+00:03:23,827 --> 00:03:26,532
+Also im ursprünglichen Tool-Use haben
+
+73
+00:03:26,552 --> 00:03:29,335
+wir hier oben eine ID von AB3. Und
+
+74
+00:03:29,356 --> 00:03:31,939
+dann in einer zweiten haben wir die ID PO9.
+
+75
+00:03:32,581 --> 00:03:35,086
+In unserer Folgeanfrage, die wir an Claude zurücksenden. Wir müssen
+
+76
+00:03:35,105 --> 00:03:37,729
+sicherstellen, dass die ID, die wir hier unten eintragen, mit
+
+77
+00:03:37,770 --> 00:03:40,733
+der Ausgabe übereinstimmt. Also mit anderen Worten, PO9,
+
+78
+00:03:40,753 --> 00:03:43,297
+verbunden mit 30 plus 30, dann möchten wir sicherstellen,
+
+79
+00:03:43,338 --> 00:03:46,001
+dass wir hier unten P09 mit 60 verbunden haben. Und
+
+80
+00:03:46,041 --> 00:03:48,645
+ebenso AB3 mit 10 plus 10, das
+
+81
+00:03:48,664 --> 00:03:51,668
+wollen wir mit AB3 mit einer Ausgabe von 20 verbinden. Also
+
+82
+00:03:51,709 --> 00:03:54,149
+das ist es, worum es bei der Tool-Use-ID geht. Sie hilft uns,
+
+83
+00:03:54,189 --> 00:03:56,692
+Tool-Use-Anfragen mit Tool-Result-Ausgaben zu verknüpfen. Die anderen Eigenschaften,
+
+84
+00:03:56,733 --> 00:03:59,556
+die Sie hier kennen müssen, sind content, also die Ausgabe, die Sie von Ihrer Tool-Funktion erhalten. Selbst wenn
+
+85
+00:03:59,637 --> 00:04:02,181
+Ihre Tool-Funktion etwas wie eine Zahl oder
+
+86
+00:04:02,201 --> 00:04:04,744
+ein Wörterbuch oder eine Liste zurückgibt, wandeln Sie es einfach
+
+87
+00:04:04,765 --> 00:04:07,448
+in einen String um, normalerweise indem Sie einfach in einen normalen
+
+88
+00:04:07,488 --> 00:04:10,012
+JSON konvertieren. Und dann schließlich, optional, können wir
+
+89
+00:04:10,113 --> 00:04:12,556
+auch ein is-error-Feld einfügen. Wenn
+
+90
+00:04:12,676 --> 00:04:15,259
+etwas schief geht bei der Ausführung Ihrer Tool-Funktion, setzen Sie dies auf
+
+91
+00:04:15,298 --> 00:04:18,182
+true. Standardmäßig ist es immer false.
+
+92
+00:04:18,264 --> 00:04:20,887
+Jetzt, da wir eine bessere Vorstellung davon haben, worum es bei diesem Tool-Result-Block geht, möchte ich Ihnen eine kurze Erinnerung geben, was wir als Nächstes tun müssen.
+
+93
+00:04:20,927 --> 00:04:23,471
+Wir haben gerade eine Assistentennachricht von Claude erhalten, die uns gebeten hat, ein Tool auszuführen.
+
+94
+00:04:23,510 --> 00:04:26,054
+Wir wissen, dass sie uns gebeten hat, ein Tool auszuführen, weil sie einen Tool-Use-Block enthielt.
+
+95
+00:04:26,174 --> 00:04:28,918
+Wir haben dann unser Tool mit den bereitgestellten Argumenten ausgeführt. Also, da wir jetzt das Ergebnis der Tool-Funktion haben, müssen wir eine Folgeanfrage
+
+96
+00:04:28,958 --> 00:04:31,462
+an Claude senden. Innerhalb dieser Anfrage
+
+97
+00:04:31,481 --> 00:04:33,986
+werden wir unsere vollständige Nachrichtenhistorie einfügen. Also
+
+98
+00:04:34,025 --> 00:04:36,931
+ist es unsere ursprüngliche Benutzernachricht, die Assistentennachricht mit einem Tool-Use-Block darin. Und jetzt
+
+99
+00:04:36,971 --> 00:04:39,655
+werden wir eine zusätzliche Nachricht anhängen, eine
+
+100
+00:04:39,775 --> 00:04:42,379
+Benutzernachricht, die einen Tool-Result-Block hat.
+
+101
+00:04:42,539 --> 00:04:45,323
+Das ist es, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+102
+00:04:45,606 --> 00:04:48,070
+Innerhalb dieses Tool-Result-Blocks wird das Ergebnis des
+
+103
+00:04:48,210 --> 00:04:51,034
+eigentlichen Funktionsaufrufs stehen. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+104
+00:04:51,194 --> 00:04:53,877
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+105
+00:04:53,998 --> 00:04:56,462
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+106
+00:04:56,481 --> 00:04:59,164
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+107
+00:04:59,265 --> 00:05:01,789
+eine neue Nachricht anhängen, die eine Rolle
+
+108
+00:05:02,090 --> 00:05:05,093
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+109
+00:05:05,113 --> 00:05:07,636
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+110
+00:05:07,737 --> 00:05:10,321
+eine tool_use_id, die mit der ID dieses
+
+111
+00:05:10,461 --> 00:05:13,224
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+112
+00:05:13,265 --> 00:05:15,928
+uns auf response.content[1].id beziehen.
+
+113
+00:05:16,430 --> 00:05:18,973
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+114
+00:05:19,414 --> 00:05:21,958
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+115
+00:05:21,979 --> 00:05:25,183
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+116
+00:05:25,203 --> 00:05:28,090
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+117
+00:05:28,149 --> 00:05:30,672
+weise ich das Ergebnis des Aufrufs von get current date time
+
+118
+00:05:30,712 --> 00:05:33,235
+wie auch immer, nur result zu.
+
+119
+00:05:34,257 --> 00:05:36,761
+Ich werde das erneut ausführen. Und dann
+
+120
+00:05:36,862 --> 00:05:39,465
+werde ich mich auf content = result beziehen.
+
+121
+00:05:39,484 --> 00:05:42,428
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+122
+00:05:42,468 --> 00:05:45,310
+werde ich is_error = False setzen.
+
+123
+00:05:45,331 --> 00:05:48,173
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+124
+00:05:48,274 --> 00:05:51,117
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+125
+00:05:51,136 --> 00:05:53,759
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+126
+00:05:53,819 --> 00:05:56,503
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+127
+00:05:56,543 --> 00:05:59,226
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+128
+00:05:59,245 --> 00:06:02,029
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+129
+00:06:02,149 --> 00:06:04,653
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+130
+00:06:04,937 --> 00:06:07,540
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+131
+00:06:07,680 --> 00:06:10,403
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+132
+00:06:10,564 --> 00:06:13,287
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+133
+00:06:13,307 --> 00:06:15,950
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+134
+00:06:15,971 --> 00:06:18,514
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+135
+00:06:18,533 --> 00:06:21,056
+eine neue Nachricht anhängen, die eine Rolle
+
+136
+00:06:21,357 --> 00:06:24,397
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+137
+00:06:24,416 --> 00:06:26,939
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+138
+00:06:27,039 --> 00:06:29,703
+eine tool_use_id, die mit der ID dieses
+
+139
+00:06:29,843 --> 00:06:32,587
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+140
+00:06:32,627 --> 00:06:35,310
+uns auf response.content[1].id beziehen.
+
+141
+00:06:35,873 --> 00:06:38,377
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+142
+00:06:38,818 --> 00:06:41,362
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+143
+00:06:41,383 --> 00:06:44,586
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+144
+00:06:44,626 --> 00:06:47,490
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+145
+00:06:47,550 --> 00:06:50,074
+weise ich das Ergebnis des Aufrufs von get current date time
+
+146
+00:06:50,113 --> 00:06:52,637
+wie auch immer, nur result zu.
+
+147
+00:06:53,658 --> 00:06:56,161
+Ich werde das erneut ausführen. Und dann
+
+148
+00:06:56,262 --> 00:06:59,165
+werde ich mich auf content = result beziehen.
+
+149
+00:06:59,184 --> 00:07:02,108
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+150
+00:07:02,148 --> 00:07:05,031
+werde ich is_error = False setzen.
+
+151
+00:07:05,052 --> 00:07:07,794
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+152
+00:07:07,815 --> 00:07:10,717
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+153
+00:07:10,737 --> 00:07:13,360
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+154
+00:07:13,420 --> 00:07:16,143
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+155
+00:07:16,203 --> 00:07:18,847
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+156
+00:07:18,866 --> 00:07:21,650
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+157
+00:07:21,770 --> 00:07:24,273
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+158
+00:07:24,557 --> 00:07:27,060
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+159
+00:07:27,200 --> 00:07:29,884
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+160
+00:07:29,984 --> 00:07:32,567
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+161
+00:07:32,607 --> 00:07:35,130
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+162
+00:07:35,151 --> 00:07:37,755
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+163
+00:07:37,774 --> 00:07:40,278
+eine neue Nachricht anhängen, die eine Rolle
+
+164
+00:07:40,579 --> 00:07:43,600
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+165
+00:07:43,620 --> 00:07:46,143
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+166
+00:07:46,244 --> 00:07:48,907
+eine tool_use_id, die mit der ID dieses
+
+167
+00:07:48,926 --> 00:07:51,689
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+168
+00:07:51,730 --> 00:07:54,413
+uns auf response.content[1].id beziehen.
+
+169
+00:07:54,975 --> 00:07:57,519
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+170
+00:07:57,960 --> 00:08:00,503
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+171
+00:08:00,524 --> 00:08:03,728
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+172
+00:08:03,767 --> 00:08:06,669
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+173
+00:08:06,729 --> 00:08:09,252
+weise ich das Ergebnis des Aufrufs von get current date time
+
+174
+00:08:09,292 --> 00:08:11,815
+wie auch immer, nur result zu.
+
+175
+00:08:12,836 --> 00:08:15,339
+Ich werde das erneut ausführen. Und dann
+
+176
+00:08:15,440 --> 00:08:18,343
+werde ich mich auf content = result beziehen.
+
+177
+00:08:18,362 --> 00:08:21,146
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+178
+00:08:21,186 --> 00:08:24,029
+werde ich is_error = False setzen.
+
+179
+00:08:24,050 --> 00:08:26,772
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+180
+00:08:26,793 --> 00:08:29,676
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+181
+00:08:29,696 --> 00:08:32,279
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+182
+00:08:32,339 --> 00:08:35,022
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+183
+00:08:35,123 --> 00:08:37,706
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+184
+00:08:37,726 --> 00:08:40,510
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+185
+00:08:40,630 --> 00:08:43,133
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+186
+00:08:43,417 --> 00:08:45,960
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+187
+00:08:46,100 --> 00:08:48,744
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+188
+00:08:48,904 --> 00:08:51,507
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+189
+00:08:51,527 --> 00:08:54,050
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+190
+00:08:54,071 --> 00:08:56,774
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+191
+00:08:56,793 --> 00:08:59,317
+eine neue Nachricht anhängen, die eine Rolle
+
+192
+00:08:59,618 --> 00:09:02,521
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+193
+00:09:02,540 --> 00:09:05,063
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+194
+00:09:05,164 --> 00:09:07,887
+eine tool_use_id, die mit der ID dieses
+
+195
+00:09:07,906 --> 00:09:10,670
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+196
+00:09:10,710 --> 00:09:13,393
+uns auf response.content[1].id beziehen.
+
+197
+00:09:13,955 --> 00:09:16,478
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+198
+00:09:16,920 --> 00:09:19,463
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+199
+00:09:19,484 --> 00:09:22,687
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+200
+00:09:22,727 --> 00:09:25,570
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+201
+00:09:25,610 --> 00:09:28,133
+weise ich das Ergebnis des Aufrufs von get current date time
+
+202
+00:09:28,173 --> 00:09:30,716
+wie auch immer, nur result zu.
+
+203
+00:09:31,738 --> 00:09:34,241
+Ich werde das erneut ausführen. Und dann
+
+204
+00:09:34,342 --> 00:09:37,185
+werde ich mich auf content = result beziehen.
+
+205
+00:09:37,204 --> 00:09:40,047
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+206
+00:09:40,087 --> 00:09:42,929
+werde ich is_error = False setzen.
+
+207
+00:09:42,950 --> 00:09:45,594
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+208
+00:09:45,615 --> 00:09:48,517
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+209
+00:09:48,537 --> 00:09:51,160
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+210
+00:09:51,220 --> 00:09:53,863
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+211
+00:09:53,923 --> 00:09:56,607
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+212
+00:09:56,626 --> 00:09:59,410
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+213
+00:09:59,430 --> 00:10:02,193
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+214
+00:10:02,576 --> 00:10:05,099
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+215
+00:10:10:039 --> 00:10:12:701
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+216
+00:10:12:862 --> 00:10:15:485
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+217
+00:10:15:505 --> 00:10:18:029
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+218
+00:10:18:048 --> 00:10:20:651
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+219
+00:10:20:671 --> 00:10:23:194
+eine neue Nachricht anhängen, die eine Rolle
+
+220
+00:10:23:495 --> 00:10:26:497
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+221
+00:10:26:517 --> 00:10:29,040
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+222
+00:10:29,141 --> 00:10:31,784
+eine tool_use_id, die mit der ID dieses
+
+223
+00:10:31,804 --> 00:10:34,527
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+224
+00:10:34,567 --> 00:10:37,210
+uns auf response.content[1].id beziehen.
+
+225
+00:10:37,773 --> 00:10:40,296
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+226
+00:10:40,737 --> 00:10:43,280
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+227
+00:10:43,301 --> 00:10:46,504
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+228
+00:10:46,544 --> 00:10:49,447
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+229
+00:10:49,507 --> 00:10:51,970
+weise ich das Ergebnis des Aufrufs von get current date time
+
+230
+00:10:52,010 --> 00:10:54,533
+wie auch immer, nur result zu.
+
+231
+00:10:55,555 --> 00:10:58,058
+Ich werde das erneut ausführen. Und dann
+
+232
+00:10:58,159 --> 00:11:00,942
+werde ich mich auf content = result beziehen.
+
+233
+00:11:00,962 --> 00:11:03,705
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+234
+00:11:03,745 --> 00:11:06,587
+werde ich is_error = False setzen.
+
+235
+00:11:06,608 --> 00:11:09,290
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+236
+00:11:09,311 --> 00:11:12,254
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+237
+00:11:12,273 --> 00:11:14,917
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+238
+00:11:14,977 --> 00:11:17,660
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+239
+00:11:17,720 --> 00:11:20,363
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+240
+00:11:20,382 --> 00:11:23,166
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+241
+00:11:23,286 --> 00:11:25,829
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+242
+00:11:26,113 --> 00:11:28,656
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+243
+00:11:28,796 --> 00:11:31,519
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+244
+00:11:31,679 --> 00:11:34,302
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+245
+00:11:34,322 --> 00:11:36,845
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+246
+00:11:36,865 --> 00:11:39,508
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+247
+00:11:39,528 --> 00:11:42,031
+eine neue Nachricht anhängen, die eine Rolle
+
+248
+00:11:42,332 --> 00:11:45,335
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+249
+00:11:45,355 --> 00:11:47,878
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+250
+00:11:47,979 --> 00:11:50,622
+eine tool_use_id, die mit der ID dieses
+
+251
+00:11:50,642 --> 00:11:53,405
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+252
+00:11:53,445 --> 00:11:56,089
+uns auf response.content[1].id beziehen.
+
+253
+00:11:56,651 --> 00:11:59,174
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+254
+00:11:59,615 --> 00:12:02,159
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+255
+00:12:02,179 --> 00:12:05,382
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+256
+00:12:05,422 --> 00:12:08,305
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+257
+00:12:08,365 --> 00:12:10,888
+weise ich das Ergebnis des Aufrufs von get current date time
+
+258
+00:12:10,928 --> 00:12:13,451
+wie auch immer, nur result zu.
+
+259
+00:12:14,473 --> 00:12:16,976
+Ich werde das erneut ausführen. Und dann
+
+260
+00:12:17,077 --> 00:12:19,861
+werde ich mich auf content = result beziehen.
+
+261
+00:12:19,880 --> 00:12:22,723
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+262
+00:12:22,764 --> 00:12:25,547
+werde ich is_error = False setzen.
+
+263
+00:12:25,568 --> 00:12:28,290
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+264
+00:12:28,311 --> 00:12:31,214
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+265
+00:12:31,233 --> 00:12:33,817
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+266
+00:12:33,877 --> 00:12:36,560
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+267
+00:12:36,620 --> 00:12:39,303
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+268
+00:12:39,322 --> 00:12:42,106
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+269
+00:12:42,226 --> 00:12:44,749
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+270
+00:12:45,033 --> 00:12:47,556
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+271
+00:12:47,696 --> 00:12:50,419
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+272
+00:12:50,579 --> 00:12:53,202
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+273
+00:12:53,222 --> 00:12:55,745
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+274
+00:12:55,765 --> 00:12:58,388
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+275
+00:12:58,407 --> 00:13:00,931
+eine neue Nachricht anhängen, die eine Rolle
+
+276
+00:13:01,232 --> 00:13:04,235
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+277
+00:13:04,255 --> 00:13:06,778
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+278
+00:13:06,879 --> 00:13:09,522
+eine tool_use_id, die mit der ID dieses
+
+279
+00:13:09,642 --> 00:13:12,385
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+280
+00:13:12,425 --> 00:13:15,068
+uns auf response.content[1].id beziehen.
+
+281
+00:13:15,630 --> 00:13:18,153
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+282
+00:13:18,594 --> 00:13:21,137
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+283
+00:13:21,158 --> 00:13:24,361
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+284
+00:13:24,401 --> 00:13:27,284
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+285
+00:13:27,344 --> 00:13:29,887
+weise ich das Ergebnis des Aufrufs von get current date time
+
+286
+00:13:29,927 --> 00:13:32,450
+wie auch immer, nur result zu.
+
+287
+00:13:33,472 --> 00:13:35,975
+Ich werde das erneut ausführen. Und dann
+
+288
+00:13:36,076 --> 00:13:38,860
+werde ich mich auf content = result beziehen.
+
+289
+00:13:38,879 --> 00:13:41,722
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+290
+00:13:41,763 --> 00:13:44,546
+werde ich is_error = False setzen.
+
+291
+00:13:44,567 --> 00:13:47,250
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+292
+00:13:47,271 --> 00:13:50,174
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+293
+00:13:50,193 --> 00:13:52,777
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+294
+00:13:52,837 --> 00:13:55,480
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+295
+00:13:55,540 --> 00:13:58,223
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+296
+00:13:58,242 --> 00:14:01,026
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+297
+00:14:01,146 --> 00:14:03,649
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+298
+00:14:03,933 --> 00:14:06,456
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+299
+00:14:06,596 --> 00:14:09,319
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+300
+00:14:09,479 --> 00:14:12,102
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+301
+00:14:12,122 --> 00:14:14,645
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+302
+00:14:14,665 --> 00:14:17,288
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+303
+00:14:17,308 --> 00:14:19,831
+eine neue Nachricht anhängen, die eine Rolle
+
+304
+00:14:20,132 --> 00:14:23,135
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+305
+00:14:23,155 --> 00:14:25,678
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+306
+00:14:25,779 --> 00:14:28,422
+eine tool_use_id, die mit der ID dieses
+
+307
+00:14:28,442 --> 00:14:31,205
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+308
+00:14:31,245 --> 00:14:33,888
+uns auf response.content[1].id beziehen.
+
+309
+00:14:34,450 --> 00:14:36,973
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+310
+00:14:37,414 --> 00:14:39,957
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+311
+00:14:39,978 --> 00:14:43,181
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+312
+00:14:43,221 --> 00:14:46,124
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+313
+00:14:46,184 --> 00:14:48,707
+weise ich das Ergebnis des Aufrufs von get current date time
+
+314
+00:14:48,747 --> 00:14:51,270
+wie auch immer, nur result zu.
+
+315
+00:14:52,292 --> 00:14:54,795
+Ich werde das erneut ausführen. Und dann
+
+316
+00:14:54,896 --> 00:14:57,679
+werde ich mich auf content = result beziehen.
+
+317
+00:14:57,699 --> 00:15:00,542
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+318
+00:15:00,583 --> 00:15:03,366
+werde ich is_error = False setzen.
+
+319
+00:15:03,387 --> 00:15:06,070
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+320
+00:15:06,091 --> 00:15:09,074
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+321
+00:15:09,093 --> 00:15:11,677
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+322
+00:15:11,737 --> 00:15:14,420
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+323
+00:15:14,480 --> 00:15:17,163
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+324
+00:15:17,182 --> 00:15:19,966
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+325
+00:15:20,086 --> 00:15:22,609
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+326
+00:15:22,893 --> 00:15:25,416
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+327
+00:15:25,556 --> 00:15:28,279
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+328
+00:15:28,439 --> 00:15:31,062
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+329
+00:15:31,082 --> 00:15:33,605
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+330
+00:15:33,625 --> 00:15:36,208
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+331
+00:15:36,228 --> 00:15:38,751
+eine neue Nachricht anhängen, die eine Rolle
+
+332
+00:15:39,052 --> 00:15:42,055
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+333
+00:15:42,075 --> 00:15:44,598
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+334
+00:15:44,699 --> 00:15:47,342
+eine tool_use_id, die mit der ID dieses
+
+335
+00:15:47,362 --> 00:15:50,125
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+336
+00:15:50,165 --> 00:15:52,808
+uns auf response.content[1].id beziehen.
+
+337
+00:15:53,370 --> 00:15:55,893
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+338
+00:15:56,334 --> 00:15:58,877
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+339
+00:15:58,898 --> 00:16:02,101
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+340
+00:16:02,141 --> 00:16:05,044
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+341
+00:16:05,104 --> 00:16:07,627
+weise ich das Ergebnis des Aufrufs von get current date time
+
+342
+00:16:07,667 --> 00:16:10,190
+wie auch immer, nur result zu.
+
+343
+00:16:11,212 --> 00:16:13,715
+Ich werde das erneut ausführen. Und dann
+
+344
+00:16:13,816 --> 00:16:16,600
+werde ich mich auf content = result beziehen.
+
+345
+00:16:16,619 --> 00:16:19,462
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+346
+00:16:19,503 --> 00:16:22,286
+werde ich is_error = False setzen.
+
+347
+00:16:22,307 --> 00:16:24,990
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+348
+00:16:25,011 --> 00:16:27,894
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+349
+00:16:27,913 --> 00:16:30,537
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+350
+00:16:30,597 --> 00:16:33,240
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+351
+00:16:33,300 --> 00:16:36,003
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+352
+00:16:36,022 --> 00:16:38,806
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+353
+00:16:38,926 --> 00:16:41,449
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+354
+00:16:41,733 --> 00:16:44,256
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+355
+00:16:44,396 --> 00:16:47,119
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+356
+00:16:47,279 --> 00:16:49,902
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+357
+00:16:49,922 --> 00:16:52,445
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+358
+00:16:52,465 --> 00:16:55,088
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+359
+00:16:55,107 --> 00:16:57,631
+eine neue Nachricht anhängen, die eine Rolle
+
+360
+00:16:57,932 --> 00:17:00,935
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+361
+00:17:00,955 --> 00:17:03,478
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+362
+00:17:03,579 --> 00:17:06,222
+eine tool_use_id, die mit der ID dieses
+
+363
+00:17:06,242 --> 00:17:09,005
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+364
+00:17:09,045 --> 00:17:11,688
+uns auf response.content[1].id beziehen.
+
+365
+00:17:12,250 --> 00:17:14,773
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+366
+00:17:15,214 --> 00:17:17,757
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+367
+00:17:17,778 --> 00:17:20,981
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+368
+00:17:21,021 --> 00:17:23,924
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+369
+00:17:23,984 --> 00:17:26,507
+weise ich das Ergebnis des Aufrufs von get current date time
+
+370
+00:17:26,547 --> 00:17:29,070
+wie auch immer, nur result zu.
+
+371
+00:17:30,092 --> 00:17:32,595
+Ich werde das erneut ausführen. Und dann
+
+372
+00:17:32,696 --> 00:17:35,479
+werde ich mich auf content = result beziehen.
+
+373
+00:17:35,499 --> 00:17:38,342
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+374
+00:17:38,383 --> 00:17:41,166
+werde ich is_error = False setzen.
+
+375
+00:17:41,187 --> 00:17:43,870
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+376
+00:17:43,891 --> 00:17:46,774
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+377
+00:17:46,793 --> 00:17:49,377
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+378
+00:17:49,437 --> 00:17:52,120
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+379
+00:17:52,180 --> 00:17:54,863
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+380
+00:17:54,882 --> 00:17:57,666
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+381
+00:17:57,786 --> 00:18:00,309
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+382
+00:18:00,593 --> 00:18:03,116
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+383
+00:18:03,256 --> 00:18:05,979
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+384
+00:18:06,139 --> 00:18:08,762
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+385
+00:18:08,782 --> 00:18:11,305
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+386
+00:18:11,325 --> 00:18:13,908
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+387
+00:18:13,927 --> 00:18:16,451
+eine neue Nachricht anhängen, die eine Rolle
+
+388
+00:18:16,752 --> 00:18:19,755
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+389
+00:18:19,775 --> 00:18:22,298
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+390
+00:18:22,399 --> 00:18:25,042
+eine tool_use_id, die mit der ID dieses
+
+391
+00:18:25,062 --> 00:18:27,825
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+392
+00:18:27,865 --> 00:18:30,508
+uns auf response.content[1].id beziehen.
+
+393
+00:18:31,070 --> 00:18:33,593
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+394
+00:18:34,034 --> 00:18:36,577
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+395
+00:18:36,598 --> 00:18:39,801
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+396
+00:18:39,841 --> 00:18:42,744
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+397
+00:18:42,804 --> 00:18:45,327
+weise ich das Ergebnis des Aufrufs von get current date time
+
+398
+00:18:45,367 --> 00:18:47,890
+wie auch immer, nur result zu.
+
+399
+00:18:48,912 --> 00:18:51,415
+Ich werde das erneut ausführen. Und dann
+
+400
+00:18:51,516 --> 00:18:54,300
+werde ich mich auf content = result beziehen.
+
+401
+00:18:54,319 --> 00:18:57,162
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+402
+00:18:57,203 --> 00:19:00,006
+werde ich is_error = False setzen.
+
+403
+00:19:00,027 --> 00:19:02,709
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+404
+00:19:02,730 --> 00:19:05,613
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+405
+00:19:05,633 --> 00:19:08,217
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+406
+00:19:08,277 --> 00:19:10,960
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+407
+00:19:11,020 --> 00:19:13,703
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+408
+00:19:13,722 --> 00:19:16,506
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+409
+00:19:16,626 --> 00:19:19,149
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+410
+00:19:19,433 --> 00:19:21,956
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+411
+00:19:22,096 --> 00:19:24,819
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+412
+00:19:24,979 --> 00:19:27,602
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+413
+00:19:27,622 --> 00:19:30,145
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+414
+00:19:30,165 --> 00:19:32,748
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+415
+00:19:32,768 --> 00:19:35,291
+eine neue Nachricht anhängen, die eine Rolle
+
+416
+00:19:35,592 --> 00:19:38,595
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+417
+00:19:38,615 --> 00:19:41,138
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+418
+00:19:41,239 --> 00:19:43,882
+eine tool_use_id, die mit der ID dieses
+
+419
+00:19:43,902 --> 00:19:46,665
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+420
+00:19:46,705 --> 00:19:49,348
+uns auf response.content[1].id beziehen.
+
+421
+00:19:49,910 --> 00:19:52,433
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+422
+00:19:52,874 --> 00:19:55,417
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+423
+00:19:55,438 --> 00:19:58,641
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+424
+00:19:58,681 --> 00:20:01,584
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+425
+00:20:01,644 --> 00:20:04,167
+weise ich das Ergebnis des Aufrufs von get current date time
+
+426
+00:20:04,207 --> 00:20:06,730
+wie auch immer, nur result zu.
+
+427
+00:20:07,752 --> 00:20:10,255
+Ich werde das erneut ausführen. Und dann
+
+428
+00:20:10,356 --> 00:20:13,139
+werde ich mich auf content = result beziehen.
+
+429
+00:20:13,159 --> 00:20:16,002
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+430
+00:20:16,043 --> 00:20:18,826
+werde ich is_error = False setzen.
+
+431
+00:20:18,847 --> 00:20:21,529
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+432
+00:20:21,550 --> 00:20:24,433
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+433
+00:20:24,453 --> 00:20:27,037
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+434
+00:20:27,097 --> 00:20:29,780
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+435
+00:20:29,840 --> 00:20:32,523
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+436
+00:20:32,542 --> 00:20:35,326
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+437
+00:20:35,446 --> 00:20:37,969
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+438
+00:20:38,253 --> 00:20:40,776
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+439
+00:20:40,916 --> 00:20:43,639
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+440
+00:20:43,799 --> 00:20:46,422
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+441
+00:20:46,442 --> 00:20:48,965
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+442
+00:20:48,985 --> 00:20:51,568
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+443
+00:20:51,588 --> 00:20:54,111
+eine neue Nachricht anhängen, die eine Rolle
+
+444
+00:20:54,412 --> 00:20:57,415
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+445
+00:20:57,435 --> 00:21:00,018
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+446
+00:21:00,119 --> 00:21:02,762
+eine tool_use_id, die mit der ID dieses
+
+447
+00:21:02,782 --> 00:21:05,545
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+448
+00:21:05,585 --> 00:21:08,228
+uns auf response.content[1].id beziehen.
+
+449
+00:21:08,790 --> 00:21:11,313
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+450
+00:21:11,754 --> 00:21:14,297
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+451
+00:21:14,318 --> 00:21:17,521
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+452
+00:21:17,561 --> 00:21:20,464
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+453
+00:21:20,524 --> 00:21:23,047
+weise ich das Ergebnis des Aufrufs von get current date time
+
+454
+00:21:23,087 --> 00:21:25,610
+wie auch immer, nur result zu.
+
+455
+00:21:26,632 --> 00:21:29,135
+Ich werde das erneut ausführen. Und dann
+
+456
+00:21:29,236 --> 00:21:32,019
+werde ich mich auf content = result beziehen.
+
+457
+00:21:32,039 --> 00:21:34,882
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+458
+00:21:34,923 --> 00:21:37,706
+werde ich is_error = False setzen.
+
+459
+00:21:37,727 --> 00:21:40,409
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+460
+00:21:40,430 --> 00:21:43,313
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+461
+00:21:43,333 --> 00:21:45,917
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+462
+00:21:45,977 --> 00:21:48,660
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+463
+00:21:48,720 --> 00:21:51,403
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+464
+00:21:51,422 --> 00:21:54,206
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+465
+00:21:54,326 --> 00:21:56,849
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+466
+00:21:57,133 --> 00:21:59,656
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+467
+00:21:59,796 --> 00:22:02,519
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+468
+00:22:02,679 --> 00:22:05,302
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+469
+00:22:05,322 --> 00:22:07,845
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+470
+00:22:07,865 --> 00:22:10,448
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+471
+00:22:10,468 --> 00:22:12,991
+eine neue Nachricht anhängen, die eine Rolle
+
+472
+00:22:13,292 --> 00:22:16,295
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+473
+00:22:16,315 --> 00:22:18,838
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+474
+00:22:18,939 --> 00:22:21,582
+eine tool_use_id, die mit der ID dieses
+
+475
+00:22:21,602 --> 00:22:24,365
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+476
+00:22:24,405 --> 00:22:27,048
+uns auf response.content[1].id beziehen.
+
+477
+00:22:27,610 --> 00:22:30,133
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+478
+00:22:30,574 --> 00:22:33,117
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+479
+00:22:33,138 --> 00:22:36,341
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+480
+00:22:36,381 --> 00:22:39,284
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+481
+00:22:39,344 --> 00:22:41,867
+weise ich das Ergebnis des Aufrufs von get current date time
+
+482
+00:22:41,907 --> 00:22:44,430
+wie auch immer, nur result zu.
+
+483
+00:22:45,452 --> 00:22:47,955
+Ich werde das erneut ausführen. Und dann
+
+484
+00:22:48,056 --> 00:22:50,839
+werde ich mich auf content = result beziehen.
+
+485
+00:22:50,859 --> 00:22:53,702
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+486
+00:22:53,743 --> 00:22:56,526
+werde ich is_error = False setzen.
+
+487
+00:22:56,547 --> 00:22:59,229
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+488
+00:22:59,250 --> 00:23:02,133
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+489
+00:23:02,153 --> 00:23:04,737
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+490
+00:23:04,797 --> 00:23:07,480
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+491
+00:23:07,540 --> 00:23:10,223
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+492
+00:23:10,242 --> 00:23:13,026
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+493
+00:23:13,146 --> 00:23:15,669
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+494
+00:23:15,953 --> 00:23:18,476
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+495
+00:23:18,616 --> 00:23:21,339
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+496
+00:23:21,499 --> 00:23:24,122
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+497
+00:23:24,142 --> 00:23:26,665
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+498
+00:23:26,685 --> 00:23:29,268
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+499
+00:23:29,288 --> 00:23:31,811
+eine neue Nachricht anhängen, die eine Rolle
+
+500
+00:23:32,112 --> 00:23:35,115
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+501
+00:23:35,135 --> 00:23:37,658
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+502
+00:23:37,759 --> 00:23:40,342
+eine tool_use_id, die mit der ID dieses
+
+503
+00:23:40,362 --> 00:23:43,125
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+504
+00:23:43,165 --> 00:23:45,808
+uns auf response.content[1].id beziehen.
+
+505
+00:23:46,370 --> 00:23:48,893
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+506
+00:23:49,334 --> 00:23:51,877
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+507
+00:23:51,898 --> 00:23:55,101
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+508
+00:23:55,141 --> 00:23:58,044
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+509
+00:23:58,104 --> 00:24:00,627
+weise ich das Ergebnis des Aufrufs von get current date time
+
+510
+00:24:00,667 --> 00:24:03,190
+wie auch immer, nur result zu.
+
+511
+00:24:04,212 --> 00:24:06,715
+Ich werde das erneut ausführen. Und dann
+
+512
+00:24:06,816 --> 00:24:09,600
+werde ich mich auf content = result beziehen.
+
+513
+00:24:09,619 --> 00:24:12,462
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+514
+00:24:12,503 --> 00:24:15,286
+werde ich is_error = False setzen.
+
+515
+00:24:15,307 --> 00:24:17,990
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+516
+00:24:18,011 --> 00:24:20,894
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+517
+00:24:20,913 --> 00:24:23,537
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+518
+00:24:23,597 --> 00:24:26,280
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+519
+00:24:26,340 --> 00:24:29,023
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+520
+00:24:29,042 --> 00:24:31,826
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+521
+00:24:31,946 --> 00:24:34,469
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+522
+00:24:34,753 --> 00:24:37,276
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+523
+00:24:37,416 --> 00:24:40,139
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+524
+00:24:40,299 --> 00:24:42,922
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+525
+00:24:42,942 --> 00:24:45,465
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+526
+00:24:45,485 --> 00:24:48,068
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+527
+00:24:48,088 --> 00:24:50,611
+eine neue Nachricht anhängen, die eine Rolle
+
+528
+00:24:50,912 --> 00:24:53,915
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+529
+00:24:53,935 --> 00:24:56,458
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+530
+00:24:56,559 --> 00:24:59,202
+eine tool_use_id, die mit der ID dieses
+
+531
+00:24:59,222 --> 00:25:01,985
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+532
+00:25:02,025 --> 00:25:04,668
+uns auf response.content[1].id beziehen.
+
+533
+00:25:05,230 --> 00:25:07,753
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+534
+00:25:08,194 --> 00:25:10,737
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+535
+00:25:10,758 --> 00:25:13,961
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+536
+00:25:13,981 --> 00:25:16,884
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+537
+00:25:16,944 --> 00:25:19,467
+weise ich das Ergebnis des Aufrufs von get current date time
+
+538
+00:25:19,507 --> 00:25:22,030
+wie auch immer, nur result zu.
+
+539
+00:25:23,052 --> 00:25:25,555
+Ich werde das erneut ausführen. Und dann
+
+540
+00:25:25,656 --> 00:25:28,439
+werde ich mich auf content = result beziehen.
+
+541
+00:25:28,459 --> 00:25:31,302
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+542
+00:25:31,343 --> 00:25:34,126
+werde ich is_error = False setzen.
+
+543
+00:25:34,147 --> 00:25:36,830
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+544
+00:25:36,851 --> 00:25:39,734
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+545
+00:25:39,753 --> 00:25:42,337
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+546
+00:25:42,397 --> 00:25:45,080
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+547
+00:25:45,140 --> 00:25:47,823
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+548
+00:25:47,842 --> 00:25:50,626
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+549
+00:25:50,746 --> 00:25:53,269
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+550
+00:25:53,553 --> 00:25:56,076
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+551
+00:25:56,216 --> 00:25:58,939
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+552
+00:25:59,099 --> 00:26:01,722
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+553
+00:26:01,742 --> 00:26:04,265
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+554
+00:26:04,285 --> 00:26:06,868
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+555
+00:26:06,888 --> 00:26:09,411
+eine neue Nachricht anhängen, die eine Rolle
+
+556
+00:26:09,712 --> 00:26:12,715
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+557
+00:26:12,735 --> 00:26:15,258
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+558
+00:26:15,359 --> 00:26:17,942
+eine tool_use_id, die mit der ID dieses
+
+559
+00:26:17,962 --> 00:26:20,725
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+560
+00:26:20,765 --> 00:26:23,408
+uns auf response.content[1].id beziehen.
+
+561
+00:26:23,970 --> 00:26:26,493
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+562
+00:26:26,934 --> 00:26:29,477
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+563
+00:26:29,498 --> 00:26:32,701
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+564
+00:26:32,741 --> 00:26:35,644
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+565
+00:26:35,704 --> 00:26:38,227
+weise ich das Ergebnis des Aufrufs von get current date time
+
+566
+00:26:38,267 --> 00:26:40,790
+wie auch immer, nur result zu.
+
+567
+00:26:41,812 --> 00:26:44,315
+Ich werde das erneut ausführen. Und dann
+
+568
+00:26:44,416 --> 00:26:47,200
+werde ich mich auf content = result beziehen.
+
+569
+00:26:47,219 --> 00:26:50,062
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+570
+00:26:50,103 --> 00:26:52,886
+werde ich is_error = False setzen.
+
+571
+00:26:52,907 --> 00:26:55,590
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+572
+00:26:55,611 --> 00:26:58,494
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+573
+00:26:58,513 --> 00:27:01,097
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+574
+00:27:01,157 --> 00:27:03,840
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+575
+00:27:03,900 --> 00:27:06,583
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+576
+00:27:06,602 --> 00:27:09,386
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+577
+00:27:09,506 --> 00:27:12,029
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+578
+00:27:12,313 --> 00:27:14,836
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+579
+00:27:14,976 --> 00:27:17,699
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+580
+00:27:17,859 --> 00:27:20,482
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+581
+00:27:20,502 --> 00:27:23,025
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+582
+00:27:23,045 --> 00:27:25,628
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+583
+00:27:25,648 --> 00:27:28,171
+eine neue Nachricht anhängen, die eine Rolle
+
+584
+00:27:28,472 --> 00:27:31,475
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+585
+00:27:31,495 --> 00:27:34,018
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+586
+00:27:34,119 --> 00:27:36,762
+eine tool_use_id, die mit der ID dieses
+
+587
+00:27:36,782 --> 00:27:39,545
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+588
+00:27:39,585 --> 00:27:42,228
+uns auf response.content[1].id beziehen.
+
+589
+00:27:42,790 --> 00:27:45,313
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+590
+00:27:45,754 --> 00:27:48,297
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+591
+00:27:48,318 --> 00:27:51,521
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+592
+00:27:51,561 --> 00:27:54,464
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+593
+00:27:54,524 --> 00:27:57,047
+weise ich das Ergebnis des Aufrufs von get current date time
+
+594
+00:27:57,087 --> 00:27:59,610
+wie auch immer, nur result zu.
+
+595
+00:28:00,632 --> 00:28:03,135
+Ich werde das erneut ausführen. Und dann
+
+596
+00:28:03,236 --> 00:28:06,019
+werde ich mich auf content = result beziehen.
+
+597
+00:28:06,039 --> 00:28:08,882
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+598
+00:28:08,923 --> 00:28:11,706
+werde ich is_error = False setzen.
+
+599
+00:28:11,727 --> 00:28:14,409
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+600
+00:28:14,430 --> 00:28:17,313
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+601
+00:28:17,333 --> 00:28:19,917
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+602
+00:28:19,977 --> 00:28:22,660
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+603
+00:28:22,720 --> 00:28:25,403
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+604
+00:28:25,422 --> 00:28:28,206
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+605
+00:28:28,326 --> 00:28:30,849
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+606
+00:28:31,133 --> 00:28:33,656
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+607
+00:28:33,796 --> 00:28:36,519
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+608
+00:28:36,679 --> 00:28:39,302
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+609
+00:28:39,322 --> 00:28:41,845
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+610
+00:28:41,865 --> 00:28:44,448
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+611
+00:28:44,468 --> 00:28:47,051
+eine neue Nachricht anhängen, die eine Rolle
+
+612
+00:28:47,352 --> 00:28:50,355
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+613
+00:28:50,375 --> 00:28:52,978
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+614
+00:28:53,079 --> 00:28:55,722
+eine tool_use_id, die mit der ID dieses
+
+615
+00:28:55,742 --> 00:28:58,505
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+616
+00:28:58,545 --> 00:29:01,188
+uns auf response.content[1].id beziehen.
+
+617
+00:29:01,750 --> 00:29:04,273
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+618
+00:29:04,714 --> 00:29:07,257
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+619
+00:29:07,278 --> 00:29:10,481
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+620
+00:29:10,521 --> 00:29:13,424
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+621
+00:29:13,484 --> 00:29:15,907
+weise ich das Ergebnis des Aufrufs von get current date time
+
+622
+00:29:15,947 --> 00:29:18,530
+wie auch immer, nur result zu.
+
+623
+00:29:19,552 --> 00:29:22,055
+Ich werde das erneut ausführen. Und dann
+
+624
+00:29:22,156 --> 00:29:24,939
+werde ich mich auf content = result beziehen.
+
+625
+00:29:24,959 --> 00:29:27,802
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+626
+00:29:27,843 --> 00:29:30,626
+werde ich is_error = False setzen.
+
+627
+00:29:30,647 --> 00:29:33,330
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+628
+00:29:33,351 --> 00:29:36,234
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+629
+00:29:36,253 --> 00:29:38,837
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+630
+00:29:38,897 --> 00:29:41,580
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+631
+00:29:41,640 --> 00:29:44,323
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+632
+00:29:44,342 --> 00:29:47,126
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+633
+00:29:47,246 --> 00:29:49,769
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+634
+00:29:50,053 --> 00:29:52,576
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+635
+00:29:52,716 --> 00:29:55,439
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+636
+00:29:55,599 --> 00:29:58,222
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+637
+00:29:58,242 --> 00:30:00,765
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+638
+00:30:00,785 --> 00:30:03,368
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+639
+00:30:03,388 --> 00:30:05,911
+eine neue Nachricht anhängen, die eine Rolle
+
+640
+00:30:06,212 --> 00:30:09,215
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+641
+00:30:09,235 --> 00:30:11,758
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+642
+00:30:11,859 --> 00:30:14,502
+eine tool_use_id, die mit der ID dieses
+
+643
+00:30:14,522 --> 00:30:17,285
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+644
+00:30:17,325 --> 00:30:19,968
+uns auf response.content[1].id beziehen.
+
+645
+00:30:20,530 --> 00:30:23,053
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+646
+00:30:23,494 --> 00:30:26,037
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+647
+00:30:26,058 --> 00:30:29,261
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+648
+00:30:29,301 --> 00:30:32,204
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+649
+00:30:32,264 --> 00:30:34,787
+weise ich das Ergebnis des Aufrufs von get current date time
+
+650
+00:30:34,827 --> 00:30:37,350
+wie auch immer, nur result zu.
+
+651
+00:30:38,372 --> 00:30:40,875
+Ich werde das erneut ausführen. Und dann
+
+652
+00:30:40,976 --> 00:30:43,759
+werde ich mich auf content = result beziehen.
+
+653
+00:30:43,779 --> 00:30:46,622
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+654
+00:30:46,663 --> 00:30:49,446
+werde ich is_error = False setzen.
+
+655
+00:30:49,467 --> 00:30:52,150
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+656
+00:30:52,171 --> 00:30:55,054
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+657
+00:30:55,073 --> 00:30:57,657
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+658
+00:30:57,717 --> 00:31:00,400
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+659
+00:31:00,460 --> 00:31:03,143
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+660
+00:31:03,162 --> 00:31:05,946
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+661
+00:31:06,066 --> 00:31:08,589
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+662
+00:31:08,873 --> 00:31:11,396
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+663
+00:31:11,536 --> 00:31:14,259
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+664
+00:31:14,419 --> 00:31:17,042
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+665
+00:31:17,062 --> 00:31:19,585
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+666
+00:31:19,605 --> 00:31:22,188
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+667
+00:31:22,208 --> 00:31:24,731
+eine neue Nachricht anhängen, die eine Rolle
+
+668
+00:31:25,032 --> 00:31:28,035
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+669
+00:31:28,055 --> 00:31:30,578
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+670
+00:31:30,679 --> 00:31:33,322
+eine tool_use_id, die mit der ID dieses
+
+671
+00:31:33,342 --> 00:31:36,105
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+672
+00:31:36,145 --> 00:31:38,788
+uns auf response.content[1].id beziehen.
+
+673
+00:31:39,350 --> 00:31:41,873
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+674
+00:31:42,314 --> 00:31:44,857
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+675
+00:31:44,878 --> 00:31:48,081
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+676
+00:31:48,121 --> 00:31:51,024
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+677
+00:31:51,084 --> 00:31:53,607
+weise ich das Ergebnis des Aufrufs von get current date time
+
+678
+00:31:53,647 --> 00:31:56,170
+wie auch immer, nur result zu.
+
+679
+00:31:57,192 --> 00:31:59,695
+Ich werde das erneut ausführen. Und dann
+
+680
+00:31:59,796 --> 00:32:02,579
+werde ich mich auf content = result beziehen.
+
+681
+00:32:02,599 --> 00:32:05,442
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+682
+00:32:05,483 --> 00:32:08,266
+werde ich is_error = False setzen.
+
+683
+00:32:08,287 --> 00:32:10,970
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+684
+00:32:10,991 --> 00:32:13,874
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+685
+00:32:13,893 --> 00:32:16,477
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+686
+00:32:16,537 --> 00:32:19,220
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+687
+00:32:19,280 --> 00:32:21,963
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+688
+00:32:21,982 --> 00:32:24,766
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+689
+00:32:24,886 --> 00:32:27,409
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+690
+00:32:27,693 --> 00:32:30,216
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+691
+00:32:30,356 --> 00:32:33,079
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+692
+00:32:33,239 --> 00:32:35,862
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+693
+00:32:35,882 --> 00:32:38,405
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+694
+00:32:38,425 --> 00:32:41,008
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+695
+00:32:41,028 --> 00:32:43,551
+eine neue Nachricht anhängen, die eine Rolle
+
+696
+00:32:43,852 --> 00:32:46,855
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+697
+00:32:46,875 --> 00:32:49,398
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+698
+00:32:49,579 --> 00:32:52,222
+eine tool_use_id, die mit der ID dieses
+
+699
+00:32:52,242 --> 00:32:55,005
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+700
+00:32:55,045 --> 00:32:57,688
+uns auf response.content[1].id beziehen.
+
+701
+00:32:58,250 --> 00:33:00,773
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+702
+00:33:01,214 --> 00:33:03,757
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+703
+00:33:03,778 --> 00:33:07,079
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+704
+00:33:07,119 --> 00:33:10,022
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+705
+00:33:10,082 --> 00:33:12,605
+weise ich das Ergebnis des Aufrufs von get current date time
+
+706
+00:33:12,645 --> 00:33:15,168
+wie auch immer, nur result zu.
+
+707
+00:33:16,190 --> 00:33:18,693
+Ich werde das erneut ausführen. Und dann
+
+708
+00:33:18,794 --> 00:33:21,577
+werde ich mich auf content = result beziehen.
+
+709
+00:33:21,597 --> 00:33:24,440
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+710
+00:33:24,481 --> 00:33:27,264
+werde ich is_error = False setzen.
+
+711
+00:33:27,285 --> 00:33:30,068
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+712
+00:33:30,089 --> 00:33:32,972
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+713
+00:33:32,992 --> 00:33:35,576
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+714
+00:33:35,636 --> 00:33:38,319
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+715
+00:33:38,379 --> 00:33:41,062
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+716
+00:33:41,081 --> 00:33:43,865
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+717
+00:33:43,985 --> 00:33:46,508
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+718
+00:33:46,792 --> 00:33:49,315
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+719
+00:33:49,455 --> 00:33:52,178
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+720
+00:33:52,338 --> 00:33:54,961
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+721
+00:33:54,981 --> 00:33:57,504
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+722
+00:33:57,524 --> 00:34:00,107
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+723
+00:34:00,127 --> 00:34:02,650
+eine neue Nachricht anhängen, die eine Rolle
+
+724
+00:34:02,951 --> 00:34:05,954
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+725
+00:34:05,974 --> 00:34:08,497
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+726
+00:34:08,598 --> 00:34:11,241
+eine tool_use_id, die mit der ID dieses
+
+727
+00:34:11,261 --> 00:34:14,024
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+728
+00:34:14,064 --> 00:34:16,707
+uns auf response.content[1].id beziehen.
+
+729
+00:34:17,269 --> 00:34:19,792
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+730
+00:34:20,233 --> 00:34:22,776
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+731
+00:34:22,797 --> 00:34:25,900
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+732
+00:34:25,940 --> 00:34:28,843
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+733
+00:34:28,903 --> 00:34:31,426
+weise ich das Ergebnis des Aufrufs von get current date time
+
+734
+00:34:31,466 --> 00:34:33,989
+wie auch immer, nur result zu.
+
+735
+00:34:35,011 --> 00:34:37,514
+Ich werde das erneut ausführen. Und dann
+
+736
+00:34:37,615 --> 00:34:40,398
+werde ich mich auf content = result beziehen.
+
+737
+00:34:40,418 --> 00:34:43,261
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+738
+00:34:43,302 --> 00:34:46,085
+werde ich is_error = False setzen.
+
+739
+00:34:46,106 --> 00:34:48,788
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+740
+00:34:48,809 --> 00:34:51,692
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+741
+00:34:51,712 --> 00:34:54,295
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+742
+00:34:54,355 --> 00:34:57,038
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+743
+00:34:57,098 --> 00:34:59,781
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+744
+00:34:59,800 --> 00:35:02,584
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+745
+00:35:02,704 --> 00:35:05,227
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+746
+00:35:05,511 --> 00:35:08,034
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+747
+00:35:08,174 --> 00:35:10,897
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+748
+00:35:11,057 --> 00:35:13,680
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+749
+00:35:13,700 --> 00:35:16,223
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+750
+00:35:16,243 --> 00:35:18,826
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+751
+00:35:18,846 --> 00:35:21,369
+eine neue Nachricht anhängen, die eine Rolle
+
+752
+00:35:21,670 --> 00:35:24,673
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+753
+00:35:24,693 --> 00:35:27,216
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+754
+00:35:27,317 --> 00:35:29,960
+eine tool_use_id, die mit der ID dieses
+
+755
+00:35:29,980 --> 00:35:32,743
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+756
+00:35:32,783 --> 00:35:35,426
+uns auf response.content[1].id beziehen.
+
+757
+00:35:36,028 --> 00:35:38,551
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+758
+00:35:38,992 --> 00:35:41,535
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+759
+00:35:41,556 --> 00:35:44,759
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+760
+00:35:44,799 --> 00:35:47,702
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+761
+00:35:47,762 --> 00:35:50,285
+weise ich das Ergebnis des Aufrufs von get current date time
+
+762
+00:35:50,325 --> 00:35:52,848
+wie auch immer, nur result zu.
+
+763
+00:35:53,870 --> 00:35:56,373
+Ich werde das erneut ausführen. Und dann
+
+764
+00:35:56,474 --> 00:35:59,257
+werde ich mich auf content = result beziehen.
+
+765
+00:35:59,277 --> 00:36:02,120
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+766
+00:36:02,161 --> 00:36:04,944
+werde ich is_error = False setzen.
+
+767
+00:36:04,965 --> 00:36:07,648
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+768
+00:36:07,669 --> 00:36:10,552
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+769
+00:36:10,572 --> 00:36:13,155
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+770
+00:36:13,215 --> 00:36:15,978
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+771
+00:36:16,038 --> 00:36:18,721
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+772
+00:36:18,740 --> 00:36:21,524
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+773
+00:36:21,644 --> 00:36:24,167
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+774
+00:36:24,451 --> 00:36:26,974
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+775
+00:36:27,114 --> 00:36:29,837
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+776
+00:36:29,997 --> 00:36:32,620
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+777
+00:36:32,640 --> 00:36:35,163
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+778
+00:36:35,183 --> 00:36:37,766
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+779
+00:36:37,786 --> 00:36:40,309
+eine neue Nachricht anhängen, die eine Rolle
+
+780
+00:36:40,610 --> 00:36:43,613
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+781
+00:36:43,633 --> 00:36:46,156
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+782
+00:36:46,257 --> 00:36:48,840
+eine tool_use_id, die mit der ID dieses
+
+783
+00:36:48,860 --> 00:36:51,623
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+784
+00:36:51,663 --> 00:36:54,306
+uns auf response.content[1].id beziehen.
+
+785
+00:36:54,868 --> 00:36:57,391
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+786
+00:36:57,832 --> 00:37:00,375
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+787
+00:37:00,396 --> 00:37:03,599
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+788
+00:37:03,639 --> 00:37:06,542
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+789
+00:37:06,602 --> 00:37:09,125
+weise ich das Ergebnis des Aufrufs von get current date time
+
+790
+00:37:09,165 --> 00:37:11,688
+wie auch immer, nur result zu.
+
+791
+00:37:12,710 --> 00:37:15,213
+Ich werde das erneut ausführen. Und dann
+
+792
+00:37:15,314 --> 00:37:18,177
+werde ich mich auf content = result beziehen.
+
+793
+00:37:18,197 --> 00:37:21,040
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+794
+00:37:21,081 --> 00:37:23,864
+werde ich is_error = False setzen.
+
+795
+00:37:23,885 --> 00:37:26,568
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+796
+00:37:26,589 --> 00:37:29,472
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+797
+00:37:29,492 --> 00:37:32,075
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+798
+00:37:32,135 --> 00:37:34,818
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+799
+00:37:34,878 --> 00:37:37,561
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+800
+00:37:37,580 --> 00:37:40,364
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+801
+00:37:40,484 --> 00:37:43,007
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+802
+00:37:43,291 --> 00:37:45,814
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+803
+00:37:45,954 --> 00:37:48,677
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+804
+00:37:48,837 --> 00:37:51,460
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+805
+00:37:51,480 --> 00:37:54,003
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+806
+00:37:54,023 --> 00:37:56,606
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+807
+00:37:56,626 --> 00:37:59,149
+eine neue Nachricht anhängen, die eine Rolle
+
+808
+00:37:59,450 --> 00:38:02,453
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+809
+00:38:02,473 --> 00:38:05,096
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+810
+00:38:05,197 --> 00:38:07,840
+eine tool_use_id, die mit der ID dieses
+
+811
+00:38:07,860 --> 00:38:10,623
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+812
+00:38:10,663 --> 00:38:13,306
+uns auf response.content[1].id beziehen.
+
+813
+00:38:13,868 --> 00:38:16,391
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+814
+00:38:16,832 --> 00:38:19,375
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+815
+00:38:19,396 --> 00:38:22,599
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+816
+00:38:22,639 --> 00:38:25,542
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+817
+00:38:25,602 --> 00:38:28,125
+weise ich das Ergebnis des Aufrufs von get current date time
+
+818
+00:38:28,165 --> 00:38:30,688
+wie auch immer, nur result zu.
+
+819
+00:38:31,710 --> 00:38:34,213
+Ich werde das erneut ausführen. Und dann
+
+820
+00:38:34,314 --> 00:38:37,097
+werde ich mich auf content = result beziehen.
+
+821
+00:38:37,117 --> 00:38:39,960
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+822
+00:38:40,001 --> 00:38:42,784
+werde ich is_error = False setzen.
+
+823
+00:38:42,805 --> 00:38:45,488
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+824
+00:38:45,509 --> 00:38:48,392
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+825
+00:38:48,412 --> 00:38:50,995
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+826
+00:38:51,055 --> 00:38:53,738
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+827
+00:38:53,798 --> 00:38:56,481
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+828
+00:38:56,500 --> 00:38:59,284
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+829
+00:38:59,404 --> 00:39:01,927
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+830
+00:39:02,211 --> 00:39:04,734
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+831
+00:39:04,874 --> 00:39:07,597
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+832
+00:39:07,757 --> 00:39:10,380
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+833
+00:39:10,400 --> 00:39:12,923
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+834
+00:39:12,943 --> 00:39:15,526
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+835
+00:39:15,546 --> 00:39:18,069
+eine neue Nachricht anhängen, die eine Rolle
+
+836
+00:39:18,370 --> 00:39:21,373
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+837
+00:39:21,393 --> 00:39:23,916
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+838
+00:39:24,017 --> 00:39:26,660
+eine tool_use_id, die mit der ID dieses
+
+839
+00:39:26,680 --> 00:39:29,443
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+840
+00:39:29,483 --> 00:39:32,126
+uns auf response.content[1].id beziehen.
+
+841
+00:39:32,688 --> 00:39:35,211
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+842
+00:39:35,652 --> 00:39:38,195
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+843
+00:39:38,216 --> 00:39:41,419
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+844
+00:39:41,459 --> 00:39:44,362
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+845
+00:39:44,422 --> 00:39:46,945
+weise ich das Ergebnis des Aufrufs von get current date time
+
+846
+00:39:46,985 --> 00:39:49,508
+wie auch immer, nur result zu.
+
+847
+00:39:50,530 --> 00:39:53,033
+Ich werde das erneut ausführen. Und dann
+
+848
+00:39:53,134 --> 00:39:55,917
+werde ich mich auf content = result beziehen.
+
+849
+00:39:55,937 --> 00:39:58,780
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+850
+00:39:58,821 --> 00:40:01,604
+werde ich is_error = False setzen.
+
+851
+00:40:01,625 --> 00:40:04,308
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+852
+00:40:04,329 --> 00:40:07,212
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+853
+00:40:07,232 --> 00:40:09,815
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+854
+00:40:09,875 --> 00:40:12,558
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+855
+00:40:12,618 --> 00:40:15,301
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+856
+00:40:15,320 --> 00:40:18,104
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+857
+00:40:18,224 --> 00:40:20,747
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+858
+00:40:21,031 --> 00:40:23,554
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+859
+00:40:23,694 --> 00:40:26,417
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+860
+00:40:26,577 --> 00:40:29,200
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+861
+00:40:29,220 --> 00:40:31,743
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+862
+00:40:31,763 --> 00:40:34,346
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+863
+00:40:34,366 --> 00:40:36,889
+eine neue Nachricht anhängen, die eine Rolle
+
+864
+00:40:37,190 --> 00:40:40,193
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+865
+00:40:40,213 --> 00:40:42,736
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+866
+00:40:42,837 --> 00:40:45,480
+eine tool_use_id, die mit der ID dieses
+
+867
+00:40:45,500 --> 00:40:48,263
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+868
+00:40:48,303 --> 00:40:50,946
+uns auf response.content[1].id beziehen.
+
+869
+00:40:51,508 --> 00:40:54,031
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+870
+00:40:54,472 --> 00:40:57,015
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+871
+00:40:57,036 --> 00:41:00,239
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+872
+00:41:00,279 --> 00:41:03,182
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+873
+00:41:03,242 --> 00:41:05,765
+weise ich das Ergebnis des Aufrufs von get current date time
+
+874
+00:41:05,805 --> 00:41:08,328
+wie auch immer, nur result zu.
+
+875
+00:41:09,350 --> 00:41:11,853
+Ich werde das erneut ausführen. Und dann
+
+876
+00:41:11,954 --> 00:41:14,737
+werde ich mich auf content = result beziehen.
+
+877
+00:41:14,757 --> 00:41:17,500
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+878
+00:41:17,541 --> 00:41:20,324
+werde ich is_error = False setzen.
+
+879
+00:41:20,345 --> 00:41:23,028
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+880
+00:41:23,049 --> 00:41:25,932
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+881
+00:41:25,952 --> 00:41:28,535
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+882
+00:41:28,595 --> 00:41:31,278
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+883
+00:41:31,338 --> 00:41:34,021
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+884
+00:41:34,040 --> 00:41:36,824
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+885
+00:41:36,944 --> 00:41:39,467
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+886
+00:41:39,751 --> 00:41:42,274
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+887
+00:41:42,414 --> 00:41:45,137
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+888
+00:41:45,297 --> 00:41:47,920
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+889
+00:41:47,940 --> 00:41:50,463
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+890
+00:41:50,483 --> 00:41:53,066
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+891
+00:41:53,086 --> 00:41:55,609
+eine neue Nachricht anhängen, die eine Rolle
+
+892
+00:41:55,910 --> 00:41:58,913
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+893
+00:41:58,933 --> 00:42:01,456
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+894
+00:42:01,557 --> 00:42:04,140
+eine tool_use_id, die mit der ID dieses
+
+895
+00:42:04,160 --> 00:42:06,923
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+896
+00:42:06,963 --> 00:42:09,606
+uns auf response.content[1].id beziehen.
+
+897
+00:42:10,168 --> 00:42:12,691
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+898
+00:42:13,132 --> 00:42:15,675
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+899
+00:42:15,696 --> 00:42:18,900
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+900
+00:42:18,940 --> 00:42:21,843
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+901
+00:42:21,903 --> 00:42:24,426
+weise ich das Ergebnis des Aufrufs von get current date time
+
+902
+00:42:24,466 --> 00:42:26,989
+wie auch immer, nur result zu.
+
+903
+00:42:28,011 --> 00:42:30,514
+Ich werde das erneut ausführen. Und dann
+
+904
+00:42:30,615 --> 00:42:33,398
+werde ich mich auf content = result beziehen.
+
+905
+00:42:33,418 --> 00:42:36,261
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+906
+00:42:36,302 --> 00:42:39,085
+werde ich is_error = False setzen.
+
+907
+00:42:39,106 --> 00:42:41,788
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+908
+00:42:41,809 --> 00:42:44,692
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+909
+00:42:44,712 --> 00:42:47,295
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+910
+00:42:47,355 --> 00:42:50,038
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+911
+00:42:50,098 --> 00:42:52,781
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+912
+00:42:52,800 --> 00:42:55,584
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+913
+00:42:55,704 --> 00:42:58,227
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+914
+00:42:58,511 --> 00:43:01,034
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+915
+00:43:01,174 --> 00:43:03,897
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+916
+00:43:04,057 --> 00:43:06,680
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+917
+00:43:06,700 --> 00:43:09,223
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+918
+00:43:09,243 --> 00:43:11,826
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+919
+00:43:11,846 --> 00:43:14,369
+eine neue Nachricht anhängen, die eine Rolle
+
+920
+00:43:14,670 --> 00:43:17,673
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+921
+00:43:17,693 --> 00:43:20,216
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+922
+00:43:20,317 --> 00:43:22,960
+eine tool_use_id, die mit der ID dieses
+
+923
+00:43:22,980 --> 00:43:25,743
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+924
+00:43:25,783 --> 00:43:28,426
+uns auf response.content[1].id beziehen.
+
+925
+00:43:29,028 --> 00:43:31,551
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+926
+00:43:31,992 --> 00:43:34,535
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+927
+00:43:34,556 --> 00:43:37,759
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+928
+00:43:37,859 --> 00:43:40,762
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+929
+00:43:40,822 --> 00:43:43,345
+weise ich das Ergebnis des Aufrufs von get current date time
+
+930
+00:43:43,385 --> 00:43:45,908
+wie auch immer, nur result zu.
+
+931
+00:43:46,930 --> 00:43:49,433
+Ich werde das erneut ausführen. Und dann
+
+932
+00:43:49,534 --> 00:43:52,317
+werde ich mich auf content = result beziehen.
+
+933
+00:43:52,337 --> 00:43:55,180
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+934
+00:43:55,221 --> 00:43:58,004
+werde ich is_error = False setzen.
+
+935
+00:43:58,025 --> 00:44:00,708
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+936
+00:44:00,729 --> 00:44:03,612
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+937
+00:44:03,632 --> 00:44:06,215
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+938
+00:44:06,275 --> 00:44:08,958
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+939
+00:44:09,018 --> 00:44:11,701
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+940
+00:44:11,720 --> 00:44:14,504
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+941
+00:44:14,624 --> 00:44:17,147
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+942
+00:44:17,431 --> 00:44:19,954
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+943
+00:44:20,094 --> 00:44:22,817
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+944
+00:44:22,977 --> 00:44:25,500
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+945
+00:44:25,520 --> 00:44:28,043
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+946
+00:44:28,063 --> 00:44:30,646
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+947
+00:44:30,666 --> 00:44:33,189
+eine neue Nachricht anhängen, die eine Rolle
+
+948
+00:44:33,490 --> 00:44:36,493
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+949
+00:44:36,513 --> 00:44:39,036
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+950
+00:44:39,137 --> 00:44:41,780
+eine tool_use_id, die mit der ID dieses
+
+951
+00:44:41,800 --> 00:44:44,563
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+952
+00:44:44,603 --> 00:44:47,246
+uns auf response.content[1].id beziehen.
+
+953
+00:44:47,808 --> 00:44:50,331
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+954
+00:44:50,772 --> 00:44:53,315
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+955
+00:44:53,336 --> 00:44:56,539
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+956
+00:44:56,579 --> 00:44:59,482
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+957
+00:44:59,542 --> 00:45:02,065
+weise ich das Ergebnis des Aufrufs von get current date time
+
+958
+00:45:02,105 --> 00:45:04,628
+wie auch immer, nur result zu.
+
+959
+00:45:05,650 --> 00:45:08,153
+Ich werde das erneut ausführen. Und dann
+
+960
+00:45:08,254 --> 00:45:11,037
+werde ich mich auf content = result beziehen.
+
+961
+00:45:11,057 --> 00:45:13,890
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+962
+00:45:13,931 --> 00:45:16,714
+werde ich is_error = False setzen.
+
+963
+00:45:16,735 --> 00:45:19,418
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+964
+00:45:19,439 --> 00:45:22,322
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+965
+00:45:22,342 --> 00:45:24,925
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+966
+00:45:24,985 --> 00:45:27,668
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+967
+00:45:27,728 --> 00:45:30,411
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+968
+00:45:30,430 --> 00:45:33,214
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+969
+00:45:33,334 --> 00:45:35,857
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+970
+00:45:36,141 --> 00:45:38,664
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+971
+00:45:38,804 --> 00:45:41,527
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+972
+00:45:41,687 --> 00:45:44,310
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+973
+00:45:44,330 --> 00:45:46,853
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+974
+00:45:46,873 --> 00:45:49,456
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+975
+00:45:49,476 --> 00:45:51,999
+eine neue Nachricht anhängen, die eine Rolle
+
+976
+00:45:52,300 --> 00:45:55,303
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+977
+00:45:55,323 --> 00:45:57,846
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+978
+00:45:57,947 --> 00:46:00,590
+eine tool_use_id, die mit der ID dieses
+
+979
+00:46:00,610 --> 00:46:03,373
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+980
+00:46:03,413 --> 00:46:06,056
+uns auf response.content[1].id beziehen.
+
+981
+00:46:06,618 --> 00:46:09,141
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+982
+00:46:09,582 --> 00:46:12,125
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+983
+00:46:12,146 --> 00:46:15,349
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+984
+00:46:15,389 --> 00:46:18,292
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+985
+00:46:18,352 --> 00:46:20,875
+weise ich das Ergebnis des Aufrufs von get current date time
+
+986
+00:46:20,915 --> 00:46:23,438
+wie auch immer, nur result zu.
+
+987
+00:46:24,460 --> 00:46:26,963
+Ich werde das erneut ausführen. Und dann
+
+988
+00:46:27,064 --> 00:46:29,847
+werde ich mich auf content = result beziehen.
+
+989
+00:46:29,867 --> 00:46:32,710
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+990
+00:46:32,751 --> 00:46:35,534
+werde ich is_error = False setzen.
+
+991
+00:46:35,555 --> 00:46:38,238
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+992
+00:46:38,259 --> 00:46:41,142
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+993
+00:46:41,162 --> 00:46:43,745
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+994
+00:46:43,805 --> 00:46:46,488
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+995
+00:46:46,548 --> 00:46:49,231
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+996
+00:46:49,250 --> 00:46:52,034
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+997
+00:46:52,154 --> 00:46:54,677
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+998
+00:46:54,961 --> 00:46:57,484
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+999
+00:46:57,624 --> 00:47:00,347
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+1000
+00:47:00,507 --> 00:47:03,130
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+1001
+00:47:03,150 --> 00:47:05,673
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+1002
+00:47:05,693 --> 00:47:08,276
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+1003
+00:47:08,296 --> 00:47:10,819
+eine neue Nachricht anhängen, die eine Rolle
+
+1004
+00:47:11,120 --> 00:47:14,123
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+1005
+00:47:14,143 --> 00:47:16,666
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+1006
+00:47:16,767 --> 00:47:19,410
+eine tool_use_id, die mit der ID dieses
+
+1007
+00:47:19,430 --> 00:47:22,193
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+1008
+00:47:22,233 --> 00:47:24,876
+uns auf response.content[1].id beziehen.
+
+1009
+00:47:25,438 --> 00:47:27,961
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+1010
+00:47:28,402 --> 00:47:30,945
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+1011
+00:47:30,966 --> 00:47:34,169
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+1012
+00:47:34,209 --> 00:47:37,112
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+1013
+00:47:37,172 --> 00:47:39,695
+weise ich das Ergebnis des Aufrufs von get current date time
+
+1014
+00:47:39,735 --> 00:47:42,258
+wie auch immer, nur result zu.
+
+1015
+00:47:43,280 --> 00:47:45,783
+Ich werde das erneut ausführen. Und dann
+
+1016
+00:47:45,884 --> 00:47:48,667
+werde ich mich auf content = result beziehen.
+
+1017
+00:47:48,687 --> 00:47:51,530
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+1018
+00:47:51,571 --> 00:47:54,354
+werde ich is_error = False setzen.
+
+1019
+00:47:54,375 --> 00:47:57,058
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+1020
+00:47:57,079 --> 00:48:00,042
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+1021
+00:48:00,062 --> 00:48:02,645
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+1022
+00:48:02,705 --> 00:48:05,388
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+1023
+00:48:05,448 --> 00:48:08,131
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+1024
+00:48:08,150 --> 00:48:10,934
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+1025
+00:48:11,054 --> 00:48:13,577
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+1026
+00:48:13,861 --> 00:48:16,384
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+1027
+00:48:16,524 --> 00:48:19,247
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+1028
+00:48:19,407 --> 00:48:22,030
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+1029
+00:48:22,050 --> 00:48:24,573
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+1030
+00:48:24,593 --> 00:48:27,176
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+1031
+00:48:27,196 --> 00:48:29,719
+eine neue Nachricht anhängen, die eine Rolle
+
+1032
+00:48:30,020 --> 00:48:33,023
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+1033
+00:48:33,043 --> 00:48:35,566
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+1034
+00:48:35,667 --> 00:48:38,310
+eine tool_use_id, die mit der ID dieses
+
+1035
+00:48:38,330 --> 00:48:41,093
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+1036
+00:48:41,133 --> 00:48:43,776
+uns auf response.content[1].id beziehen.
+
+1037
+00:48:44,338 --> 00:48:46,861
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+1038
+00:48:47,302 --> 00:48:49,845
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+1039
+00:48:49,866 --> 00:48:53,069
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+1040
+00:48:53,109 --> 00:48:56,012
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+1041
+00:48:56,072 --> 00:48:58,595
+weise ich das Ergebnis des Aufrufs von get current date time
+
+1042
+00:48:58,635 --> 00:49:01,158
+wie auch immer, nur result zu.
+
+1043
+00:49:02,180 --> 00:49:04,683
+Ich werde das erneut ausführen. Und dann
+
+1044
+00:49:04,784 --> 00:49:07,567
+werde ich mich auf content = result beziehen.
+
+1045
+00:49:07,587 --> 00:49:10,430
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+1046
+00:49:10,471 --> 00:49:13,254
+werde ich is_error = False setzen.
+
+1047
+00:49:13,275 --> 00:49:15,958
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+1048
+00:49:15,979 --> 00:49:18,862
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+1049
+00:49:18,882 --> 00:49:21,465
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+1050
+00:49:21,525 --> 00:49:24,208
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+1051
+00:49:24,268 --> 00:49:26,951
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+1052
+00:49:26,970 --> 00:49:29,754
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+1053
+00:49:29,874 --> 00:49:32,397
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+1054
+00:49:32,681 --> 00:49:35,204
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+1055
+00:49:35,344 --> 00:49:38,067
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+1056
+00:49:38,227 --> 00:49:40,850
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+1168
+00:55:11,536 --> 00:55:14,219
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+1169
+00:55:14,239 --> 00:55:16,822
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+1170
+00:55:16,842 --> 00:55:19,365
+eine neue Nachricht anhängen, die eine Rolle
+
+1171
+00:55:19,666 --> 00:55:22,669
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+1172
+00:55:22,689 --> 00:55:25,212
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+1173
+00:55:25,313 --> 00:55:27,956
+eine tool_use_id, die mit der ID dieses
+
+1174
+00:55:27,976 --> 00:55:30,739
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+1175
+00:55:30,779 --> 00:55:33,422
+uns auf response.content[1].id beziehen.
+
+1176
+00:55:33,984 --> 00:55:36,507
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+1177
+00:55:36,948 --> 00:55:39,491
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+1178
+00:55:39,512 --> 00:55:42,715
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+1179
+00:55:42,755 --> 00:55:45,658
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+1180
+00:55:45,718 --> 00:55:48,241
+weise ich das Ergebnis des Aufrufs von get current date time
+
+1181
+00:55:48,281 --> 00:55:50,804
+wie auch immer, nur result zu.
+
+1182
+00:55:51,826 --> 00:55:54,329
+Ich werde das erneut ausführen. Und dann
+
+1183
+00:55:54,430 --> 00:55:57,213
+werde ich mich auf content = result beziehen.
+
+1184
+00:55:57,233 --> 00:56:00,076
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+1185
+00:56:00,117 --> 00:56:02,890
+werde ich is_error = False setzen.
+
+1186
+00:56:02,911 --> 00:56:05,594
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+1187
+00:56:05,615 --> 00:56:08,498
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+1188
+00:56:08,518 --> 00:56:11,091
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+1189
+00:56:11,151 --> 00:56:13,834
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+1190
+00:56:13,894 --> 00:56:16,577
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+1191
+00:56:16,596 --> 00:56:19,380
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+1192
+00:56:19,500 --> 00:56:22,023
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+1193
+00:56:22,307 --> 00:56:24,830
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+1194
+00:56:24,970 --> 00:56:27,693
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+1195
+00:56:27,853 --> 00:56:30,476
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+1196
+00:56:30,496 --> 00:56:33,019
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+1197
+00:56:33,039 --> 00:56:35,622
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+1198
+00:56:35,642 --> 00:56:38,165
+eine neue Nachricht anhängen, die eine Rolle
+
+1199
+00:56:38,466 --> 00:56:41,469
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+1200
+00:56:41,489 --> 00:56:44,012
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+1201
+00:56:44,113 --> 00:56:46,756
+eine tool_use_id, die mit der ID dieses
+
+1202
+00:56:46,776 --> 00:56:49,539
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+1203
+00:56:49,579 --> 00:56:52,222
+uns auf response.content[1].id beziehen.
+
+1204
+00:56:52,784 --> 00:56:55,307
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+1205
+00:56:55,748 --> 00:56:58,291
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+1206
+00:56:58,312 --> 00:57:01,515
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+1207
+00:57:01,555 --> 00:57:04,458
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+1208
+00:57:04,518 --> 00:57:07,041
+weise ich das Ergebnis des Aufrufs von get current date time
+
+1209
+00:57:07,081 --> 00:57:09,604
+wie auch immer, nur result zu.
+
+1210
+00:57:10,626 --> 00:57:13,129
+Ich werde das erneut ausführen. Und dann
+
+1211
+00:57:13,230 --> 00:57:16,013
+werde ich mich auf content = result beziehen.
+
+1212
+00:57:16,033 --> 00:57:18,876
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+1213
+00:57:18,917 --> 00:57:21,700
+werde ich is_error = False setzen.
+
+1214
+00:57:21,721 --> 00:57:24,404
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+1215
+00:57:24,425 --> 00:57:27,308
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+1216
+00:57:27,328 --> 00:57:29,911
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+1217
+00:57:29,971 --> 00:57:32,654
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+1218
+00:57:32,714 --> 00:57:35,397
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+1219
+00:57:35,416 --> 00:57:38,190
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+1220
+00:57:38,310 --> 00:57:40,833
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+1221
+00:57:41,117 --> 00:57:43,640
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+1222
+00:57:43,780 --> 00:57:46,503
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+1223
+00:57:46,663 --> 00:57:49,286
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+1224
+00:57:49,306 --> 00:57:51,829
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+1225
+00:57:51,849 --> 00:57:54,432
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+1226
+00:57:54,452 --> 00:57:56,975
+eine neue Nachricht anhängen, die eine Rolle
+
+1227
+00:57:57,276 --> 00:58:00,279
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+1228
+00:58:00,299 --> 00:58:02,822
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+1229
+00:58:02,923 --> 00:58:05,566
+eine tool_use_id, die mit der ID dieses
+
+1230
+00:58:05,586 --> 00:58:08,349
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+1231
+00:58:08,389 --> 00:58:11,032
+uns auf response.content[1].id beziehen.
+
+1232
+00:58:11,594 --> 00:58:14,117
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+1233
+00:58:14,558 --> 00:58:17,101
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+1234
+00:58:17,122 --> 00:58:20,325
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+1235
+00:58:20,365 --> 00:58:23,268
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+1236
+00:58:23,328 --> 00:58:25,851
+weise ich das Ergebnis des Aufrufs von get current date time
+
+1237
+00:58:25,891 --> 00:58:28,414
+wie auch immer, nur result zu.
+
+1238
+00:58:29,436 --> 00:58:31,939
+Ich werde das erneut ausführen. Und dann
+
+1239
+00:58:32,040 --> 00:58:34,823
+werde ich mich auf content = result beziehen.
+
+1240
+00:58:34,843 --> 00:58:37,686
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+1241
+00:58:37,727 --> 00:58:40,510
+werde ich is_error = False setzen.
+
+1242
+00:58:40,531 --> 00:58:43,214
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+1243
+00:58:43,235 --> 00:58:46,118
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+1244
+00:58:46,138 --> 00:58:48,721
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+1245
+00:58:48,781 --> 00:58:51,464
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+1246
+00:58:51,524 --> 00:58:54,207
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+1247
+00:58:54,226 --> 00:58:57,010
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+1248
+00:58:57,130 --> 00:58:59,653
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+1249
+00:58:59,937 --> 00:59:02,460
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+1250
+00:59:02,600 --> 00:59:05,323
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+1251
+00:59:05,483 --> 00:59:08,106
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+1252
+00:59:08,126 --> 00:59:10,649
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+1253
+00:59:10,669 --> 00:59:13,252
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+1254
+00:59:13,272 --> 00:59:15,795
+eine neue Nachricht anhängen, die eine Rolle
+
+1255
+00:59:16,096 --> 00:59:19,099
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+1256
+00:59:19,119 --> 00:59:21,642
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+1257
+00:59:21,743 --> 00:59:24,386
+eine tool_use_id, die mit der ID dieses
+
+1258
+00:59:24,406 --> 00:59:27,169
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+1259
+00:59:27,209 --> 00:59:29,852
+uns auf response.content[1].id beziehen.
+
+1260
+00:59:30,414 --> 00:59:32,937
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+1261
+00:59:33,378 --> 00:59:35,921
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+1262
+00:59:35,942 --> 00:59:39,145
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+1263
+00:59:39,185 --> 00:59:42,088
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+1264
+00:59:42,148 --> 00:59:44,671
+weise ich das Ergebnis des Aufrufs von get current date time
+
+1265
+00:59:44,711 --> 00:59:47,234
+wie auch immer, nur result zu.
+
+1266
+00:59:48,256 --> 00:59:50,759
+Ich werde das erneut ausführen. Und dann
+
+1267
+00:59:50,860 --> 00:59:53,643
+werde ich mich auf content = result beziehen.
+
+1268
+00:59:53,663 --> 00:59:56,506
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+1269
+00:59:56,547 --> 00:59:59,330
+werde ich is_error = False setzen.
+
+1270
+00:59:59,351 --> 01:00:02,034
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+1271
+01:00:02,055 --> 01:00:04,938
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+1272
+01:00:04,958 --> 01:00:07,541
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+1273
+01:00:07,601 --> 01:00:10,284
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+1274
+01:00:10,344 --> 01:00:13,027
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+1275
+01:00:13,046 --> 01:00:15,830
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+1276
+01:00:15,950 --> 01:00:18,473
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+1277
+01:00:18,757 --> 01:00:21,280
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+1278
+01:00:21,420 --> 01:00:24,143
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+1279
+01:00:24,303 --> 01:00:26,926
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+1280
+01:00:26,946 --> 01:00:29,469
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+1281
+01:00:29,489 --> 01:00:32,072
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+1282
+01:00:32,092 --> 01:00:34,615
+eine neue Nachricht anhängen, die eine Rolle
+
+1283
+01:00:34,916 --> 01:00:37,919
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+1284
+01:00:37,939 --> 01:00:40,462
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+1285
+01:00:40,563 --> 01:00:43,206
+eine tool_use_id, die mit der ID dieses
+
+1286
+01:00:43,226 --> 01:00:45,989
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+1287
+01:00:46,029 --> 01:00:48,672
+uns auf response.content[1].id beziehen.
+
+1288
+01:00:49,234 --> 01:00:51,757
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+1289
+01:00:52,198 --> 01:00:54,741
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+1290
+01:00:54,762 --> 01:00:57,965
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+1291
+01:00:58,005 --> 01:01:00,908
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+1292
+01:01:00,968 --> 01:01:03,491
+weise ich das Ergebnis des Aufrufs von get current date time
+
+1293
+01:01:03,531 --> 01:01:06,054
+wie auch immer, nur result zu.
+
+1294
+01:01:07,076 --> 01:01:09,579
+Ich werde das erneut ausführen. Und dann
+
+1295
+01:01:09,680 --> 01:01:12,463
+werde ich mich auf content = result beziehen.
+
+1296
+01:01:12,483 --> 01:01:15,326
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+1297
+01:01:15,367 --> 01:01:18,150
+werde ich is_error = False setzen.
+
+1298
+01:01:18,171 --> 01:01:20,854
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+1299
+01:01:20,875 --> 01:01:23,758
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+1300
+01:01:23,778 --> 01:01:26,361
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+1301
+01:01:26,421 --> 01:01:29,104
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+1302
+01:01:29,164 --> 01:01:31,847
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+1303
+01:01:31,866 --> 01:01:34,650
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+1304
+01:01:34,770 --> 01:01:37,293
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+1305
+01:01:37,577 --> 01:01:40,100
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+1306
+01:01:40,240 --> 01:01:42,963
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+1307
+01:01:43,123 --> 01:01:45,746
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+1308
+01:01:45,766 --> 01:01:48,289
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+1309
+01:01:48,309 --> 01:01:50,892
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+1310
+01:01:50,912 --> 01:01:53,435
+eine neue Nachricht anhängen, die eine Rolle
+
+1311
+01:01:53,736 --> 01:01:56,739
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+1312
+01:01:56,759 --> 01:01:59,282
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+1313
+01:01:59,383 --> 01:02:02,026
+eine tool_use_id, die mit der ID dieses
+
+1314
+01:02:02,046 --> 01:02:04,809
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+1315
+01:02:04,849 --> 01:02:07,492
+uns auf response.content[1].id beziehen.
+
+1316
+01:02:08,054 --> 01:02:10,577
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+1317
+01:02:11,018 --> 01:02:13,561
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+1318
+01:02:13,582 --> 01:02:16,785
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+1319
+01:02:16,825 --> 01:02:19,728
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+1320
+01:02:19,788 --> 01:02:22,311
+weise ich das Ergebnis des Aufrufs von get current date time
+
+1321
+01:02:22,351 --> 01:02:24,874
+wie auch immer, nur result zu.
+
+1322
+01:02:25,896 --> 01:02:28,399
+Ich werde das erneut ausführen. Und dann
+
+1323
+01:02:28,500 --> 01:02:31,283
+werde ich mich auf content = result beziehen.
+
+1324
+01:02:31,303 --> 01:02:34,146
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+1325
+01:02:34,187 --> 01:02:36,970
+werde ich is_error = False setzen.
+
+1326
+01:02:36,991 --> 01:02:39,674
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+1327
+01:02:39,695 --> 01:02:42,578
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+1328
+01:02:42,598 --> 01:02:45,181
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+1329
+01:02:45,241 --> 01:02:47,924
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+1330
+01:02:47,984 --> 01:02:50,667
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+1331
+01:02:50,686 --> 01:02:53,470
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+1332
+01:02:53,590 --> 01:02:56,113
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+1333
+01:02:56,397 --> 01:02:58,920
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+1334
+01:02:59,060 --> 01:03:01,783
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+1335
+01:03:01,943 --> 01:03:04,566
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+1336
+01:03:04,586 --> 01:03:07,109
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+1337
+01:03:07,129 --> 01:03:09,712
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+1338
+01:03:09,732 --> 01:03:12,255
+eine neue Nachricht anhängen, die eine Rolle
+
+1339
+01:03:12,556 --> 01:03:15,559
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+1340
+01:03:15,579 --> 01:03:18,102
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+1341
+01:03:18,203 --> 01:03:20,846
+eine tool_use_id, die mit der ID dieses
+
+1342
+01:03:20,866 --> 01:03:23,629
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+1343
+01:03:23,669 --> 01:03:26,312
+uns auf response.content[1].id beziehen.
+
+1344
+01:03:26,874 --> 01:03:29,397
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+1345
+01:03:29,838 --> 01:03:32,381
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+1346
+01:03:32,402 --> 01:03:35,605
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+1347
+01:03:35,645 --> 01:03:38,548
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+1348
+01:03:38,608 --> 01:03:41,131
+weise ich das Ergebnis des Aufrufs von get current date time
+
+1349
+01:03:41,171 --> 01:03:43,694
+wie auch immer, nur result zu.
+
+1350
+01:03:44,716 --> 01:03:47,219
+Ich werde das erneut ausführen. Und dann
+
+1351
+01:03:47,320 --> 01:03:50,103
+werde ich mich auf content = result beziehen.
+
+1352
+01:03:50,123 --> 01:03:52,966
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+1353
+01:03:53,007 --> 01:03:55,790
+werde ich is_error = False setzen.
+
+1354
+01:03:55,811 --> 01:03:58,494
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+1355
+01:03:58,515 --> 01:04:01,398
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+1356
+01:04:01,418 --> 01:04:04,001
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+1357
+01:04:04,061 --> 01:04:06,744
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+1358
+01:04:06,804 --> 01:04:09,487
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+1359
+01:04:09,506 --> 01:04:12,290
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+1360
+01:04:12,410 --> 01:04:14,933
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+1361
+01:04:15,217 --> 01:04:17,740
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+1362
+01:04:17,880 --> 01:04:20,603
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+1363
+01:04:20,763 --> 01:04:23,386
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+1364
+01:04:23,406 --> 01:04:25,929
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+1365
+01:04:25,949 --> 01:04:28,532
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+1366
+01:04:28,552 --> 01:04:31,075
+eine neue Nachricht anhängen, die eine Rolle
+
+1367
+01:04:31,376 --> 01:04:34,379
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+1368
+01:04:34,399 --> 01:04:36,922
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+1369
+01:04:37,023 --> 01:04:39,666
+eine tool_use_id, die mit der ID dieses
+
+1370
+01:04:39,686 --> 01:04:42,449
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+1371
+01:04:42,489 --> 01:04:45,132
+uns auf response.content[1].id beziehen.
+
+1372
+01:04:45,694 --> 01:04:48,217
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+1373
+01:04:48,658 --> 01:04:51,201
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+1374
+01:04:51,222 --> 01:04:54,425
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+1375
+01:04:54,465 --> 01:04:57,368
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+1376
+01:04:57,428 --> 01:04:59,951
+weise ich das Ergebnis des Aufrufs von get current date time
+
+1377
+01:04:59,991 --> 01:05:02,514
+wie auch immer, nur result zu.
+
+1378
+01:05:03,536 --> 01:05:06,039
+Ich werde das erneut ausführen. Und dann
+
+1379
+01:05:06,140 --> 01:05:08,923
+werde ich mich auf content = result beziehen.
+
+1380
+01:05:08,943 --> 01:05:11,786
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+1381
+01:05:11,827 --> 01:05:14,610
+werde ich is_error = False setzen.
+
+1382
+01:05:14,631 --> 01:05:17,314
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+1383
+01:05:17,335 --> 01:05:20,218
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+1384
+01:05:20,238 --> 01:05:22,821
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+1385
+01:05:22,881 --> 01:05:25,564
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+1386
+01:05:25,624 --> 01:05:28,307
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+1387
+01:05:28,326 --> 01:05:31,110
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+1388
+01:05:31,230 --> 01:05:33,753
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+1389
+01:05:34,037 --> 01:05:36,560
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+1390
+01:05:36,700 --> 01:05:39,423
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+1391
+01:05:39,583 --> 01:05:42,206
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+1392
+01:05:42,226 --> 01:05:44,749
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+1393
+01:05:44,769 --> 01:05:47,352
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+1394
+01:05:47,372 --> 01:05:49,895
+eine neue Nachricht anhängen, die eine Rolle
+
+1395
+01:05:50,196 --> 01:05:53,199
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+1396
+01:05:53,219 --> 01:05:55,742
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+1397
+01:05:55,843 --> 01:05:58,486
+eine tool_use_id, die mit der ID dieses
+
+1398
+01:05:58,506 --> 01:06:01,269
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+1399
+01:06:01,309 --> 01:06:03,952
+uns auf response.content[1].id beziehen.
+
+1400
+01:06:04,514 --> 01:06:07,037
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+1401
+01:06:07,478 --> 01:06:10,021
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+1402
+01:06:10,042 --> 01:06:13,245
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+1403
+01:06:13,285 --> 01:06:16,188
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+1404
+01:06:16,248 --> 01:06:18,771
+weise ich das Ergebnis des Aufrufs von get current date time
+
+1405
+01:06:18,811 --> 01:06:21,334
+wie auch immer, nur result zu.
+
+1406
+01:06:22,356 --> 01:06:24,859
+Ich werde das erneut ausführen. Und dann
+
+1407
+01:06:24,960 --> 01:06:27,743
+werde ich mich auf content = result beziehen.
+
+1408
+01:06:27,763 --> 01:06:30,606
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+1409
+01:06:30,647 --> 01:06:33,430
+werde ich is_error = False setzen.
+
+1410
+01:06:33,451 --> 01:06:36,134
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+1411
+01:06:36,155 --> 01:06:39,038
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+1412
+01:06:39,058 --> 01:06:41,641
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+1413
+01:06:41,701 --> 01:06:44,384
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+1414
+01:06:44,444 --> 01:06:47,127
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+1415
+01:06:47,146 --> 01:06:49,930
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+1416
+01:06:50,050 --> 01:06:52,573
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+1417
+01:06:52,857 --> 01:06:55,380
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+1418
+01:06:55,520 --> 01:06:58,243
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+1419
+01:06:58,403 --> 01:07:01,026
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+1420
+01:07:01,046 --> 01:07:03,569
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+1421
+01:07:03,589 --> 01:07:06,172
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+1422
+01:07:06,192 --> 01:07:08,715
+eine neue Nachricht anhängen, die eine Rolle
+
+1423
+01:07:09,016 --> 01:07:12,019
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+1424
+01:07:12,039 --> 01:07:14,562
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+1425
+01:07:14,663 --> 01:07:17,306
+eine tool_use_id, die mit der ID dieses
+
+1426
+01:07:17,326 --> 01:07:20,089
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+1427
+01:07:20,129 --> 01:07:22,772
+uns auf response.content[1].id beziehen.
+
+1428
+01:07:23,334 --> 01:07:25,857
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+1429
+01:07:26,298 --> 01:07:28,841
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+1430
+01:07:28,862 --> 01:07:32,065
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+1431
+01:07:32,105 --> 01:07:35,008
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+1432
+01:07:35,068 --> 01:07:37,591
+weise ich das Ergebnis des Aufrufs von get current date time
+
+1433
+01:07:37,631 --> 01:07:40,154
+wie auch immer, nur result zu.
+
+1434
+01:07:41,176 --> 01:07:43,679
+Ich werde das erneut ausführen. Und dann
+
+1435
+01:07:43,780 --> 01:07:46,563
+werde ich mich auf content = result beziehen.
+
+1436
+01:07:46,583 --> 01:07:49,426
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+1437
+01:07:49,467 --> 01:07:52,250
+werde ich is_error = False setzen.
+
+1438
+01:07:52,271 --> 01:07:54,954
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+1439
+01:07:54,975 --> 01:07:57,858
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+1440
+01:07:57,878 --> 01:08:00,461
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+1441
+01:08:00,521 --> 01:08:03,204
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+1442
+01:08:03,264 --> 01:08:05,947
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+1443
+01:08:05,966 --> 01:08:08,750
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+1444
+01:08:08,870 --> 01:08:11,393
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+1445
+01:08:11,677 --> 01:08:14,200
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+1446
+01:08:14,340 --> 01:08:17,063
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+1447
+01:08:17,223 --> 01:08:19,846
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+1448
+01:08:19,866 --> 01:08:22,389
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+1449
+01:08:22,409 --> 01:08:24,992
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+1450
+01:08:25,012 --> 01:08:27,535
+eine neue Nachricht anhängen, die eine Rolle
+
+1451
+01:08:27,836 --> 01:08:30,839
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+1452
+01:08:30,859 --> 01:08:33,382
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+1453
+01:08:33,483 --> 01:08:36,126
+eine tool_use_id, die mit der ID dieses
+
+1454
+01:08:36,146 --> 01:08:38,909
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+1455
+01:08:38,949 --> 01:08:41,592
+uns auf response.content[1].id beziehen.
+
+1456
+01:08:42,154 --> 01:08:44,677
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+1457
+01:08:45,118 --> 01:08:47,661
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+1458
+01:08:47,682 --> 01:08:50,885
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+1459
+01:08:50,925 --> 01:08:53,828
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+1460
+01:08:53,888 --> 01:08:56,411
+weise ich das Ergebnis des Aufrufs von get current date time
+
+1461
+01:08:56,451 --> 01:08:58,974
+wie auch immer, nur result zu.
+
+1462
+01:08:59,996 --> 01:09:02,499
+Ich werde das erneut ausführen. Und dann
+
+1463
+01:09:02,600 --> 01:09:05,383
+werde ich mich auf content = result beziehen.
+
+1464
+01:09:05,403 --> 01:09:08,246
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es keinen Fehler. Also
+
+1465
+01:09:08,287 --> 01:09:11,070
+werde ich is_error = False setzen.
+
+1466
+01:09:11,091 --> 01:09:13,774
+Das ist nicht unbedingt notwendig, da das der Standard ist, aber ich füge es trotzdem ein. Okay,
+
+1467
+01:09:13,795 --> 01:09:16,678
+jetzt, da wir unsere Nachrichtenliste aktualisiert haben, werde ich die Liste ausgeben, nur
+
+1468
+01:09:16,698 --> 01:09:19,281
+um sicherzustellen, dass wir alles richtig machen. Also haben wir jetzt unsere gesamte Konversationshistorie hier. Wir haben die
+
+1469
+01:09:19,341 --> 01:09:22,024
+ursprüngliche Benutzeranfrage. Wir haben Claudes Anfrage
+
+1470
+01:09:22,084 --> 01:09:24,767
+an uns, ein Tool zu verwenden. Und jetzt haben wir eine neue
+
+1471
+01:09:24,786 --> 01:09:27,570
+Benutzernachricht angehängt, die einen Tool-Result-Block enthält.
+
+1472
+01:09:27,690 --> 01:09:30,213
+Das ist also das, was wir gerade besprochen haben. Also ist es dieses Ding hier.
+
+1473
+01:09:30,497 --> 01:09:33,020
+Innerhalb dieses Tool-Result-Blocks befindet sich das Ergebnis des
+
+1474
+01:09:33,160 --> 01:09:35,883
+eigentlichen Funktionsaufrufs. Lassen Sie uns also jetzt zurück zu unserem Notebook gehen
+
+1475
+01:09:36,043 --> 01:09:38,666
+und wir werden unsere Liste von Nachrichten abrufen und diese neue
+
+1476
+01:09:38,686 --> 01:09:41,209
+Benutzernachricht mit dem Tool-Result-Block darin hinzufügen.
+
+1477
+01:09:41,229 --> 01:09:43,812
+Okay, also zurück in meinem Notebook, werde ich meine Nachrichtenliste abrufen. Ich werde
+
+1478
+01:09:43,832 --> 01:09:46,355
+eine neue Nachricht anhängen, die eine Rolle
+
+1479
+01:09:46,656 --> 01:09:49,659
+von user hat. Und dann einen content-Listen-Block, der nur einen Block enthält,
+
+1480
+01:09:49,679 --> 01:09:52,202
+nämlich einen Tool-Result-Block. Also geben wir ihm einen Typ von tool_result.
+
+1481
+01:09:52,303 --> 01:09:54,946
+eine tool_use_id, die mit der ID dieses
+
+1482
+01:09:54,966 --> 01:09:57,729
+Tool-Use-Blocks hier übereinstimmt. Um auf diese ID dort zuzugreifen, werden wir
+
+1483
+01:09:57,769 --> 01:10:00,412
+uns auf response.content[1].id beziehen.
+
+1484
+01:10:00,974 --> 01:10:03,497
+Und wenn ich das einfüge, werde ich wieder einen Typfehler bekommen.
+
+1485
+01:10:03,938 --> 01:10:06,481
+Denken Sie daran, wir ignorieren Typfehler für den Moment. Wir
+
+1486
+01:10:06,502 --> 01:10:09,705
+werden es ignorieren und es bald beheben. Ich werde dann etwas content hinzufügen. Das ist also das
+
+1487
+01:10:09,745 --> 01:10:12,648
+Ergebnis des Aufrufs meiner Funktion hier. Also
+
+1488
+01:10:12,708 --> 01:10:15,231
+weise ich das Ergebnis des Aufrufs von get current date time
+
+1489
+01:10:15,271 --> 01:10:17,794
+wie auch immer, nur result zu.
+
+1490
+01:10:18,816 --> 01:10:21,319
+Ich werde das erneut ausführen. Und dann
+
+1491
+01:10:21,420 --> 01:10:24,203
+werde ich mich auf content = result beziehen.
+
+1492
+01:10:24,223 --> 01:10:27,066
+Und schließlich, als wir diese Funktion ausgeführt haben, gab es

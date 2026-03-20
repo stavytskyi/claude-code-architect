@@ -1,0 +1,239 @@
+1
+00:00:00,031 --> 00:00:02,794
+En este módulo, vamos a hablar sobre el uso de herramientas.
+
+2
+00:00:02,815 --> 00:00:05,679
+Las herramientas permiten a Claude acceder a información del mundo
+
+3
+00:00:05,740 --> 00:00:08,364
+exterior. Ahora, entender el uso de herramientas puede ser un poco
+
+4
+00:00:08,423 --> 00:00:10,968
+desafiante, así que en este video, les daré una introducción muy
+
+5
+00:00:11,048 --> 00:00:13,872
+suave. Repasaremos todo el flujo
+
+6
+00:00:13,973 --> 00:00:17,277
+del uso de herramientas y entenderemos de qué se trata.
+
+7
+00:00:17,358 --> 00:00:19,902
+Primero, quiero empezar dándoles un ejemplo de dónde Claude,
+
+8
+00:00:19,981 --> 00:00:22,707
+desafortunadamente, a veces puede alcanzar sus
+
+9
+00:00:22,786 --> 00:00:25,289
+límites. Recuerden, por defecto, Claude
+
+10
+00:00:25,329 --> 00:00:27,873
+solo tiene acceso a la información con la que fue entrenado.
+
+11
+00:00:28,333 --> 00:00:30,856
+Así que, en general, no tiene información sobre eventos
+
+12
+00:00:30,977 --> 00:00:33,619
+actuales muy recientes. Como ejemplo
+
+13
+00:00:33,659 --> 00:00:36,664
+de esto, si tuviéramos a un usuario usando nuestro chatbot, haciendo
+
+14
+00:00:36,723 --> 00:00:39,607
+una pregunta como, ¿cuál es el clima en San Francisco,
+
+15
+00:00:39,667 --> 00:00:42,551
+California en este momento? Y si le preguntamos eso a Claude,
+
+16
+00:00:42,591 --> 00:00:45,255
+probablemente obtendríamos una respuesta como, lo siento,
+
+17
+00:00:45,314 --> 00:00:47,878
+pero no tengo acceso a información meteorológica actualizada
+
+18
+00:00:47,938 --> 00:00:50,680
+como esa. Para solucionar esto y darle al usuario
+
+19
+00:00:50,781 --> 00:00:53,545
+una mejor respuesta, podemos usar herramientas.
+
+20
+00:00:53,524 --> 00:00:56,429
+Permítanme mostrarles un diagrama que desglosará las herramientas con
+
+21
+00:00:56,630 --> 00:00:59,334
+terminología muy simple. Y les mostraré otro que les dará
+
+22
+00:00:59,393 --> 00:01:02,037
+un ejemplo de cómo resolveríamos este problema específico
+
+23
+00:01:02,158 --> 00:01:05,003
+del clima. Bien, este es todo el
+
+24
+00:01:05,123 --> 00:01:07,887
+flujo que implementaremos eventualmente cuando empecemos a usar
+
+25
+00:01:07,987 --> 00:01:10,751
+herramientas. Enviaremos una solicitud inicial a Claude.
+
+26
+00:01:10,792 --> 00:01:13,635
+Haremos una pregunta o tal vez le daremos una tarea a Claude. Y junto
+
+27
+00:01:13,676 --> 00:01:16,200
+con eso, incluiremos instrucciones sobre cómo Claude puede obtener
+
+28
+00:01:16,260 --> 00:01:18,885
+datos adicionales del mundo exterior. Claude
+
+29
+00:01:18,924 --> 00:01:21,527
+entonces revisará cualquier pregunta que se le haya hecho o cualquier
+
+30
+00:01:21,546 --> 00:01:24,051
+tarea que se le haya dado, y podría decidir que necesita
+
+31
+00:01:24,090 --> 00:01:26,674
+solicitar datos adicionales. Así que enviará una respuesta
+
+32
+00:01:26,834 --> 00:01:29,498
+de vuelta a nosotros donde pide datos adicionales, y nos dará
+
+33
+00:01:29,539 --> 00:01:32,123
+algunos detalles sobre exactamente qué información
+
+34
+00:01:32,143 --> 00:01:34,647
+necesita. Luego, en nuestro servidor,
+
+35
+00:01:37,411 --> 00:01:39,974
+ejecutaremos un poco de código que irá, obtendrá
+
+36
+00:01:40,015 --> 00:01:42,659
+la información que Claude solicitó y luego responderá
+
+37
+00:01:42,679 --> 00:01:45,503
+con eso en una solicitud de seguimiento de vuelta a Claude.
+
+38
+00:01:46,394 --> 00:01:49,118
+Ahora Claude tiene toda la información que necesita, en teoría,
+
+39
+00:01:49,138 --> 00:01:51,703
+para darnos una respuesta. Así que generará una respuesta final
+
+40
+00:01:51,763 --> 00:01:54,268
+que esperemos esté aumentada o mejorada
+
+41
+00:01:54,287 --> 00:01:56,912
+por esos datos adicionales. Ahora,
+
+42
+00:01:56,933 --> 00:01:59,858
+les mostraré el mismo flujo exacto, pero personalizaré
+
+43
+00:01:59,959 --> 00:02:02,483
+cada uno de estos pequeños pasos para este escenario donde un usuario
+
+44
+00:02:02,623 --> 00:02:05,287
+nos pregunta por el clima actual en una ubicación particular.
+
+45
+00:02:05,890 --> 00:02:08,812
+Así que esto es lo que sucedería. Enviaríamos una consulta inicial
+
+46
+00:02:08,932 --> 00:02:11,596
+a Claude, e incluiríamos un prompt donde el usuario pregunta
+
+47
+00:02:11,675 --> 00:02:14,237
+sobre el clima. Y dentro de esa solicitud inicial,
+
+48
+00:02:14,397 --> 00:02:17,020
+incluiremos detalles sobre cómo recuperar datos meteorológicos
+
+49
+00:02:17,039 --> 00:02:19,902
+actuales. Claude revisaría el prompt y decidiría, para responder
+
+50
+00:02:19,923 --> 00:02:22,625
+a esta pregunta, necesito obtener datos meteorológicos actuales.
+
+51
+00:02:22,685 --> 00:02:25,707
+Enviará una respuesta de vuelta a nosotros, donde luego ejecutaríamos código
+
+52
+00:02:25,728 --> 00:02:28,229
+que contactaría a alguna API meteorológica de terceros
+
+53
+00:02:28,310 --> 00:02:31,013
+y obtendríamos datos en vivo sobre el clima actual
+
+54
+00:02:31,052 --> 00:02:33,715
+para una ubicación particular. Una vez que tengamos esos detalles
+
+55
+00:02:33,754 --> 00:02:36,396
+de esa API externa, haríamos una solicitud de seguimiento
+
+56
+00:02:36,437 --> 00:02:39,402
+a Claude con esos datos meteorológicos actuales. Y
+
+57
+00:02:39,604 --> 00:02:42,330
+ahora, Claude tiene toda la información que necesita. Tiene
+
+58
+00:02:42,370 --> 00:02:45,217
+el prompt original junto con los datos meteorológicos
+
+59
+00:02:45,276 --> 00:02:48,003
+actualizados para que pueda generar una respuesta final
+
+60
+00:02:48,024 --> 00:02:50,650
+y enviarla de vuelta.

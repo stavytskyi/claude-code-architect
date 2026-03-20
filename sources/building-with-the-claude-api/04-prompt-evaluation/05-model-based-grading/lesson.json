@@ -1,0 +1,130 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Prompt evaluation",
+  "section_index": 4,
+  "lesson_number": 20,
+  "lesson_index_in_section": 5,
+  "title": "Model based grading",
+  "lesson_type": "video",
+  "lesson_id": "287742",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287742",
+  "saved_at": "2026-03-19T18:15:57.467Z",
+  "media_id": "HDMgUptf",
+  "downloads": [
+    "001_prompt_evals_grader.ipynb"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "When building prompt evaluation workflows, grading systems provide objective signals about output quality. A grader takes model output and returns some kind of measurable feedback - typically a number between 1 and 10, where 10 represents high quality and 1 represents poor quality. Types of Graders There are three main approaches to grading model outputs: Code graders - Programmatically evaluate outputs using custom logic Model graders - Use another AI model to assess the quality Human graders -",
+  "video": {
+    "duration": 601,
+    "poster": "https://cdn.jwplayer.com/v2/media/HDMgUptf/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/qtC9X3FD.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/0RhVVATG.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/9YvkFOOE.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/g21Td77m.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/d3K0uFBI.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/AVVGKyEr.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/zg8R1MJx.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/HDMgUptf-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/HDMgUptf.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/HDMgUptf-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 11468454
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/HDMgUptf-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 13439588
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/HDMgUptf-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 16006370
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/HDMgUptf-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 23608137
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/HDMgUptf-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 8523386
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/HDMgUptf-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 34913422
+      }
+    ]
+  }
+}

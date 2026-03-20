@@ -1,0 +1,471 @@
+1
+00:00:00,031 --> 00:00:02,595
+Wir haben jetzt einiges geredet, also werden wir in diesem Video
+
+2
+00:00:02,615 --> 00:00:05,259
+einiges ändern und die Hände schmutzig machen, indem wir etwas
+
+3
+00:00:05,280 --> 00:00:08,023
+Code schreiben. Wir werden lernen, wie man eine einfache und grundlegende
+
+4
+00:00:08,103 --> 00:00:10,669
+Anfrage an die Anthropic API stellt. Ich werde Sie
+
+5
+00:00:10,689 --> 00:00:13,413
+durch vier Einrichtungsschritte führen. Schritt eins ist, dass wir
+
+6
+00:00:13,432 --> 00:00:16,018
+ein Jupyter Notebook öffnen und das Anthropic
+
+7
+00:00:16,158 --> 00:00:20,385
+Python SDK installieren, zusammen mit einem Paket namens python-dotenv.
+
+8
+00:00:20,533 --> 00:00:23,115
+Um zu beginnen, öffne ich ein Notebook auf meinem eigenen Rechner. Ich habe
+
+9
+00:00:23,135 --> 00:00:25,798
+bereits einige Kommentare in mein Notebook eingefügt, um mich selbst
+
+10
+00:00:25,838 --> 00:00:28,381
+durch diesen Prozess zu leiten. In Schritt eins hier werde ich
+
+11
+00:00:28,400 --> 00:00:31,263
+einen magischen Installationsbefehl hinzufügen, also Prozent,
+
+12
+00:00:31,884 --> 00:00:35,646
+pip, install, anthropic, python-dotenv.
+
+13
+00:00:36,247 --> 00:00:38,850
+Wenn Sie Ihr Notebook wie ich in Visual Studio Code schreiben,
+
+14
+00:00:39,049 --> 00:00:41,591
+könnten Sie einen roten Syntaxfehler bemerken, der vom
+
+15
+00:00:41,612 --> 00:00:44,213
+Prozent kommt. Wenn Sie diesen Syntaxfehler sehen, ist das
+
+16
+00:00:44,253 --> 00:00:46,817
+völlig in Ordnung. Sie können ihn ignorieren. Sobald ich
+
+17
+00:00:46,837 --> 00:00:49,579
+diesen Befehl geschrieben habe, werde ich ihn ausführen, um diese Pakete zu installieren.
+
+18
+00:00:49,558 --> 00:00:52,121
+Ich werde dann die Ausgabe löschen, damit Sie besser sehen können, was auf meinem
+
+19
+00:00:52,161 --> 00:00:54,805
+Bildschirm passiert. Als Nächstes werden wir das
+
+20
+00:00:54,845 --> 00:00:57,429
+python-dotenv-Paket verwenden, um unseren API-Schlüssel
+
+21
+00:00:57,469 --> 00:00:59,991
+zu speichern und zu laden. Zur Erinnerung:
+
+22
+00:01:00,252 --> 00:01:02,996
+Ich habe im vorherigen Vortrag Anleitungen zum Erstellen eines API-Schlüssels
+
+23
+00:01:03,036 --> 00:01:05,558
+gegeben. Wenn Sie also keinen API-Schlüssel erstellt haben, würde ich
+
+24
+00:01:05,578 --> 00:01:08,121
+Sie ermutigen, zum vorherigen Vortrag zurückzukehren und die Anweisungen
+
+25
+00:01:08,162 --> 00:01:10,724
+zu finden. Um diesen Schlüssel in meinem Editor zu speichern,
+
+26
+00:01:10,765 --> 00:01:13,668
+erstelle ich eine Datei im selben Verzeichnis
+
+27
+00:01:13,828 --> 00:01:18,435
+wie mein Notebook mit einem ganz besonderen Namen. Ich nenne diese Datei .env.
+
+28
+00:01:18,701 --> 00:01:21,305
+Und dann füge ich hier den API-Schlüssel ein, den ich
+
+29
+00:01:21,385 --> 00:01:24,468
+gerade generiert habe. Ich schreibe genau
+
+30
+00:01:24,489 --> 00:01:27,212
+ANTHROPIC_API_KEY,
+
+31
+00:01:27,272 --> 00:01:29,975
+und dann ein Gleichheitszeichen. Und dann in doppelten Anführungszeichen
+
+32
+00:01:30,096 --> 00:01:32,719
+füge ich diesen Schlüssel ein. Als kleiner Hinweis: Der gesamte
+
+33
+00:01:32,760 --> 00:01:35,382
+Grund, warum wir diese Datei erstellen und unseren Schlüssel hier hineinlegen, ist
+
+34
+00:01:35,403 --> 00:01:38,027
+damit wir diese Datei ignorieren können, wenn wir Versionskontrolle
+
+35
+00:01:38,066 --> 00:01:40,689
+verwenden. Damit wir diese Datei nicht versehentlich
+
+36
+00:01:40,790 --> 00:01:43,313
+in Git committen und dann versehentlich
+
+37
+00:01:43,373 --> 00:01:45,936
+in ein öffentliches Repository hochladen, wo sie jeder sehen kann.
+
+38
+00:01:45,956 --> 00:01:48,680
+Also, nochmals: Wenn Sie Git oder ein ähnliches Versionskontrollsystem
+
+39
+00:01:48,739 --> 00:01:51,343
+verwenden, empfehle ich Ihnen, diese Datei immer zu ignorieren, wenn Sie Ihre Arbeit
+
+40
+00:01:51,444 --> 00:01:54,608
+committen. Nun, zurück in meinem Notebook kann ich diesen
+
+41
+00:01:54,727 --> 00:01:57,230
+Umgebungsvariablen sicher laden. Dann kommen wir zu Schritt Nummer drei,
+
+43
+00:02:00,194 --> 00:02:02,796
+wo wir unseren API-Client mit dem Anthropic-Paket
+
+44
+00:02:02,876 --> 00:02:05,680
+erstellen. In dieser Zelle werde ich auch eine Variable namens model
+
+45
+00:02:05,700 --> 00:02:08,563
+deklarieren. Dies wird ein String sein. Er wird den Namen des Modells enthalten, das
+
+46
+00:02:08,604 --> 00:02:11,167
+wir über die Anthropic API ausführen möchten.
+
+47
+00:02:11,207 --> 00:02:13,830
+Wir werden Claude 3.7 Sonnet verwenden. Nun zum
+
+48
+00:02:13,890 --> 00:02:16,414
+letzten Schritt, bei dem wir tatsächlich eine Anfrage mit
+
+49
+00:02:16,455 --> 00:02:19,181
+dem gerade erstellten Client stellen werden. Bevor wir jedoch
+
+50
+00:02:19,222 --> 00:02:21,729
+Code schreiben, möchte ich Ihnen ein paar Begriffe erklären,
+
+51
+00:02:21,769 --> 00:02:24,796
+ein paar Dinge, die die Dinge im weiteren Verlauf etwas einfacher machen.
+
+52
+00:02:24,917 --> 00:02:27,423
+Das erste, was Sie hier verstehen müssen, ist, dass
+
+53
+00:02:27,463 --> 00:02:29,973
+wir auf Claude über die Funktion create im
+
+54
+00:02:30,033 --> 00:02:32,998
+Anthropic SDK zugreifen werden. Diese Funktion erfordert
+
+55
+00:02:33,199 --> 00:02:36,125
+drei verschiedene Schlüsselwortargumente: model, max
+
+56
+00:02:36,145 --> 00:02:39,170
+tokens und messages. Das Schlüsselwortargument model
+
+57
+00:02:39,211 --> 00:02:41,855
+ist einfach der Name des Modells, das wir ausführen möchten. Wir
+
+58
+00:02:41,955 --> 00:02:44,800
+haben diese Variable bereits im vorherigen
+
+59
+00:02:44,861 --> 00:02:47,366
+Block definiert. Das zweite erforderliche Schlüsselwortargument ist
+
+60
+00:02:50,091 --> 00:02:52,735
+max_tokens. Dies legt ein maximales Budget für die Anzahl
+
+61
+00:02:52,776 --> 00:02:55,520
+der Tokens fest, die Claude generieren kann. Wenn wir zum Beispiel
+
+62
+00:02:55,540 --> 00:02:58,104
+max_tokens auf 1000 setzen, und Claude versucht, etwas Längeres
+
+63
+00:02:58,145 --> 00:03:01,030
+zu generieren, wird die Generierung automatisch
+
+64
+00:03:01,069 --> 00:03:03,814
+gestoppt, und wir erhalten die ersten 1000
+
+65
+00:03:03,895 --> 00:03:06,539
+generierten Tokens zurück. Eine Sache, die man hier beachten sollte, ist, dass
+
+66
+00:03:06,580 --> 00:03:09,104
+Claude nicht versucht, Ihre Anzahl von max_tokens zu erreichen. Mit anderen Worten, Claude
+
+67
+00:03:09,144 --> 00:03:11,808
+wird nicht versuchen, eine Antwort von 1000 Tokens zu schreiben.
+
+68
+00:03:11,848 --> 00:03:14,394
+Es wird einfach die Antwort schreiben, die es für angemessen hält.
+
+69
+00:03:14,413 --> 00:03:17,098
+Und als solche sollten Sie max_tokens wirklich als eine Art
+
+70
+00:03:17,538 --> 00:03:20,364
+Sicherheitsmechanismus betrachten, um sicherzustellen, dass Sie nicht
+
+71
+00:03:20,384 --> 00:03:23,650
+zu viel Text generieren. Schließlich
+
+72
+00:03:23,671 --> 00:03:26,294
+messages. Und das ist der Teil, auf den ich mich wirklich konzentrieren möchte,
+
+73
+00:03:26,314 --> 00:03:29,973
+denn Nachrichten werden für uns in den kommenden Videos ein wichtiger Schwerpunkt sein.
+
+74
+00:03:30,175 --> 00:03:32,819
+Um zu verstehen, worum es bei Nachrichten geht, möchte ich, dass Sie an die Chat-Anwendung
+
+75
+00:03:32,859 --> 00:03:35,544
+denken, die wir gerade besprochen haben. Ein Benutzer
+
+76
+00:03:35,604 --> 00:03:38,209
+könnte Claude eine Frage stellen und dann eine
+
+77
+00:03:38,228 --> 00:03:40,993
+Antwort erwarten. Die Nachrichten,
+
+78
+00:03:41,052 --> 00:03:43,838
+die wir meinen, wenn wir diese Dinge in die create-Funktion übergeben, sind
+
+79
+00:03:43,898 --> 00:03:46,502
+dazu gedacht, solche Austausche darzustellen.
+
+80
+00:03:46,521 --> 00:03:49,246
+Es gibt zwei Arten von Nachrichten: eine
+
+81
+00:03:49,446 --> 00:03:52,250
+Benutzernachricht und eine Assistentennachricht.
+
+82
+00:03:52,269 --> 00:03:54,934
+Benutzernachrichten enthalten Text, den wir in
+
+83
+00:03:54,974 --> 00:03:57,838
+Claude einspeisen möchten. Der Inhalt einer Benutzernachricht ist
+
+84
+00:03:57,858 --> 00:04:00,602
+Text, der entweder von einem Benutzer oder von uns Entwicklern
+
+85
+00:04:00,662 --> 00:04:03,205
+verfasst wurde. Mit anderen Worten, eine
+
+86
+00:04:03,346 --> 00:04:06,191
+Benutzernachricht enthält Text, der von einer Person geschrieben wurde.
+
+87
+00:04:06,270 --> 00:04:08,954
+Die zweite Art von Nachricht ist eine Assistentennachricht. Diese Nachrichten
+
+88
+00:04:09,133 --> 00:04:11,878
+enthalten Text, der von einem Modell generiert und an uns zurückgesendet wurde.
+
+89
+00:04:11,957 --> 00:04:14,499
+Nun, zu diesem Zeitpunkt glaube ich, dass wir genug wissen, um zumindest unsere
+
+90
+00:04:14,518 --> 00:04:16,982
+erste Anfrage zu stellen. Tun wir das und besprechen wir dann
+
+91
+00:04:17,183 --> 00:04:19,886
+Nachrichten etwas genauer. Zurück in meinem Notebook,
+
+92
+00:04:19,906 --> 00:04:22,870
+in der allerletzten Zelle, werde ich eine Variable namens message deklarieren,
+
+93
+00:04:22,970 --> 00:04:25,655
+die von client.messages.create kommt.
+
+94
+00:04:25,755 --> 00:04:28,460
+Und ich werde die verschiedenen Argumente übergeben, die wir gerade besprochen haben.
+
+95
+00:04:28,480 --> 00:04:31,385
+Also werde ich model, max_tokens,
+
+96
+00:04:31,505 --> 00:04:34,069
+und ich werde hier 1000 verwenden, was meiner Meinung nach definitiv eine sichere
+
+97
+00:04:34,129 --> 00:04:37,434
+Grenze ist, und dann eine Liste von Eingabenachrichten.
+
+98
+00:04:37,474 --> 00:04:40,079
+Hier hinein werde ich eine einzige Benutzernachricht einfügen, und
+
+99
+00:04:40,098 --> 00:04:42,582
+sie wird meine Frage oder Anfrage enthalten, die ich an
+
+100
+00:04:42,621 --> 00:04:45,327
+Claude senden möchte. Um eine Benutzernachricht zu erstellen,
+
+101
+00:04:45,426 --> 00:04:48,069
+erstellen wir ein Wörterbuch, das eine Rolle
+
+102
+00:04:48,337 --> 00:04:50,899
+von user und dann einen Inhalt hat, der
+
+103
+00:04:50,920 --> 00:04:53,502
+den eigentlichen String enthält, den wir in Claude senden möchten.
+
+104
+00:04:53,943 --> 00:04:56,687
+In diesem Fall werde ich Claude bitten, Quantencomputing zu definieren
+
+105
+00:04:56,786 --> 00:04:59,509
+mit etwas wie Was ist Quantencomputing? Antworten Sie in einem Satz.
+
+106
+00:05:01,710 --> 00:05:04,253
+Dann führe ich das aus und es wird einen Moment oder zwei dauern,
+
+107
+00:05:04,292 --> 00:05:07,056
+bis es läuft, da wir hier tatsächlich auf Claude zugreifen. Und
+
+108
+00:05:07,095 --> 00:05:09,819
+dann in der nächsten Zelle darunter versuche ich, die variable message auszugeben.
+
+109
+00:05:09,858 --> 00:05:12,322
+Wir werden sehen, was wir bekommen. Alles
+
+110
+00:05:12,341 --> 00:05:14,925
+in Ordnung, also hier sehen wir, dass viel Zeug herauskommt, aber bemerkenswerterweise gibt es hier
+
+111
+00:05:15,125 --> 00:05:17,749
+eine Definition etwa hier, was Quantencomputing tatsächlich
+
+112
+00:05:17,828 --> 00:05:20,372
+ist. Also in dieser message-Variable, die
+
+113
+00:05:20,412 --> 00:05:22,956
+wir zurückbekommen haben, ist unser Text etwas tief verschachtelt.
+
+114
+00:05:23,537 --> 00:05:26,382
+Wir wollen sehr oft nur den Text erhalten, den Claude generiert hat,
+
+115
+00:05:26,704 --> 00:05:29,268
+und sehr oft kümmern wir uns nicht wirklich um all die anderen Eigenschaften, die
+
+116
+00:05:29,287 --> 00:05:31,831
+in diesem Ding enthalten sind. Um also nur
+
+117
+00:05:31,990 --> 00:05:37,388
+den generierten Text abzurufen, würden wir message.content[0].text schreiben,
+
+118
+00:05:37,668 --> 00:05:40,198
+so. Und wenn ich diese Zelle erneut ausführe, sehe ich nun nur
+
+119
+00:05:40,217 --> 00:05:42,679
+den generierten Text und nichts anderes.

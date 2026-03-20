@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Model Context Protocol",
+  "section_index": 9,
+  "lesson_number": 60,
+  "lesson_index_in_section": 1,
+  "title": "Introducing MCP",
+  "lesson_type": "video",
+  "lesson_id": "287780",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287780",
+  "saved_at": "2026-03-19T18:15:57.576Z",
+  "media_id": "uDieeg3M",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Model Context Protocol (MCP) is a communication layer that provides Claude with context and tools without requiring you to write a bunch of tedious integration code. Think of it as a way to shift the burden of tool definitions and execution away from your server to specialized MCP servers. When you first encounter MCP, you'll see diagrams showing the basic architecture: an MCP Client (your server) connecting to MCP Servers that contain tools, prompts, and resources. Each MCP server acts as an in",
+  "video": {
+    "duration": 280,
+    "poster": "https://cdn.jwplayer.com/v2/media/uDieeg3M/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/LA48ZP1E.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/W0IhTh8q.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/39svipqE.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/gObgzK2V.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/KD2uvSUe.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/roZlIJwf.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/WkVL1V9M.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/uDieeg3M-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/uDieeg3M.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/uDieeg3M-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 4748888
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/uDieeg3M-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 5150233
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/uDieeg3M-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 5884274
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/uDieeg3M-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 7478367
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/uDieeg3M-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 3982830
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/uDieeg3M-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 9661845
+      }
+    ]
+  }
+}

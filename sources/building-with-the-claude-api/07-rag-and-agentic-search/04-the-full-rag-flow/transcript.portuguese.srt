@@ -1,0 +1,687 @@
+1
+00:00:00,031 --> 00:00:02,895
+Neste ponto do módulo, dei-lhe uma visão geral
+
+2
+00:00:03,075 --> 00:00:05,777
+de como funciona esse pipeline rag. Falamos um pouco
+
+3
+00:00:05,798 --> 00:00:08,362
+sobre divisão de texto (text chunking), e tivemos um gostinho
+
+4
+00:00:08,481 --> 00:00:11,164
+de embeddings de texto (text embeddings). Então, agora vamos pegar esses três
+
+5
+00:00:11,164 --> 00:00:13,749
+tópicos diferentes, nossa visão geral do
+
+6
+00:00:13,788 --> 00:00:16,551
+processo rag, embeddings de texto e divisão de texto, e
+
+7
+00:00:16,591 --> 00:00:19,216
+vamos juntar tudo e realmente entender o
+
+8
+00:00:19,275 --> 00:00:21,879
+pipeline rag completo. Então, vamos passar por um
+
+9
+00:00:21,958 --> 00:00:24,483
+exemplo rag completo e passar por muitos
+
+10
+00:00:24,522 --> 00:00:27,346
+detalhes e realmente entender tudo passo a passo.
+
+11
+00:00:27,365 --> 00:00:29,890
+Então, vamos começar. Passo número um, assim como
+
+12
+00:00:29,951 --> 00:00:32,475
+antes, vamos pegar algum documento fonte e dividi-lo
+
+13
+00:00:32,536 --> 00:00:35,341
+em pedaços de texto separados. Então, para este exemplo,
+
+14
+00:00:35,381 --> 00:00:37,927
+vou assumir que tenho apenas dois pedaços de texto aqui,
+
+15
+00:00:38,249 --> 00:00:40,793
+apenas seção um, pesquisa médica, e seção dois,
+
+16
+00:00:40,834 --> 00:00:43,712
+engenharia de software. Passo dois, vamos
+
+17
+00:00:43,731 --> 00:00:46,295
+gerar embeddings para cada um desses diferentes
+
+18
+00:00:46,414 --> 00:00:49,298
+pedaços de texto. Agora, neste exemplo, vamos fingir
+
+19
+00:00:49,338 --> 00:00:52,201
+que temos este modelo de embedding imaginário, super perfeito.
+
+20
+00:00:52,241 --> 00:00:55,085
+E este modelo de embedding tem duas características muito
+
+21
+00:00:55,106 --> 00:00:57,908
+importantes. Primeiro, vamos assumir que ele sempre
+
+22
+00:00:57,929 --> 00:01:00,631
+retorna embeddings de comprimento dois, apenas dois números
+
+23
+00:01:00,673 --> 00:01:03,276
+separados. E vamos também assumir que sabemos
+
+24
+00:01:03,316 --> 00:01:05,819
+exatamente o que cada número está realmente avaliando
+
+25
+00:01:05,938 --> 00:01:08,582
+sobre o texto fonte. Lembrem-se, na realidade, isso não
+
+26
+00:01:08,602 --> 00:01:11,549
+é o caso. Mas neste cenário, vamos imaginar que sabemos exatamente
+
+27
+00:01:11,569 --> 00:01:14,094
+o que cada número está realmente falando. Então, vamos dizer
+
+28
+00:01:14,155 --> 00:01:16,739
+que o primeiro número é o quanto o texto fala
+
+29
+00:01:16,780 --> 00:01:19,385
+sobre o campo médico, e o segundo é o quanto
+
+30
+00:01:19,405 --> 00:01:22,131
+o texto fala sobre engenharia de software.
+
+31
+00:01:22,111 --> 00:01:25,055
+Então, para o primeiro pedaço de texto, quando o incorporamos,
+
+32
+00:01:25,075 --> 00:01:27,878
+esta coisa definitivamente fala sobre pesquisa médica. Então,
+
+33
+00:01:27,918 --> 00:01:30,682
+eu daria talvez uma pontuação de 0,97 para dizer, sim,
+
+34
+00:01:30,902 --> 00:01:33,406
+com certeza, isso fala muito sobre o campo médico.
+
+35
+00:01:34,186 --> 00:01:36,689
+E então também usa o termo "bug" (falha), que tem uma
+
+36
+00:01:36,890 --> 00:01:39,593
+conotação leve de engenharia de software. Além disso,
+
+37
+00:01:39,853 --> 00:01:42,456
+"medical" (médico) em si é bastante forte em engenharia de
+
+38
+00:01:42,496 --> 00:01:45,801
+software. Então, vou dar a ele uma pontuação de 0,344 para
+
+39
+00:01:45,861 --> 00:01:48,701
+engenharia de software. Em seguida, para o segundo
+
+40
+00:01:48,983 --> 00:01:51,567
+pedaço de texto aqui. Bem, ele definitivamente fala sobre engenharia
+
+41
+00:01:51,587 --> 00:01:54,793
+de software, então vou dar uma pontuação de 0,97 para isso. E
+
+42
+00:01:54,834 --> 00:01:57,500
+então também menciona "infection vectors" (vetores de infecção), que tem
+
+43
+00:01:57,540 --> 00:02:00,084
+aquela conotação de medicina. Então eu vou
+
+44
+00:02:00,105 --> 00:02:02,629
+dar uma pontuação de medicina ligeiramente mais alta também de
+
+45
+00:02:02,650 --> 00:02:05,215
+0,3. Agora que geramos
+
+46
+00:02:05,254 --> 00:02:07,850
+esses embeddings, vamos passar por
+
+47
+00:02:07,870 --> 00:02:10,435
+um pequeno passo extra de matemática aqui,
+
+48
+00:02:10,574 --> 00:02:13,098
+algo referido como normalização. Agora, você
+
+49
+00:02:13,118 --> 00:02:15,663
+não precisa realmente entender a normalização tanto assim.
+
+50
+00:02:15,924 --> 00:02:18,548
+Isso já será feito para você na grande maioria dos casos
+
+51
+00:02:18,848 --> 00:02:21,992
+pela API de embedding que você está usando. Esta etapa de
+
+52
+00:02:22,013 --> 00:02:24,597
+normalização vai escalar a magnitude de cada um desses
+
+53
+00:02:24,817 --> 00:02:27,420
+pares de vetores para 1,0. E se você não entender
+
+54
+00:02:27,441 --> 00:02:29,944
+essa terminologia, tudo bem. Não se preocupe muito com isso.
+
+55
+00:02:30,246 --> 00:02:32,830
+Apenas entenda que faremos um pequeno ajuste
+
+56
+00:02:32,889 --> 00:02:35,413
+na magnitude real de cada número. Uma vez que tenhamos
+
+57
+00:02:35,454 --> 00:02:37,978
+gerado esses embeddings e os normalizado, podemos
+
+58
+00:02:38,018 --> 00:02:41,043
+visualizá-los em um gráfico como este. Então,
+
+59
+00:02:41,264 --> 00:02:43,967
+neste gráfico, tracei um círculo unitário, e cada
+
+60
+00:02:44,008 --> 00:02:46,633
+um dos nossos pontos representando ambos os embeddings estará
+
+61
+00:02:46,652 --> 00:02:49,417
+exatamente no círculo porque normalizamos seus comprimentos
+
+62
+00:02:49,497 --> 00:02:52,502
+para exatamente um. Então temos a seção de
+
+63
+00:02:52,521 --> 00:02:55,247
+engenharia de software aqui em cima, e aqui está a pesquisa médica
+
+64
+00:02:55,347 --> 00:02:58,181
+ali. Então, agora que temos esses embeddings,
+
+65
+00:02:58,322 --> 00:03:00,825
+vamos passar para a próxima etapa. Nesta etapa, vamos
+
+66
+00:03:00,866 --> 00:03:03,469
+pegar esses embeddings e armazená-los dentro de algo
+
+67
+00:03:03,490 --> 00:03:06,294
+chamado banco de dados vetorial (vector database). Este é um banco de dados
+
+68
+00:03:06,474 --> 00:03:09,058
+que foi otimizado para armazenar, comparar e
+
+69
+00:03:09,139 --> 00:03:11,703
+pesquisar longas listas de números exatamente como
+
+70
+00:03:11,782 --> 00:03:14,366
+o que nossos embeddings são. Agora, neste ponto do tempo,
+
+71
+00:03:14,687 --> 00:03:17,191
+nós paramos, fazemos uma pausa, porque todo este
+
+72
+00:03:17,252 --> 00:03:19,794
+foi trabalho de pré-processamento que fizemos com antecedência.
+
+73
+00:03:19,854 --> 00:03:22,419
+Então, neste ponto, nós apenas esperamos
+
+74
+00:03:22,659 --> 00:03:25,242
+até que um usuário envie uma consulta para
+
+75
+00:03:25,364 --> 00:03:28,007
+nossa aplicação. Então, vamos imaginar que em algum
+
+76
+00:03:28,046 --> 00:03:30,730
+momento, finalmente, um usuário virá ao nosso aplicativo e
+
+77
+00:03:30,771 --> 00:03:33,294
+talvez digite em um chatbot ou algo assim,
+
+78
+00:03:33,314 --> 00:03:35,959
+sua pergunta ou sua consulta. Talvez neste caso,
+
+79
+00:03:36,019 --> 00:03:38,643
+sua pergunta seja algo como, estou curioso sobre a empresa,
+
+80
+00:03:38,943 --> 00:03:41,546
+em particular, o que o departamento de engenharia de software
+
+81
+00:03:41,586 --> 00:03:44,235
+fez este ano? Agora, neste momento, vamos pegar
+
+82
+00:03:44,275 --> 00:03:47,116
+a pergunta do usuário e executá-la através do exato
+
+83
+00:03:47,318 --> 00:03:50,381
+mesmo modelo de embedding imaginário. Neste
+
+84
+00:03:50,420 --> 00:03:53,163
+cenário, como a pergunta do usuário é especificamente
+
+85
+00:03:53,223 --> 00:03:55,806
+sobre engenharia de software, vou dar uma pontuação
+
+86
+00:03:55,846 --> 00:03:58,489
+de 0,89. E então, porque também fala
+
+87
+00:03:58,549 --> 00:04:01,072
+sobre empresa e novamente engenharia de software está
+
+88
+00:04:01,092 --> 00:04:04,014
+de alguma forma ligada ao campo médico, darei uma pontuação médica
+
+89
+00:04:04,235 --> 00:04:08,278
+muito leve também de 0,1. Agora
+
+90
+00:04:08,318 --> 00:04:10,942
+que temos este embedding, vamos e vamos passar
+
+91
+00:04:10,961 --> 00:04:13,592
+por essa etapa de normalização novamente. E
+
+92
+00:04:13,633 --> 00:04:16,177
+então, finalmente, vamos fazer uso do nosso banco de dados
+
+93
+00:04:16,197 --> 00:04:18,762
+vetorial. Vamos pegar a consulta do usuário. Vamos
+
+94
+00:04:18,781 --> 00:04:21,526
+alimentá-la no banco de dados vetorial e dizer:
+
+95
+00:04:22,088 --> 00:04:24,672
+por favor, pesquise em todos os vetores que temos armazenados dentro
+
+96
+00:04:24,711 --> 00:04:27,476
+de você e nos dê o vetor que está mais próximo
+
+97
+00:04:27,838 --> 00:04:30,341
+em natureza deste. Então, em nosso
+
+98
+00:04:30,382 --> 00:04:33,028
+caso, eu esperaria receber a Seção 2
+
+99
+00:04:33,108 --> 00:04:35,935
+de engenharia de software, porque é disso que o usuário perguntou
+
+100
+00:04:35,975 --> 00:04:38,841
+aqui. Mas deixe-me dizer exatamente o que
+
+101
+00:04:38,901 --> 00:04:41,487
+está acontecendo dentro do banco de dados vetorial que é
+
+102
+00:04:41,627 --> 00:04:44,613
+capaz de nos dar este resultado muito relacionado.
+
+103
+00:04:45,471 --> 00:04:47,995
+Ok, um pouco de matemática aqui, não se preocupe, não será
+
+104
+00:04:48,134 --> 00:04:50,937
+muita coisa. Então, quando pegamos a consulta do usuário
+
+105
+00:04:50,997 --> 00:04:53,500
+e a adicionamos a este gráfico, podemos ver imediatamente que
+
+106
+00:04:53,620 --> 00:04:56,223
+visualmente a consulta do usuário está simplesmente muito
+
+107
+00:04:56,324 --> 00:04:59,146
+próxima à engenharia de software. Então, você e eu como humanos,
+
+108
+00:04:59,226 --> 00:05:01,810
+podemos olhar para este gráfico e dizer, ah sim, claramente essas duas coisas
+
+109
+00:05:01,889 --> 00:05:04,733
+estão muito próximas. A consulta do usuário é muito semelhante
+
+110
+00:05:04,773 --> 00:05:07,336
+à engenharia de software. Então, obviamente, se quisermos
+
+111
+00:05:07,375 --> 00:05:10,178
+encontrar alguns pedaços dentro do banco de dados vetorial relacionados
+
+112
+00:05:10,218 --> 00:05:12,762
+à consulta do usuário, este seria aquele que queremos.
+
+113
+00:05:13,923 --> 00:05:16,665
+Mas é claro, estamos usando computadores aqui. E nosso computador não
+
+114
+00:05:16,745 --> 00:05:19,309
+apenas faz um gráfico como este e depois o olha. Há algum
+
+115
+00:05:19,389 --> 00:05:21,930
+cálculo real acontecendo nos bastidores. Então,
+
+116
+00:05:21,971 --> 00:05:24,894
+vamos examinar exatamente qual é esse cálculo. E
+
+117
+00:05:24,913 --> 00:05:27,476
+é importante que você saiba, porque eventualmente
+
+118
+00:05:27,516 --> 00:05:30,240
+quando você começar a usar bancos de dados vetoriais, eles usarão muita
+
+119
+00:05:30,259 --> 00:05:32,862
+terminologia que está relacionada a este tipo
+
+120
+00:05:32,882 --> 00:05:35,625
+de matemática acontecendo nos bastidores. E para realmente
+
+121
+00:05:35,644 --> 00:05:38,168
+interagir bem com o banco de dados vetorial, você meio que
+
+122
+00:05:38,208 --> 00:05:40,951
+precisa ter pelo menos uma compreensão básica da matemática.
+
+123
+00:05:41,130 --> 00:05:43,874
+É por isso que quero que você entenda. Tudo bem, aqui está
+
+124
+00:05:43,954 --> 00:05:46,516
+uma visão geral da matemática que está sendo feita dentro
+
+125
+00:05:46,576 --> 00:05:49,079
+do seu banco de dados vetorial. Para encontrar quais embeddings
+
+126
+00:05:49,240 --> 00:05:51,963
+são mais semelhantes à consulta do usuário, queremos calcular algo
+
+127
+00:05:52,002 --> 00:05:54,505
+chamado similaridade de cosseno (cosine similarity). Este é o
+
+128
+00:05:54,625 --> 00:05:57,369
+cosseno do ângulo entre a consulta do usuário
+
+129
+00:05:57,709 --> 00:06:00,874
+e cada um dos outros embeddings armazenados no banco de dados. Então,
+
+130
+00:06:00,913 --> 00:06:03,415
+quereríamos encontrar o ângulo A, aqui,
+
+131
+00:06:03,737 --> 00:06:06,300
+e tirar o cosseno dele, e o ângulo B, aqui
+
+132
+00:06:06,339 --> 00:06:08,843
+em volta, e tirar o cosseno dele. A matemática
+
+133
+00:06:08,882 --> 00:06:11,608
+para isso é mostrada no lado direito. O resultado
+
+134
+00:06:11,648 --> 00:06:14,232
+deste cálculo será um número entre menos 1
+
+135
+00:06:14,351 --> 00:06:17,076
+e 1. Se obtivermos um resultado próximo a 1,
+
+136
+00:06:17,276 --> 00:06:19,800
+como obtivemos aqui, isso significa que encontramos
+
+137
+00:06:19,821 --> 00:06:22,545
+um embedding muito semelhante à consulta do usuário. Resultados
+
+138
+00:06:22,706 --> 00:06:25,209
+mais próximos de menos 1 significam que encontramos um
+
+139
+00:06:25,350 --> 00:06:28,394
+embedding que não é nada semelhante à consulta do usuário.
+
+140
+00:06:28,375 --> 00:06:31,120
+Em nosso caso, a similaridade de cosseno entre nossa consulta de usuário
+
+141
+00:06:31,199 --> 00:06:33,783
+e o pedaço de engenharia de software é 0,983,
+
+142
+00:06:34,625 --> 00:06:37,651
+o que significa que esses dois embeddings são muito semelhantes. Então,
+
+143
+00:06:37,711 --> 00:06:40,314
+este é um sinal para nós de que queremos pegar o
+
+144
+00:06:40,475 --> 00:06:43,139
+pedaço de texto de engenharia de software e incluí-lo em nosso
+
+145
+00:06:43,220 --> 00:06:46,105
+prompt com a pergunta do usuário. Agora, antes de prosseguir, mais
+
+146
+00:06:46,204 --> 00:06:48,750
+uma coisa rápida que será um pouco confusa agora,
+
+147
+00:06:48,829 --> 00:06:51,454
+mas será muito, muito útil saber mais tarde, quando
+
+148
+00:06:51,473 --> 00:06:54,059
+você começar a trabalhar com bancos de dados vetoriais. Em
+
+149
+00:06:54,079 --> 00:06:56,802
+muita documentação de banco de dados vetorial, você verá algo
+
+150
+00:06:56,843 --> 00:06:59,387
+referido como distância de cosseno (cosine distance). Isso
+
+151
+00:06:59,447 --> 00:07:02,713
+é diferente da similaridade de cosseno. É
+
+152
+00:07:02,773 --> 00:07:05,598
+calculado como 1 menos a similaridade de
+
+153
+00:07:05,617 --> 00:07:08,122
+cosseno. Este ajuste é frequentemente feito,
+
+154
+00:07:08,281 --> 00:07:11,026
+apenas para nos dar um número mais fácil de interpretar. Com
+
+155
+00:07:11,107 --> 00:07:13,831
+uma distância de cosseno, valores próximos a zero significam
+
+156
+00:07:13,870 --> 00:07:16,475
+que você tem uma alta similaridade. E valores
+
+157
+00:07:16,516 --> 00:07:19,240
+maiores que isso significam que temos menos similaridade.
+
+158
+00:07:19,220 --> 00:07:21,923
+Novamente, isso é algo que você verá com muita frequência
+
+159
+00:07:21,963 --> 00:07:24,567
+na documentação de bancos de dados vetoriais. Então, apenas
+
+160
+00:07:24,607 --> 00:07:27,211
+esteja ciente disso sempre que vir o termo distância de cosseno e
+
+161
+00:07:27,290 --> 00:07:29,935
+similaridade de cosseno. Então, agora que entendemos um pouco dessa matemática
+
+162
+00:07:30,014 --> 00:07:32,658
+em um nível muito alto, vamos voltar ao caminho.
+
+163
+00:07:32,678 --> 00:07:35,382
+Depois de encontrarmos um pedaço de texto com alta similaridade
+
+164
+00:07:35,502 --> 00:07:38,146
+com a pergunta do usuário, vamos pegar a pergunta do usuário, adicioná-la
+
+165
+00:07:38,185 --> 00:07:40,949
+ao nosso prompt, e o pedaço de texto que encontramos
+
+166
+00:07:41,110 --> 00:07:44,093
+que é mais relevante e colocá-lo em nosso prompt também. Nós
+
+167
+00:07:44,134 --> 00:07:46,677
+então pegamos esse prompt e o enviamos para o Claude.
+
+168
+00:07:46,658 --> 00:07:49,447
+E esse é todo o processo com grande, grande detalhe.
+
+169
+00:07:50,168 --> 00:07:52,697
+Então, agora que entendemos tudo do início ao fim
+
+170
+00:07:52,817 --> 00:07:55,505
+com toda a tecnologia por trás dos bastidores acontecendo e até mesmo
+
+171
+00:07:55,547 --> 00:07:58,055
+um pouco da matemática, vamos começar a implementar isso dentro
+
+172
+00:07:58,095 --> 00:07:59,740
+de um notebook em um momento.

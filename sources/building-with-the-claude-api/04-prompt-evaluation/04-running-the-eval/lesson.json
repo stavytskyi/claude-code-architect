@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Prompt evaluation",
+  "section_index": 4,
+  "lesson_number": 19,
+  "lesson_index_in_section": 4,
+  "title": "Running the eval",
+  "lesson_type": "video",
+  "lesson_id": "287743",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287743",
+  "saved_at": "2026-03-19T18:15:57.464Z",
+  "media_id": "SNKtDKBn",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Now that we have our evaluation dataset ready, it's time to build the core evaluation pipeline. This involves taking each test case, merging it with our prompt, feeding it to Claude, and then grading the results. The evaluation process follows a clear workflow: we take our dataset of test cases, combine each one with our prompt template, send it to Claude for processing, and then evaluate the output using a grader system. Building the Core Functions The evaluation pipeline consists of three main",
+  "video": {
+    "duration": 402,
+    "poster": "https://cdn.jwplayer.com/v2/media/SNKtDKBn/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/7Xq2n43a.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/HYxkXjuT.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ptUzBTl9.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/SgqZegKx.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/pvvV5dQs.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/8RJWt8Ra.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/dgYgEQqF.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/SNKtDKBn-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/SNKtDKBn.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/SNKtDKBn-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 7714480
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/SNKtDKBn-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 9143943
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/SNKtDKBn-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 10761842
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/SNKtDKBn-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 15872783
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/SNKtDKBn-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 5704456
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/SNKtDKBn-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 23265437
+      }
+    ]
+  }
+}

@@ -1,0 +1,823 @@
+1
+00:00:00,115 --> 00:00:02,698
+Jetzt, da wir die Prompt-Auswertung beherrschen,
+
+2
+00:00:02,718 --> 00:00:05,482
+werden wir uns der Welt des Prompt Engineering widmen. Denken Sie daran, Prompt
+
+3
+00:00:05,522 --> 00:00:08,487
+Engineering bedeutet, einen von uns geschriebenen Prompt zu nehmen und ihn
+
+4
+00:00:08,506 --> 00:00:11,230
+zu verbessern, um zuverlässigere und qualitativ hochwertigere
+
+5
+00:00:11,310 --> 00:00:14,234
+Ergebnisse zu erzielen. Um Prompt Engineering zu verstehen,
+
+6
+00:00:14,314 --> 00:00:16,939
+werden wir in diesem Modul eine Reihe von Videos durchgehen, und
+
+7
+00:00:16,958 --> 00:00:19,963
+ich möchte Ihnen sehr schnell helfen zu verstehen, wie das Modul aufgebaut ist.
+
+8
+00:00:19,943 --> 00:00:22,707
+In diesem und dem nächsten Video werden wir einen ersten Prompt
+
+9
+00:00:22,748 --> 00:00:25,272
+aufschreiben. Und dann werden wir in den kommenden Videos versuchen,
+
+10
+00:00:25,312 --> 00:00:28,318
+ihn Schritt für Schritt zu verbessern, indem wir neue Prompt
+
+11
+00:00:28,359 --> 00:00:31,224
+Engineering-Techniken auf diesen ursprünglichen Prompt anwenden.
+
+12
+00:00:31,324 --> 00:00:33,969
+Kurz gesagt, in diesem Video werden wir ein Ziel
+
+13
+00:00:33,990 --> 00:00:36,674
+festlegen. Also etwas, das unser Prompt tun soll. Wir
+
+14
+00:00:36,695 --> 00:00:39,198
+werden dann eine erste Version dieses Prompts schreiben.
+
+15
+00:00:39,238 --> 00:00:42,204
+Also eine Art sehr schlechter erster Versuch.
+
+16
+00:00:42,185 --> 00:00:44,770
+Wir werden den Prompt dann bewerten und dann sehen wir
+
+17
+00:00:44,789 --> 00:00:47,395
+sofort, dass wir eine sehr schlechte Bewertungsbewertung erhalten.
+
+18
+00:00:47,435 --> 00:00:49,979
+Und dann, wie ich bereits erwähnt habe, werden wir
+
+19
+00:00:50,020 --> 00:00:52,765
+in den kommenden Videos einige verschiedene Prompt-Engineering-Techniken
+
+20
+00:00:52,805 --> 00:00:55,350
+lernen und anwenden. Und während wir jede dieser Techniken anwenden,
+
+21
+00:00:55,390 --> 00:00:57,915
+werden wir unsere Auswertung erneut durchführen und sehen,
+
+22
+00:00:57,956 --> 00:01:00,680
+dass wir mit jeder einzelnen Verbesserung, die wir vornehmen, eine bessere Leistung erzielen.
+
+23
+00:01:00,740 --> 00:01:03,262
+Um diese Auswertungen durchzuführen, werden wir
+
+24
+00:01:03,283 --> 00:01:06,149
+die gleiche Art von Auswertungs-Pipeline verwenden, die wir
+
+25
+00:01:06,168 --> 00:01:08,852
+im vorherigen Modul zusammengestellt haben. Nur
+
+26
+00:01:09,034 --> 00:01:11,697
+eine kleine Änderung hier, etwas, das Sie wirklich wissen müssen, wenn
+
+27
+00:01:11,718 --> 00:01:14,623
+Sie mitmachen und mit mir programmieren möchten. Ich
+
+28
+00:01:14,683 --> 00:01:17,227
+habe unsere ursprüngliche Auswertungs-Pipeline, die wir im letzten
+
+29
+00:01:17,248 --> 00:01:19,811
+Modul erstellt haben, genommen und einige verschiedene
+
+30
+00:01:19,873 --> 00:01:22,477
+Verbesserungen vorgenommen, um sicherzustellen, dass sie mit fast jedem
+
+31
+00:01:22,496 --> 00:01:25,182
+Prompt funktioniert, im Gegensatz zu dem sehr spezifischen
+
+32
+00:01:25,242 --> 00:01:27,798
+Prompt, an dem wir zuvor gearbeitet haben. Um
+
+33
+00:01:27,879 --> 00:01:30,984
+also dieses aktualisierte Notebook mit dieser flexibleren
+
+34
+00:01:31,025 --> 00:01:33,750
+Auswertungs-Pipeline zu erhalten, laden Sie unbedingt
+
+35
+00:01:33,769 --> 00:01:36,314
+das begleitende Notebook mit dem Namen 001
+
+36
+00:01:36,936 --> 00:01:39,441
+_prompting herunter. Bevor Sie dieses Notebook öffnen,
+
+37
+00:01:39,460 --> 00:01:42,105
+möchte ich Ihnen jedoch sehr schnell das Ziel unseres Prompts mitteilen.
+
+38
+00:01:42,286 --> 00:01:44,870
+Also dieser erste Prompt, den wir schreiben werden, und genau das,
+
+39
+00:01:45,010 --> 00:01:47,515
+was er tun soll. Alles klar, wir werden
+
+40
+00:01:47,534 --> 00:01:50,102
+einen Prompt erstellen, der hoffentlich einen
+
+41
+00:01:50,403 --> 00:01:53,031
+Tages-Ernährungsplan für einen Athleten generiert, basierend
+
+42
+00:01:53,072 --> 00:01:55,859
+auf seiner Größe, seinem Gewicht, einem körperlichen Ziel, das
+
+43
+00:01:55,960 --> 00:01:58,769
+er haben könnte, und allen diätetischen Einschränkungen,
+
+44
+00:01:58,930 --> 00:02:01,552
+die er haben könnte. Sie können sich also vorstellen, dass
+
+45
+00:02:01,653 --> 00:02:04,277
+wir eine Art Eingabebeispiel erhalten, das einen Athleten beschreibt.
+
+46
+00:02:04,316 --> 00:02:06,861
+Vielleicht seine Größe, sein Gewicht, sein Ziel
+
+47
+00:02:06,980 --> 00:02:10,186
+und seine diätetischen Einschränkungen. Wir werden dann
+
+48
+00:02:10,286 --> 00:02:12,789
+all diese Eingaben in unseren Prompt interpolieren. Und dann
+
+49
+00:02:12,810 --> 00:02:15,312
+werden wir ihn an unser Modell senden. Und hoffentlich erhalten
+
+50
+00:02:15,353 --> 00:02:18,116
+wir eine Ausgabe zurück, wie die, die Sie auf der rechten Seite sehen.
+
+51
+00:02:18,157 --> 00:02:20,901
+Das ist es, was wir wirklich anstreben. Das ist unser ideales
+
+52
+00:02:20,941 --> 00:02:23,506
+Ergebnis. In der ersten Version unseres Prompts erhalten wir ein Ergebnis,
+
+53
+00:02:23,526 --> 00:02:26,132
+das nicht dem ähnelt, was Sie hier rechts sehen, aber durch eine Vielzahl von
+
+54
+00:02:26,171 --> 00:02:28,697
+Prompt-Engineering-Techniken werden wir den Prompt schließlich verfeinern
+
+55
+00:02:28,736 --> 00:02:31,301
+und schließlich hoffentlich etwas erhalten, das diesem fast genau entspricht.
+
+56
+00:02:31,582 --> 00:02:34,168
+Alles klar, jetzt, da wir unser Ziel verstehen, öffnen wir
+
+57
+00:02:34,209 --> 00:02:36,766
+dieses neue Notebook. Denken Sie daran, 001_prompting. Ich
+
+58
+00:02:36,787 --> 00:02:39,330
+kann Ihnen eine kurze Tour geben, da es ein paar Dinge gibt, die
+
+59
+00:02:39,371 --> 00:02:42,155
+sich im Vergleich zum letzten Modul geändert haben. Und stellen
+
+60
+00:02:42,194 --> 00:02:44,698
+Sie sicher, dass alles darin super klar ist. Wir werden dann
+
+61
+00:02:44,717 --> 00:02:47,222
+das Notebook verwenden, um unseren ersten Datensatz zu generieren.
+
+62
+00:02:47,241 --> 00:02:49,866
+Alles klar, ich habe dieses Notebook geöffnet. Sofort werden
+
+63
+00:02:49,906 --> 00:02:52,468
+Sie bemerken, dass oben ein paar Zellen zusammengeklappt sind. Das
+
+64
+00:02:52,507 --> 00:02:55,372
+ist also viel Setup-Code. Stellen Sie einfach sicher, dass Sie
+
+65
+00:02:55,432 --> 00:02:58,095
+diese Zellen mindestens einmal ausführen. Ich kann das also sofort tun.
+
+66
+00:02:58,135 --> 00:03:00,698
+Als Nächstes sehen Sie, dass ich eine Instanz von etwas namens
+
+67
+00:03:00,738 --> 00:03:03,480
+Prompt-Evaluator erstelle. Prompt-Evaluator
+
+68
+00:03:03,520 --> 00:03:06,384
+ist eine von mir erstellte Klasse, die die gesamte Datensatzgenerierung,
+
+69
+00:03:06,424 --> 00:03:09,047
+die gesamte Modellbewertung und fast alles in dieser Klasse
+
+70
+00:03:09,148 --> 00:03:11,753
+zusammenfasst. Die Klasse nimmt ein Argument entgegen: max_concurrent_tasks.
+
+71
+00:03:11,853 --> 00:03:14,677
+Diese Klasse unterstützt die Nebenläufigkeit. Wir können mehrere
+
+72
+00:03:14,738 --> 00:03:17,460
+API-Aufrufe gleichzeitig tätigen.
+
+73
+00:03:17,501 --> 00:03:20,263
+Der Vorteil davon ist, dass dies unseren
+
+74
+00:03:20,303 --> 00:03:23,027
+Auswertungsprozess und auch den Datensatzgenerierungsprozess
+
+75
+00:03:23,067 --> 00:03:25,789
+dramatisch beschleunigen wird. Aber ich muss Sie darauf hinweisen,
+
+76
+00:03:25,850 --> 00:03:28,675
+dass Sie je nach Ihrer Service-Quote
+
+77
+00:03:28,975 --> 00:03:31,818
+möglicherweise sehr schnell in Rate-Limit-Fehler laufen.
+
+78
+00:03:31,898 --> 00:03:34,582
+Wenn Sie also während dieses Moduls Rate-Limit-Fehler sehen,
+
+79
+00:03:34,623 --> 00:03:37,285
+würde ich Ihnen dringend empfehlen, diesen Wert hier ganz
+
+80
+00:03:37,326 --> 00:03:40,009
+nach unten auf den Standardwert von eins zu setzen,
+
+81
+00:03:40,049 --> 00:03:42,732
+was bedeutet, dass keine Nebenläufigkeit vorhanden ist.
+
+82
+00:03:42,833 --> 00:03:45,556
+Ich persönlich habe sehr hohe Rate Limits. Also werde ich
+
+83
+00:03:45,636 --> 00:03:48,480
+diesen Wert auf eine Nebenläufigkeit von 50 erhöhen.
+
+84
+00:03:48,580 --> 00:03:51,103
+Wahrscheinlich können Sie keine 50 verwenden. Versuchen Sie also
+
+85
+00:03:51,144 --> 00:03:53,727
+nicht 50. Ich würde wirklich empfehlen, vielleicht mit drei zu
+
+86
+00:03:53,767 --> 00:03:56,450
+beginnen und dann, wenn Sie Rate-Limit-Fehler sehen, auf zwei
+
+87
+00:03:56,511 --> 00:03:59,054
+oder eins herunterzugehen. Nochmals, ich werde 50 verwenden,
+
+88
+00:03:59,214 --> 00:04:01,977
+damit Sie ein sofortiges Feedback auf meinem Bildschirm sehen,
+
+89
+00:04:02,017 --> 00:04:04,780
+wenn ich all diese verschiedenen Schritte ausführe. Ich werde
+
+90
+00:04:04,841 --> 00:04:07,404
+sicherstellen, dass ich diese Zelle ausführe, und dann beginnen wir
+
+91
+00:04:07,444 --> 00:04:10,388
+mit der Generierung unseres eigentlichen Datensatzes. Um
+
+92
+00:04:10,428 --> 00:04:13,092
+den Datensatz zu generieren, habe ich diese neue Methode, generate_dataset,
+
+93
+00:04:13,192 --> 00:04:15,615
+für uns hinzugefügt. Um diese Methode zu verwenden,
+
+94
+00:04:15,656 --> 00:04:18,119
+werden wir den Gesamtzweck unseres Prompts beschreiben.
+
+95
+00:04:18,259 --> 00:04:21,001
+Also, was unser Prompt tun soll. Für
+
+96
+00:04:21,042 --> 00:04:23,646
+Sie und mich arbeiten wir an einem Prompt, der einen
+
+97
+00:04:23,726 --> 00:04:26,408
+kompakten, prägnanten
+
+98
+00:04:26,499 --> 00:04:29,364
+Tages-Ernährungsplan für
+
+99
+00:04:29,504 --> 00:04:32,227
+einen einzelnen Athleten schreiben soll. Und
+
+100
+00:04:32,267 --> 00:04:35,171
+dann innerhalb dieser Prompt-Input-Spezifikation haben wir ein Dictionary,
+
+101
+00:04:35,271 --> 00:04:37,793
+das alle verschiedenen Eingaben auflistet, die unser
+
+102
+00:04:37,873 --> 00:04:40,436
+Prompt benötigt. Wie wir gerade gesehen haben,
+
+103
+00:04:40,876 --> 00:04:43,679
+benötigt unser Prompt eine Größe, ein Gewicht, ein
+
+104
+00:04:43,739 --> 00:04:46,284
+Ziel und einige diätetische Einschränkungen. Das
+
+105
+00:04:46,323 --> 00:04:49,086
+sind also einige zusätzliche Eigenschaften, die als Teil des
+
+106
+00:04:49,126 --> 00:04:52,369
+Datensatzes generiert werden. Und schließlich werden wir sie
+
+107
+00:04:52,389 --> 00:04:55,032
+Testfall für Testfall nehmen und in unseren Prompt interpolieren.
+
+108
+00:04:55,632 --> 00:04:58,995
+Ich werde also alle vier dieser verschiedenen Eigenschaften ausfüllen. Meine
+
+109
+00:04:59,055 --> 00:05:01,757
+Größe wird die Größe in cm sein,
+
+110
+00:05:01,837 --> 00:05:04,461
+und nur zur Klarstellung, ich werde die Größe des Athleten angeben.
+
+111
+00:05:04,602 --> 00:05:07,124
+Und ich werde das duplizieren, weil es praktisch dasselbe sein wird. Wir werden
+
+112
+00:05:07,144 --> 00:05:11,468
+unser Gewicht in Kilogramm machen. Mein
+
+113
+00:05:11,488 --> 00:05:14,392
+Ziel wird das Ziel des Athleten sein
+
+114
+00:05:14,532 --> 00:05:17,316
+und meine Einschränkungen werden
+
+115
+00:05:17,356 --> 00:05:21,039
+diätetische Einschränkungen des Athleten sein. Und
+
+116
+00:05:21,179 --> 00:05:24,122
+die letzte Eingabe, die Sie kennen müssen, ist die Anzahl der zu generierenden
+
+117
+00:05:24,163 --> 00:05:27,026
+Testfälle. Ich würde Ihnen dringend empfehlen, dies einfach
+
+118
+00:05:27,067 --> 00:05:29,870
+bei drei zu belassen, da Sie dadurch dieses Modul
+
+119
+00:05:29,910 --> 00:05:32,573
+viel schneller durchlaufen können, da die Auswertungen viel schneller
+
+120
+00:05:32,614 --> 00:05:35,157
+laufen. Denken Sie daran, wie ich schon oft erwähnt habe, wenn wir eine Auswertung durchführen,
+
+121
+00:05:35,177 --> 00:05:37,782
+wollen wir eine wirklich solide, wirklich große Anzahl von Testfällen.
+
+122
+00:05:37,862 --> 00:05:40,585
+Ich werde meine persönlich weit
+
+123
+00:05:40,624 --> 00:05:43,268
+nach oben setzen. Ich empfehle Ihnen nicht, dies zu tun. Ich empfehle
+
+124
+00:05:43,308 --> 00:05:45,913
+Ihnen, es bei zwei oder drei zu belassen, nur
+
+125
+00:05:45,954 --> 00:05:48,498
+um sicherzustellen, dass alle Ihre Auswertungen sehr schnell laufen. Aber
+
+126
+00:05:48,538 --> 00:05:51,280
+nochmals, ich werde meine auf 50 hochdrehen. Sobald
+
+127
+00:05:51,440 --> 00:05:54,225
+ich das alles zusammengestellt habe, werde ich die Zelle ausführen und das wird meinen
+
+128
+00:05:54,265 --> 00:05:56,909
+Datensatz generieren. Sobald ich meinen Datensatz generiert
+
+129
+00:05:56,950 --> 00:05:59,572
+habe, kann ich die Datei data_set.json öffnen,
+
+130
+00:05:59,612 --> 00:06:02,275
+die sich im selben Verzeichnis befinden sollte. Und wir werden
+
+131
+00:06:02,295 --> 00:06:04,958
+alle diese verschiedenen individuellen Datensätze sehen, die generiert wurden.
+
+132
+00:06:05,178 --> 00:06:07,841
+Sie haben also eine ziemlich ähnliche Struktur wie das, was wir in unserem
+
+133
+00:06:07,882 --> 00:06:10,944
+früheren Modul getan haben, als wir über Prompt-Auswertungen sprachen. Ich
+
+134
+00:06:10,984 --> 00:06:13,608
+werde zurück zu meinem Notebook gehen und dann ein wenig
+
+135
+00:06:13,648 --> 00:06:16,571
+nach unten zur Funktion run_prompt scrollen.
+
+136
+00:06:16,552 --> 00:06:19,235
+Hier werden wir unseren Prompt schreiben und ihn dann im Laufe der Zeit
+
+137
+00:06:19,275 --> 00:06:21,798
+verbessern. Diese Funktion wird
+
+138
+00:06:21,839 --> 00:06:24,822
+einmal für jeden Testfall aufgerufen, den Sie generiert haben. Wann immer
+
+139
+00:06:24,863 --> 00:06:27,345
+diese Funktion aufgerufen wird, erhält sie Ihre Testfall-Prompt-Eingaben
+
+140
+00:06:27,386 --> 00:06:30,369
+als einziges Argument. Mit anderen Worten, prompt_inputs dort
+
+141
+00:06:30,429 --> 00:06:33,332
+wird dieses Dictionary sein. Und dann wird diese Funktion wieder
+
+142
+00:06:33,373 --> 00:06:35,916
+aufgerufen, und es wird dieses Dictionary sein, und dann wieder, und es
+
+143
+00:06:35,936 --> 00:06:38,579
+wird dieses Dictionary sein und so weiter. Wir werden also
+
+144
+00:06:38,620 --> 00:06:41,263
+dieses Dictionary nehmen und die Eingaben in diesen Prompt interpolieren,
+
+145
+00:06:41,302 --> 00:06:44,145
+den wir hier schreiben werden. Schreiben wir sofort
+
+146
+00:06:44,186 --> 00:06:46,749
+eine erste Version unseres Prompts. Und sie wird sehr einfach sein,
+
+147
+00:06:46,949 --> 00:06:49,711
+sehr naiv. Wir werden eine sehr schlechte Auswertung erzielen,
+
+148
+00:06:49,972 --> 00:06:52,514
+aber sie wird uns zumindest den Anfang erleichtern. Ich werde also
+
+149
+00:06:52,554 --> 00:06:55,177
+meine anfängliche Start-Frontier hineinschreiben und ich werde
+
+150
+00:06:55,217 --> 00:06:57,780
+einen sehr schlechten Prompt verwenden. Ich werde sagen: Was
+
+151
+00:06:57,859 --> 00:07:00,362
+soll diese Person essen?
+
+152
+00:07:00,402 --> 00:07:04,005
+Und dann werde ich ihre Größe auflisten. Ihr
+
+153
+00:07:04,044 --> 00:07:07,969
+Gewicht, ihr Ziel und
+
+154
+00:07:08,009 --> 00:07:12,254
+die diätetischen Einschränkungen. Und
+
+155
+00:07:12,294 --> 00:07:14,857
+dann werde ich für jeden dieser Werte einen Wert aus prompt_inputs interpolieren.
+
+156
+00:07:14,898 --> 00:07:17,741
+Also wird der erste die Größe sein.
+
+157
+00:07:18,362 --> 00:07:21,225
+Und ich werde das kopieren und einfügen, um etwas Zeit zu sparen, und die Schlüssel
+
+158
+00:07:21,265 --> 00:07:23,848
+für jeden ändern. Stellen Sie also sicher, dass Sie zuerst die Größe haben und dann wollen wir
+
+159
+00:07:23,908 --> 00:07:27,629
+das Gewicht und dann unser Ziel und dann die Einschränkungen. Alles klar,
+
+160
+00:07:27,669 --> 00:07:30,273
+wenn wir unseren Start-Prompt hier haben, werde ich
+
+161
+00:07:30,313 --> 00:07:32,876
+diese Zelle ausführen. Und dann machen wir
+
+162
+00:07:32,896 --> 00:07:35,460
+unsere Auswertung. Wir können unsere Auswertung hier unten
+
+163
+00:07:35,500 --> 00:07:37,963
+ganz am Ende ausführen. Bevor wir unsere Auswertung ausführen,
+
+164
+00:07:38,163 --> 00:07:41,146
+möchte ich, dass Sie wissen, dass diese Funktion, die den Auswertungsprozess tatsächlich startet,
+
+165
+00:07:41,206 --> 00:07:43,991
+ein zusätzliches Schlüsselwortargument entgegennimmt, das ich hier nicht zeige.
+
+166
+00:07:43,970 --> 00:07:47,013
+Es heißt extra_criteria. Es wird ein String sein. Dieser String wird während des
+
+167
+00:07:47,053 --> 00:07:50,076
+Modellbewertungsprozesses verwendet. Dieses extra_criteria Ding
+
+168
+00:07:50,116 --> 00:07:52,739
+erlaubt Ihnen und mir als Entwicklern, einige
+
+169
+00:07:52,759 --> 00:07:55,501
+zusätzliche Kriterien einzufügen, die das Modell berücksichtigen sollte, wenn
+
+170
+00:07:55,542 --> 00:07:58,545
+es bewertet. Ich werde also speziell sagen,
+
+171
+00:07:58,665 --> 00:08:02,688
+stellen Sie sicher, dass die Ausgabe eine tägliche
+
+172
+00:08:02,728 --> 00:08:05,512
+kalorische Gesamtsumme, eine
+
+173
+00:08:05,632 --> 00:08:08,236
+Makronährstoffaufschlüsselung
+
+174
+00:08:08,276 --> 00:08:10,919
+und Mahlzeiten mit exakten Lebensmitteln, Portionen und Zeitangaben
+
+175
+00:08:11,159 --> 00:08:14,002
+enthält. Das fügt wieder nur ein wenig zusätzliche
+
+176
+00:08:14,023 --> 00:08:17,927
+Validierung oder ein wenig zusätzliche Bewertungskriterien hinzu. Alles
+
+177
+00:08:17,947 --> 00:08:20,552
+klar, führen wir jetzt unsere Auswertung für die
+
+178
+00:08:20,652 --> 00:08:23,195
+erste Version unseres Prompts durch und sehen, wie wir abschneiden.
+
+179
+00:08:23,275 --> 00:08:26,158
+Alles klar, wir erhalten eine absolut schreckliche
+
+180
+00:08:26,199 --> 00:08:29,082
+Bewertung. Ich erhalte 2,32. Nun,
+
+181
+00:08:29,361 --> 00:08:31,884
+nur damit Sie es wissen, Sie werden wahrscheinlich eine viel
+
+182
+00:08:31,945 --> 00:08:34,528
+bessere Bewertung erhalten als ich. Der Grund, warum ich eine
+
+183
+00:08:34,568 --> 00:08:37,271
+schlechte Bewertung habe, ist, dass ich ein Modell verwende,
+
+184
+00:08:37,291 --> 00:08:39,833
+das nicht sehr intelligent ist. Es wird also
+
+185
+00:08:39,874 --> 00:08:42,417
+dazu neigen, mir wirklich schlechte Ergebnisse zu liefern, es sei denn,
+
+186
+00:08:42,457 --> 00:08:45,000
+ich bin sehr spezifisch, wie ich es auffordere. Ich
+
+187
+00:08:45,061 --> 00:08:47,884
+verwende dieses sehr schlechte Modell, damit Sie den Anstieg der Bewertung
+
+188
+00:08:47,864 --> 00:08:50,447
+im Laufe dieses Moduls sehen können, wenn wir all diese verschiedenen
+
+189
+00:08:50,487 --> 00:08:53,070
+Prompt-Engineering-Techniken hinzufügen. Sie werden also
+
+190
+00:08:53,131 --> 00:08:55,774
+wahrscheinlich eine bessere Bewertung erhalten. Das ist völlig in Ordnung. Nun,
+
+191
+00:08:55,814 --> 00:08:58,458
+bevor wir weitermachen, gibt es noch eine letzte Sache, die ich kurz erwähnen möchte.
+
+192
+00:08:58,538 --> 00:09:01,482
+Wenn Sie eine Auswertung durchführen, wird eine Datei namens output.html
+
+193
+00:09:01,522 --> 00:09:04,185
+im selben Verzeichnis wie Ihr Notebook erstellt.
+
+194
+00:09:04,364 --> 00:09:07,027
+Wenn Sie diese Datei in Ihrem Browser mit einem einfachen
+
+195
+00:09:07,107 --> 00:09:09,971
+Drag-and-Drop öffnen, sehen Sie einen schön formatierten Bericht, der Ihnen
+
+196
+00:09:10,011 --> 00:09:12,714
+Ausgaben zu jedem einzelnen Testfall liefert, der
+
+197
+00:09:12,734 --> 00:09:15,277
+ausgeführt wurde, zusammen mit der Bewertung, der Begründung, den Kriterien
+
+198
+00:09:15,317 --> 00:09:17,900
+und so weiter. Und Sie können auch die tatsächliche Ausgabe sehen.
+
+199
+00:09:17,941 --> 00:09:20,804
+Ich werde dieses kleine Dashboard ziemlich oft verwenden, um die
+
+200
+00:09:20,844 --> 00:09:23,707
+Ausgabe der Auswertung zu betrachten und zu verstehen, wie ich meinen Prompt verbessern muss.
+
+201
+00:09:24,177 --> 00:09:26,740
+Alles klar, ich entschuldige mich für das lange Video, aber jetzt
+
+202
+00:09:26,781 --> 00:09:29,304
+haben Sie hoffentlich eine Vorstellung von einigen der Einrichtungsschritte,
+
+203
+00:09:29,344 --> 00:09:31,987
+die wir in diesem Modul durchführen. Also alles, was wir jetzt wirklich
+
+204
+00:09:32,007 --> 00:09:34,612
+tun müssen, wie Sie sehen, haben wir jetzt eine wirklich schlechte Bewertung.
+
+205
+00:09:34,632 --> 00:09:37,314
+Alles, was wir tun müssen, ist, unseren Prompt zu verbessern. Lassen Sie uns also
+
+206
+00:09:37,355 --> 00:09:39,917
+in unserem nächsten Video mit unserer ersten Prompt-Engineering-Technik beginnen.

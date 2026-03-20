@@ -1,0 +1,483 @@
+1
+00:00:00,031 --> 00:00:02,835
+Passons à l'étape trois, nous allons appeler Claude avec
+
+2
+00:00:02,895 --> 00:00:05,519
+son schéma JSON et un message utilisateur. Donc
+
+3
+00:00:05,618 --> 00:00:08,141
+depuis notre serveur, nous allons faire une requête à Claude, tout comme
+
+4
+00:00:08,182 --> 00:00:10,746
+nous le faisions auparavant, mais maintenant nous allons également inclure ce
+
+5
+00:00:10,785 --> 00:00:13,349
+schéma d'outil. Cela aide Claude à comprendre qu'il existe
+
+6
+00:00:13,410 --> 00:00:16,013
+un outil à sa disposition. Retournons à notre notebook et
+
+7
+00:00:16,033 --> 00:00:18,617
+nous allons essayer de faire cette requête manuellement, sans utiliser aucune
+
+8
+00:00:18,716 --> 00:00:21,300
+de ces fonctions d'assistance que nous avons précédemment mises en place, comme la
+
+9
+00:00:21,460 --> 00:00:24,045
+fonction de chat. D'accord, alors de retour ici, je vais
+
+10
+00:00:24,065 --> 00:00:26,570
+descendre et créer une nouvelle cellule. Je vais
+
+11
+00:00:26,589 --> 00:00:29,434
+créer une liste de messages vide. Je vais y ajouter
+
+12
+00:00:29,454 --> 00:00:32,000
+manuellement un nouveau
+
+13
+00:00:32,039 --> 00:00:35,686
+message avec le rôle d'utilisateur et
+
+14
+00:00:35,746 --> 00:00:38,612
+le contenu « Quelle est l'heure exacte
+
+15
+00:00:39,393 --> 00:00:42,057
+formatée en minutes secondes. » Ensuite,
+
+16
+00:00:42,738 --> 00:00:46,344
+en dessous, je vais faire un appel à la fonction `client.messages.create`.
+
+17
+00:00:46,723 --> 00:00:50,212
+Donc, je reçois une réponse de `client.messages.create`,
+
+18
+00:00:50,252 --> 00:00:54,420
+j'indiquerai mon modèle, mon nombre maximum de
+
+19
+00:00:54,461 --> 00:00:58,610
+tokens, ma liste de messages, et maintenant nous voulons également inclure
+
+20
+00:00:58,631 --> 00:01:01,811
+ce schéma JSON qui indique à Claude qu'il a
+
+21
+00:01:01,890 --> 00:01:04,814
+un outil à sa disposition. Pour ce faire, nous inclurons
+
+22
+00:01:04,855 --> 00:01:07,638
+un argument de mot-clé `tools`. Ce sera
+
+23
+00:01:07,658 --> 00:01:10,340
+une liste, et à l'intérieur se trouveront toutes les différentes spécifications
+
+24
+00:01:10,361 --> 00:01:12,903
+de schéma JSON que nous avons créées. À ce stade,
+
+25
+00:01:12,944 --> 00:01:15,686
+vous et moi n'en avons créé qu'un seul, et il s'appelle `Get
+
+26
+00:01:15,706 --> 00:01:18,329
+Current Daytime Schema`. Nous allons donc le prendre et
+
+27
+00:01:18,450 --> 00:01:20,953
+le mettre ici. Ensuite, je vais imprimer
+
+28
+00:01:20,992 --> 00:01:24,117
+la réponse tout en bas et exécutons ceci pour voir
+
+29
+00:01:24,216 --> 00:01:26,751
+ce qui se passe. Nous allons recevoir un message de réponse
+
+30
+00:01:26,790 --> 00:01:29,373
+qui aura une structure que nous n'avons pas encore tout à fait vue.
+
+31
+00:01:29,394 --> 00:01:31,996
+Tous les messages que nous avons jamais reçus auparavant avaient un
+
+32
+00:01:32,037 --> 00:01:34,960
+champ `content` qui contenait une liste et à l'intérieur, il y avait un
+
+33
+00:01:35,361 --> 00:01:38,043
+bloc de texte. Et comme je l'ai mentionné à plusieurs reprises
+
+34
+00:01:38,203 --> 00:01:40,766
+auparavant, à l'intérieur du bloc de texte se trouvait le texte que nous voulions
+
+35
+00:01:40,787 --> 00:01:43,349
+en fait afficher à l'utilisateur. Mais maintenant que nous utilisons
+
+36
+00:01:43,390 --> 00:01:45,912
+des outils, cette liste de contenu sera un peu
+
+37
+00:01:45,953 --> 00:01:48,496
+différente. Vous pourriez donc remarquer qu'à l'intérieur de la liste de contenu,
+
+38
+00:01:48,537 --> 00:01:51,102
+il y a un deuxième bloc appelé bloc `tool_use`
+
+39
+00:01:51,182 --> 00:01:53,727
+(utilisation d'outil). Donc voici toute la structure ici. Laissez-moi
+
+40
+00:01:53,887 --> 00:01:56,612
+vous montrer un diagramme pour que ce soit bien clair.
+
+41
+00:01:56,653 --> 00:01:59,718
+Ok, donc c'est notre première expérience avec un message multi-blocs.
+
+42
+00:01:59,739 --> 00:02:02,343
+Rappelez-vous, un message est soit un message d'assistant
+
+43
+00:02:02,362 --> 00:02:06,575
+soit un message d'utilisateur. Nous aurons souvent une certaine quantité
+
+44
+00:02:06,754 --> 00:02:09,538
+de texte stockée dans un message, et
+
+45
+00:02:09,557 --> 00:02:12,061
+c'est ce que nous avons toujours vu auparavant. Mais en plus
+
+46
+00:02:12,100 --> 00:02:14,604
+du texte, il existe d'autres types de données qui peuvent être
+
+47
+00:02:14,623 --> 00:02:17,186
+stockées dans un message. Lorsque Claude décide d'utiliser
+
+48
+00:02:17,286 --> 00:02:19,788
+un outil, il nous renverra très souvent un
+
+49
+00:02:19,829 --> 00:02:22,352
+message d'assistant qui contient à la fois un bloc de texte et
+
+50
+00:02:22,412 --> 00:02:24,993
+un bloc d'utilisation d'outil. Le bloc de texte est destiné
+
+51
+00:02:25,033 --> 00:02:27,937
+à être du texte affiché à l'utilisateur pour
+
+52
+00:02:27,956 --> 00:02:30,640
+l'aider à comprendre ce qui se passe. Donc dans ce
+
+53
+00:02:30,681 --> 00:02:33,264
+cas, le bloc de texte pourrait contenir quelque chose comme : "Je peux vous aider à trouver
+
+54
+00:02:33,283 --> 00:02:35,788
+l'heure actuelle. Laissez-moi trouver cette information pour vous." Ensuite,
+
+55
+00:02:35,848 --> 00:02:38,431
+en plus de ce bloc de texte se trouve le bloc d'utilisation d'outil.
+
+56
+00:02:38,491 --> 00:02:41,735
+Ce bloc d'utilisation d'outil est un signal pour nous, les
+
+57
+00:02:41,855 --> 00:02:45,161
+développeurs, que Claude souhaite utiliser un outil.
+
+58
+00:02:45,181 --> 00:02:47,723
+Le bloc d'utilisation d'outil va lister le nom de la fonction d'outil
+
+59
+00:02:47,764 --> 00:02:50,367
+qu'il souhaite appeler. Donc dans ce cas, Claude souhaite
+
+60
+00:02:50,927 --> 00:02:53,611
+appeler la fonction `Get Current Daytime` que nous avons mise en place. Et
+
+61
+00:02:53,651 --> 00:02:56,175
+il fournit également des entrées ou essentiellement des arguments
+
+62
+00:02:56,216 --> 00:02:59,080
+que nous devons passer à cette fonction. Donc la prochaine chose
+
+63
+00:02:59,099 --> 00:03:02,126
+que nous allons faire dans le cadre de ce processus complet est de trouver
+
+64
+00:03:02,425 --> 00:03:04,931
+l'outil approprié et de l'exécuter réellement. Mais avant
+
+65
+00:03:04,950 --> 00:03:07,575
+cela, il y a quelque chose de très critique que nous devons
+
+66
+00:03:07,596 --> 00:03:10,121
+prendre en charge concernant cette idée d'avoir une liste de contenu
+
+67
+00:03:10,181 --> 00:03:12,725
+avec plusieurs blocs à l'intérieur. D'accord,
+
+68
+00:03:12,765 --> 00:03:15,431
+voici donc juste un petit rappel pour vous. À
+
+69
+00:03:15,450 --> 00:03:18,135
+ce stade, nous avons fait une requête depuis notre serveur
+
+70
+00:03:18,156 --> 00:03:20,794
+vers Claude, et dans cette requête, nous avions un seul message utilisateur
+
+71
+00:03:20,835 --> 00:03:23,360
+qui incluait également un schéma d'outil. Nous
+
+72
+00:03:23,420 --> 00:03:26,046
+avons maintenant reçu une réponse. Et à l'intérieur de cette réponse,
+
+73
+00:03:26,427 --> 00:03:28,992
+il y a le message de l'assistant, et il a deux blocs distincts
+
+74
+00:03:29,013 --> 00:03:31,718
+dans la liste de contenu : un bloc de texte et un bloc d'utilisation d'outil.
+
+75
+00:03:31,979 --> 00:03:34,725
+Maintenant, il y a quelque chose dont je veux vous rappeler
+
+76
+00:03:34,866 --> 00:03:37,491
+à propos de Claude. Rappelez-vous que Claude ne stocke pas d'historique de message
+
+77
+00:03:37,532 --> 00:03:40,221
+ou quoi que ce soit sur la conversation que vous avez.
+
+78
+00:03:40,281 --> 00:03:42,943
+Si vous voulez maintenir une conversation ou un historique avec
+
+79
+00:03:42,983 --> 00:03:45,566
+Claude, vous devez le gérer manuellement. Et ce
+
+80
+00:03:46,066 --> 00:03:48,588
+que cela signifie, c'est que lorsque nous prendrons finalement ce bloc d'utilisation d'outil
+
+81
+00:03:48,628 --> 00:03:51,231
+et appellerons finalement une fonction réelle, nous devrons finalement
+
+82
+00:03:51,252 --> 00:03:54,093
+répondre à Claude. Et lorsque nous le ferons, voici
+
+83
+00:03:54,455 --> 00:03:57,037
+la partie critique, nous devons nous assurer d'inclure
+
+84
+00:03:57,076 --> 00:03:59,900
+l'historique complet de la conversation, tout comme nous l'avons
+
+85
+00:03:59,939 --> 00:04:02,562
+fait tout au long du cours. Nous avons donc déjà une idée
+
+86
+00:04:02,643 --> 00:04:05,265
+de la façon de faire cela. La seule différence cette fois-ci
+
+87
+00:04:05,286 --> 00:04:07,889
+est que nous devons nous assurer de gérer les messages qui peuvent avoir
+
+88
+00:04:07,989 --> 00:04:10,513
+plusieurs blocs à l'intérieur. Alors laissez-moi vous montrer comment nous le ferions
+
+89
+00:04:10,573 --> 00:04:13,217
+manuellement. Et puis, un peu plus tard dans
+
+90
+00:04:13,296 --> 00:04:15,920
+cette section, nous allons retourner à nos fonctions d'assistance,
+
+91
+00:04:15,941 --> 00:04:18,605
+spécifiquement `add_user_message` et
+
+92
+00:04:18,625 --> 00:04:21,269
+`add_assistant_message`, et nous assurer qu'elles peuvent prendre en charge
+
+93
+00:04:21,309 --> 00:04:23,812
+les messages qui ont plusieurs blocs à l'intérieur, car
+
+94
+00:04:23,913 --> 00:04:26,637
+pour l'instant, elles ne prennent en charge que des blocs de texte uniques. D'accord,
+
+95
+00:04:26,877 --> 00:04:29,482
+donc pour gérer ces messages, je vais retourner à la cellule de code
+
+96
+00:04:29,521 --> 00:04:33,697
+du bas où nous recevons actuellement notre réponse. Je vais prendre
+
+97
+00:04:33,718 --> 00:04:36,321
+ma réponse et m'assurer d'ajouter un nouveau
+
+98
+00:04:36,341 --> 00:04:38,925
+message d'assistant à notre liste de messages. Donc
+
+99
+00:04:38,964 --> 00:04:41,827
+je vais supprimer la réponse ici. Nous dirons `messages.append()`. Je vais mettre un nouveau
+
+100
+00:04:41,889 --> 00:04:44,451
+rôle d'assistant. Et
+
+101
+00:04:44,492 --> 00:04:47,295
+alors notre contenu sera la liste exacte
+
+102
+00:04:47,315 --> 00:04:49,819
+des blocs de contenu de la réponse que nous
+
+103
+00:04:49,879 --> 00:04:52,482
+venons de recevoir. Donc tout ce que nous avons à faire est d'ajouter `response.content`. Voilà.
+
+104
+00:04:52,502 --> 00:04:55,882
+Voilà. Donc maintenant, si j'imprime
+
+105
+00:04:55,922 --> 00:04:58,807
+les messages et que j'exécute à nouveau la cellule, nous
+
+106
+00:04:59,026 --> 00:05:01,630
+devrions voir que nous avons notre utilisateur. Donc
+
+107
+00:05:01,670 --> 00:05:04,415
+c'est notre message original. Nous avons maintenant notre message d'assistant
+
+108
+00:05:04,875 --> 00:05:07,521
+et à l'intérieur il y a un bloc de texte et
+
+109
+00:05:07,560 --> 00:05:10,064
+le bloc d'utilisation d'outil. Donc maintenant, nous construisons correctement
+
+110
+00:05:10,105 --> 00:05:14,247
+notre historique de conversation au fil du temps en incluant
+
+111
+00:05:14,288 --> 00:05:16,934
+tous les différents blocs de tous ces différents messages que
+
+112
+00:05:16,954 --> 00:05:19,641
+nous collectons. Donc encore une fois, je veux juste
+
+113
+00:05:19,661 --> 00:05:22,666
+vous rappeler que nous devrons éventuellement retourner à `add_user_message`
+
+114
+00:05:22,708 --> 00:05:25,613
+et `add_assistant_message`, ces
+
+115
+00:05:25,774 --> 00:05:28,581
+deux fonctions d'assistance, et les mettre à jour pour gérer
+
+116
+00:05:28,620 --> 00:05:31,307
+les multiples blocs comme ceux-ci, car
+
+117
+00:05:31,346 --> 00:05:33,879
+pour l'instant, elles ne gèrent que des blocs de texte uniques. D'accord,
+
+118
+00:05:33,899 --> 00:05:36,754
+donc pour gérer ces messages, je vais retourner à la cellule de code
+
+119
+00:05:36,875 --> 00:05:39,427
+du bas où nous recevons actuellement notre réponse. Je vais prendre
+
+120
+00:05:39,487 --> 00:05:42,201
+ma réponse et m'assurer d'ajouter un nouveau
+
+121
+00:05:42,242 --> 00:05:44,553
+message d'assistant à notre liste de messages. Donc

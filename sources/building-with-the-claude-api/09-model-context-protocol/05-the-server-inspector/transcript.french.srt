@@ -1,0 +1,323 @@
+1
+00:00:00,031 --> 00:00:02,576
+Nous avons mis en place des fonctionnalités dans notre MCP
+
+2
+00:00:02,596 --> 00:00:05,261
+serveur, mais nous n'avons aucune idée si cela fonctionne, donc ce serait vraiment
+
+3
+00:00:05,301 --> 00:00:07,985
+génial si nous pouvions tester cela d'une manière ou d'une autre. Il s'avère que
+
+4
+00:00:08,147 --> 00:00:11,032
+en utilisant ce SDK Python, nous obtenons automatiquement
+
+5
+00:00:11,071 --> 00:00:13,577
+l'accès à un débogueur dans le navigateur, donc
+
+6
+00:00:13,617 --> 00:00:16,722
+nous pouvons nous assurer que ce serveur fonctionne comme prévu.
+
+7
+00:00:16,702 --> 00:00:19,446
+Laissez-moi vous montrer rapidement comment l'utiliser. Retour
+
+8
+00:00:19,507 --> 00:00:22,571
+dans mon terminal, j'ai dû m'assurer que j'avais mon environnement Python
+
+9
+00:00:22,672 --> 00:00:25,577
+activé. Rappelez-vous, le fichier README
+
+10
+00:00:25,617 --> 00:00:28,181
+détaille la commande exacte à exécuter
+
+11
+00:00:28,221 --> 00:00:31,486
+pour vous assurer que vous avez activé cet environnement. Une fois
+
+12
+00:00:31,527 --> 00:00:34,771
+que vous êtes sûr qu'il est activé, nous exécuterons MCP,
+
+13
+00:00:35,232 --> 00:00:37,877
+Dev, puis le nom du fichier qui contient
+
+14
+00:00:37,896 --> 00:00:41,783
+notre serveur. Dans ce cas, c'est MCPServer.py.
+
+15
+00:00:42,909 --> 00:00:45,695
+Une fois que je l'exécute, il m'est indiqué qu'un serveur est en écoute
+
+16
+00:00:45,795 --> 00:00:48,381
+sur le port 6277, et on me donnera une adresse
+
+17
+00:00:48,643 --> 00:00:51,188
+directe pour y accéder. Je vais
+
+18
+00:00:51,207 --> 00:00:54,094
+ouvrir cette adresse dans mon navigateur. Et
+
+19
+00:00:54,155 --> 00:00:56,941
+une fois que vous y arrivez, vous verrez quelque chose qui ressemble à ceci. Ceci
+
+20
+00:00:57,000 --> 00:00:59,707
+est l'inspecteur MCP. Tout de suite, il y a
+
+21
+00:00:59,726 --> 00:01:02,676
+quelque chose d'important que je veux que vous compreniez ici. Cet inspecteur
+
+22
+00:01:02,695 --> 00:01:05,444
+est en cours de développement actif. Donc, au moment où vous
+
+23
+00:01:05,563 --> 00:01:08,292
+regarderez cette vidéo, ce que vous voyez à l'écran pourrait
+
+24
+00:01:08,331 --> 00:01:11,460
+être très, très différent de ce que je montre. Néanmoins,
+
+25
+00:01:11,621 --> 00:01:14,149
+il aura probablement des fonctionnalités très similaires.
+
+26
+00:01:15,108 --> 00:01:18,031
+Sur le côté gauche, vous verrez un bouton Connexion. Cela
+
+27
+00:01:18,072 --> 00:01:20,775
+va démarrer votre serveur MCP, donc ce fichier
+
+28
+00:01:20,814 --> 00:01:23,337
+que nous venons de modifier. Je vais cliquer sur
+
+29
+00:01:23,399 --> 00:01:26,001
+Connexion, et immédiatement, nous verrons apparaître quelques
+
+30
+00:01:26,022 --> 00:01:28,745
+éléments différents à l'écran. Je veux d'abord que vous remarquiez
+
+31
+00:01:28,784 --> 00:01:31,409
+la barre de menu supérieure ici. Elle liste les ressources,
+
+32
+00:01:31,569 --> 00:01:34,231
+les invites, les outils et quelques autres éléments. Encore une fois,
+
+33
+00:01:34,251 --> 00:01:36,796
+l'interface utilisateur peut changer au moment où vous regarderez cette vidéo,
+
+34
+00:01:37,115 --> 00:01:39,698
+donc si vous ne voyez pas cette barre de menu ici, tout ce que nous recherchons
+
+35
+00:01:39,739 --> 00:01:42,582
+réellement ici, c'est une section Outils.
+
+36
+00:01:43,542 --> 00:01:46,406
+Une fois que je clique sur Outils, je clique sur Lister les outils,
+
+37
+00:01:46,965 --> 00:01:49,528
+et je verrai le nom des outils que nous venons de mettre en place.
+
+38
+00:01:50,269 --> 00:01:52,772
+Si je clique sur l'un d'eux, le panneau de droite changera alors. Et
+
+39
+00:01:52,832 --> 00:01:55,335
+je peux utiliser ce panneau ici pour
+
+40
+00:01:55,456 --> 00:01:58,060
+invoquer manuellement l'un de mes outils pour m'assurer
+
+41
+00:01:58,120 --> 00:02:00,763
+qu'il fonctionne comme prévu. Donc, c'est
+
+42
+00:02:00,822 --> 00:02:03,465
+ainsi que nous pouvons faire du développement en direct sur notre serveur MCP
+
+43
+00:02:03,486 --> 00:02:06,030
+sans avoir à le connecter à une application réelle. Pour
+
+44
+00:02:06,150 --> 00:02:08,793
+utiliser
+
+45
+00:02:08,832 --> 00:02:11,336
+l'outil Lire.Contenus, tout ce que nous avons à faire est de mettre
+
+46
+00:02:11,376 --> 00:02:13,905
+un ID de document. Si je retourne
+
+47
+00:02:13,965 --> 00:02:16,649
+dans mon éditeur et
+
+48
+00:02:16,710 --> 00:02:19,454
+que je monte au dictionnaire de documents ici, je peux
+
+49
+00:02:19,493 --> 00:02:21,997
+copier l'un de ces ID de documents, donc
+
+50
+00:02:22,038 --> 00:02:26,063
+je prendrai le fichier deposition.md. Je
+
+51
+00:02:26,084 --> 00:02:28,747
+le mettrai comme ID de document, puis je cliquerai
+
+52
+00:02:28,807 --> 00:02:31,412
+sur exécuter l'outil. Je devrais alors voir exécuter
+
+53
+00:02:31,431 --> 00:02:33,975
+l'outil avec succès avec le contenu du document.
+
+54
+00:02:34,257 --> 00:02:36,820
+Et c'est tout là-dedans. Je peux le vérifier. Donc, la même
+
+55
+00:02:36,860 --> 00:02:39,669
+chaîne exacte est ce que je vois là-dedans. Nous
+
+56
+00:02:39,710 --> 00:02:42,235
+pouvons utiliser cette même technique pour tester l'autre
+
+57
+00:02:42,276 --> 00:02:44,800
+outil également. Je vais donc passer à
+
+58
+00:02:44,841 --> 00:02:47,445
+l'outil modifier le document. Maintenant, je vais mettre
+
+59
+00:02:47,485 --> 00:02:50,091
+mon ID de document. Ma
+
+60
+00:02:50,231 --> 00:02:52,757
+vieille chaîne que je veux remplacer. Comment remplacer le mot
+
+61
+00:02:52,796 --> 00:02:55,421
+dépôt ? En fait, j'ai un mot plus facile à taper.
+
+62
+00:02:55,663 --> 00:02:58,228
+Comment juste ça ? Ce sera un peu plus facile.
+
+63
+00:02:58,427 --> 00:03:01,419
+Donc, ma vieille chaîne est ceci. Rappelez-vous,
+
+64
+00:03:01,460 --> 00:03:04,163
+c'est sensible à la casse, et je vais remplacer
+
+65
+00:03:04,223 --> 00:03:07,246
+cela par un rapport. Et
+
+66
+00:03:07,286 --> 00:03:11,350
+si j'exécute l'outil, on me donnera un succès. Rappelez-vous,
+
+67
+00:03:11,390 --> 00:03:14,092
+cet outil ne retourne pas réellement le contenu du document.
+
+68
+00:03:14,153 --> 00:03:16,675
+Il édite simplement le document. Donc,
+
+69
+00:03:16,716 --> 00:03:19,278
+maintenant, pour vérifier que la modification a été effectuée correctement, je
+
+70
+00:03:19,318 --> 00:03:22,062
+peux retourner à l'outil Lire.Contenus,
+
+71
+00:03:22,102 --> 00:03:24,623
+l'exécuter à nouveau avec le même ID de document,
+
+72
+00:03:24,663 --> 00:03:27,206
+et je devrais voir un rapport
+
+73
+00:03:27,347 --> 00:03:30,219
+de dépôt, puis blah, blah, blah. Très bien,
+
+74
+00:03:30,240 --> 00:03:32,763
+donc comme vous pouvez le voir, cet inspecteur MCP nous permet
+
+75
+00:03:32,823 --> 00:03:35,706
+de déboguer très facilement un serveur MCP
+
+76
+00:03:35,727 --> 00:03:38,469
+que nous mettons en œuvre sans avoir à connecter
+
+77
+00:03:38,509 --> 00:03:41,413
+le serveur à une application réelle. Comme
+
+78
+00:03:41,453 --> 00:03:43,955
+vous commencerez à créer vos propres serveurs MCP, je m'attends à ce que vous
+
+79
+00:03:43,975 --> 00:03:46,479
+utilisiez beaucoup cet outil d'inspection. Et nous
+
+80
+00:03:46,519 --> 00:03:49,383
+l'utiliserons probablement un peu plus dans ce module, juste
+
+81
+00:03:49,402 --> 00:03:52,385
+pour nous assurer que le développement de notre serveur se passe plutôt bien.

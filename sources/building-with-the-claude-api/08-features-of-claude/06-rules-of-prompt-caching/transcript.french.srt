@@ -1,0 +1,575 @@
+1
+00:00:00,031 --> 00:00:02,755
+Maintenant que nous comprenons la théorie, nous allons explorer comment le prompt
+
+2
+00:00:02,775 --> 00:00:05,299
+caching de Claude fonctionne réellement. L'idée principale du
+
+3
+00:00:05,339 --> 00:00:08,005
+prompt caching est identique à ce que nous avons discuté dans la dernière
+
+4
+00:00:08,044 --> 00:00:10,728
+vidéo. Nous allons faire une première requête à
+
+5
+00:00:10,750 --> 00:00:13,374
+Claude. Claude va effectuer un traitement
+
+6
+00:00:13,413 --> 00:00:15,917
+sur ce message initial, puis Claude va
+
+7
+00:00:15,958 --> 00:00:18,562
+sauvegarder tout ce travail dans un cache temporaire.
+
+8
+00:00:19,657 --> 00:00:22,242
+Ensuite, si nous faisons une requête ultérieure à un certain moment
+
+9
+00:00:22,283 --> 00:00:24,968
+et que nous incluons le même message exact,
+
+10
+00:00:25,088 --> 00:00:27,754
+au lieu de traiter ce message
+
+11
+00:00:27,794 --> 00:00:30,620
+à nouveau, Claude va plutôt regarder dans le cache,
+
+12
+00:00:31,001 --> 00:00:33,706
+trouver le travail qu'il avait déjà sauvegardé, et le charger.
+
+13
+00:00:33,726 --> 00:00:36,332
+Pour être clair, le travail sauvegardé dans le
+
+14
+00:00:36,371 --> 00:00:39,018
+cache ne persiste pas éternellement. Il n'est stocké
+
+15
+00:00:39,037 --> 00:00:41,701
+que pendant une heure. Vous constaterez que le prompt caching est
+
+16
+00:00:41,741 --> 00:00:44,487
+le plus utile lorsque vous envoyez de manière répétée
+
+17
+00:00:44,527 --> 00:00:47,210
+le même contenu à Claude, encore et encore,
+
+18
+00:00:47,610 --> 00:00:50,515
+car il s'agit bien d'un processus en deux phases. Nous
+
+19
+00:00:50,555 --> 00:00:53,079
+devons faire cette première requête pour écrire des données dans le
+
+20
+00:00:53,100 --> 00:00:55,624
+cache, et ensuite seules les requêtes de suivi pourront
+
+21
+00:00:55,664 --> 00:00:58,287
+profiter de ce travail qui a été effectué à l'avance.
+
+22
+00:00:58,328 --> 00:01:00,851
+Ce système de cache n'est pas activé par
+
+23
+00:01:00,892 --> 00:01:03,415
+défaut avec Claude. Au lieu de cela, pour activer
+
+24
+00:01:03,456 --> 00:01:06,099
+le caching, nous devons ajouter manuellement un point d'arrêt de cache
+
+25
+00:01:06,079 --> 00:01:08,584
+à un bloc dans l'un de nos différents messages. Et
+
+26
+00:01:08,623 --> 00:01:11,528
+j'ai montré un exemple de cela sur le côté droit dans cet exemple
+
+27
+00:01:11,629 --> 00:01:14,533
+de message utilisateur. Donc, tout ce que nous avons à faire pour activer le caching
+
+28
+00:01:14,552 --> 00:01:17,096
+est de mettre ce petit champ de contrôle de cache. Et
+
+29
+00:01:17,117 --> 00:01:19,921
+il existe de nombreuses règles concernant ce que fait réellement ce contrôle de cache.
+
+30
+00:01:19,981 --> 00:01:22,605
+Mais avant d'aborder ces règles et d'expliquer réellement
+
+31
+00:01:22,646 --> 00:01:25,311
+ce qui se passe, je veux vous donner une petite astuce
+
+32
+00:01:25,350 --> 00:01:28,155
+ici, quelque chose qui vous facilitera la vie.
+
+33
+00:01:28,135 --> 00:01:31,021
+Tout au long de ce cours, nous avons utilisé un petit raccourci
+
+34
+00:01:31,120 --> 00:01:33,745
+pour écrire très fréquemment des blocs de texte. Et je
+
+35
+00:01:33,786 --> 00:01:36,471
+montre cela sur le côté gauche. Il s'agit donc d'un message utilisateur
+
+36
+00:01:36,772 --> 00:01:39,537
+qui utilise le raccourci pour définir un bloc de texte.
+
+37
+00:01:40,218 --> 00:01:42,763
+Si nous avons un message utilisateur qui n'a qu'un peu de
+
+38
+00:01:42,783 --> 00:01:45,427
+texte assigné, nous pouvons assigner directement une chaîne
+
+39
+00:01:45,507 --> 00:01:48,167
+au champ de contenu. Il existe une autre façon
+
+40
+00:01:48,206 --> 00:01:51,093
+de rédiger un bloc de texte, et je montre cette façon alternative
+
+41
+00:01:51,132 --> 00:01:53,879
+de rédiger un bloc de texte sur le côté droit. Donc
+
+42
+00:01:53,918 --> 00:01:56,563
+la méthode alternative consiste à écrire un champ de contenu,
+
+43
+00:01:57,225 --> 00:01:59,850
+à lui assigner une liste, puis à y mettre un dictionnaire
+
+44
+00:01:59,870 --> 00:02:02,397
+avec un type de texte, puis un champ texte
+
+45
+00:02:02,417 --> 00:02:04,981
+contenant votre texte réel. Nous n'avons pas
+
+46
+00:02:05,022 --> 00:02:07,625
+réellement utilisé cette forme longue, mais
+
+47
+00:02:07,665 --> 00:02:10,549
+si vous voulez utiliser le contrôle de cache, vous voulez activer cette fonctionnalité de prompt
+
+48
+00:02:10,588 --> 00:02:13,171
+caching, vous devez écrire ces champs de texte
+
+49
+00:02:13,552 --> 00:02:16,235
+sous forme longue. Vous pouvez donc effectivement ajouter ce
+
+50
+00:02:16,377 --> 00:02:19,060
+champ de contrôle de cache. En d'autres termes, nous devons
+
+51
+00:02:19,080 --> 00:02:21,703
+écrire quelque part le contrôle de cache, et ici sur le côté droit,
+
+52
+00:02:21,743 --> 00:02:24,407
+nous avons un endroit où le mettre. Si nous utilisons la forme courte, il n'y a
+
+53
+00:02:24,486 --> 00:02:27,091
+pas d'endroit où le mettre. Lorsque nous ajoutons un point d'arrêt
+
+54
+00:02:27,191 --> 00:02:29,836
+dans un bloc, tout le contenu de notre requête entière
+
+55
+00:02:29,955 --> 00:02:32,621
+sera mis en cache jusqu'à et y compris ce
+
+56
+00:02:32,681 --> 00:02:35,466
+point d'arrêt. Donc, dans ce scénario, si nous envoyons une requête
+
+57
+00:02:35,485 --> 00:02:38,412
+comme celle-ci où le premier bloc a un point d'arrêt, Claude
+
+58
+00:02:38,431 --> 00:02:40,996
+va effectuer un certain travail pour traiter ce texte ici.
+
+59
+00:02:41,015 --> 00:02:43,621
+Et cela entraînera un certain travail.
+
+60
+00:02:43,640 --> 00:02:46,406
+Parce que ce bloc de texte a un point d'arrêt,
+
+61
+00:02:46,947 --> 00:02:49,711
+ce travail sera stocké dans le cache.
+
+62
+00:02:49,692 --> 00:02:52,396
+Mais ce travail ultérieur est après le point d'arrêt,
+
+63
+00:02:52,556 --> 00:02:55,241
+donc il ne sera pas mis en cache. Si nous envoyons ensuite une requête de suivi
+
+64
+00:02:55,262 --> 00:02:57,825
+plus tard, Claude va regarder dans le
+
+65
+00:02:57,846 --> 00:03:00,471
+cache et trouver qu'un travail a déjà été effectué pour
+
+66
+00:03:00,531 --> 00:03:03,135
+traiter ce tout premier bloc. Il va donc récupérer
+
+67
+00:03:03,175 --> 00:03:05,980
+ce travail et l'utiliser pour s'épargner un peu d'effort.
+
+68
+00:03:06,341 --> 00:03:08,846
+Une chose à garder à l'esprit est que notre requête de suivi doit
+
+69
+00:03:08,906 --> 00:03:11,469
+avoir un contenu identique en son sein, jusqu'à
+
+70
+00:03:11,509 --> 00:03:14,174
+ce point d'arrêt. Donc, par exemple, si notre texte initial
+
+71
+00:03:14,234 --> 00:03:16,977
+de bloc ici qui avait un point d'arrêt, si nous ajoutions juste
+
+72
+00:03:17,016 --> 00:03:19,661
+le mot "s'il vous plaît" à celui-ci. Ce contenu n'est plus
+
+73
+00:03:19,741 --> 00:03:22,283
+identique, et donc ce travail n'aurait pas été
+
+74
+00:03:22,343 --> 00:03:25,447
+utilisé depuis le cache. Au lieu de cela, Claude retraiterait
+
+75
+00:03:25,507 --> 00:03:28,411
+ce bloc entier et tout le contenu avant lui. Les
+
+76
+00:03:28,431 --> 00:03:30,954
+points d'arrêt de cache peuvent s'étendre sur plusieurs messages différents
+
+77
+00:03:31,153 --> 00:03:33,896
+et plusieurs blocs différents. Donc, par exemple, si nous envoyons
+
+78
+00:03:33,977 --> 00:03:36,760
+un message utilisateur, puis un assistant, puis un autre
+
+79
+00:03:36,860 --> 00:03:39,443
+utilisateur, et que le dernier message ici a un bloc avec
+
+80
+00:03:39,503 --> 00:03:42,187
+un point d'arrêt, tout sera mis en cache
+
+81
+00:03:42,227 --> 00:03:44,871
+jusqu'à et y compris ce bloc ici. Donc
+
+82
+00:03:44,890 --> 00:03:47,614
+nous pouvons imaginer que le travail effectué pour traiter ces trois
+
+83
+00:03:47,633 --> 00:03:50,858
+messages sera stocké dans le cache. Ensuite,
+
+84
+00:03:50,877 --> 00:03:53,861
+lorsque nous ferons notre requête de suivi plus tard, tant que tout
+
+85
+00:03:53,901 --> 00:03:56,745
+jusqu'à et y compris ce point d'arrêt est identique, le
+
+86
+00:03:56,805 --> 00:03:59,408
+travail sera récupéré du cache. Et encore, nous allons
+
+87
+00:03:59,429 --> 00:04:02,271
+nous épargner un peu d'effort. Nous ne sommes pas limités
+
+88
+00:04:02,331 --> 00:04:04,915
+à ajouter des points de cache sur des blocs de texte. Nous pouvons
+
+89
+00:04:04,996 --> 00:04:07,599
+également en ajouter sur presque tout autre type de bloc, comme
+
+90
+00:04:07,620 --> 00:04:10,645
+un bloc d'image, un outil utilisé ou un résultat d'outil.
+
+91
+00:04:10,664 --> 00:04:13,468
+Nous pouvons également en ajouter sur les schémas d'outils et
+
+92
+00:04:13,609 --> 00:04:16,372
+sur les prompts système également. Et j'ai montré un exemple
+
+93
+00:04:16,473 --> 00:04:19,057
+des deux sur le côté droit. Vous activerez très souvent le caching
+
+94
+00:04:19,096 --> 00:04:21,600
+pour vos outils et pour votre prompt système
+
+95
+00:04:21,620 --> 00:04:24,706
+également. Parce qu'il s'avère que pour la plupart des applications,
+
+96
+00:04:24,865 --> 00:04:27,410
+pas toutes, mais pour de nombreuses applications, votre prompt système
+
+97
+00:04:27,550 --> 00:04:30,254
+et votre liste d'outils ne changent pas. Ce sont donc
+
+98
+00:04:30,293 --> 00:04:33,017
+d'excellents endroits pour placer un point d'arrêt de cache.
+
+99
+00:04:33,379 --> 00:04:36,182
+Au total, nous pouvons appliquer un point d'arrêt aux schémas d'outils, aux prompts
+
+100
+00:04:36,202 --> 00:04:38,807
+système, et aux blocs de messages. Maintenant, ce ne sont pas
+
+101
+00:04:38,846 --> 00:04:41,471
+trois systèmes de cache séparés. Et
+
+102
+00:04:41,690 --> 00:04:44,615
+laissez-moi vous montrer exactement ce que je veux dire par là. Chaque fois
+
+103
+00:04:44,675 --> 00:04:47,540
+que vous ajoutez des outils, un prompt système et des messages, en arrière-plan,
+
+104
+00:04:47,579 --> 00:04:50,124
+ceux-ci sont tous joints ensemble lorsqu'ils sont
+
+105
+00:04:50,184 --> 00:04:52,887
+fournis à Claude, et ils sont joints ensemble dans cet ordre particulier.
+
+106
+00:04:52,968 --> 00:04:55,752
+Ce sont d'abord les outils, puis le prompt système,
+
+107
+00:04:55,992 --> 00:04:58,576
+et ensuite votre liste de messages. Donc, si vous placez un
+
+108
+00:04:58,617 --> 00:05:01,322
+point d'arrêt de cache sur votre tout dernier outil, tout
+
+109
+00:05:01,362 --> 00:05:04,108
+jusqu'à et y compris ce dernier outil sera
+
+110
+00:05:04,149 --> 00:05:06,694
+mis en cache. Mais le prompt système et votre liste
+
+111
+00:05:06,733 --> 00:05:09,279
+de messages ne seront pas mis en cache. Donc, si nous faisons ensuite
+
+112
+00:05:09,339 --> 00:05:12,105
+une requête de suivi et que nous changeons ce message assistant
+
+113
+00:05:12,125 --> 00:05:14,803
+là, très bien. Nous allons quand même
+
+114
+00:05:14,843 --> 00:05:17,548
+nous épargner un peu de travail car la liste d'outils
+
+115
+00:05:17,869 --> 00:05:20,634
+a été mise en cache à l'avance. Dernière chose que je veux mentionner très rapidement
+
+116
+00:05:20,673 --> 00:05:23,218
+est que nous pouvons ajouter plusieurs points de cache différents,
+
+117
+00:05:23,579 --> 00:05:26,204
+jusqu'à quatre au total. Je pourrais donc décider d'ajouter
+
+118
+00:05:26,244 --> 00:05:28,827
+un point d'arrêt de cache au dernier schéma d'outil que
+
+119
+00:05:28,889 --> 00:05:31,673
+j'envoie, puis peut-être ajouter un point d'arrêt de cache
+
+120
+00:05:31,793 --> 00:05:34,298
+sur ce message assistant ici. Si je fais ensuite
+
+121
+00:05:34,358 --> 00:05:36,860
+une requête de suivi et que je modifie le message utilisateur ici
+
+122
+00:05:36,901 --> 00:05:39,725
+en bas, pas de problème. Nous allons nous épargner
+
+123
+00:05:39,745 --> 00:05:42,548
+le travail de devoir retraiter toute la liste d'outils
+
+124
+00:05:42,910 --> 00:05:45,694
+et le prompt système et le message utilisateur également. De même,
+
+125
+00:05:45,874 --> 00:05:48,377
+si nous modifions le premier message utilisateur, alors nous allons
+
+126
+00:05:48,398 --> 00:05:50,920
+invalider le cache pour tout ce qui est en dessous ici, mais
+
+127
+00:05:50,940 --> 00:05:53,785
+nous aurons toujours le travail mis en cache pour notre liste d'outils.
+
+128
+00:05:53,764 --> 00:05:56,408
+Nous ajoutons donc très souvent plusieurs points de cache différents
+
+129
+00:05:56,468 --> 00:05:59,033
+si cela est approprié. Nous pourrions décider de
+
+130
+00:05:59,074 --> 00:06:01,718
+mettre en cache notre liste entière d'outils et le prompt système
+
+131
+00:06:01,997 --> 00:06:05,002
+et un certain nombre de messages également. Exactement
+
+132
+00:06:05,062 --> 00:06:07,607
+où vous placez ces différents points d'arrêt dépend vraiment de
+
+133
+00:06:07,646 --> 00:06:10,290
+votre application particulière. La dernière chose que je veux partager
+
+134
+00:06:10,310 --> 00:06:13,175
+avec vous est qu'il y a une longueur de contenu minimale pour le caching.
+
+135
+00:06:13,675 --> 00:06:16,500
+Donc, pour mettre en cache une certaine quantité de contenu, nous devons mettre en cache
+
+136
+00:06:16,620 --> 00:06:19,163
+au moins 1 024 tokens. Donc,
+
+137
+00:06:19,204 --> 00:06:21,908
+dans l'exemple en haut à droite, j'ai un point d'arrêt de cache
+
+138
+00:06:22,028 --> 00:06:24,672
+sur un message qui contient seulement le texte "Salut". Ceci
+
+139
+00:06:24,733 --> 00:06:27,396
+n'a certainement pas 1 024 tokens, donc
+
+140
+00:06:27,435 --> 00:06:30,060
+ce contenu ne serait pas écrit dans le cache. Mais
+
+141
+00:06:30,100 --> 00:06:32,713
+si je prenais ce bloc de texte et le dupliquais
+
+142
+00:06:32,733 --> 00:06:35,245
+500 fois, maintenant j'ai
+
+143
+00:06:35,346 --> 00:06:38,057
+probablement plus de 1 024 tokens, donc
+
+144
+00:06:38,098 --> 00:06:41,052
+cette liste entière de blocs différents serait mise en cache.

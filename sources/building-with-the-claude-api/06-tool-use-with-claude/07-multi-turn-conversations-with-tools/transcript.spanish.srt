@@ -1,0 +1,723 @@
+1
+00:00:00,031 --> 00:00:02,634
+Hemos visto un ejemplo de cómo conectar una única herramienta
+
+2
+00:00:02,674 --> 00:00:05,439
+a Claude. Pero, como recordatorio, el objetivo de este proyecto
+
+3
+00:00:05,559 --> 00:00:08,384
+es conectar múltiples herramientas distintas a Claude. Queremos tener tres
+
+4
+00:00:08,444 --> 00:00:11,108
+herramientas distintas en total. Quiero pensar en lo que va a suceder
+
+5
+00:00:11,188 --> 00:00:13,993
+dentro de nuestro código cuando conectemos tres herramientas distintas a Claude.
+
+6
+00:00:14,253 --> 00:00:16,817
+Así que vamos a ver un ejemplo rápido. Imaginemos que
+
+7
+00:00:16,836 --> 00:00:19,541
+enviamos un mensaje de usuario a Claude preguntándole qué
+
+8
+00:00:19,580 --> 00:00:22,184
+día será dentro de 103 días a partir de hoy. Ahora
+
+9
+00:00:22,265 --> 00:00:25,010
+para responder a esto, Claude necesita usar dos herramientas separadas. Primero,
+
+10
+00:00:25,089 --> 00:00:27,794
+necesita usar Obtener Fecha y Hora Actual para averiguar cuál es la fecha actual,
+
+11
+00:00:28,155 --> 00:00:30,699
+y luego necesita usar Agregar Duración a Fecha y Hora para añadir
+
+12
+00:00:30,719 --> 00:00:33,302
+103 días a eso. Así que esto es lo que va a suceder
+
+13
+00:00:33,343 --> 00:00:36,128
+detrás de escena. Inicialmente, Claude responderá inmediatamente
+
+14
+00:00:36,207 --> 00:00:39,052
+con un bloque de uso de herramientas pidiéndonos
+
+15
+00:00:39,093 --> 00:00:41,616
+que llamemos a Obtener Fecha y Hora Actual. Nosotros
+
+16
+00:00:41,637 --> 00:00:44,481
+llamaremos a esa función y luego responderemos a Claude, diciéndole
+
+17
+00:00:44,500 --> 00:00:47,125
+cuál es la fecha actual. Después de eso, Claude
+
+18
+00:00:47,146 --> 00:00:50,170
+se dará cuenta de que no tiene suficiente información
+
+19
+00:00:50,250 --> 00:00:52,896
+para responder a la pregunta original del usuario. Ahora necesita tomar
+
+20
+00:00:52,936 --> 00:00:55,500
+la fecha actual y sumarle 103 días.
+
+21
+00:00:56,201 --> 00:00:58,826
+Entonces Claude nos responderá con otro bloque de uso de herramientas
+
+22
+00:00:58,886 --> 00:01:01,429
+distinto, pidiéndonos que llamemos a Agregar
+
+23
+00:01:01,470 --> 00:01:03,975
+Duración a Fecha y Hora. Lo llamaremos
+
+24
+00:01:03,994 --> 00:01:06,820
+y luego pasaremos la respuesta de vuelta a Claude. Y ahora Claude
+
+25
+00:01:06,941 --> 00:01:09,686
+tiene suficiente información para responder a nuestra consulta real.
+
+26
+00:01:10,207 --> 00:01:12,712
+Ahora, ¿por qué estoy mostrando este ejemplo en particular?
+
+27
+00:01:13,293 --> 00:01:15,920
+Si estamos obteniendo nuestra entrada para nuestro mensaje de usuario original
+
+28
+00:01:15,959 --> 00:01:18,766
+de un usuario real, como una persona real, no
+
+29
+00:01:18,805 --> 00:01:21,531
+siempre podemos predecir exactamente lo que van a preguntar
+
+30
+00:01:21,570 --> 00:01:24,117
+a Claude. Así que un usuario podría hacer una consulta
+
+31
+00:01:24,197 --> 00:01:27,084
+inusual que requerirá múltiples llamadas a herramientas distintas
+
+32
+00:01:27,364 --> 00:01:30,091
+para poder responderla. Así que cuando añadimos la capacidad de llamada a herramientas
+
+33
+00:01:30,111 --> 00:01:32,697
+en nuestra aplicación, realmente necesitamos permitir este tipo
+
+34
+00:01:32,737 --> 00:01:35,564
+de situación. Cada vez que enviamos una consulta a Claude,
+
+35
+00:01:35,685 --> 00:01:38,290
+necesitamos asumir que Claude podría querer usar múltiples
+
+36
+00:01:38,311 --> 00:01:40,816
+herramientas seguidas. Y cada vez que Claude nos responde,
+
+37
+00:01:40,956 --> 00:01:43,459
+necesitamos examinar la respuesta y ver si
+
+38
+00:01:43,540 --> 00:01:46,043
+Claude está pidiendo usar una herramienta. Si no es así, entonces
+
+39
+00:01:46,084 --> 00:01:48,808
+sabremos que tenemos una respuesta final que podemos entregar
+
+40
+00:01:48,868 --> 00:01:51,453
+a nuestro usuario. Aquí hay un ejemplo de pseudocódigo
+
+41
+00:01:51,533 --> 00:01:54,117
+de cómo podríamos implementar esto. Podríamos crear una función
+
+42
+00:01:54,216 --> 00:01:56,820
+llamada algo así como Ejecutar Conversación que tomaría una
+
+43
+00:01:56,881 --> 00:01:59,545
+lista inicial de mensajes. Luego, dentro de un bucle while,
+
+44
+00:01:59,564 --> 00:02:02,447
+nos comunicaremos con Claude, obtendremos una respuesta.
+
+45
+00:02:02,468 --> 00:02:04,969
+Luego examinaremos esa respuesta. Y si Claude
+
+46
+00:02:05,109 --> 00:02:07,772
+no está pidiendo el uso de una herramienta, entonces sabremos que tenemos
+
+47
+00:02:07,893 --> 00:02:11,395
+alguna respuesta que estamos listos para enviar a un usuario. De lo contrario,
+
+48
+00:02:11,455 --> 00:02:14,239
+si Claude quiere usar una herramienta, podemos ejecutar la herramienta, obtener
+
+49
+00:02:14,258 --> 00:02:16,980
+los bloques de resultado de la herramienta, añadirlos
+
+50
+00:02:17,001 --> 00:02:19,723
+en un mensaje de usuario, y luego ejecutar Claude de nuevo,
+
+51
+00:02:19,843 --> 00:02:22,407
+todavía dentro del bucle while. En el resto de este video,
+
+52
+00:02:22,567 --> 00:02:25,408
+dedicaremos tiempo a refactorizar nuestro notebook, para crear una función
+
+53
+00:02:25,489 --> 00:02:28,213
+similar a esta. Así que vamos a crear una función como ejecutar conversación
+
+54
+00:02:28,253 --> 00:02:31,159
+que pasará por la misma serie de operaciones.
+
+55
+00:02:31,180 --> 00:02:33,884
+Para poder armar esta función, sin embargo, vamos a tener que hacer un poco de trabajo.
+
+56
+00:02:34,786 --> 00:02:37,390
+Tendremos que hacer una pequeña refactorización en nuestros asistentes
+
+57
+00:02:37,411 --> 00:02:39,975
+de agregar mensaje de usuario y agregar mensaje de asistente, y también en la función de chat.
+
+58
+00:02:40,236 --> 00:02:45,545
+He preparado una lista de todas las cosas que haremos dentro de nuestro notebook para prepararnos para definir
+
+59
+00:02:45,585 --> 00:02:48,190
+esta función de ejecución de conversación. En el paso uno,
+
+60
+00:02:48,231 --> 00:02:51,057
+actualizaremos nuestras funciones auxiliares de agregar mensaje de usuario
+
+61
+00:02:51,117 --> 00:02:53,741
+y agregar mensaje de asistente para que puedan manejar mejor
+
+62
+00:02:53,782 --> 00:02:56,526
+múltiples bloques de mensajes. Recuerda que cuando empecemos a trabajar con herramientas,
+
+63
+00:02:56,586 --> 00:02:59,249
+recibiremos respuestas de Claude que podrían tener múltiples
+
+64
+00:02:59,329 --> 00:03:02,033
+bloques diferentes dentro de ellas. Y actualmente,
+
+65
+00:03:02,173 --> 00:03:04,918
+nuestras funciones auxiliares de agregar mensaje de usuario
+
+66
+00:03:04,998 --> 00:03:07,501
+y agregar mensaje de asistente están completamente configuradas
+
+67
+00:03:07,542 --> 00:03:10,326
+para asumir que siempre estamos trabajando con
+
+68
+00:03:10,386 --> 00:03:13,170
+un bloque de texto plano y nada más. Así que
+
+69
+00:03:13,350 --> 00:03:16,174
+vamos a encargarnos de eso de nuevo en nuestro notebook. De vuelta
+
+70
+00:03:16,234 --> 00:03:18,799
+aquí, todavía estoy dentro del mismo notebook en el que hemos estado trabajando.
+
+71
+00:03:18,879 --> 00:03:21,543
+Simplemente he eliminado un par de celdas en la parte inferior
+
+72
+00:03:21,603 --> 00:03:24,366
+que tenían algunas de las llamadas de herramientas de ejemplo, solo para que
+
+73
+00:03:24,407 --> 00:03:27,070
+puedan ver mejor lo que estoy haciendo en la pantalla. Bien, así que
+
+74
+00:03:27,109 --> 00:03:29,734
+voy a expandir la celda de la función auxiliar. Voy a
+
+75
+00:03:29,794 --> 00:03:32,618
+encontrar agregar mensaje de usuario y agregar mensaje de asistente. Así
+
+76
+00:03:32,678 --> 00:03:35,241
+que, una vez más, actualmente asumimos que siempre recibimos
+
+77
+00:03:35,321 --> 00:03:38,005
+algún fragmento de texto y lo asignamos directamente a la propiedad
+
+78
+00:03:38,045 --> 00:03:40,950
+content. Así que ahora queremos permitir un poco más de flexibilidad
+
+79
+00:03:40,991 --> 00:03:43,574
+aquí. Así que aquí es cómo lo vamos a hacer.
+
+80
+00:03:43,554 --> 00:03:46,437
+En la parte superior de la celda, voy a añadir una importación de
+
+81
+00:03:46,516 --> 00:03:49,422
+Anthropic.types. Voy a importar mensaje.
+
+82
+00:03:50,702 --> 00:03:53,226
+Luego voy a renombrar el segundo argumento aquí. En lugar de
+
+83
+00:03:53,267 --> 00:03:56,491
+texto, lo voy a llamar mensaje. Voy a
+
+84
+00:03:56,611 --> 00:03:59,635
+expandir este diccionario de esta manera.
+
+85
+00:04:00,276 --> 00:04:03,259
+Y voy a actualizar texto para que sea message.content si
+
+86
+00:04:04,299 --> 00:04:07,244
+isinstance(message, Message) else message
+
+87
+00:04:09,905 --> 00:04:12,528
+else message
+
+88
+00:04:12,648 --> 00:04:15,231
+mensaje de asistente también. Así que aquí abajo,
+
+89
+00:04:15,312 --> 00:04:18,095
+voy a renombrar eso a mensaje. Voy a
+
+90
+00:04:18,176 --> 00:04:20,959
+expandir el diccionario. Y luego, para ahorrar tiempo,
+
+91
+00:04:21,119 --> 00:04:23,679
+voy a copiar esa declaración de ahí a
+
+92
+00:04:23,699 --> 00:04:26,483
+ahí. Bien, así que voy a volver a ejecutar la celda y
+
+93
+00:04:26,502 --> 00:04:29,365
+les mostraré lo que esta refactorización hará por nosotros. Así que
+
+94
+00:04:29,444 --> 00:04:32,107
+aquí abajo, voy a añadir un ejemplo rápido
+
+95
+00:04:32,127 --> 00:04:34,671
+de llamada así. Así que
+
+96
+00:04:34,712 --> 00:04:37,434
+solo le estoy pidiendo a Claude que imprima la hora actual en nuestro
+
+97
+00:04:37,574 --> 00:04:40,417
+formato minuto segundo. Y estoy proporcionando nuestra herramienta de obtener fecha y hora actual.
+
+98
+00:04:40,517 --> 00:04:43,462
+Luego voy a imprimir el mensaje o la respuesta que recibimos.
+
+99
+00:04:43,502 --> 00:04:46,185
+Así que si ejecuto esto, veremos que obtenemos el mensaje habitual
+
+100
+00:04:46,365 --> 00:04:48,927
+así. Y dentro de él
+
+101
+00:04:49,067 --> 00:04:51,969
+está la propiedad de contenido que tiene tanto un bloque de texto como un bloque de uso de herramientas.
+
+102
+00:04:52,070 --> 00:04:54,753
+Así que ahora, para añadir esto muy fácilmente
+
+103
+00:04:54,813 --> 00:04:57,377
+a mi historial de mensajes como mensaje de asistente,
+
+104
+00:04:57,897 --> 00:05:00,881
+llamaré a Agregar Mensaje de Asistente
+
+105
+00:05:01,542 --> 00:05:04,325
+con Mensajes, y luego puedo poner toda esa
+
+106
+00:05:04,406 --> 00:05:07,150
+respuesta, todo el mensaje que acabo de recibir. Así que
+
+107
+00:05:07,190 --> 00:05:09,793
+lo llamaré y luego imprimiré Mensajes
+
+108
+00:05:09,833 --> 00:05:12,397
+en la siguiente celda. Y ahí lo tienen.
+
+109
+00:05:12,417 --> 00:05:15,729
+Tengo todo mi historial de mensajes siendo construido. Otra
+
+110
+00:05:15,769 --> 00:05:20,455
+manera en la que podría ejecutar esto es poniendo response.content, así.
+
+111
+00:05:20,555 --> 00:05:23,499
+Esto funcionará igual de bien. Así que si hago eso, y
+
+112
+00:05:23,519 --> 00:05:26,302
+luego imprimo mensajes, todavía obtengo lo correcto. Y
+
+113
+00:05:26,323 --> 00:05:29,145
+luego, por supuesto, si quiero, siempre puedo poner una cadena de texto plano aquí
+
+114
+00:05:29,186 --> 00:05:32,829
+también. Y
+
+115
+00:05:32,889 --> 00:05:35,433
+luego imprimo mensajes. Y veremos que sí,
+
+116
+00:05:35,452 --> 00:05:38,115
+sigue construyendo ese historial de respuesta. Así que ahora tenemos una función auxiliar mucho
+
+117
+00:05:38,175 --> 00:05:40,897
+más flexible en agregar mensaje de usuario y agregar mensaje de asistente.
+
+118
+00:05:40,977 --> 00:05:43,521
+Podemos poner una cadena de texto plano o una lista de bloques o un mensaje completo
+
+119
+00:05:43,561 --> 00:05:46,165
+y lo deconstruirá por nosotros. Esto hará que tratar con un mensaje que tenga algunas llamadas a herramientas
+
+120
+00:05:46,225 --> 00:05:48,969
+dentro de él sea mucho más fácil más adelante. Pasemos
+
+121
+00:05:49,009 --> 00:05:51,571
+al paso dos de nuestra refactorización. Vamos a actualizar la función de chat
+
+122
+00:05:51,611 --> 00:05:54,175
+para que reciba una lista de esquemas de herramientas. Y
+
+123
+00:05:54,255 --> 00:05:56,838
+tomaremos esa lista de esquemas y la pasaremos a la función de creación de mensajes del cliente.
+
+124
+00:05:56,878 --> 00:05:59,442
+Además, desde la función de chat, ya no devolveremos texto plano
+
+125
+00:05:59,523 --> 00:06:02,067
+del primer bloque que viene dentro
+
+126
+00:06:02,107 --> 00:06:04,870
+del mensaje del asistente. En su lugar, devolveremos el mensaje completo
+
+127
+00:06:04,910 --> 00:06:07,734
+que recibimos de Claude. Una vez más, esto
+
+128
+00:06:07,774 --> 00:06:10,557
+se debe a que ahora prevemos recibir respuestas
+
+129
+00:06:10,618 --> 00:06:13,341
+de Claude que tienen múltiples bloques dentro. Y actualmente,
+
+130
+00:06:13,380 --> 00:06:16,084
+nuestra función de chat está configurada para asumir que siempre recibimos
+
+131
+00:06:16,144 --> 00:06:18,867
+un solo bloque, solo un bloque de texto
+
+132
+00:06:18,907 --> 00:06:21,570
+y nada más. Así que de vuelta aquí,
+
+133
+00:06:21,690 --> 00:06:25,474
+aquí está la función de chat. Voy a añadirle herramientas.
+
+134
+00:06:25,575 --> 00:06:28,278
+Se establecerán en None por defecto. Y luego las conectaremos
+
+135
+00:06:28,297 --> 00:06:30,861
+de la misma manera que hicimos con el sistema aquí. Así que diremos
+
+136
+00:06:31,082 --> 00:06:33,965
+que si hay alguna herramienta que se haya pasado, la añadiremos
+
+137
+00:06:33,985 --> 00:06:37,228
+como parámetro de herramientas. A continuación,
+
+138
+00:06:37,329 --> 00:06:40,031
+voy a ir a la declaración de retorno. Así que aquí mismo,
+
+139
+00:06:40,071 --> 00:06:42,915
+como acabo de mencionar hace un momento, nuestra
+
+140
+00:06:42,956 --> 00:06:45,519
+función de chat está actualmente configurada para asumir que siempre vamos a recibir
+
+141
+00:06:45,619 --> 00:06:48,382
+un solo bloque de Claude, y que el bloque
+
+142
+00:06:48,423 --> 00:06:51,046
+siempre será un bloque de texto. Por eso tenemos este código
+
+143
+00:06:51,066 --> 00:06:53,789
+aquí. Estamos haciendo una suposición muy grande de que siempre
+
+144
+00:06:53,809 --> 00:06:56,532
+estamos recibiendo ese único bloque y que siempre contendrá
+
+145
+00:06:56,572 --> 00:06:59,175
+algo de texto. Dado que ahora estamos utilizando herramientas,
+
+146
+00:06:59,235 --> 00:07:01,799
+eso ya no es el caso. Podríamos
+
+147
+00:07:01,839 --> 00:07:04,562
+recibir un mensaje que tiene múltiples bloques dentro, es decir,
+
+148
+00:07:04,583 --> 00:07:07,146
+múltiples entradas en esta lista de contenido. Uno
+
+149
+00:07:07,167 --> 00:07:09,910
+de ellos podría ser un bloque de texto, pero no tenemos
+
+150
+00:07:09,930 --> 00:07:12,693
+necesariamente una garantía. Así que en lugar de hacer siempre
+
+151
+00:07:12,734 --> 00:07:15,358
+esta suposición, ahora voy a devolver el mensaje completo.
+
+152
+00:07:15,418 --> 00:07:18,081
+Esto será un poco menos conveniente para nosotros porque ahora, si alguna vez queremos acceder al texto,
+
+153
+00:07:18,122 --> 00:07:20,845
+tendremos que hacer un poco más de trabajo, pero es definitivamente mucho
+
+154
+00:07:20,885 --> 00:07:23,730
+más seguro porque, de nuevo, esto realmente refleja la realidad.
+
+155
+00:07:23,771 --> 00:07:26,414
+De acuerdo, eso es todo.
+
+156
+00:07:26,434 --> 00:07:29,257
+Ahora, en la misma línea, vamos a añadir una pequeña función auxiliar. Vamos a llamarla
+
+157
+00:07:29,377 --> 00:07:32,383
+texto de mensaje. Y el objetivo aquí es examinar
+
+158
+00:07:32,423 --> 00:07:35,007
+un mensaje, examinar todos los bloques, encontrar todos
+
+159
+00:07:35,047 --> 00:07:38,092
+los bloques de texto y simplemente extraer el texto de ellos. Así que
+
+160
+00:07:38,132 --> 00:07:40,775
+esto está reemplazando de alguna manera la funcionalidad que acabamos de eliminar.
+
+161
+00:07:40,816 --> 00:07:43,638
+Hará que sea mucho más fácil extraer todo el texto de un mensaje dado.
+
+162
+00:07:43,678 --> 00:07:46,361
+Así que voy a añadir esa función auxiliar justo debajo de chat. La
+
+163
+00:07:46,401 --> 00:07:49,408
+llamaré texto de mensaje. Recibirá un mensaje. Y dentro de aquí,
+
+164
+00:07:49,427 --> 00:07:52,291
+voy a devolver una nueva línea de registro nueva que
+
+165
+00:07:52,351 --> 00:07:55,678
+unirá una comprensión con block.text para cada bloque en
+
+166
+00:07:56,218 --> 00:07:59,040
+message.content si block.type
+
+167
+00:07:59,481 --> 00:08:02,304
+es igual a texto. Así que
+
+168
+00:08:02,344 --> 00:08:05,008
+esto va a examinar todos los diferentes bloques dentro
+
+169
+00:08:05,028 --> 00:08:07,791
+de un mensaje. Y si el bloque es un bloque de texto,
+
+170
+00:08:07,811 --> 00:08:10,534
+entonces simplemente extraeremos el texto de los bloques y
+
+171
+00:08:10,554 --> 00:08:13,277
+luego uniremos todo el texto de los bloques y lo devolveremos. Así que
+
+172
+00:08:13,317 --> 00:08:15,841
+de nuevo, solo una función auxiliar para que sea un poco más fácil
+
+173
+00:08:15,882 --> 00:08:18,704
+obtener todo el texto de un mensaje en particular.
+
+174
+00:08:18,724 --> 00:08:21,507
+Bien, hemos abordado la mayor parte de nuestra refactorización. Así que
+
+175
+00:08:21,527 --> 00:08:24,171
+ahora el último paso, del que nos ocuparemos en un momento, es
+
+176
+00:08:24,333 --> 00:08:26,877
+añadir soporte para múltiples llamadas a herramientas dentro de una
+
+177
+00:08:26,957 --> 00:08:29,841
+única conversación. Así que, esencialmente, necesitamos implementar
+
+178
+00:08:29,901 --> 00:08:32,465
+una función como esta. Necesitamos crear una función que
+
+179
+00:08:32,485 --> 00:08:35,048
+tome la lista de mensajes, y luego continúe llamando
+
+180
+00:08:35,109 --> 00:08:37,672
+a Claude hasta que recibamos una indicación de que Claude no
+
+181
+00:08:37,732 --> 00:08:39,237
+quiere llamar a una herramienta más.

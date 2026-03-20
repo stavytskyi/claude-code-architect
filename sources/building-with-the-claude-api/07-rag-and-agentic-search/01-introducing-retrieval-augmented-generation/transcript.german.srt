@@ -1,0 +1,491 @@
+1
+00:00:00,031 --> 00:00:02,536
+In diesem Modul werden wir eine großartige Technik namens
+
+2
+00:00:02,576 --> 00:00:05,142
+Retrieval Augmented Generation oder kurz RAG besprechen.
+
+3
+00:00:05,282 --> 00:00:07,828
+In diesem Video möchte ich Ihnen insbesondere eine wirklich fundierte Vorstellung
+
+4
+00:00:08,609 --> 00:00:11,435
+davon geben, worum es bei RAG geht. Um Ihnen RAG zu erklären,
+
+5
+00:00:11,554 --> 00:00:14,201
+gehen wir ein sehr kurzes Beispiel durch.
+
+6
+00:00:14,260 --> 00:00:17,027
+Ich möchte Sie bitten, sich ein sehr großes Finanzdokument vorzustellen,
+
+7
+00:00:17,327 --> 00:00:20,050
+wie das auf der rechten Seite. Dort könnte eine riesige Menge
+
+8
+00:00:20,231 --> 00:00:23,294
+Text vorhanden sein. Es könnte, wer weiß, hundert bis tausend
+
+9
+00:00:23,333 --> 00:00:25,916
+Seiten umfassen. Und wir möchten vielleicht Claude sehr spezifische
+
+10
+00:00:25,955 --> 00:00:28,759
+Fragen zu sehr spezifischen Bereichen des Dokuments stellen.
+
+11
+00:00:28,818 --> 00:00:31,501
+Wir könnten zum Beispiel eine Frage stellen wie: Welche Risikofaktoren
+
+12
+00:00:31,702 --> 00:00:34,384
+hat dieses Unternehmen? Nun, vermutlich enthält dieses Dokument
+
+13
+00:00:34,484 --> 00:00:37,006
+relevante Informationen. Wir müssen also ein grundlegendes Problem lösen:
+
+14
+00:00:37,067 --> 00:00:39,929
+Wie bekommen wir Informationen aus diesem Dokument in Claude,
+
+15
+00:00:39,969 --> 00:00:42,612
+damit es uns helfen kann, unsere Frage zu beantworten?
+
+16
+00:00:42,692 --> 00:00:45,274
+Ich möchte Ihnen zwei mögliche Lösungswege zeigen.
+
+17
+00:00:45,314 --> 00:00:47,817
+Option Nummer eins: Wir könnten den gesamten Text aus diesem
+
+18
+00:00:47,838 --> 00:00:50,640
+Dokument extrahieren und ihn direkt in einen Prompt einfügen,
+
+19
+00:00:50,979 --> 00:00:53,502
+wie den, den Sie rechts sehen. Wir könnten also Claude bitten,
+
+20
+00:00:53,542 --> 00:00:57,006
+eine Benutzerfrage zu beantworten, dann die Benutzerfrage eingeben und dann
+
+21
+00:00:57,026 --> 00:00:59,628
+den gesamten Text aus dem Dokument nehmen und ihn ebenfalls
+
+22
+00:00:59,648 --> 00:01:02,469
+in den Prompt aufnehmen.
+
+23
+00:01:02,490 --> 00:01:05,433
+Das ist vielleicht keine ideale Lösung. Es könnte funktionieren,
+
+24
+00:01:05,453 --> 00:01:08,155
+könnte aber auch nicht. Nur damit Sie es wissen, gibt es eine harte
+
+25
+00:01:08,174 --> 00:01:10,757
+Grenze für die Textmenge, die wir an Claude senden können. Wenn
+
+26
+00:01:10,798 --> 00:01:13,659
+dieses Dokument also wirklich, wirklich lang ist und wir den gesamten Text daraus
+
+27
+00:01:14,719 --> 00:01:17,424
+extrahieren und alles an Claude senden, erhalten wir möglicherweise sofort
+
+28
+00:01:17,944 --> 00:01:20,448
+einen Fehler. Das bedeutet, dass diese Lösung von vornherein nicht funktioniert,
+
+29
+00:01:20,468 --> 00:01:23,013
+wenn unser Dokument wirklich, wirklich lang ist. Das zweite Problem
+
+30
+00:01:23,052 --> 00:01:25,816
+bei diesem Ansatz ist, dass Claude weniger effektiv wird,
+
+31
+00:01:25,856 --> 00:01:28,540
+je länger Ihr Prompt wird. Wenn Sie also eine riesige Menge
+
+32
+00:01:28,581 --> 00:01:31,105
+Text in einen Prompt eingeben, hat Claude Schwierigkeiten zu verstehen,
+
+33
+00:01:31,144 --> 00:01:33,728
+was Sie genau möchten, und Ihre Frage zu beantworten, da einfach
+
+34
+00:01:33,769 --> 00:01:36,352
+eine riesige Informationsmenge im Prompt enthalten ist. Und
+
+35
+00:01:36,373 --> 00:01:39,028
+dann schließlich, größere Prompts kosten mehr Geld und dauern länger,
+
+36
+00:01:39,248 --> 00:01:42,153
+um verarbeitet zu werden. Es gibt also auch eine finanzielle Belastung
+
+37
+00:01:42,194 --> 00:01:44,700
+und eine Belastung für die Benutzererfahrung, da sie länger warten müssen,
+
+38
+00:01:44,719 --> 00:01:47,706
+um eine Antwort zu erhalten. Option Nummer eins kann also in manchen
+
+39
+00:01:47,725 --> 00:01:50,391
+Szenarien funktionieren, in anderen Szenarien kann sie komplett fehlschlagen.
+
+40
+00:01:50,432 --> 00:01:52,998
+Schauen wir uns also Option Nummer zwei an.
+
+41
+00:01:53,097 --> 00:01:56,463
+Option Nummer zwei ist etwas komplexer. Option Nummer zwei hat zwei separate Schritte.
+
+42
+00:01:56,504 --> 00:01:59,028
+In Schritt eins extrahieren wir den gesamten Text aus dem Dokument
+
+43
+00:01:59,067 --> 00:02:01,572
+und teilen ihn in kleine Blöcke auf.
+
+44
+00:02:02,013 --> 00:02:04,537
+Wenn ein Benutzer dann eine Frage stellt, nehmen wir seine Frage
+
+45
+00:02:04,897 --> 00:02:07,441
+und fügen sie wie zuvor in den Prompt ein. Aber wir gehen auch
+
+46
+00:02:07,460 --> 00:02:10,586
+einen zusätzlichen kleinen Schritt. Wir untersuchen die Frage des Benutzers sehr genau.
+
+47
+00:02:10,686 --> 00:02:13,270
+Und wir finden einen Textblock, der für die Frage des Benutzers am relevantesten
+
+48
+00:02:13,289 --> 00:02:16,414
+erscheint. In diesem Fall, wenn ein Benutzer uns fragt, welche Risiken
+
+49
+00:02:16,435 --> 00:02:19,748
+dieses Unternehmen hat, und wir haben hier einen Textblock, der sich
+
+50
+00:02:19,769 --> 00:02:22,373
+um Risikofaktoren zu drehen scheint, würden wir diesen Textblock dann
+
+51
+00:02:22,394 --> 00:02:25,018
+nehmen und ihn in den Prompt aufnehmen.
+
+52
+00:02:25,157 --> 00:02:27,701
+Damit konzentrieren wir jetzt Claude's Aufmerksamkeit auf nur
+
+53
+00:02:27,782 --> 00:02:30,425
+dieses sehr kleine Snippet des gesamten Finanzdokuments.
+
+54
+00:02:30,467 --> 00:02:32,991
+Und hoffentlich kann Claude die Frage des Benutzers besser beantworten,
+
+55
+00:02:33,031 --> 00:02:35,794
+als wir zuvor den gesamten Text des Dokuments in den Prompt gegeben haben.
+
+56
+00:02:36,295 --> 00:02:39,000
+Option Nummer zwei hat also klare Vor- und Nachteile.
+
+57
+00:02:39,020 --> 00:02:41,584
+Die Vorteile sind, dass Claude sich auf die relevanten Inhalte konzentrieren kann.
+
+58
+00:02:41,604 --> 00:02:44,168
+Zweitens kann dies für wirklich, wirklich große Dokumente mit einer
+
+59
+00:02:44,429 --> 00:02:47,112
+riesigen Seitenzahl skaliert werden.
+
+60
+00:02:47,092 --> 00:02:49,796
+Und es funktioniert auch, wenn wir mehrere Dokumente haben. Wir können
+
+61
+00:02:49,877 --> 00:02:52,662
+all diese verschiedenen Dokumente nehmen, sie alle in Blöcke aufteilen
+
+62
+00:02:52,701 --> 00:02:55,325
+und dann wieder nur Blöcke, die für die Frage des Benutzers relevant sind,
+
+63
+00:02:55,346 --> 00:02:57,870
+in einen Prompt aufnehmen. Diese Technik führt auch im Allgemeinen
+
+64
+00:02:57,930 --> 00:03:00,594
+zu kleineren Prompts, was bedeutet, dass die Ausführung weniger Zeit in Anspruch nimmt
+
+65
+00:03:00,634 --> 00:03:03,218
+und uns viel weniger kostet. Aber es gibt auch einige große Nachteile
+
+66
+00:03:03,239 --> 00:03:06,144
+bei diesem Ansatz.
+
+67
+00:03:06,584 --> 00:03:09,108
+Erstens ist da natürlich viel mehr Komplexität. Dies erfordert einen Vorverarbeitungsschritt,
+
+68
+00:03:09,128 --> 00:03:11,832
+bei dem wir den gesamten Text aus dem Dokument extrahieren und ihn
+
+69
+00:03:11,853 --> 00:03:14,417
+in Blöcke aufteilen. Wir müssen auch einen Weg finden, um all diese Blöcke
+
+70
+00:03:15,781 --> 00:03:18,746
+zu durchsuchen, um diejenigen zu finden, die am relevantesten sind.
+
+71
+00:03:18,885 --> 00:03:21,409
+Und wir müssen sogar definieren, was es bedeutet, relevant für die Frage
+
+72
+00:03:21,509 --> 00:03:25,116
+des Benutzers zu sein. Wenn wir relevante Blöcke finden und sie in den Prompt
+
+73
+00:03:25,477 --> 00:03:28,040
+aufnehmen, gibt es keine Garantie, dass sie alle nötigen Informationen enthalten,
+
+74
+00:03:28,100 --> 00:03:30,645
+damit Claude die Frage beantworten kann. Wenn der Benutzer fragt, welche Risiken
+
+75
+00:03:30,685 --> 00:03:33,209
+dieses Unternehmen hat und wir nur den Abschnitt Risikofaktoren aufnehmen,
+
+76
+00:03:33,248 --> 00:03:35,993
+könnte dies andere wichtige Bereiche des Dokuments betreffen, vielleicht
+
+77
+00:03:36,153 --> 00:03:38,677
+die strategische Ausrichtung, wo einige dieser Risiken in irgendeiner Weise behandelt werden.
+
+78
+00:03:38,698 --> 00:03:41,556
+Und dann gibt es schließlich viele verschiedene Möglichkeiten, wie wir den Text aufteilen können.
+
+79
+00:03:41,597 --> 00:03:44,580
+Wir könnten also einfach den gesamten Text des Dokuments nehmen und ihn in
+
+80
+00:03:44,661 --> 00:03:47,264
+gleiche Teile aufteilen. Oder wir könnten durch das Dokument gehen
+
+81
+00:03:47,284 --> 00:03:49,907
+und all diese verschiedenen Überschriften finden und sagen, für jede Überschrift
+
+82
+00:03:50,008 --> 00:03:53,293
+erstellen wir einen neuen Block. Wir könnten also Block eins und dann zwei
+
+83
+00:03:53,413 --> 00:03:56,116
+und dann drei hier unten haben. Es gibt viele verschiedene Möglichkeiten,
+
+84
+00:03:56,637 --> 00:03:59,259
+wie wir definieren können, was ein Block ist. Und so müssen wir ein wenig
+
+85
+00:03:59,300 --> 00:04:02,084
+evaluieren und entscheiden, welche Technik für unsere spezielle Anwendung am besten geeignet ist.
+
+86
+00:04:02,123 --> 00:04:04,955
+Wie Sie sich vielleicht denken können, ist Option Nummer zwei RAG.
+
+87
+00:04:05,116 --> 00:04:08,122
+Es ist Retrieval Augmented Generation. Wie wir gerade besprochen haben,
+
+88
+00:04:08,263 --> 00:04:10,788
+hat RAG viele große Vorteile und auch viele große Nachteile.
+
+89
+00:04:10,829 --> 00:04:13,394
+Es gibt viele technische Herausforderungen damit. Es erfordert einen Vorverarbeitungsschritt.
+
+90
+00:04:14,056 --> 00:04:16,620
+Wir müssen auch einen Suchmechanismus finden, um diese relevanten Blöcke zu finden.
+
+91
+00:04:16,661 --> 00:04:19,166
+Wir müssen Dokumente aufteilen. Alles in allem ist es einfach
+
+92
+00:04:19,206 --> 00:04:22,153
+mehr Arbeit als Option Nummer eins. Wenn wir also erwägen, RAG
+
+93
+00:04:22,192 --> 00:04:24,819
+in einer Anwendung zu implementieren, müssen wir all diese verschiedenen Schritte analysieren
+
+94
+00:04:24,880 --> 00:04:27,569
+und herausfinden, ob es für unseren speziellen Anwendungsfall richtig ist.
+
+95
+00:04:27,608 --> 00:04:30,358
+Okay, jetzt haben wir eine sehr, sehr allgemeine Vorstellung davon, worum es bei RAG geht.
+
+96
+00:04:30,418 --> 00:04:33,146
+Lassen Sie uns die tatsächliche Implementierung dieses Prozesses in Kürze betrachten.
+
+97
+00:04:33,185 --> 00:04:35,884
+Okay, jetzt haben wir eine sehr, sehr allgemeine Vorstellung davon, worum es bei RAG geht.
+
+98
+00:04:35,904 --> 00:04:38,487
+Lassen Sie uns die tatsächliche Implementierung dieses Prozesses in Kürze betrachten.
+
+99
+00:04:38,507 --> 00:04:41,012
+Okay, jetzt haben wir eine sehr, sehr allgemeine Vorstellung davon, worum es bei RAG geht.
+
+100
+00:04:41,052 --> 00:04:43,814
+Lassen Sie uns die tatsächliche Implementierung dieses Prozesses in Kürze betrachten.
+
+101
+00:04:44,495 --> 00:04:47,019
+Okay, jetzt haben wir eine sehr, sehr allgemeine Vorstellung davon, worum es bei RAG geht.
+
+102
+00:04:47,038 --> 00:04:49,541
+Lassen Sie uns die tatsächliche Implementierung dieses Prozesses in Kürze betrachten.
+
+103
+00:04:49,581 --> 00:04:52,505
+Okay, jetzt haben wir eine sehr, sehr allgemeine Vorstellung davon, worum es bei RAG geht.
+
+104
+00:04:52,545 --> 00:04:55,490
+Lassen Sie uns die tatsächliche Implementierung dieses Prozesses in Kürze betrachten.
+
+105
+00:04:55,550 --> 00:04:58,213
+Okay, jetzt haben wir eine sehr, sehr allgemeine Vorstellung davon, worum es bei RAG geht.
+
+106
+00:04:58,814 --> 00:05:01,416
+Lassen Sie uns die tatsächliche Implementierung dieses Prozesses in Kürze betrachten.
+
+107
+00:05:01,437 --> 00:05:05,201
+Okay, jetzt haben wir eine sehr, sehr allgemeine Vorstellung davon, worum es bei RAG geht.
+
+108
+00:05:05,502 --> 00:05:08,666
+Lassen Sie uns die tatsächliche Implementierung dieses Prozesses in Kürze betrachten.
+
+109
+00:05:08,706 --> 00:05:12,033
+Okay, jetzt haben wir eine sehr, sehr allgemeine Vorstellung davon, worum es bei RAG geht.
+
+110
+00:05:12,072 --> 00:05:14,677
+Lassen Sie uns die tatsächliche Implementierung dieses Prozesses in Kürze betrachten.
+
+111
+00:05:14,776 --> 00:05:17,562
+Okay, jetzt haben wir eine sehr, sehr allgemeine Vorstellung davon, worum es bei RAG geht.
+
+112
+00:05:17,581 --> 00:05:20,206
+Lassen Sie uns die tatsächliche Implementierung dieses Prozesses in Kürze betrachten.
+
+113
+00:05:20,225 --> 00:05:22,850
+Okay, jetzt haben wir eine sehr, sehr allgemeine Vorstellung davon, worum es bei RAG geht.
+
+114
+00:05:22,870 --> 00:05:25,375
+Lassen Sie uns die tatsächliche Implementierung dieses Prozesses in Kürze betrachten.
+
+115
+00:05:25,774 --> 00:05:28,360
+Okay, jetzt haben wir eine sehr, sehr allgemeine Vorstellung davon, worum es bei RAG geht.
+
+116
+00:05:28,379 --> 00:05:31,425
+Lassen Sie uns die tatsächliche Implementierung dieses Prozesses in Kürze betrachten.
+
+117
+00:05:31,466 --> 00:05:34,451
+Okay, jetzt haben wir eine sehr, sehr allgemeine Vorstellung davon, worum es bei RAG geht.
+
+118
+00:05:34,752 --> 00:05:37,336
+Lassen Sie uns die tatsächliche Implementierung dieses Prozesses in Kürze betrachten.
+
+119
+00:05:37,396 --> 00:05:40,101
+Okay, jetzt haben wir eine sehr, sehr allgemeine Vorstellung davon, worum es bei RAG geht.
+
+120
+00:05:41,324 --> 00:05:43,928
+Lassen Sie uns die tatsächliche Implementierung dieses Prozesses in Kürze betrachten.
+
+121
+00:05:44,029 --> 00:05:46,714
+Okay, jetzt haben wir eine sehr, sehr allgemeine Vorstellung davon, worum es bei RAG geht.
+
+122
+00:05:46,735 --> 00:05:49,459
+Lassen Sie uns die tatsächliche Implementierung dieses Prozesses in Kürze betrachten.
+
+123
+00:05:49,800 --> 00:05:50,562
+in Kürze.

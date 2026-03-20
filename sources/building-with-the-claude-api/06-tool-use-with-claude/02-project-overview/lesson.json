@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Tool use with Claude",
+  "section_index": 6,
+  "lesson_number": 32,
+  "lesson_index_in_section": 2,
+  "title": "Project overview",
+  "lesson_type": "video",
+  "lesson_id": "287751",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287751",
+  "saved_at": "2026-03-19T18:15:57.499Z",
+  "media_id": "qekJHNw6",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "We're going to build a practical project that teaches Claude how to set reminders for future dates. This might sound simple at first, but it reveals several interesting challenges that we'll solve using custom tools. The goal is straightforward: we want to be able to tell Claude \"Set a reminder for my doctor's appointment. It's a week from Thursday\" and have Claude respond with \"OK, I will remind you.\" But to make this work, we need to address some limitations in how Claude handles time and remi",
+  "video": {
+    "duration": 143,
+    "poster": "https://cdn.jwplayer.com/v2/media/qekJHNw6/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/trmwljX9.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/VOb1c8po.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/tZTSIwbb.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/soJ8XpXm.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/RnYqi2or.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/8yd9PlwW.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/L4fpZo2i.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/qekJHNw6-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/qekJHNw6.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/qekJHNw6-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 2360730
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/qekJHNw6-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 2512635
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/qekJHNw6-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 2811948
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/qekJHNw6-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 3475014
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/qekJHNw6-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 2030245
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/qekJHNw6-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 4407774
+      }
+    ]
+  }
+}

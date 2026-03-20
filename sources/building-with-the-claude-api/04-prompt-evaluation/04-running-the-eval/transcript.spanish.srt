@@ -1,0 +1,515 @@
+1
+00:00:00,031 --> 00:00:02,553
+Con la generación de nuestro conjunto de datos completa,
+
+2
+00:00:02,613 --> 00:00:05,216
+ahora necesitamos tomar cada registro de ese conjunto de datos, que
+
+3
+00:00:05,237 --> 00:00:07,780
+vamos a referirnos como un caso de prueba. Así que vamos a tomar
+
+4
+00:00:07,820 --> 00:00:10,663
+cada caso de prueba y fusionarlo con el prompt.
+
+5
+00:00:10,682 --> 00:00:13,606
+Luego tomaremos el resultado y lo introduciremos en Claude. Y
+
+6
+00:00:13,627 --> 00:00:16,230
+una vez que tengamos todas estas diferentes salidas, las introduciremos
+
+7
+00:00:16,269 --> 00:00:19,112
+a través de nuestro calificador. Recuerden, no hemos discutido
+
+8
+00:00:19,193 --> 00:00:21,716
+los calificadores todavía. No se preocupen, eso vendrá
+
+9
+00:00:21,775 --> 00:00:24,324
+muy pronto. Y una vez más, solo para ahorrar un poco de
+
+10
+00:00:24,385 --> 00:00:27,009
+tiempo, he escrito un poco de código aquí solo
+
+11
+00:00:27,028 --> 00:00:29,551
+para ayudar a guiar esta próxima fase de nuestro
+
+12
+00:00:29,591 --> 00:00:32,415
+flujo de trabajo. He preparado tres funciones separadas
+
+13
+00:00:32,777 --> 00:00:35,860
+con un comentario muy claro sobre lo que hace cada una. La
+
+14
+00:00:35,901 --> 00:00:38,765
+primera que es más fácil de entender es la función run prompt
+
+15
+00:00:38,804 --> 00:00:41,408
+(ejecutar prompt). Esta será llamada con un caso de prueba.
+
+16
+00:00:42,149 --> 00:00:44,753
+Y esos objetos JSON que generamos hace
+
+17
+00:00:44,814 --> 00:00:47,758
+un momento, cada uno de estos es un caso de prueba. Así que
+
+18
+00:00:47,777 --> 00:00:50,341
+pueden imaginar que cada uno de estos, uno por uno, fluirá
+
+19
+00:00:50,362 --> 00:00:52,965
+hacia la función run prompt. Así que
+
+20
+00:00:53,005 --> 00:00:56,249
+dentro de aquí, nuestro objetivo es fusionar esa tarea
+
+21
+00:00:56,329 --> 00:00:59,051
+que generamos con nuestro prompt, generar
+
+22
+00:00:59,072 --> 00:01:01,655
+algo de texto con Claude, y luego devolver el resultado. Así que
+
+23
+00:01:01,895 --> 00:01:04,457
+hagámoslo de inmediato. Voy a
+
+24
+00:01:04,558 --> 00:01:07,081
+poner mi prompt V1
+
+25
+00:01:07,120 --> 00:01:09,683
+aquí mismo, que
+
+26
+00:01:09,804 --> 00:01:12,667
+es muy simple. Recuerden, estamos empezando lo más simple posible
+
+27
+00:01:12,706 --> 00:01:16,551
+aquí. Así que simplemente dirá algo como, por favor
+
+28
+00:01:16,590 --> 00:01:19,414
+resuelve la siguiente tarea.
+
+29
+00:01:20,254 --> 00:01:22,819
+Y quiero que esto sea una cadena f (f-string) y voy a
+
+30
+00:01:22,859 --> 00:01:26,367
+poner la tarea del caso de prueba (test case task).
+
+31
+00:01:27,850 --> 00:01:30,637
+A continuación, queremos enviar esto a Claude. Así que haré una lista
+
+32
+00:01:30,677 --> 00:01:33,262
+de mensajes. Añadiré un mensaje de usuario.
+
+33
+00:01:38,212 --> 00:01:41,418
+Luego pasaré esto a Claude llamando a chat.
+
+34
+00:01:43,087 --> 00:01:45,918
+Y obtendremos algún texto resultante, algún resultado,
+
+35
+00:01:45,998 --> 00:01:48,549
+o quizás lo llamaremos salida esta vez. Y entonces, por ahora,
+
+36
+00:01:48,751 --> 00:01:51,850
+simplemente devolveré la salida. Ahora recuerden,
+
+37
+00:01:52,231 --> 00:01:54,734
+no tenemos ningún tipo de formato incluido ni ninguna
+
+38
+00:01:54,795 --> 00:01:57,799
+instrucción de formato en el prompt en este momento. Así que
+
+39
+00:01:57,819 --> 00:02:00,382
+probablemente obtendremos mucha más salida de la que
+
+40
+00:02:00,483 --> 00:02:03,126
+nunca solicitamos. El objetivo real de nuestro prompt
+
+41
+00:02:03,206 --> 00:02:05,930
+es asegurarnos de que solo obtenemos Python o JSON
+
+42
+00:02:06,031 --> 00:02:08,615
+o esa expresión regular. Y no tenemos nada para
+
+43
+00:02:08,655 --> 00:02:11,258
+eso en este momento. Así que casi definitivamente tendremos que volver y hacer
+
+44
+00:02:11,299 --> 00:02:13,962
+algunas mejoras. Pero por ahora, al menos tenemos
+
+45
+00:02:13,983 --> 00:02:16,598
+un comienzo para la función run prompt. La
+
+46
+00:02:16,639 --> 00:02:19,264
+siguiente cosa en la que trabajaremos es run test case (ejecutar caso de prueba).
+
+47
+00:02:19,925 --> 00:02:22,750
+El objetivo de esta función es tomar uno de esos casos individuales
+
+48
+00:02:22,789 --> 00:02:25,534
+de prueba, llamar a la función run prompt
+
+49
+00:02:25,574 --> 00:02:28,540
+que acabamos de crear, obtener una salida de Claude y luego calificar
+
+50
+00:02:28,580 --> 00:02:31,466
+el resultado y devolver un diccionario que describa
+
+51
+00:02:31,526 --> 00:02:34,030
+todo lo que sucedió allí. Ahora
+
+52
+00:02:34,151 --> 00:02:36,975
+eso suena realmente complicado, pero en realidad, será
+
+53
+00:02:36,996 --> 00:02:39,560
+sorprendentemente simple. Así que déjenme mostrarles. Todo lo que tenemos que hacer
+
+54
+00:02:39,620 --> 00:02:43,299
+aquí es poner la salida
+
+55
+00:02:43,580 --> 00:02:46,266
+que vendrá de llamar a la función en la que estábamos trabajando
+
+56
+00:02:46,306 --> 00:02:52,021
+hace un momento. Así que esta función run prompt. Pongan
+
+57
+00:02:52,062 --> 00:02:54,949
+nuestro caso de prueba y luego haremos una calificación
+
+58
+00:02:54,989 --> 00:02:57,575
+aquí mismo, que será un "por hacer" (to-do).
+
+59
+00:02:57,674 --> 00:03:00,437
+Por ahora, solo diré que tenemos una puntuación fija de 10. Así que
+
+60
+00:03:00,457 --> 00:03:03,140
+definitivamente tenemos que volver y hacer un trabajo pesado
+
+61
+00:03:03,341 --> 00:03:05,884
+allí. Y luego, en la parte inferior, simplemente devolveremos
+
+62
+00:03:05,905 --> 00:03:08,687
+alguna información que resuma todo sobre la ejecución
+
+63
+00:03:08,728 --> 00:03:12,633
+de este caso de prueba. Así que devolveré un diccionario con
+
+64
+00:03:12,913 --> 00:03:15,677
+alguna salida. Denme lo que sea que obtuvimos de Claude.
+
+65
+00:03:16,658 --> 00:03:20,985
+Incluiré el caso de prueba. Y
+
+66
+00:03:21,004 --> 00:03:25,657
+luego nuestra puntuación. Y
+
+67
+00:03:25,677 --> 00:03:28,381
+luego, un último paso aquí, tenemos que implementar RunEval (ejecutar evaluación).
+
+68
+00:03:28,781 --> 00:03:31,843
+Así que esta función va a cargar nuestro conjunto de datos o
+
+69
+00:03:32,204 --> 00:03:34,787
+recibirlo como argumento, cualquiera de las dos está bien. Y luego
+
+70
+00:03:34,806 --> 00:03:37,348
+vamos a iterar a través de ese conjunto de datos. Y para cada caso de prueba,
+
+71
+00:03:37,389 --> 00:03:40,271
+llamaremos a run test case y luego simplemente ensamblaremos
+
+72
+00:03:40,391 --> 00:03:43,474
+todos los resultados juntos. Así que
+
+73
+00:03:43,514 --> 00:03:46,578
+para nuestra implementación aquí, diré results (resultados).
+
+74
+00:03:46,778 --> 00:03:49,341
+Empezará como una lista vacía. Y
+
+75
+00:03:49,420 --> 00:03:52,123
+para cada caso de prueba en el conjunto de datos (data set),
+
+76
+00:03:52,144 --> 00:03:54,725
+obtendré el resultado
+
+77
+00:03:54,806 --> 00:03:57,516
+llamando a la función
+
+78
+00:03:57,578 --> 00:04:00,162
+run test case y pasando el caso de prueba. Y
+
+79
+00:04:01,444 --> 00:04:04,509
+luego agregarlo a nuestra lista de resultados. Y
+
+80
+00:04:04,530 --> 00:04:08,616
+luego aquí abajo, simplemente imprimiré
+
+81
+00:04:08,637 --> 00:04:11,742
+todos nuestros resultados. De hecho, vayamos y devolvamos
+
+82
+00:04:11,782 --> 00:04:14,829
+los resultados. Eso es un poco mejor. De acuerdo,
+
+83
+00:04:15,049 --> 00:04:19,177
+así que ahí está el esquema para nuestras tres funciones principales.
+
+84
+00:04:19,197 --> 00:04:21,699
+Ahora, créanlo o no, esto es como la gran mayoría
+
+85
+00:04:22,261 --> 00:04:25,264
+de lo que es un pipeline de evaluación (eval pipeline). Acabamos de crear la
+
+86
+00:04:25,483 --> 00:04:28,187
+gran mayoría con la excepción obvia de la calificación. Así que
+
+87
+00:04:28,226 --> 00:04:31,569
+como pueden ver, no hay mucho código que se necesite para esto.
+
+88
+00:04:31,649 --> 00:04:34,173
+Probemos esto. Así que
+
+89
+00:04:35,194 --> 00:04:38,757
+aquí abajo en la siguiente celda, voy a abrir
+
+90
+00:04:38,817 --> 00:04:41,360
+nuestro archivo JSON del conjunto de datos
+
+91
+00:04:41,540 --> 00:04:52,091
+y parsearlo como JSON. Y
+
+92
+00:04:52,151 --> 00:04:55,619
+luego llamar a la función runEval.
+
+93
+00:04:55,658 --> 00:04:58,264
+Esa es la que acabamos de crear aquí con
+
+94
+00:04:58,365 --> 00:05:01,130
+todo el conjunto de datos. Finalmente,
+
+95
+00:05:01,170 --> 00:05:03,737
+asignaré el resultado a "results".
+
+96
+00:05:08,641 --> 00:05:11,163
+Volveré a ejecutar todas las celdas anteriores, solo para asegurarme
+
+97
+00:05:11,204 --> 00:05:13,747
+de que ejecuté todas ellas, y luego ejecutaré
+
+98
+00:05:13,788 --> 00:05:16,391
+la celda. Veremos qué pasa. Y solo para que lo sepan,
+
+99
+00:05:16,430 --> 00:05:19,035
+la primera vez que ejecuten esto, llevará una cantidad bastante buena
+
+100
+00:05:19,055 --> 00:05:21,959
+de tiempo, incluso si están usando "high-coup".
+
+101
+00:05:21,978 --> 00:05:24,601
+Me llevará unos 31 segundos completarlo
+
+102
+00:05:24,642 --> 00:05:27,346
+con "high-coup". Les mostraré algunas técnicas para
+
+103
+00:05:27,365 --> 00:05:29,930
+acelerar nuestro tiempo de ejecución de evaluación, pero por ahora, solo
+
+104
+00:05:29,949 --> 00:05:33,213
+dejaremos que lleve un poco más de tiempo, pero no se preocupen, lo aceleraremos.
+
+105
+00:05:33,194 --> 00:05:36,237
+Así que ahora veamos los resultados y veamos qué tenemos. Resultados
+
+106
+00:05:36,278 --> 00:05:39,060
+será un objeto JSON bastante grande. Así que lo imprimiré
+
+107
+00:05:39,081 --> 00:05:41,963
+muy bien con una impresión, JSON
+
+108
+00:05:42,043 --> 00:05:44,687
+dumps, con resultados,
+
+109
+00:05:45,507 --> 00:05:48,732
+y una indentación de dos. Ahí
+
+110
+00:05:48,752 --> 00:05:51,915
+lo tienen. Así que ahora obtenemos una matriz de objetos. Cada
+
+111
+00:05:52,076 --> 00:05:54,598
+objeto representa la salida de uno de nuestros
+
+112
+00:05:54,678 --> 00:05:57,302
+casos de prueba individuales. Tengo la salida
+
+113
+00:05:57,341 --> 00:05:59,925
+aquí mismo. Esa es la salida que viene de Claude. Y podemos ver que hay
+
+114
+00:05:59,985 --> 00:06:02,660
+mucha información generada aquí. Y
+
+115
+00:06:02,699 --> 00:06:05,226
+si desplazo un poco hacia abajo, veré
+
+116
+00:06:05,266 --> 00:06:08,153
+la definición del caso de prueba en el que se basó. Y
+
+117
+00:06:08,173 --> 00:06:10,720
+luego la puntuación, que de nuevo, actualmente es solo fija en
+
+118
+00:06:10,740 --> 00:06:13,266
+10. Y luego eso se repetirá una y
+
+119
+00:06:13,365 --> 00:06:16,132
+otra vez. Bien, así que en este momento, hemos
+
+120
+00:06:16,172 --> 00:06:18,875
+completado exitosamente este paso.
+
+121
+00:06:18,935 --> 00:06:21,557
+Fusionamos nuestro conjunto
+
+122
+00:06:21,576 --> 00:06:24,240
+de datos con nuestro prompt de prueba y obtuvimos una salida
+
+123
+00:06:24,279 --> 00:06:26,882
+de Claude y recopilamos todo esto.
+
+124
+00:06:27,684 --> 00:06:30,226
+Así que ahora, lo último que realmente tenemos que hacer aquí es tomar
+
+125
+00:06:30,266 --> 00:06:32,850
+la entrada y el resultado que obtuvimos de Claude
+
+126
+00:06:33,050 --> 00:06:35,713
+y pasarlo a uno de estos diferentes calificadores. Así que
+
+127
+00:06:35,752 --> 00:06:38,295
+esta es finalmente la vez en que vamos a empezar a aprender
+
+128
+00:06:38,415 --> 00:06:40,918
+sobre los calificadores. Vamos a empezar a discutirlos en el
+
+129
+00:06:40,958 --> 00:06:41,658
+próximo video.

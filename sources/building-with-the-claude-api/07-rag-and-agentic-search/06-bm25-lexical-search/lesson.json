@@ -1,0 +1,130 @@
+{
+  "course": "Building with the Claude API",
+  "section": "RAG and Agentic Search",
+  "section_index": 7,
+  "lesson_number": 49,
+  "lesson_index_in_section": 6,
+  "title": "BM25 lexical search",
+  "lesson_type": "video",
+  "lesson_id": "287767",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287767",
+  "saved_at": "2026-03-19T18:15:57.546Z",
+  "media_id": "YkRuRt6F",
+  "downloads": [
+    "004_bm25.ipynb"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "When building RAG pipelines, you'll quickly discover that semantic search alone doesn't always return the best results. Sometimes you need exact term matches that semantic search might miss. The solution is to combine semantic search with lexical search using a technique called BM25. The Problem with Semantic Search Alone Let's say you're searching for a specific incident ID like \"INC-2023-Q4-011\" in a document. While semantic search excels at understanding context and meaning, it might return s",
+  "video": {
+    "duration": 600,
+    "poster": "https://cdn.jwplayer.com/v2/media/YkRuRt6F/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/gvpZK7WQ.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/cZ6HL7qt.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/GNJppjFO.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/MvNRrqzO.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/eSYfghaf.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/kYHqHXlc.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/m4dQjAHK.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/YkRuRt6F-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/YkRuRt6F.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YkRuRt6F-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 11310380
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YkRuRt6F-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 13321847
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YkRuRt6F-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 16249888
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YkRuRt6F-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 24750100
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YkRuRt6F-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 8506653
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YkRuRt6F-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 37207967
+      }
+    ]
+  }
+}

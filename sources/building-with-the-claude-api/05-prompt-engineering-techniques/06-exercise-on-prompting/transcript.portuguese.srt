@@ -1,0 +1,455 @@
+1
+00:00:00,031 --> 00:00:02,613
+Vamos testar seu conhecimento de engenharia de prompt passando por
+
+2
+00:00:02,633 --> 00:00:05,256
+um exercício rápido. Agora, para este exercício,
+
+3
+00:00:05,315 --> 00:00:08,458
+eu criei um novo notebook chamado 003 underscore
+
+4
+00:00:08,499 --> 00:00:11,060
+exercise. Você não precisa baixar este.
+
+5
+00:00:11,160 --> 00:00:13,763
+Tudo o que fiz foi substituir a descrição da tarefa, a
+
+6
+00:00:13,884 --> 00:00:16,606
+especificação de entrada do prompt e, em seguida, ajustei
+
+7
+00:00:16,646 --> 00:00:19,309
+alguns dos critérios extras aqui embaixo. Então, se você quiser,
+
+8
+00:00:19,428 --> 00:00:21,931
+você pode alterar manualmente tudo no notebook que você está
+
+9
+00:00:21,971 --> 00:00:24,754
+trabalhando, ou alternativamente, basta baixar este 003
+
+10
+00:00:25,013 --> 00:00:28,097
+exercise e se atualizar para exatamente onde eu estou.
+
+11
+00:00:28,077 --> 00:00:30,942
+Seu objetivo neste exercício é melhorar um prompt existente
+
+12
+00:00:31,001 --> 00:00:33,646
+usando todos os tópicos de engenharia de prompt sobre os quais aprendemos
+
+13
+00:00:33,725 --> 00:00:36,250
+neste módulo. O conjunto de dados com o qual você vai
+
+14
+00:00:36,310 --> 00:00:38,835
+trabalhar vai criar uma série de
+
+15
+00:00:38,975 --> 00:00:41,679
+passagens de texto de um artigo
+
+16
+00:00:41,798 --> 00:00:44,404
+acadêmico. O objetivo do seu prompt é
+
+17
+00:00:44,543 --> 00:00:47,148
+receber essa passagem de texto e extrair todos
+
+18
+00:00:47,188 --> 00:00:49,752
+os tópicos dela em um array JSON
+
+19
+00:00:49,771 --> 00:00:52,335
+de strings. E quando digo tópico, quero dizer realmente
+
+20
+00:00:52,396 --> 00:00:54,960
+apenas, bem, sobre o que fala este artigo?
+
+21
+00:00:55,360 --> 00:00:57,966
+Então, se for um artigo sobre, digamos, painéis solares, eu
+
+22
+00:00:57,985 --> 00:01:00,792
+gostaria de receber um array JSON de strings que contenha
+
+23
+00:01:01,353 --> 00:01:04,037
+painéis solares nele, apenas com outros tópicos
+
+24
+00:01:04,197 --> 00:01:06,923
+mencionados nesse texto. A única
+
+25
+00:01:06,962 --> 00:01:09,628
+entrada para o prompt será uma propriedade de conteúdo.
+
+26
+00:01:09,868 --> 00:01:12,608
+Então, será um parágrafo de texto. Agora,
+
+27
+00:01:12,909 --> 00:01:15,751
+no meu notebook que abri agora, já executei
+
+28
+00:01:15,792 --> 00:01:18,594
+a célula e gerei um conjunto de dados. Eu
+
+29
+00:01:18,615 --> 00:01:21,198
+já preparei um prompt inicial para
+
+30
+00:01:21,259 --> 00:01:24,281
+você, e no momento é um prompt muito ruim que definitivamente pode
+
+31
+00:01:24,382 --> 00:01:27,025
+ser melhorado bastante. Então, vá em frente
+
+32
+00:01:27,165 --> 00:01:29,929
+e mexa nesse prompt e use algumas das diferentes técnicas
+
+33
+00:01:29,948 --> 00:01:32,652
+que aprendemos. Para avaliar seu progresso,
+
+34
+00:01:33,013 --> 00:01:35,676
+execute a célula aqui embaixo. Eu já incluí
+
+35
+00:01:35,695 --> 00:01:38,299
+alguns critérios extras para garantir que você esteja
+
+36
+00:01:38,459 --> 00:01:41,066
+alcançando o resultado correto. Lembre-se,
+
+37
+00:01:41,227 --> 00:01:43,790
+sempre que executar a avaliação, você pode abrir
+
+38
+00:01:43,831 --> 00:01:46,834
+o arquivo report.html e ter uma melhor compreensão
+
+39
+00:01:46,875 --> 00:01:49,558
+do que está acontecendo. Por padrão, com aquele prompt muito
+
+40
+00:01:49,578 --> 00:01:52,281
+simples, obtive uma pontuação média de 2.8.
+
+41
+00:01:52,662 --> 00:01:55,305
+E então, espero que possamos pelo menos obter essa pontuação média
+
+42
+00:01:55,346 --> 00:01:58,510
+acima de talvez sete ou algo assim. Como
+
+43
+00:01:58,609 --> 00:02:01,334
+sempre, encorajo você a pausar o vídeo aqui e
+
+44
+00:02:01,394 --> 00:02:04,378
+tentar este exercício. Caso contrário,
+
+45
+00:02:04,397 --> 00:02:07,120
+se quiser ficar, vou apresentar uma solução imediatamente.
+
+46
+00:02:07,162 --> 00:02:09,837
+Tudo bem, então para resolver isso, nós
+
+47
+00:02:09,897 --> 00:02:12,479
+sabemos sem dúvida que todo o trabalho que faremos está
+
+48
+00:02:12,560 --> 00:02:15,082
+focado nesta variável aqui. Precisamos
+
+49
+00:02:15,182 --> 00:02:17,985
+melhorar este prompt de alguma forma para obter melhores
+
+50
+00:02:18,126 --> 00:02:20,769
+saídas. A primeira coisa que podemos fazer aqui é
+
+51
+00:02:20,808 --> 00:02:23,491
+garantir que você execute a avaliação pelo menos uma vez para
+
+52
+00:02:23,532 --> 00:02:26,235
+gerar o arquivo output.html. E
+
+53
+00:02:26,254 --> 00:02:28,978
+então, depois de criar esse arquivo, eu encorajaria você a abri-lo e
+
+54
+00:02:29,018 --> 00:02:31,540
+dar uma olhada em parte do raciocínio sobre por que a
+
+55
+00:02:31,661 --> 00:02:34,437
+saída foi avaliada tão mal. Você
+
+56
+00:02:34,457 --> 00:02:36,961
+notará um tema comum entre cada um deles. Um tema
+
+57
+00:02:37,002 --> 00:02:39,506
+comum logo de cara que podemos ver é que, bem, ele
+
+58
+00:02:39,566 --> 00:02:42,169
+não gosta do fato de não estarmos retornando um array JSON
+
+59
+00:02:42,229 --> 00:02:44,834
+de strings. Para resolver este problema, vamos fazer
+
+60
+00:02:44,913 --> 00:02:47,677
+uso da técnica de ser simples e direto dentro
+
+61
+00:02:47,698 --> 00:02:50,260
+do nosso prompt. Se esperamos obter um array JSON
+
+62
+00:02:50,282 --> 00:02:52,925
+de strings que contenha todos os tópicos deste conteúdo,
+
+63
+00:02:53,325 --> 00:02:55,990
+bem, precisamos ser muito simples e diretos com Claude
+
+64
+00:02:56,069 --> 00:02:58,633
+e dizer exatamente o que queremos. Então, vou
+
+65
+00:02:58,734 --> 00:03:01,838
+atualizar a primeira linha do prompt aqui e direi extrair
+
+66
+00:03:02,219 --> 00:03:04,824
+os tópicos chave mencionados de uma passagem
+
+67
+00:03:05,044 --> 00:03:08,631
+de texto de um periódico acadêmico
+
+68
+00:03:09,331 --> 00:03:12,176
+em um array JSON de strings
+
+69
+00:03:13,218 --> 00:03:15,782
+tão simples quanto posso expressar e tão direto quanto
+
+70
+00:03:15,843 --> 00:03:18,360
+posso torná-lo. E logo de cara, se eu
+
+71
+00:03:18,400 --> 00:03:21,223
+executar o prompt novamente com a avaliação, eu
+
+72
+00:03:21,264 --> 00:03:24,449
+verei que chego a um surpreendente 9.5
+
+73
+00:03:24,468 --> 00:03:26,972
+quase imediatamente. Então, eu não esperava
+
+74
+00:03:27,012 --> 00:03:29,575
+que fosse tão bom porque ainda há algumas outras técnicas
+
+75
+00:03:29,596 --> 00:03:32,139
+que podemos querer experimentar aqui. Mas se dermos uma
+
+76
+00:03:32,159 --> 00:03:35,223
+olhada no relatório agora, estou definitivamente recebendo este JSON
+
+77
+00:03:35,484 --> 00:03:38,108
+contendo todos os diferentes tópicos mencionados. E parece que
+
+78
+00:03:38,147 --> 00:03:41,012
+o avaliador do modelo está extremamente satisfeito com esta saída.
+
+79
+00:03:41,717 --> 00:03:44,421
+Agora, eu realmente não quero deixar por isso mesmo. Obviamente,
+
+80
+00:03:44,461 --> 00:03:46,965
+existem algumas outras técnicas que podemos adicionar para garantir
+
+81
+00:03:46,985 --> 00:03:49,588
+que obtemos o tipo correto de saída. Então, a próxima
+
+82
+00:03:49,628 --> 00:03:52,192
+técnica que podemos adicionar é estruturar nosso
+
+83
+00:03:52,211 --> 00:03:55,456
+prompt um pouco melhor usando algumas tags XML.
+
+84
+00:03:55,477 --> 00:03:58,180
+Antes e depois do conteúdo que vamos interpolar
+
+85
+00:03:58,219 --> 00:04:00,903
+aqui, vou adicionar algumas tags XML
+
+86
+00:04:01,163 --> 00:04:03,927
+e vou dar a elas o nome de simplesmente texto.
+
+87
+00:04:05,174 --> 00:04:07,679
+Neste caso, escolhi chamar essas tags
+
+88
+00:04:07,739 --> 00:04:10,444
+de texto porque anteriormente me referi a algum texto
+
+89
+00:04:10,564 --> 00:04:13,371
+dentro da primeira linha do prompt. Então, agora temos
+
+90
+00:04:13,411 --> 00:04:15,937
+uma conexão um pouco mais clara entre
+
+91
+00:04:15,977 --> 00:04:18,482
+nós falando sobre uma passagem de texto aqui e
+
+92
+00:04:18,601 --> 00:04:21,329
+nós fornecendo o texto aqui. Outra
+
+93
+00:04:21,410 --> 00:04:23,954
+melhoria que podemos adicionar é ser muito específico
+
+94
+00:04:24,074 --> 00:04:26,658
+no que queremos que Claude faça. Então, eu poderia colocar
+
+95
+00:04:26,678 --> 00:04:29,463
+uma série de passos para Claude seguir. Vamos
+
+96
+00:04:29,485 --> 00:04:32,088
+tentar isso. Eu poderia dizer siga estes passos
+
+97
+00:04:32,589 --> 00:04:35,115
+e então listar exatamente o que eu quero que Claude faça
+
+98
+00:04:35,194 --> 00:04:38,199
+passo a passo. Então, poderíamos dizer cuidadosamente
+
+98
+00:04:38,240 --> 00:04:40,964
+examinar o texto
+
+99
+00:04:40,985 --> 00:04:44,059
+fornecido. Identificar
+
+100
+00:04:44,079 --> 00:04:46,983
+cada tópico mencionado, adicionar
+
+101
+00:04:47,103 --> 00:04:49,627
+cada tópico a um array JSON,
+
+102
+00:04:49,668 --> 00:04:52,591
+e então finalmente responder com o array JSON.
+
+103
+00:04:52,672 --> 00:04:55,175
+Não fornecer nenhum
+
+104
+00:04:55,315 --> 00:04:58,300
+outro texto ou comentário. Agora,
+
+105
+00:04:58,319 --> 00:05:00,944
+se você quisesse adicionar um exemplo usando
+
+106
+00:05:00,983 --> 00:05:03,528
+um prompt de um tiro ou de vários tiros, sinta-se
+
+107
+00:05:03,567 --> 00:05:06,151
+absolutamente à vontade. Mas já temos algumas pontuações muito boas,
+
+108
+00:05:06,512 --> 00:05:09,357
+então acho que isso é provavelmente suficiente. Vou ler
+
+109
+00:05:09,396 --> 00:05:12,319
+este prompt. Em seguida, executarei a avaliação
+
+110
+00:05:12,360 --> 00:05:15,047
+novamente e obtive um 9.5 novamente.
+
+111
+00:05:15,367 --> 00:05:17,913
+Então, eu diria que este é um prompt muito forte e eu
+
+112
+00:05:17,934 --> 00:05:20,560
+definitivamente confiaria nele para extrair uma lista de tópicos
+
+113
+00:05:20,682 --> 00:05:21,603
+de um artigo.

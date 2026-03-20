@@ -1,0 +1,171 @@
+1
+00:00:00,031 --> 00:00:02,575
+Mit einer Startnote von 2,32 können wir
+
+2
+00:00:02,615 --> 00:00:05,160
+definitiv nur nach oben gehen. Mit diesem Gedanken im Kopf schauen wir uns
+
+3
+00:00:05,179 --> 00:00:07,684
+uns unsere erste Prompt-Engineering-Technik an, die wir verwenden werden,
+
+4
+00:00:07,743 --> 00:00:10,810
+um unseren Prompt zu verbessern. Gut,
+
+5
+00:00:10,849 --> 00:00:13,454
+wir werden die Idee besprechen, klar und
+
+6
+00:00:13,554 --> 00:00:16,199
+direkt zu sein. Diese beiden Regeln beziehen sich wirklich
+
+7
+00:00:16,219 --> 00:00:18,821
+auf die allererste Zeile deines Prompts. Die erste Zeile
+
+8
+00:00:18,841 --> 00:00:21,524
+deines Prompts ist in der Regel die wichtigste. In dieser ersten
+
+9
+00:00:21,585 --> 00:00:24,468
+Zeile möchtest du einfache und direkte Sprache verwenden,
+
+10
+00:00:24,487 --> 00:00:27,771
+bis Claude mit einer Art Aktionsverb genau
+
+11
+00:00:27,832 --> 00:00:30,335
+weiß, was seine Aufgabe ist. Zum Beispiel könnten wir
+
+12
+00:00:30,375 --> 00:00:33,279
+eine erste Zeile eines Prompts haben, die wie folgt lautet: Schreibe
+
+13
+00:00:33,338 --> 00:00:36,061
+drei Absätze darüber, wie Solarpaneele funktionieren.
+
+14
+00:00:36,042 --> 00:00:38,667
+Das sagt Claude, dass es eine Aufgabe hat, und verwendet zum Schreiben
+
+15
+00:00:38,686 --> 00:00:41,732
+oder Generieren oder Erstellen von etwas. Es klärt auch
+
+16
+00:00:41,753 --> 00:00:44,417
+einige Informationen über die erwartete Ausgabe und
+
+17
+00:00:44,438 --> 00:00:47,082
+genau, was diese Ausgabe enthalten soll. Also
+
+18
+00:00:47,122 --> 00:00:49,667
+setzen wir wirklich eine Aktion und geben eine
+
+19
+00:00:49,728 --> 00:00:52,929
+Aufgabe in dieser ersten Zeile an. Ein weiteres
+
+20
+00:00:52,969 --> 00:00:55,912
+tolles Beispiel wäre: Identifiziere drei Länder, die Geothermieenergie nutzen
+
+21
+00:00:55,993 --> 00:00:58,576
+und nenne für jedes die Erzeugungsstatistiken.
+
+22
+00:00:59,216 --> 00:01:01,780
+Auch hier sagen wir Claude, was es tun soll oder geben ihm eine
+
+23
+00:01:01,899 --> 00:01:04,483
+sofortige Aufgabe und einige Informationen über die
+
+24
+00:01:04,543 --> 00:01:07,144
+erwartete Ausgabe. Nehmen wir diese Idee,
+
+25
+00:01:07,185 --> 00:01:09,808
+in der ersten Zeile unseres Prompts klar und direkt zu sein und
+
+26
+00:01:09,828 --> 00:01:12,590
+sehen, ob wir damit die Ergebnisse unseres aktuellen Prompts verbessern können.
+
+27
+00:01:12,650 --> 00:01:15,174
+Nach dieser Regel, die wir gerade gelernt haben, könnte ich diese Zeile ändern in:
+
+28
+00:01:15,213 --> 00:01:17,757
+Erstelle einen eintägigen Ernährungsplan
+
+29
+00:01:18,197 --> 00:01:21,000
+für einen Athleten, der
+
+30
+00:01:21,165 --> 00:01:24,272
+seine diätetischen Einschränkungen einhält.
+
+31
+00:01:24,373 --> 00:01:28,203
+Also auch hier bin ich direkt, indem ich ein Aktionsverb
+
+32
+00:01:29,105 --> 00:01:31,611
+ganz am Anfang verwende, und dann in sehr einfacher Sprache
+
+33
+00:01:31,691 --> 00:01:34,378
+gebe ich eine klare Aufgabe für Claude.
+
+34
+00:01:34,477 --> 00:01:37,926
+Lassen Sie uns nun die Zelle erneut ausführen, um unseren aktualisierten
+
+35
+00:01:38,040 --> 00:01:40,584
+Prompt zu erhalten und dann die Bewertung selbst erneut auszuführen. Und
+
+36
+00:01:40,603 --> 00:01:43,468
+schauen wir mal, ob das etwas zur Verbesserung unserer Punktzahl beiträgt. Und ich wette, wie
+
+37
+00:01:43,528 --> 00:01:46,212
+ihr vielleicht erratet, ja, wir werden wahrscheinlich ein wenig besser
+
+38
+00:01:46,231 --> 00:01:48,754
+abschneiden als zuvor. Ich glaube, vorher
+
+39
+00:01:48,954 --> 00:01:51,618
+hatte ich 2,32, jetzt habe ich 3,92.
+
+40
+00:01:51,778 --> 00:01:54,582
+Definitiv eine Verbesserung, aber
+
+41
+00:01:54,843 --> 00:01:57,587
+immer noch nicht gut. Machen wir also weiter mit dem nächsten Video
+
+42
+00:01:57,626 --> 00:02:00,189
+und schauen uns unser nächstes Prompt-Engineering-Thema an, um
+
+43
+00:02:00,430 --> 00:02:02,974
+unseren Prompt weiter zu verbessern.

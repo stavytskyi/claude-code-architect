@@ -1,0 +1,311 @@
+1
+00:00:00,031 --> 00:00:02,615
+La siguiente característica en la que nos centraremos es el prompt
+
+2
+00:00:02,694 --> 00:00:05,219
+caching. El prompt caching se utiliza para acelerar
+
+3
+00:00:05,278 --> 00:00:07,963
+la respuesta de Claude y disminuir el coste de la generación
+
+4
+00:00:08,003 --> 00:00:10,586
+de texto. Para ayudarte a entender cómo funciona el prompt caching,
+
+5
+00:00:10,647 --> 00:00:13,191
+vamos a repasar lo que ocurre dentro de Claude
+
+6
+00:00:13,250 --> 00:00:15,814
+durante una solicitud típica que realizamos sin
+
+7
+00:00:16,056 --> 00:00:18,739
+ningún tipo de prompt caching habilitado. Así que de nuevo,
+
+8
+00:00:18,760 --> 00:00:21,344
+esta es solo una solicitud normal. Y ya hemos
+
+9
+00:00:21,423 --> 00:00:24,187
+hablado un poco sobre las solicitudes normales en todo el flujo. Pero
+
+10
+00:00:24,388 --> 00:00:27,032
+no te preocupes, esta vez añadiré un poco de detalle sobre
+
+11
+00:00:27,071 --> 00:00:29,574
+lo que sucede dentro de Claude. Como de costumbre,
+
+12
+00:00:29,754 --> 00:00:32,319
+todo comienza con el envío de un mensaje a Claude.
+
+13
+00:00:32,918 --> 00:00:35,582
+Y cuando Claude recibe este mensaje, antes de generar
+
+14
+00:00:35,643 --> 00:00:38,186
+cualquier texto de salida, realiza una
+
+15
+00:00:38,387 --> 00:00:41,131
+cantidad tremenda de trabajo en el mensaje de entrada.
+
+16
+00:00:41,151 --> 00:00:43,993
+En otras palabras, Claude creará internamente una tremenda
+
+17
+00:00:44,054 --> 00:00:46,997
+cantidad de estructuras de datos internas y realizará una tremenda
+
+18
+00:00:47,037 --> 00:00:49,561
+cantidad de cálculos únicamente sobre el texto
+
+19
+00:00:49,621 --> 00:00:52,405
+de entrada. Luego generará el texto de salida
+
+20
+00:00:52,646 --> 00:00:55,168
+utilizando todo el trabajo anterior que realizó, y luego enviará
+
+21
+00:00:55,189 --> 00:00:58,033
+una respuesta de vuelta en forma de un mensaje del asistente.
+
+22
+00:00:59,015 --> 00:01:01,537
+Después de que la respuesta nos sea enviada, Claude
+
+23
+00:01:01,557 --> 00:01:04,141
+tomará el texto de salida y el resultado
+
+24
+00:01:04,182 --> 00:01:06,805
+de todos esos cálculos anteriores que se realizaron
+
+25
+00:01:06,965 --> 00:01:09,709
+en el mensaje de entrada y simplemente los tirará
+
+26
+00:01:09,728 --> 00:01:12,352
+a la basura. Todo se va, vemos cómo todo ese trabajo
+
+27
+00:01:12,393 --> 00:01:15,156
+se desvanece por completo. Una vez que Claude
+
+28
+00:01:15,197 --> 00:01:17,819
+ha terminado toda esa limpieza, declara al mundo "Estoy
+
+29
+00:01:17,879 --> 00:01:20,524
+listo para procesar la siguiente solicitud". Ahora,
+
+30
+00:01:20,563 --> 00:01:23,347
+imaginemos por un momento que después de hacer esta solicitud inicial,
+
+31
+00:01:23,789 --> 00:01:26,352
+hacemos una solicitud de seguimiento. Y en
+
+32
+00:01:26,371 --> 00:01:28,896
+esta solicitud de seguimiento, imaginemos que estamos continuando
+
+33
+00:01:28,956 --> 00:01:31,519
+esta conversación. Así que adjuntaremos
+
+34
+00:01:31,680 --> 00:01:34,263
+una lista de mensajes. El primero será el mismo
+
+35
+00:01:34,403 --> 00:01:36,966
+mensaje que enviamos hace un momento, y
+
+36
+00:01:36,986 --> 00:01:39,951
+luego el mensaje de respuesta del asistente que recibimos, y luego un
+
+37
+00:01:40,031 --> 00:01:42,615
+nuevo mensaje del usuario que adjuntaremos para seguir
+
+38
+00:01:42,656 --> 00:01:45,179
+adelantando la conversación. Así que tomaremos todos estos
+
+39
+00:01:45,218 --> 00:01:48,141
+mensajes y se los enviaremos a Claude. E internamente,
+
+40
+00:01:48,402 --> 00:01:51,004
+Claude probablemente estará un poco frustrado cuando
+
+41
+00:01:51,045 --> 00:01:53,546
+vea ese primer mensaje. Porque Claude
+
+42
+00:01:53,587 --> 00:01:56,250
+verá ese primer mensaje y pensará para sí mismo: por supuesto,
+
+43
+00:01:56,310 --> 00:01:58,972
+esto es lo que sucede. Podemos imaginar que esto es parte de
+
+44
+00:01:59,013 --> 00:02:01,515
+lo que sucede detrás de escena. Claude verá ese primer
+
+45
+00:02:01,575 --> 00:02:04,117
+mensaje y dirá: "Acabo de ver este mensaje.
+
+46
+00:02:04,317 --> 00:02:06,980
+Hice mucho trabajo para procesarlo. Y luego tiré
+
+47
+00:02:07,021 --> 00:02:09,563
+a la basura todos esos cálculos". Y Claude
+
+48
+00:02:09,584 --> 00:02:12,150
+pensará para sí mismo: "Ojalá pudiera reutilizar
+
+49
+00:02:12,289 --> 00:02:14,876
+todo ese trabajo que hice hace apenas 10 segundos
+
+50
+00:02:14,915 --> 00:02:17,741
+y que tiré". Si Claude hubiera guardado
+
+51
+00:02:17,822 --> 00:02:20,447
+ese trabajo que tiró hace un momento, probablemente
+
+52
+00:02:20,487 --> 00:02:23,052
+sería capaz de enviarnos una respuesta mucho más rápido
+
+53
+00:02:23,212 --> 00:02:26,223
+porque no tiene que repetir todo ese trabajo. Así que
+
+54
+00:02:26,283 --> 00:02:28,986
+ahora que hemos visto este problema, pensemos en alguna
+
+55
+00:02:29,027 --> 00:02:31,631
+forma posible de resolverlo. Bueno, aquí hay una
+
+56
+00:02:31,871 --> 00:02:34,633
+forma posible en la que podríamos manejar este problema. Quizás
+
+57
+00:02:34,674 --> 00:02:37,276
+podríamos decir que cada vez que hacemos una solicitud inicial
+
+58
+00:02:37,397 --> 00:02:40,181
+a Claude, y Claude realiza todo ese trabajo inicial
+
+59
+00:02:40,501 --> 00:02:43,164
+en nuestro mensaje de usuario que estamos enviando, en lugar
+
+60
+00:02:43,224 --> 00:02:45,728
+de tomar los resultados de todo ese análisis
+
+61
+00:02:46,048 --> 00:02:49,132
+y tirarlos a la basura, quizás podríamos en su lugar cachear
+
+62
+00:02:49,211 --> 00:02:51,814
+todo ese trabajo o ponerlo en algún almacén de datos
+
+63
+00:02:51,835 --> 00:02:54,560
+temporal. Luego, si alguna vez hacemos una solicitud de seguimiento
+
+64
+00:02:54,599 --> 00:02:57,402
+e incluimos el mismo mensaje de usuario de entrada exacto,
+
+65
+00:02:57,502 --> 00:03:00,407
+Claude podría ir a su caché
+
+66
+00:03:01,046 --> 00:03:03,669
+y decir: "Oye, acabo de ver este mismo
+
+67
+00:03:03,729 --> 00:03:06,272
+mensaje hace un momento y guardé el trabajo de
+
+68
+00:03:06,372 --> 00:03:09,156
+todo el análisis en torno a ese mensaje en particular". Así que
+
+69
+00:03:09,217 --> 00:03:12,180
+en lugar de volver a analizar el mensaje, podría reutilizar
+
+70
+00:03:12,280 --> 00:03:15,122
+todo el trabajo que hizo previamente. Y esperemos que esto
+
+71
+00:03:15,182 --> 00:03:17,925
+acelere drásticamente el proceso de generación de texto de salida
+
+72
+00:03:18,006 --> 00:03:20,568
+porque, de nuevo, estamos reutilizando un trabajo que
+
+73
+00:03:20,609 --> 00:03:23,135
+ya habíamos hecho. Esta idea de guardar
+
+74
+00:03:23,216 --> 00:03:26,068
+algo de trabajo de una solicitud para usarlo más tarde
+
+75
+00:03:26,109 --> 00:03:28,741
+es exactamente de lo que trata el prompt caching. Así que volvamos
+
+76
+00:03:28,781 --> 00:03:31,492
+en un momento y repasaremos algunos de los detalles de implementación
+
+77
+00:03:31,532 --> 00:03:34,084
+del prompt caching y entenderemos realmente
+
+78
+00:03:34,125 --> 00:03:35,831
+cómo lo implementa Claude.

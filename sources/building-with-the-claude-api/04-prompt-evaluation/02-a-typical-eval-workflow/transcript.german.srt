@@ -1,0 +1,383 @@
+1
+00:00:00,031 --> 00:00:02,794
+In diesem Video gehen wir all diese Schritte durch, die implementiert werden,
+
+2
+00:00:02,855 --> 00:00:05,780
+von einem typischen Prompt-Evaluierungs-Workflow. Bevor
+
+3
+00:00:05,799 --> 00:00:08,364
+wir uns mit einem dieser Schritte befassen, möchte ich, dass Sie zwei
+
+4
+00:00:08,484 --> 00:00:10,987
+wichtige Dinge verstehen. Erstens gibt es viele verschiedene
+
+5
+00:00:11,048 --> 00:00:14,092
+Möglichkeiten, einen Workflow zusammenzustellen. Es gibt keine einzelne
+
+6
+00:00:14,212 --> 00:00:16,917
+festgelegte Methodik, die in Stein gemeißelt und branchenweit
+
+7
+00:00:16,957 --> 00:00:19,481
+standardisiert ist. Das Zweite, was Sie verstehen müssen, ist, dass
+
+8
+00:00:19,521 --> 00:00:22,184
+es viele verschiedene Open-Source-Pakete und sogar bezahlte
+
+9
+00:00:22,204 --> 00:00:24,908
+Optionen online gibt, die Ihnen helfen, Ihre eigenen
+
+10
+00:00:25,070 --> 00:00:27,772
+Workflows zu implementieren. Nun, in diesem Video
+
+11
+00:00:27,934 --> 00:00:30,757
+und diesem Modul werden wir damit beginnen, unseren eigenen benutzerdefinierten
+
+12
+00:00:30,797 --> 00:00:33,380
+Workflow von Grund auf in einem Jupyter-Notebook zu implementieren.
+
+13
+00:00:33,801 --> 00:00:36,304
+Der Grund, warum wir das tun, ist natürlich, um Ihnen zu helfen zu verstehen,
+
+14
+00:00:36,363 --> 00:00:39,027
+wie diese Workflows funktionieren, aber auch um Ihnen zu helfen zu verstehen,
+
+15
+00:00:39,087 --> 00:00:41,990
+dass Sie keine wirklich schwergewichtige Lösung benötigen,
+
+16
+00:00:42,310 --> 00:00:44,973
+um Prompt-Evals durchzuführen. Sie können klein anfangen, nur
+
+17
+00:00:44,993 --> 00:00:47,597
+um anzufangen und ein Gefühl dafür zu bekommen, wie alles funktioniert und
+
+18
+00:00:47,616 --> 00:00:50,173
+dann von dort aus zu skalieren. Alles klar, legen wir
+
+19
+00:00:50,192 --> 00:00:52,777
+los. Schritt eins eines typischen Prompt-
+
+20
+00:00:52,878 --> 00:00:55,823
+eVals. Schritt eins: Wir schreiben einen ersten
+
+21
+00:00:55,942 --> 00:00:58,627
+Prompt-Entwurf. Sie und ich setzen uns also
+
+22
+00:00:58,707 --> 00:01:01,252
+zusammen und schreiben eine Art Prompt, den wir verbessern wollen
+
+23
+00:01:01,411 --> 00:01:03,915
+in irgendeiner Weise. Für dieses Beispiel haben wir
+
+24
+00:01:03,936 --> 00:01:06,441
+einen sehr einfachen Prompt, der einfach nur sagt: Bitte
+
+25
+00:01:06,561 --> 00:01:09,344
+beantworten Sie die Frage des Benutzers. Und dann interpolieren wir
+
+26
+00:01:09,525 --> 00:01:12,490
+Benutzereingaben. Also eine vom Benutzer bereitgestellte Frage.
+
+27
+00:01:12,531 --> 00:01:15,046
+In Schritt zwei
+
+28
+00:01:15,487 --> 00:01:18,534
+erstellen wir einen Evaluierungsdatensatz. Dieser
+
+29
+00:01:18,573 --> 00:01:21,239
+Datensatz wird eine bestimmte Anzahl möglicher
+
+30
+00:01:21,361 --> 00:01:23,986
+Eingaben enthalten, die wir in unseren Prompt eingeben könnten.
+
+31
+00:01:24,528 --> 00:01:27,433
+Für uns hat unser Prompt nur eine Eingabe, eine
+
+32
+00:01:27,474 --> 00:01:30,120
+vom Benutzer bereitgestellte Frage. Daher haben wir für unseren
+
+33
+00:01:30,319 --> 00:01:33,165
+Eval-Datensatz eine Liste verschiedener möglicher
+
+34
+00:01:33,225 --> 00:01:36,471
+Fragen, die wir in unseren Prompt eingeben könnten. Meine
+
+35
+00:01:36,712 --> 00:01:39,216
+Datensätze werden nur drei verschiedene Fragen enthalten.
+
+36
+00:01:39,656 --> 00:01:42,662
+Aber in realen Evals könnten Sie Zehn-, Hunderte-,
+
+37
+00:01:42,783 --> 00:01:46,829
+sogar Tausende von verschiedenen Datensätzen in Ihrem Datensatz haben. Nun
+
+38
+00:01:46,870 --> 00:01:49,435
+können Sie diese Datensätze von Hand zusammenstellen, oder
+
+39
+00:01:49,474 --> 00:01:52,140
+Sie können natürlich auch Claude verwenden, um sie für
+
+40
+00:01:52,180 --> 00:01:55,045
+Sie zu generieren. Sobald wir unseren Eval-Datensatz haben,
+
+41
+00:01:55,525 --> 00:01:58,328
+werden wir jede dieser verschiedenen Fragen in unseren
+
+42
+00:01:58,448 --> 00:02:01,173
+Prompt einspeisen. So erhalten wir einen vollständig ausgearbeiteten Prompt,
+
+43
+00:02:01,492 --> 00:02:04,115
+den wir dann in Claude einspeisen können. Wir haben also vielleicht
+
+44
+00:02:04,156 --> 00:02:06,679
+Prompt eins hier, wo wir sagen: Bitte beantworten Sie
+
+45
+00:02:06,718 --> 00:02:09,682
+die Frage des Benutzers und dann eine Beispielfrage aus unserem Datensatz,
+
+46
+00:02:09,862 --> 00:02:12,385
+wie: Was ist zwei plus zwei? Und dann
+
+47
+00:02:12,406 --> 00:02:15,250
+wiederholen wir das für alle anderen Datensätze in unserem Datensatz.
+
+48
+00:02:15,430 --> 00:02:18,347
+Also, Ihre Zwei und Drei. Wir
+
+49
+00:02:18,366 --> 00:02:21,312
+werden dann jede davon in Claude einspeisen und eine tatsächliche
+
+50
+00:02:21,372 --> 00:02:24,156
+Antwort von Claude erhalten. Für die erste könnten wir eine
+
+51
+00:02:24,216 --> 00:02:26,819
+Antwort wie: Zwei plus zwei ist vier, und
+
+52
+00:02:26,860 --> 00:02:29,562
+dann etwas über die Zubereitung von Haferbrei, und dann etwas über
+
+53
+00:02:29,584 --> 00:02:32,146
+die Entfernung zum Mond erhalten. Sobald wir
+
+54
+00:02:32,206 --> 00:02:35,050
+diese tatsächlichen Antworten von Claude haben, werden wir
+
+55
+00:02:35,091 --> 00:02:38,075
+sie dann in irgendeiner Weise bewerten. Während
+
+56
+00:02:38,116 --> 00:02:40,659
+dieses Bewertungs Schritts nehmen wir jede der Fragen aus
+
+57
+00:02:40,680 --> 00:02:43,302
+unserem Datensatz und die Antworten, die wir von Claude erhalten haben.
+
+58
+00:02:43,843 --> 00:02:46,807
+Wir paaren sie alle zusammen und speisen sie nacheinander in einen Bewerter ein.
+
+59
+00:02:46,828 --> 00:02:49,492
+Es gibt viele verschiedene Möglichkeiten, diesen Bewerter zu implementieren.
+
+60
+00:02:49,532 --> 00:02:52,197
+Wir werden uns später einige der verschiedenen Methoden ansehen. Der Bewerter gibt uns dann eine Punktzahl,
+
+61
+00:02:52,217 --> 00:02:54,841
+vielleicht von 1 bis 10, basierend auf der
+
+62
+00:02:55,020 --> 00:02:57,604
+Qualität der Antwort, die von Claude produziert wurde. Eine
+
+63
+00:02:57,764 --> 00:03:00,389
+10 würde bedeuten, dass wir eine perfekte Antwort erhalten haben und es wirklich keine
+
+64
+00:03:00,429 --> 00:03:03,074
+mögliche Möglichkeit gibt, sie zu verbessern. Und vielleicht etwas wie eine 4
+
+65
+00:03:03,133 --> 00:03:05,677
+zeigt an, dass es definitiv Raum für Verbesserungen gibt.
+
+66
+00:03:05,777 --> 00:03:08,562
+Nun, wie Sie sich vorstellen können, gibt es hier eine Menge versteckter Komplexität
+
+67
+00:03:08,542 --> 00:03:11,185
+mit einem Bewerter, denn Sie sind wahrscheinlich neugierig oder fragen sich:
+
+68
+00:03:11,245 --> 00:03:13,788
+Nun, wie bekommen wir diese Punktzahlen überhaupt? Und
+
+69
+00:03:14,188 --> 00:03:16,812
+noch einmal, keine Sorge. Wir werden diese Bewerter-Dinge
+
+70
+00:03:16,852 --> 00:03:19,596
+in Kürze im Detail behandeln. Nachdem
+
+71
+00:03:19,635 --> 00:03:22,258
+wir diese Punktzahlen erhalten haben, werden wir sie dann alle zusammen mitteln.
+
+72
+00:03:22,318 --> 00:03:25,182
+In diesem Fall würde ich die Punktzahlen addieren und durch
+
+73
+00:03:25,502 --> 00:03:28,225
+drei teilen und eine Durchschnittspunktzahl von 7,66 erhalten. So
+
+74
+00:03:28,265 --> 00:03:31,811
+habe ich jetzt eine Art objektive Möglichkeit,
+
+75
+00:03:34,753 --> 00:03:37,737
+zu beschreiben, wie gut unser ursprünglicher Prompt abgeschnitten hat.
+
+76
+00:03:39,018 --> 00:03:41,521
+Nachdem wir diese Punktzahl haben, können wir unseren
+
+77
+00:03:41,562 --> 00:03:44,185
+Prompt in irgendeiner Weise ändern und diesen gesamten Prozess
+
+78
+00:03:44,224 --> 00:03:47,008
+wiederholen oder iterieren. Wenn ich also meine
+
+79
+00:03:47,049 --> 00:03:49,913
+Punktzahl verbessern möchte, könnte ich versuchen, etwas mehr Details in den
+
+80
+00:03:49,954 --> 00:03:52,497
+Prompt einzufügen, um Claude hoffentlich etwas mehr zu leiten
+
+81
+00:03:52,818 --> 00:03:55,520
+und zu helfen, zu verstehen, welche Art von Ausgabe wir wollen. Ich würde also vielleicht
+
+82
+00:03:55,602 --> 00:03:58,425
+am Ende des Prompts hinzufügen: Beantworten Sie
+
+83
+00:03:58,466 --> 00:04:01,149
+die Frage mit viel Detail. Sobald
+
+84
+00:04:01,169 --> 00:04:03,693
+ich die zweite Version meines Prompts habe, werde ich
+
+85
+00:04:03,733 --> 00:04:06,477
+sie dann durch diese gesamte Pipeline laufen lassen.
+
+86
+00:04:06,828 --> 00:04:09,370
+Ich werde dann eine Punktzahl für Prompt-Version eins
+
+87
+00:04:09,610 --> 00:04:12,212
+und Prompt-Version zwei haben. Ich könnte dann diese beiden
+
+88
+00:04:12,252 --> 00:04:14,914
+Punktzahlen vergleichen und welche Punktzahl höher ist.
+
+89
+00:04:14,955 --> 00:04:17,557
+Das ist eine Art objektives Zeichen, besser als
+
+90
+00:04:17,617 --> 00:04:20,259
+nichts, das mir sagt, dass Prompt V2 in diesem
+
+91
+00:04:20,319 --> 00:04:22,822
+Fall vielleicht die bessere Version unseres Prompts ist.
+
+92
+00:04:23,541 --> 00:04:26,324
+Nachdem wir nun einen Überblick über diesen gesamten
+
+93
+00:04:26,384 --> 00:04:29,326
+Prozess haben, werden wir, wie erwähnt, damit beginnen, unser eigenes
+
+94
+00:04:29,406 --> 00:04:31,970
+benutzerdefiniertes Eval-Framework in einem
+
+95
+00:04:32,009 --> 00:04:34,711
+Jupyter-Notebook zu implementieren. Beginnen wir also mit einer Implementierung
+
+96
+00:04:34,752 --> 00:04:35,872
+im nächsten Video.

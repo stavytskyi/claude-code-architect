@@ -1,0 +1,867 @@
+1
+00:00:00,031 --> 00:00:02,555
+La prochaine capacité avancée de Claude que nous allons
+
+2
+00:00:02,595 --> 00:00:05,399
+explorer sont les capacités de vision de Claude. Chaque fois
+
+3
+00:00:05,418 --> 00:00:07,923
+que nous envoyons un message utilisateur à Claude, nous pouvons facultativement inclure
+
+4
+00:00:07,963 --> 00:00:10,647
+des images dans le message. Nous pouvons alors demander à Claude
+
+5
+00:00:10,666 --> 00:00:13,230
+de faire pratiquement tout ce que vous pouvez imaginer avec ces images.
+
+6
+00:00:13,711 --> 00:00:16,376
+Nous pourrions donc demander à Claude de nous dire ce qu'elles contiennent. Nous
+
+7
+00:00:16,396 --> 00:00:18,899
+pourrions demander à Claude de comparer différentes images. Nous pouvons demander à Claude
+
+8
+00:00:18,940 --> 00:00:21,484
+de compter différents objets. Vraiment, il y a beaucoup
+
+9
+00:00:21,524 --> 00:00:24,187
+de possibilités différentes ici. La première chose que je veux que vous compreniez
+
+10
+00:00:24,207 --> 00:00:27,472
+concernant la gestion des images, ce sont certaines des différentes restrictions ou exigences.
+
+11
+00:00:27,452 --> 00:00:29,995
+Nous pouvons envoyer jusqu'à 100 images dans toutes
+
+12
+00:00:30,036 --> 00:00:32,597
+les messages d'une seule requête. Il
+
+13
+00:00:32,637 --> 00:00:35,301
+existe des limitations concernant la taille de chaque image et
+
+14
+00:00:35,320 --> 00:00:37,844
+la hauteur et la largeur également. Et
+
+15
+00:00:37,904 --> 00:00:40,405
+enfin, vous devez comprendre que chaque fois que vous envoyez une image à
+
+16
+00:00:40,466 --> 00:00:43,069
+Claude, cela comptera pour un certain nombre de tokens
+
+17
+00:00:43,249 --> 00:00:45,771
+pour lesquels vous serez facturé. Il existe une équation que vous
+
+18
+00:00:45,792 --> 00:00:48,393
+pouvez utiliser pour calculer approximativement le nombre de tokens pour lesquels vous serez facturé
+
+19
+00:00:48,433 --> 00:00:51,957
+en fonction de la hauteur et de la largeur de l'image en pixels.
+
+20
+00:00:51,938 --> 00:00:54,524
+Pour envoyer une image à Claude, nous allons inclure un autre
+
+21
+00:00:54,665 --> 00:00:57,173
+type de bloc dans un message utilisateur.
+
+22
+00:00:57,213 --> 00:01:00,021
+C'est un bloc d'image. Nous pouvons attacher
+
+23
+00:01:00,180 --> 00:01:02,929
+plusieurs blocs d'images différents dans un seul message utilisateur.
+
+24
+00:01:02,948 --> 00:01:05,555
+Chaque bloc d'image contiendra une référence
+
+25
+00:01:05,596 --> 00:01:08,141
+à une seule image. Dans ce bloc d'image, nous
+
+26
+00:01:08,162 --> 00:01:10,685
+pouvons attacher soit les données brutes de l'image, ce qui
+
+27
+00:01:10,784 --> 00:01:13,629
+est ce que j'ai montré dans ce diagramme ici sur la droite, soit
+
+28
+00:01:13,668 --> 00:01:16,373
+alternativement, nous pouvons fournir une URL vers une image
+
+29
+00:01:16,433 --> 00:01:18,975
+qui est hébergée quelque part en ligne. Donc, maintenant que nous comprenons
+
+30
+00:01:18,995 --> 00:01:21,539
+certaines des limitations techniques et comment nous envoyons
+
+31
+00:01:21,558 --> 00:01:24,183
+l'image, il y a quelque chose de vraiment important que je veux
+
+32
+00:01:24,203 --> 00:01:26,927
+aborder immédiatement. Chaque fois qu'un ingénieur
+
+33
+00:01:27,027 --> 00:01:29,650
+commence à utiliser des images avec Claude, eh bien, je
+
+34
+00:01:29,710 --> 00:01:32,215
+remarque très souvent qu'ils commencent à utiliser des prompts très
+
+35
+00:01:32,275 --> 00:01:35,019
+simples, même un peu comme le prompt que j'ai dans cet exemple
+
+36
+00:01:35,060 --> 00:01:37,603
+ici. La meilleure façon d'obtenir de bons
+
+37
+00:01:37,664 --> 00:01:40,388
+résultats de Claude lorsque vous utilisez des images est
+
+38
+00:01:40,409 --> 00:01:43,132
+de continuer à mettre l'accent sur les techniques de
+
+39
+00:01:43,173 --> 00:01:45,777
+prompting. Donc, si vous envoyez simplement une image à
+
+40
+00:01:45,796 --> 00:01:48,740
+Claude et que vous mettez ensuite un prompt très simple, très
+
+41
+00:01:48,820 --> 00:01:51,765
+souvent, vous n'obtiendrez pas un bon résultat. Par
+
+42
+00:01:51,825 --> 00:01:54,468
+exemple, considérez la conversation sur la droite. J'ai
+
+43
+00:01:54,509 --> 00:01:57,272
+mis une image avec 12 billes. Je l'ai
+
+44
+00:01:57,332 --> 00:01:59,996
+testé d'ailleurs et j'ai demandé très simplement combien
+
+45
+00:02:00,037 --> 00:02:02,599
+de billes y a-t-il dans cette image. Et effectivement, j'ai obtenu
+
+46
+00:02:02,659 --> 00:02:05,224
+un compte incorrect de 13. Nous pouvons
+
+47
+00:02:05,263 --> 00:02:07,986
+augmenter considérablement la précision de Claude
+
+48
+00:02:08,046 --> 00:02:10,569
+lorsqu'il travaille avec des images en utilisant le même type
+
+49
+00:02:10,669 --> 00:02:13,353
+de techniques de prompting que nous avons déjà apprises plus tôt dans
+
+50
+00:02:13,372 --> 00:02:16,056
+ce cours. Donc des techniques comme la fourniture
+
+51
+00:02:16,116 --> 00:02:18,799
+de directives, la fourniture d'étapes d'analyse, ou l'utilisation
+
+52
+00:02:18,838 --> 00:02:21,701
+d'exemples one-shot ou même multi-shot. Donc
+
+53
+00:02:21,723 --> 00:02:24,305
+laissons-moi vous montrer deux façons d'améliorer très facilement
+
+54
+00:02:24,346 --> 00:02:27,109
+ce prompt et d'obtenir le résultat correct. Et
+
+55
+00:02:27,149 --> 00:02:30,092
+encore une fois, j'ai testé cela et je me suis assuré que ces exemples,
+
+56
+00:02:30,231 --> 00:02:33,157
+au moins pour moi, fonctionnaient comme prévu. Donc
+
+57
+00:02:33,197 --> 00:02:36,043
+la première chose que nous pourrions faire est de fournir une série d'étapes
+
+58
+00:02:36,282 --> 00:02:39,288
+que Claude suivra pour analyser l'image. Maintenant,
+
+59
+00:02:39,669 --> 00:02:42,455
+bien sûr, cela ne fonctionnera vraiment que si nous comprenons
+
+60
+00:02:42,514 --> 00:02:45,320
+le contenu de l'image que nous fournissons à Claude.
+
+61
+00:02:45,921 --> 00:02:48,467
+Donc, dans ce scénario, je pourrais demander à Claude de d'abord
+
+62
+00:02:48,507 --> 00:02:51,072
+regarder et d'essayer d'identifier chaque bille individuelle
+
+63
+00:02:51,192 --> 00:02:53,856
+et de les compter une par une. et ensuite lui demander
+
+64
+00:02:53,917 --> 00:02:56,618
+de recompter une deuxième fois pour vérifier
+
+65
+00:02:56,658 --> 00:02:59,381
+le compte initial et lui fournir un mécanisme différent
+
+66
+00:02:59,441 --> 00:03:01,963
+ou une stratégie différente pour compter le nombre de billes.
+
+67
+00:03:02,584 --> 00:03:05,426
+Et puis enfin, en bas, je demande, bon, comparons maintenant
+
+68
+00:03:05,467 --> 00:03:08,269
+ces deux comptes différents et déterminons la réponse
+
+69
+00:03:08,389 --> 00:03:11,491
+correcte. Donc, en fournissant un prompt plus sophistiqué,
+
+70
+00:03:11,551 --> 00:03:14,133
+j'ai pu obtenir des résultats avec un compte correct de
+
+71
+00:03:14,153 --> 00:03:16,975
+12 billes. Une autre technique
+
+72
+00:03:16,996 --> 00:03:19,679
+que nous pourrions utiliser ici est le prompting one-shot ou multi-shot.
+
+73
+00:03:19,758 --> 00:03:22,281
+Voici comment cela fonctionnerait.
+
+74
+00:03:22,717 --> 00:03:25,240
+Dans mon message utilisateur, je peux alterner
+
+75
+00:03:25,500 --> 00:03:28,122
+la présence d'une partie image et d'une partie texte.
+
+76
+00:03:28,742 --> 00:03:31,605
+Donc, dans ce scénario, j'ai une partie image en haut, une
+
+77
+00:03:31,665 --> 00:03:34,389
+partie texte en dessous, et ensuite une autre image, et
+
+78
+00:03:34,408 --> 00:03:36,911
+ensuite une partie texte. Dans la première paire,
+
+79
+00:03:37,231 --> 00:03:39,794
+je fournis une image avec 11 billes, puis je dis très
+
+80
+00:03:39,834 --> 00:03:42,497
+clairement, l'image ci-dessus a 11 billes à l'intérieur.
+
+81
+00:03:42,516 --> 00:03:45,280
+Fournir un exemple comme celui-ci peut facilement améliorer
+
+82
+00:03:45,340 --> 00:03:48,022
+la précision de Claude lorsqu'il traite votre image
+
+83
+00:03:48,062 --> 00:03:50,748
+plus tard. Comme d'habitude, j'aimerais tester
+
+84
+00:03:50,808 --> 00:03:53,677
+cette fonctionnalité dans Claude à l'intérieur d'un notebook Jupyter. Mais
+
+85
+00:03:53,717 --> 00:03:56,606
+cette fois, nous allons avoir un exemple un peu plus compliqué.
+
+86
+00:03:56,747 --> 00:03:59,336
+Et je veux que vous compreniez le scénario que nous allons aborder
+
+87
+00:03:59,376 --> 00:04:01,965
+ici à l'intérieur de notre notebook en vous montrant
+
+88
+00:04:02,004 --> 00:04:04,706
+un diagramme rapide. Très bien, voici donc
+
+89
+00:04:05,127 --> 00:04:07,792
+un exemple d'utilisation de la
+
+90
+00:04:08,193 --> 00:04:10,918
+capacité de support d'images de Claude. Donc, si vous ne le saviez pas,
+
+91
+00:04:11,258 --> 00:04:13,983
+dans de nombreuses régions des États-Unis, nous avons de très
+
+92
+00:04:14,103 --> 00:04:17,028
+graves problèmes d'incendies de forêt, où un incendie
+
+93
+00:04:17,069 --> 00:04:19,713
+commencera à balayer une zone et à brûler
+
+94
+00:04:19,793 --> 00:04:22,358
+beaucoup de maisons. Et comme c'est un risque très
+
+95
+00:04:22,418 --> 00:04:25,062
+courant, beaucoup de gens veulent une assurance incendie pour
+
+96
+00:04:25,122 --> 00:04:27,766
+assurer leur maison au cas où elle serait brûlée. Mais
+
+97
+00:04:27,786 --> 00:04:30,754
+ces assureurs sont bien conscients qu'une maison
+
+98
+00:04:30,793 --> 00:04:33,480
+peut absolument être brûlée demain ou l'année prochaine
+
+99
+00:04:33,500 --> 00:04:36,105
+ou très bientôt. Donc, ces assureurs
+
+100
+00:04:36,185 --> 00:04:38,771
+exigeront très souvent qu'un propriétaire qui souhaite
+
+101
+00:04:38,810 --> 00:04:41,415
+assurer sa maison coupe des arbres ou même
+
+102
+00:04:41,516 --> 00:04:44,141
+coupe complètement des arbres autour de sa maison.
+
+103
+00:04:44,122 --> 00:04:46,625
+Maintenant, l'assureur doit en fait vérifier et s'assurer
+
+104
+00:04:46,665 --> 00:04:49,187
+que le propriétaire s'occupe correctement des arbres.
+
+105
+00:04:49,586 --> 00:04:52,329
+Mais pour vérifier cela, ils pourraient devoir envoyer une personne pour inspecter
+
+106
+00:04:52,389 --> 00:04:55,192
+chaque propriété et probablement faire cette inspection peut-être une fois
+
+107
+00:04:55,273 --> 00:04:58,016
+tous les ans ou tous les deux ans. Cela deviendrait coûteux
+
+108
+00:04:58,036 --> 00:05:00,577
+très, très rapidement. Donc, une façon d'automatiser
+
+109
+00:05:00,617 --> 00:05:03,221
+ce processus est d'obtenir des images satellite à jour
+
+110
+00:05:03,281 --> 00:05:05,903
+haute résolution et de les fournir ensuite à
+
+111
+00:05:05,963 --> 00:05:09,166
+Claude et de demander à Claude une évaluation du risque d'incendie.
+
+112
+00:05:09,146 --> 00:05:11,771
+Nous pourrions demander à Claude en particulier de détecter
+
+113
+00:05:12,132 --> 00:05:14,857
+la résidence principale sur la propriété. Donc, en d'autres termes, à l'intérieur
+
+114
+00:05:14,896 --> 00:05:17,601
+d'une image satellite d'une propriété, trouvez la maison
+
+115
+00:05:17,682 --> 00:05:20,206
+principale qui est présumée assurée. Et ensuite, regardez
+
+116
+00:05:20,226 --> 00:05:22,791
+s'il y a des branches d'arbres qui surplombent
+
+117
+00:05:22,831 --> 00:05:25,857
+la résidence, ce qui est un risque d'incendie très courant.
+
+118
+00:05:25,836 --> 00:05:28,362
+Peut-être essayez d'évaluer la difficulté pour
+
+119
+00:05:28,521 --> 00:05:31,086
+les services d'incendie d'accéder à la résidence.
+
+120
+00:05:31,408 --> 00:05:33,932
+Donc, assurez-vous, en d'autres termes, qu'il y a un chemin clair pour accéder à
+
+121
+00:05:33,992 --> 00:05:36,658
+la maison et regardez aussi les arbres autour
+
+122
+00:05:36,697 --> 00:05:39,362
+de la maison et assurez-vous qu'ils ne sont pas trop proches ou
+
+123
+00:05:39,442 --> 00:05:41,987
+trop serrés, ce qui en soi pourrait être un
+
+124
+00:05:42,067 --> 00:05:44,673
+risque d'incendie. Très bien, passons
+
+125
+00:05:44,713 --> 00:05:48,387
+au notebook et voyons comment nous pourrions implémenter cela. Je suis
+
+126
+00:05:48,427 --> 00:05:51,011
+dans un nouveau notebook appelé 002 images.
+
+127
+00:05:51,512 --> 00:05:54,036
+À l'intérieur, j'ai déjà préparé un prompt de démarrage pour
+
+128
+00:05:54,115 --> 00:05:56,680
+nous. Notez que ce prompt est très
+
+129
+00:05:56,740 --> 00:05:59,324
+détaillé et guide Claude à travers différents points
+
+130
+00:05:59,403 --> 00:06:02,488
+ou différentes idées que je veux analyser dans l'image. Je
+
+131
+00:06:02,588 --> 00:06:05,634
+aurais pu écrire un prompt très simple comme "fournir
+
+132
+00:06:05,653 --> 00:06:08,257
+un score de risque d'incendie basé sur l'image satellite de cette
+
+133
+00:06:08,317 --> 00:06:11,163
+propriété" et m'arrêter là. Je peux presque garantir
+
+134
+00:06:11,182 --> 00:06:13,867
+que je n'obtiendrais pas un bon résultat. Donc, au lieu de cela,
+
+135
+00:06:14,007 --> 00:06:16,610
+j'ai appliqué certaines des différentes techniques d'ingénierie de prompt
+
+136
+00:06:16,651 --> 00:06:19,233
+que nous avons vues précédemment, et j'ai fourni une série
+
+137
+00:06:19,254 --> 00:06:22,458
+d'étapes d'analyse différentes pour que Claude les suive. Étape
+
+138
+00:06:22,478 --> 00:06:25,302
+1. Premièrement, trouvez la résidence principale
+
+139
+00:06:25,401 --> 00:06:28,305
+dans la photo satellite. Étape 2. Regardez
+
+140
+00:06:28,365 --> 00:06:30,870
+la densité des arbres. Ensuite, regardez
+
+141
+00:06:30,970 --> 00:06:33,774
+la facilité d'accès pour les services d'incendie
+
+142
+00:06:33,814 --> 00:06:36,461
+à la propriété. Regardez combien
+
+143
+00:06:36,521 --> 00:06:39,084
+d'arbres ou spécifiquement de branches surplombent le
+
+144
+00:06:39,144 --> 00:06:41,687
+toit, ce qui est un risque d'incendie très courant,
+
+145
+00:06:41,708 --> 00:06:44,211
+et ensuite attribuez une note de risque d'incendie basée
+
+146
+00:06:44,252 --> 00:06:47,295
+sur toutes ces différentes qualités. Et je fournis des critères
+
+147
+00:06:47,636 --> 00:06:50,199
+pour l'aider à décider s'il doit s'agir d'un 1, 2, 3,
+
+148
+00:06:50,238 --> 00:06:53,122
+ou 4. Et enfin, tout en bas, écrivez
+
+149
+00:06:53,142 --> 00:06:56,086
+un résumé en une phrase pour chacun avec un score final.
+
+150
+00:06:57,146 --> 00:06:59,851
+C'est donc notre prompt. Je vais m'assurer d'exécuter
+
+151
+00:06:59,891 --> 00:07:02,615
+cette cellule. Et ensuite, descendons ici en bas. Et
+
+152
+00:07:02,637 --> 00:07:05,180
+nous allons écrire du code pour lire une image d'exemple et
+
+153
+00:07:05,261 --> 00:07:07,846
+la fournir à Claude avec ce prompt et
+
+154
+00:07:07,865 --> 00:07:10,629
+voir quel résultat nous obtenons. Une autre petite chose rapide. Attachez
+
+155
+00:07:10,670 --> 00:07:14,317
+à ce cours, vous trouverez une archive zip appelée images.zip.
+
+156
+00:07:14,336 --> 00:07:16,980
+Assurez-vous d'extraire cette archive et de placer le répertoire images
+
+157
+00:07:17,101 --> 00:07:19,925
+dans le même dossier que votre notebook. Ce dossier contient
+
+158
+00:07:19,966 --> 00:07:22,649
+différentes images satellites de différentes maisons avec un certain nombre
+
+159
+00:07:22,709 --> 00:07:25,333
+d'arbres autour. Par exemple, l'image 1 a une maison
+
+160
+00:07:25,432 --> 00:07:28,817
+avec une bonne quantité de surplomb d'arbres. L'image
+
+161
+00:07:28,838 --> 00:07:31,600
+2 a beaucoup moins d'arbres,
+
+162
+00:07:31,680 --> 00:07:34,685
+mais il y a toujours un petit arbre proche ici de la propriété. Et
+
+163
+00:07:34,704 --> 00:07:37,208
+vous pouvez parcourir le reste et vérifier que oui, nous avons bien
+
+164
+00:07:37,228 --> 00:07:39,732
+des images satellites ici. Donc notre objectif sera
+
+165
+00:07:39,752 --> 00:07:42,435
+d'envoyer ces différentes images à Claude et d'obtenir une note
+
+166
+00:07:42,454 --> 00:07:44,997
+de risque d'incendie pour chacune. De retour dans mon notebook, je
+
+167
+00:07:45,017 --> 00:07:47,540
+vais d'abord commencer par ouvrir un fichier image et convertir
+
+168
+00:07:47,581 --> 00:07:50,264
+son contenu en base 64. Donc je vais
+
+169
+00:07:50,285 --> 00:07:52,947
+faire une ouverture large. Dans le répertoire images,
+
+170
+00:07:53,067 --> 00:07:56,913
+je vais chercher spécifiquement l'image sept. Et
+
+171
+00:07:56,932 --> 00:07:59,755
+j'utilise cette image en particulier parce qu'elle est absolument
+
+172
+00:07:59,795 --> 00:08:02,480
+entourée d'arbres. Voici donc la propriété
+
+173
+00:08:02,500 --> 00:08:05,023
+sept point PNG. Comme vous pouvez le voir, il y a absolument
+
+174
+00:08:05,523 --> 00:08:08,918
+beaucoup de problèmes d'incendie ici. Je
+
+175
+00:08:08,937 --> 00:08:11,983
+vais obtenir les fichiers image en base 64,
+
+176
+00:08:13,586 --> 00:08:16,512
+standard underscore B64 et
+
+177
+00:08:16,612 --> 00:08:19,175
+coder. Je vais faire une ouverture
+
+178
+00:08:19,255 --> 00:08:22,081
+avec F point read et je vais décoder en
+
+179
+00:08:22,120 --> 00:08:24,646
+utf-8. Je vais ensuite
+
+180
+00:08:24,745 --> 00:08:27,630
+ajouter une liste vide de messages. J'ajouterai
+
+181
+00:08:27,711 --> 00:08:30,315
+un message utilisateur. Et
+
+182
+00:08:30,336 --> 00:08:33,139
+ce message que j'ajoute va contenir deux blocs séparés.
+
+183
+00:08:33,700 --> 00:08:36,523
+Il contiendra d'abord un bloc d'image, exactement avec la structure
+
+184
+00:08:36,682 --> 00:08:39,285
+que vous voyez ici, et il aura un bloc de texte.
+
+185
+00:08:39,446 --> 00:08:42,009
+Et un bloc de texte contiendra les instructions réelles que
+
+186
+00:08:42,028 --> 00:08:44,552
+je veux envoyer à Claude. Je vais donc
+
+187
+00:08:44,611 --> 00:08:47,495
+ajouter d'abord un dictionnaire pour représenter le bloc d'image.
+
+188
+00:08:47,514 --> 00:08:50,999
+Donc un type d'image avec
+
+189
+00:08:51,058 --> 00:08:53,621
+un dictionnaire imbriqué attribué à source qui a
+
+190
+00:08:53,721 --> 00:08:56,544
+un type de base 64, un
+
+191
+00:08:56,625 --> 00:08:59,307
+type de média de image slash
+
+192
+00:08:59,427 --> 00:09:02,038
+PNG. et des données qui seront
+
+193
+00:09:02,058 --> 00:09:04,701
+les octets de l'image encodés en base 64.
+
+194
+00:09:06,043 --> 00:09:08,666
+Ensuite, après ce dictionnaire, j'ajouterai mon prompt réel.
+
+195
+00:09:09,225 --> 00:09:12,188
+Je lui donnerai donc un type de texte. Et
+
+196
+00:09:12,229 --> 00:09:15,072
+le prompt que je veux envoyer, je l'attribue à la variable prompt
+
+197
+00:09:15,192 --> 00:09:18,254
+juste là. Donc
+
+198
+00:09:18,294 --> 00:09:21,979
+je ferai un texte de
+
+199
+00:09:22,139 --> 00:09:24,922
+prompt. Très bien, enfin, j'appellerai
+
+200
+00:09:24,942 --> 00:09:28,385
+chat et j'enverrai ma liste de messages. Je
+
+201
+00:09:28,466 --> 00:09:31,229
+vais exécuter ceci et voyons ce que nous obtenons. En regardant
+
+202
+00:09:31,309 --> 00:09:33,874
+la réponse, je vais faire défiler jusqu'en bas et je devrais voir
+
+203
+00:09:33,913 --> 00:09:36,498
+une note de risque d'incendie. Dans ce cas, j'ai obtenu un risque
+
+204
+00:09:36,518 --> 00:09:39,101
+d'incendie élevé, ou un score de trois en particulier.
+
+205
+00:09:39,162 --> 00:09:41,686
+Donc, je pense que Claude a fait un travail raisonnablement bon
+
+206
+00:09:41,826 --> 00:09:44,630
+pour évaluer tous les arbres autour de la propriété principale et
+
+207
+00:09:44,711 --> 00:09:47,534
+décider que oui, il y aura probablement un problème ici. Avant
+
+208
+00:09:47,554 --> 00:09:50,379
+de passer à autre chose, il y a une dernière chose que je veux vous rappeler concernant les images.
+
+209
+00:09:50,961 --> 00:09:53,565
+Pour obtenir de bons résultats de Claude lorsque vous lui fournissez des images,
+
+210
+00:09:53,825 --> 00:09:56,830
+tout dépend de votre technique de prompting. Tout comme nous avons examiné
+
+211
+00:09:56,850 --> 00:09:59,414
+différentes façons d'améliorer votre prompt lors de l'utilisation
+
+212
+00:09:59,475 --> 00:10:01,980
+de texte brut, ces mêmes techniques s'appliquent au monde
+
+213
+00:10:02,100 --> 00:10:04,663
+des images également. Je vous encourage donc vivement
+
+214
+00:10:04,705 --> 00:10:07,349
+à toujours vous assurer de créer un prompt très développé et
+
+215
+00:10:07,408 --> 00:10:10,094
+bien évalué. Parce que si vous vous fiez à
+
+216
+00:10:10,134 --> 00:10:12,778
+des prompts simples comme celui que je mets ici, cela
+
+217
+00:10:12,919 --> 00:10:15,364
+ne fonctionnera probablement pas aussi bien que vous pourriez vous y attendre.

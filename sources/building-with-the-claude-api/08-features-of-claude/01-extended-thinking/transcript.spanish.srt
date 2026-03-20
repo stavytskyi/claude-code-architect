@@ -1,0 +1,599 @@
+1
+00:00:00,031 --> 00:00:02,935
+Examinemos una de las características más avanzadas de Claude
+
+2
+00:00:03,136 --> 00:00:05,780
+conocida como pensamiento extendido. El pensamiento extendido
+
+3
+00:00:05,820 --> 00:00:08,464
+le da a Claude tiempo para razonar sobre la consulta del usuario antes de
+
+4
+00:00:08,564 --> 00:00:11,247
+generar una respuesta final. En muchas interfaces de chat
+
+5
+00:00:11,327 --> 00:00:13,891
+de usuario, esto se mostrará como un proceso de pensamiento separado,
+
+6
+00:00:13,992 --> 00:00:16,655
+que el usuario puede ver opcionalmente para
+
+7
+00:00:16,675 --> 00:00:19,760
+tener una mejor idea de cómo Claude está abordando su problema.
+
+8
+00:00:20,045 --> 00:00:22,669
+En general, habilitar el pensamiento extendido permitirá
+
+9
+00:00:22,748 --> 00:00:25,373
+que Claude aborde tareas más complejas con mayor
+
+10
+00:00:25,413 --> 00:00:28,518
+precisión, pero aquí hay algunas grandes contrapartidas. Se
+
+11
+00:00:28,557 --> 00:00:31,080
+le cobra por los tokens generados por Claude durante
+
+12
+00:00:31,120 --> 00:00:33,704
+la fase de pensamiento, y la fase en sí lleva algo
+
+13
+00:00:33,825 --> 00:00:36,488
+de tiempo en completarse. Así que con mayor
+
+14
+00:00:36,590 --> 00:00:39,173
+inteligencia viene mayor costo, y hay
+
+15
+00:00:39,192 --> 00:00:41,987
+mayor latencia también. Ahora,
+
+16
+00:00:42,027 --> 00:00:44,530
+un problema común en torno al pensamiento extendido es decidir
+
+17
+00:00:44,549 --> 00:00:47,093
+cuándo habilitarlo. Y la respuesta a esto es realmente simple.
+
+18
+00:00:47,253 --> 00:00:50,276
+Confiará en sus evaluaciones de indicaciones. Así que
+
+19
+00:00:50,317 --> 00:00:52,819
+escribirá una indicación. Ejecutará una
+
+20
+00:00:52,939 --> 00:00:55,462
+evaluación sobre ella. Y si la precisión no es la que
+
+21
+00:00:55,481 --> 00:00:58,005
+usted desea, y ya ha invertido una buena cantidad
+
+22
+00:00:58,045 --> 00:01:00,927
+de esfuerzo en mejorar su indicación en primer lugar, es
+
+23
+00:01:00,987 --> 00:01:03,631
+entonces cuando querrá considerar habilitar el pensamiento extendido.
+
+24
+00:01:03,932 --> 00:01:06,954
+El uso del pensamiento extendido es bastante sencillo. Recuerde,
+
+25
+00:01:07,034 --> 00:01:09,597
+cuando normalmente usamos Claude, enviamos un mensaje de usuario
+
+26
+00:01:09,617 --> 00:01:12,141
+que podría contener un bloque de texto. Y luego obtendremos
+
+27
+00:01:12,281 --> 00:01:15,528
+un mensaje del asistente que contiene también un bloque de texto. Cuando
+
+28
+00:01:15,569 --> 00:01:18,135
+comenzamos a habilitar el pensamiento extendido, la respuesta que obtenemos
+
+29
+00:01:18,174 --> 00:01:20,719
+contendrá un nuevo tipo de bloque que
+
+30
+00:01:20,739 --> 00:01:23,587
+no hemos visto antes llamado bloque de pensamiento.
+
+31
+00:01:23,606 --> 00:01:26,393
+Dentro de este bloque de pensamiento estará el texto que se generó
+
+32
+00:01:26,433 --> 00:01:29,028
+mientras Claude estaba pensando. Hay algo realmente
+
+33
+00:01:29,048 --> 00:01:31,632
+interesante en este bloque de pensamiento que quiero mostrarle
+
+34
+00:01:31,674 --> 00:01:34,338
+inmediatamente, porque lo verá muy rápido tan pronto como
+
+35
+00:01:34,379 --> 00:01:36,944
+comience a escribir código y hacer solicitudes
+
+36
+00:01:37,043 --> 00:01:39,629
+con el pensamiento extendido activado. En el lado derecho,
+
+37
+00:01:39,748 --> 00:01:42,515
+tengo un ejemplo de un mensaje del asistente que incluye un bloque de pensamiento
+
+38
+00:01:42,555 --> 00:01:45,159
+y un bloque de texto. Dentro del bloque de pensamiento,
+
+39
+00:01:45,198 --> 00:01:47,721
+notará que hay algo llamado firma. La
+
+40
+00:01:47,762 --> 00:01:50,265
+firma es un token criptográfico, y esto es lo que hace:
+
+41
+00:01:50,305 --> 00:01:52,929
+si desea tomar este mensaje y enviarlo de vuelta
+
+42
+00:01:52,989 --> 00:01:55,531
+a Claude como parte de la conversación en el futuro,
+
+43
+00:01:55,992 --> 00:01:58,816
+Claude quiere asegurarse de que usted no modificó el texto
+
+44
+00:01:58,896 --> 00:02:01,620
+en el bloque de pensamiento de ninguna manera. La firma se usa
+
+45
+00:02:01,780 --> 00:02:04,403
+para asegurarse de que no cambió el texto.
+
+46
+00:02:04,382 --> 00:02:06,947
+Claude no quiere que usted cambie ese texto en absoluto porque se
+
+47
+00:02:07,007 --> 00:02:09,631
+basa mucho en la generación de respuestas.
+
+48
+00:02:10,231 --> 00:02:12,836
+Y si se permitiera a los desarrolladores modificar ese texto, podrían
+
+49
+00:02:12,876 --> 00:02:15,419
+posiblemente dirigir a Claude en una dirección insegura.
+
+50
+00:02:15,439 --> 00:02:18,044
+Hay otro aspecto del pensamiento relacionado con esta idea. En algunos casos,
+
+51
+00:02:18,084 --> 00:02:20,608
+podría recibir un bloque de pensamiento que tenga un campo de
+
+52
+00:02:20,647 --> 00:02:23,692
+contenido redactado sin ningún texto de pensamiento. Esto
+
+53
+00:02:23,752 --> 00:02:26,776
+ocurre cada vez que Claude genera texto de pensamiento que
+
+54
+00:02:26,836 --> 00:02:29,461
+es marcado por algún sistema de seguridad interno.
+
+55
+00:02:29,480 --> 00:02:32,145
+El contenido redactado es el texto de pensamiento real,
+
+56
+00:02:32,125 --> 00:02:34,789
+pero en forma totalmente encriptada. Se le proporciona
+
+57
+00:02:34,990 --> 00:02:37,615
+para que pueda devolver este mensaje completo a Claude
+
+58
+00:02:37,655 --> 00:02:40,219
+en el futuro como parte de una conversación sin que Claude
+
+59
+00:02:40,280 --> 00:02:43,104
+pierda ningún contexto de su pensamiento anterior. Para
+
+60
+00:02:43,286 --> 00:02:45,991
+entender realmente el pensamiento extendido, necesitamos escribir un poco
+
+61
+00:02:46,031 --> 00:02:48,556
+de código. Así que volvamos a nuestros cuadernos de Jupyter.
+
+62
+00:02:48,575 --> 00:02:51,501
+He creado un nuevo cuaderno llamado 001 thinking.
+
+63
+00:02:51,480 --> 00:02:54,224
+Una vez más, tiene mucho del código similar con el que hemos estado trabajando
+
+64
+00:02:54,269 --> 00:02:57,269
+a lo largo del curso, pero he añadido una o dos cosas muy especiales.
+
+65
+00:02:57,269 --> 00:02:59,893
+Así que le animo a asegurarse de descargar este cuaderno.
+
+66
+00:02:59,932 --> 00:03:02,676
+Está adjunto a esta lección. Para habilitar el
+
+67
+00:03:02,777 --> 00:03:05,542
+pensamiento, necesitamos encontrar nuestra función de chat. Vamos a
+
+68
+00:03:05,562 --> 00:03:08,104
+proporcionar algunos argumentos adicionales a la función de chat
+
+69
+00:03:08,125 --> 00:03:10,669
+que eventualmente se añadirán a este objeto params. Así que
+
+70
+00:03:10,930 --> 00:03:14,033
+voy a añadir thinking. con
+
+71
+00:03:17,396 --> 00:03:20,502
+un valor predeterminado de falso, y luego un presupuesto de pensamiento
+
+72
+00:03:20,662 --> 00:03:23,566
+de 1024. El presupuesto de pensamiento
+
+73
+00:03:23,626 --> 00:03:26,389
+es el número de tokens que queremos permitir que Claude
+
+74
+00:03:26,408 --> 00:03:28,932
+utilice en la generación de una porción de pensamiento de la
+
+75
+00:03:28,953 --> 00:03:31,937
+respuesta. El valor mínimo aquí es 1024,
+
+76
+00:03:32,076 --> 00:03:34,719
+así que no podemos tener un presupuesto de pensamiento menor que
+
+77
+00:03:34,741 --> 00:03:37,245
+1024. Es totalmente posible que Claude
+
+78
+00:03:37,264 --> 00:03:39,971
+no gaste 1024 tokens en pensar,
+
+79
+00:03:40,292 --> 00:03:43,076
+pero de nuevo, este es el mínimo que podemos especificar como presupuesto.
+
+80
+00:03:43,518 --> 00:03:46,223
+Hay otro hecho muy importante que debe comprender sobre
+
+81
+00:03:46,243 --> 00:03:48,750
+el presupuesto de pensamiento. Y es que max tokens
+
+82
+00:03:49,069 --> 00:03:51,635
+debe ser mayor que su presupuesto de pensamiento. Así que
+
+83
+00:03:51,675 --> 00:03:54,842
+por ejemplo, si tenemos un presupuesto de pensamiento de 1024, max
+
+84
+00:03:54,883 --> 00:03:57,468
+tokens debe ser al menos 1025. Y
+
+85
+00:03:57,508 --> 00:04:00,094
+eso solo dejará un token restante para
+
+86
+00:04:00,155 --> 00:04:02,740
+aplicar realmente a la generación de texto. Así que normalmente querrá
+
+87
+00:04:02,780 --> 00:04:05,727
+tener un valor de max tokens que sea generalmente
+
+88
+00:04:05,787 --> 00:04:08,372
+significativamente mayor que su presupuesto de pensamiento. Así que
+
+89
+00:04:08,432 --> 00:04:11,355
+en mi caso, voy a aumentar mi max tokens aquí a
+
+90
+00:04:11,376 --> 00:04:14,319
+4.000. Y ahora tengo un margen bastante grande. Esto
+
+91
+00:04:14,379 --> 00:04:16,923
+significa que puedo generar una respuesta que tenga
+
+92
+00:04:16,942 --> 00:04:19,526
+1.000 tokens asignados al pensamiento, y
+
+93
+00:04:19,545 --> 00:04:22,149
+luego los 3.000 tokens restantes pueden asignarse
+
+94
+00:04:22,189 --> 00:04:24,851
+a la generación real de texto. Una vez que
+
+95
+00:04:24,872 --> 00:04:27,535
+hayamos añadido estos dos argumentos de palabra clave, añadiremos
+
+96
+00:04:27,555 --> 00:04:30,259
+parámetros adicionales al diccionario params.
+
+97
+00:04:30,298 --> 00:04:32,822
+Así que desplácese un poco hacia abajo y
+
+98
+00:04:32,882 --> 00:04:35,946
+aquí abajo, diré que si el pensamiento
+
+99
+00:04:35,985 --> 00:04:38,531
+está habilitado, entonces quiero añadir una nueva clave
+
+100
+00:04:38,771 --> 00:04:41,896
+a mi diccionario params, específicamente thinking.
+
+101
+00:04:43,238 --> 00:04:46,043
+Esto será un diccionario anidado con un tipo
+
+102
+00:04:46,524 --> 00:04:49,790
+de enabled y un presupuesto de tokens
+
+103
+00:04:50,730 --> 00:04:53,576
+de lo que sea que hayamos pasado como presupuesto de pensamiento,
+
+104
+00:04:53,795 --> 00:04:57,423
+así. Y eso es todo. Así que
+
+105
+00:04:57,444 --> 00:05:00,007
+voy a ejecutar la celda, luego me desplazaré hacia
+
+106
+00:05:00,028 --> 00:05:02,713
+abajo para probar esto. Le pediré a Claude
+
+107
+00:05:02,773 --> 00:05:05,596
+que escriba una guía de un párrafo sobre recursión. Luego
+
+108
+00:05:05,617 --> 00:05:08,442
+me aseguraré de actualizar mi llamada a la función de chat aquí mismo para
+
+109
+00:05:08,502 --> 00:05:11,245
+habilitar el pensamiento pasando thinking true.
+
+110
+00:05:11,266 --> 00:05:13,994
+Ejecutaré esto y veamos cómo nos va. Y
+
+111
+00:05:14,074 --> 00:05:16,718
+aquí está nuestra respuesta. Así que en la respuesta, obtengo
+
+112
+00:05:16,877 --> 00:05:19,422
+dos bloques separados. Primero, tengo mi bloque de pensamiento,
+
+113
+00:05:19,442 --> 00:05:22,026
+y luego un poco más abajo, justo ahí, está el comienzo de mi
+
+114
+00:05:22,065 --> 00:05:24,649
+bloque de texto. Dentro del bloque de pensamiento, de hecho tengo
+
+115
+00:05:24,709 --> 00:05:27,392
+una firma. Y junto con ella, tengo mi texto de pensamiento.
+
+116
+00:05:27,452 --> 00:05:29,997
+Recuerde, el objetivo de la firma es
+
+117
+00:05:30,036 --> 00:05:32,540
+asegurarse de que no interferimos ni manipulamos el texto de pensamiento de
+
+118
+00:05:32,641 --> 00:05:35,384
+ninguna manera. Y, por supuesto, nuestro bloque de texto aquí contiene
+
+119
+00:05:35,425 --> 00:05:38,067
+la guía real que le pedimos a Claude que escribiera. Ahora,
+
+120
+00:05:38,088 --> 00:05:40,630
+lo último que quiero mostrarle es algo que podría usar cuando
+
+121
+00:05:40,730 --> 00:05:43,774
+esté desarrollando y probando inicialmente su aplicación. Como
+
+122
+00:05:43,814 --> 00:05:46,336
+recordatorio, puede haber escenarios en los que Claude envíe
+
+123
+00:05:46,377 --> 00:05:49,019
+de vuelta un bloque de pensamiento redactado.
+
+124
+00:05:49,060 --> 00:05:51,603
+Mientras desarrolla su aplicación, es posible que desee asegurarse de que
+
+125
+00:05:51,642 --> 00:05:54,206
+su código funcione correctamente cuando se le envíe un bloque de pensamiento
+
+126
+00:05:54,245 --> 00:05:56,769
+redactado. Así que podemos forzar
+
+127
+00:05:56,829 --> 00:05:59,512
+a Claude a enviarnos un bloque de pensamiento redactado.
+
+128
+00:06:00,052 --> 00:06:02,634
+Todo lo que tenemos que hacer es enviar un mensaje que incluya
+
+129
+00:06:02,654 --> 00:06:05,158
+una cadena de texto con un formato muy, muy especial.
+
+130
+00:06:05,137 --> 00:06:07,641
+Así que si se desplaza hasta la parte superior de la segunda celda
+
+131
+00:06:07,721 --> 00:06:10,303
+aquí, notará que puse thinking test
+
+132
+00:06:10,403 --> 00:06:13,288
+string. Y luego tiene un valor de Anthropic,
+
+133
+00:06:13,307 --> 00:06:15,911
+magic string triggered redacted thinking, y luego un montón
+
+134
+00:06:16,050 --> 00:06:18,713
+de números y letras especiales después. Si
+
+135
+00:06:18,754 --> 00:06:21,396
+envía exactamente esta cadena a Claude, se le garantiza
+
+136
+00:06:21,437 --> 00:06:24,120
+recibir un bloque de pensamiento redactado. De nuevo,
+
+137
+00:06:24,259 --> 00:06:26,783
+solo haríamos esto para fines de prueba para asegurarnos de que podemos
+
+138
+00:06:26,822 --> 00:06:29,607
+manejar ese tipo de respuesta. Así que déjenme mostrarles esto
+
+139
+00:06:29,646 --> 00:06:32,149
+muy rápidamente. Voy a volver a la celda
+
+140
+00:06:32,189 --> 00:06:34,692
+inferior. Voy a añadir un mensaje de usuario
+
+141
+00:06:34,713 --> 00:06:37,656
+que contenga solo esa cadena thinking test.
+
+142
+00:06:37,797 --> 00:06:40,380
+Luego lo enviaré. Y ahora
+
+143
+00:06:40,420 --> 00:06:43,144
+deberíamos estar recibiendo una respuesta que tendrá un bloque de pensamiento
+
+144
+00:06:43,184 --> 00:06:45,867
+redactado dentro de ella. Allí
+
+145
+00:06:45,908 --> 00:06:48,651
+está. Así que tengo mi bloque de pensamiento redactado y
+
+146
+00:06:48,670 --> 00:06:51,415
+no tiene nada más que datos y un tipo de pensamiento redactado.
+
+147
+00:06:51,435 --> 00:06:54,098
+Así que ahora, como dije, podríamos usar esto
+
+148
+00:06:54,119 --> 00:06:56,922
+para asegurarnos de que nuestra aplicación no falla al recibir
+
+149
+00:06:56,961 --> 00:06:59,706
+este tipo de bloque de pensamiento inesperado
+
+150
+00:06:59,906 --> 00:07:00,627
+en la respuesta.

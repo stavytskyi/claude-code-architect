@@ -1,0 +1,767 @@
+1
+00:00:00,031 --> 00:00:02,573
+Pasemos al paso cuatro, donde ejecutamos la función de herramienta que Claude
+
+2
+00:00:02,615 --> 00:00:05,118
+nos pidió que ejecutáramos. Recuerden, en el último paso, obtuvimos
+
+3
+00:00:05,158 --> 00:00:07,862
+una respuesta de Claude, que incluía un bloque de uso de herramientas.
+
+4
+00:00:07,961 --> 00:00:10,464
+Imprimamos eso rápidamente dentro de nuestro notebook.
+
+5
+00:00:10,505 --> 00:00:13,490
+Así que volviendo aquí, recuerden que tenemos esta variable de respuesta.
+
+6
+00:00:13,509 --> 00:00:16,373
+Voy a bajar, crear una nueva celda e imprimir la respuesta.
+
+7
+00:00:16,434 --> 00:00:19,077
+Ahora, dentro de aquí, obtenemos un mensaje que tiene una propiedad de contenido,
+
+8
+00:00:19,137 --> 00:00:21,861
+y el segundo bloque dentro de esa lista es un bloque de uso de herramientas.
+
+9
+00:00:22,021 --> 00:00:24,644
+Así que para acceder a eso, haría response.content[1].
+
+10
+00:00:25,146 --> 00:00:28,550
+Luego, dentro de aquí,
+
+11
+00:00:28,811 --> 00:00:31,329
+se nos da un campo de entrada. Esta es la entrada
+
+12
+00:00:31,469 --> 00:00:34,116
+o los argumentos que Claude está solicitando que pasemos a la
+
+13
+00:00:34,176 --> 00:00:36,765
+función get current date time. Así que para obtener ese diccionario
+
+14
+00:00:36,884 --> 00:00:39,732
+justo ahí, encadenaríamos un .input.
+
+15
+00:00:39,773 --> 00:00:42,441
+Ahora, cuando añadimos el .input, es posible que obtenga un
+
+16
+00:00:42,441 --> 00:00:45,802
+error de tipo aquí. Ignoraremos los errores de tipo
+
+17
+00:00:45,884 --> 00:00:48,506
+simplemente en este video cuando volvamos muy, muy rápido y
+
+18
+00:00:48,807 --> 00:00:51,371
+corrijamos todos los errores de tipo. Pero solo para que lo sepan, si ven algún tipo de error
+
+19
+00:00:51,470 --> 00:00:54,014
+en este video, está perfectamente bien. Simplemente ignórenlos por ahora. Así que
+
+20
+00:00:54,073 --> 00:00:57,359
+ahora nuestro objetivo es tomar este diccionario de aquí
+
+21
+00:00:57,399 --> 00:00:59,942
+y proporcionárselo a nuestra función get current date time.
+
+22
+00:01:00,001 --> 00:01:02,686
+Solo una cosa a tener en cuenta aquí. Recuerden que nuestra función get current date time, definida
+
+23
+00:01:03,267 --> 00:01:05,969
+arriba, no toma un diccionario. Toma un
+
+24
+00:01:06,129 --> 00:01:08,989
+argumento de palabra clave de date format. Así que
+
+25
+00:01:09,049 --> 00:01:11,572
+para convertir ese diccionario en una lista de argumentos de palabra clave
+
+26
+00:01:11,712 --> 00:01:14,256
+y aplicarlos a la función, esto es lo que haríamos. Voy a
+
+27
+00:01:14,316 --> 00:01:16,819
+llamarla get current date time con el doble asterisco
+
+28
+00:01:19,743 --> 00:01:22,888
+y la entrada response content[1].
+
+29
+00:01:23,088 --> 00:01:25,793
+Y ahora, si ejecuto eso, obtendré la fecha y hora actuales
+
+30
+00:01:25,772 --> 00:01:28,417
+en el mundo real. Así que para mí, es 241 o 1441.
+
+31
+00:01:32,322 --> 00:01:34,966
+Además del error de tipo que necesitamos corregir, eso resultó ser
+
+32
+00:01:35,027 --> 00:01:38,070
+bastante fácil. Así que pasemos ahora al paso cinco. Así que
+
+33
+00:01:38,212 --> 00:01:41,016
+en el paso cinco, ahora vamos a enviar una solicitud de seguimiento
+
+34
+00:01:41,156 --> 00:01:43,920
+de vuelta a Claude. Esta solicitud va a incluir nuestro historial de conversación completo.
+
+35
+00:01:44,000 --> 00:01:46,543
+Así que tendremos nuestro mensaje de usuario original.
+
+36
+00:01:46,644 --> 00:01:49,268
+Tendrá el mensaje del asistente que acabamos de
+
+37
+00:01:49,328 --> 00:01:51,852
+procesar con un bloque de uso de herramientas. Y ahora
+
+38
+00:01:51,891 --> 00:01:54,396
+vamos a añadir al final un mensaje de usuario más,
+
+39
+00:01:54,436 --> 00:01:57,039
+este mensaje de usuario va a tener un nuevo tipo de bloque que
+
+40
+00:01:57,078 --> 00:01:59,942
+no hemos visto antes llamado el bloque de resultado de herramienta.
+
+41
+00:02:00,063 --> 00:02:03,287
+Permítanme contarles cómo funciona este bloque. El bloque de resultado de herramienta
+
+42
+00:02:03,347 --> 00:02:05,930
+se colocará dentro de un mensaje de usuario. El resultado de la herramienta
+
+43
+00:02:05,950 --> 00:02:08,955
+va a contener el resultado de la ejecución de una herramienta.
+
+44
+00:02:09,155 --> 00:02:11,818
+Así que esencialmente estamos tomando lo que sea que obtengamos de
+
+45
+00:02:11,878 --> 00:02:14,662
+la función de herramienta que acabamos de llamar y lo estamos enviando
+
+46
+00:02:14,722 --> 00:02:17,265
+de vuelta a Claude. El bloque de resultado de herramienta
+
+47
+00:02:17,306 --> 00:02:19,868
+va a tener un par de claves diferentes dentro de él. Y es
+
+48
+00:02:20,008 --> 00:02:22,812
+importante que entiendan exactamente qué hacen estas claves.
+
+49
+00:02:22,793 --> 00:02:25,637
+La primera es probablemente la más difícil de entender, el ID de uso de la herramienta.
+
+50
+00:02:25,817 --> 00:02:28,439
+Así que déjenme decirles muy rápidamente de qué se trata el ID de uso de la herramienta.
+
+51
+00:02:28,479 --> 00:02:31,104
+Imaginen por un momento que
+
+52
+00:02:31,144 --> 00:02:33,787
+creamos una nueva herramienta llamada calculadora. Y esta
+
+53
+00:02:33,926 --> 00:02:36,670
+herramienta está destinada a evaluar una expresión matemática. Y
+
+54
+00:02:36,691 --> 00:02:39,554
+entonces, tal vez un usuario envíe un mensaje como, ¿cuánto es
+
+55
+00:02:39,574 --> 00:02:43,019
+10 más 10? También, ¿cuánto es 30 más 30? En
+
+56
+00:02:43,038 --> 00:02:45,562
+este caso, Claude podría querer hacer dos llamadas separadas a la
+
+57
+00:02:45,622 --> 00:02:48,284
+herramienta calculadora. Una llamada para resolver 10 más 10
+
+58
+00:02:48,425 --> 00:02:51,212
+y una segunda para resolver 30 más 30. Para
+
+59
+00:02:51,252 --> 00:02:53,876
+hacerlo, Claude responderá con un mensaje de asistente que tiene
+
+60
+00:02:53,997 --> 00:02:56,719
+múltiples bloques de uso de herramientas dentro de él. Así que
+
+61
+00:02:56,740 --> 00:02:59,582
+podríamos tener el bloque de uso de herramientas uno aquí, donde
+
+62
+00:02:59,603 --> 00:03:02,526
+la expresión que necesitamos evaluar es 10 más 10. Y
+
+63
+00:03:02,546 --> 00:03:05,310
+entonces, en la segunda, podríamos tener una expresión de 30 más
+
+64
+00:03:05,330 --> 00:03:07,913
+30. Luego ejecutaríamos nuestra herramienta calculadora
+
+65
+00:03:07,953 --> 00:03:10,456
+dos veces, una para esta expresión y otra para esta
+
+66
+00:03:10,537 --> 00:03:13,280
+expresión. Y luego enviaríamos una solicitud de seguimiento de vuelta
+
+67
+00:03:13,319 --> 00:03:15,924
+a Claude. Dentro de nuestra solicitud de seguimiento, añadiríamos
+
+68
+00:03:16,063 --> 00:03:18,848
+un mensaje de usuario que tiene dos bloques de resultado de herramienta
+
+69
+00:03:18,968 --> 00:03:21,674
+separados. Así que tendríamos resultado de herramienta uno y resultado de herramienta
+
+70
+00:03:21,734 --> 00:03:24,258
+dos. Ahora, cuando enviamos esto de vuelta a Claude,
+
+71
+00:03:24,579 --> 00:03:27,383
+Claude necesita poder averiguar qué resultado pertenece a qué
+
+72
+00:03:27,424 --> 00:03:30,008
+solicitud. Así que tenemos la solicitud uno y la solicitud dos,
+
+73
+00:03:30,049 --> 00:03:32,872
+y luego el resultado uno y el resultado dos. Claude
+
+74
+00:03:32,893 --> 00:03:35,437
+no quiere depender solo de que estas cosas estén en el mismo orden.
+
+75
+00:03:35,478 --> 00:03:37,981
+En su lugar, va a utilizar
+
+76
+00:03:38,021 --> 00:03:41,048
+los IDs. Así que dentro del uso de la herramienta original,
+
+77
+00:03:41,068 --> 00:03:43,873
+tenemos un ID aquí arriba de AB3. Y
+
+78
+00:03:43,894 --> 00:03:46,538
+luego, en segundo lugar, tenemos el ID de PO9.
+
+79
+00:03:47,181 --> 00:03:49,686
+Dentro de nuestra solicitud de seguimiento, le enviamos de vuelta a Claude. Necesitamos
+
+80
+00:03:49,705 --> 00:03:52,330
+asegurarnos de que el ID, que ponemos aquí abajo, coincida
+
+81
+00:03:52,371 --> 00:03:55,777
+con la salida. Así que en otras palabras, PO9,
+
+82
+00:03:55,758 --> 00:03:58,302
+siendo ligado a 30 más 30, entonces querríamos asegurarnos
+
+83
+00:03:58,342 --> 00:04:00,987
+de tener PO9 ligado a 60 aquí abajo. Y
+
+84
+00:04:01,027 --> 00:04:03,633
+de manera similar, AB3 con 10 más 10, querríamos
+
+85
+00:04:03,652 --> 00:04:06,699
+que estuviera ligado a AB3 con una salida de 20. Así que
+
+86
+00:04:06,739 --> 00:04:09,243
+de eso se trata el ID de uso de la herramienta. Nos ayuda a
+
+87
+00:04:09,283 --> 00:04:11,788
+vincular las solicitudes de uso de herramientas a las salidas de resultados de herramientas.
+
+88
+00:04:11,889 --> 00:04:14,508
+Las otras propiedades
+
+89
+00:04:14,588 --> 00:04:17,392
+aquí que necesitan saber es el contenido, así que pregúntenme cualquier salida
+
+90
+00:04:17,473 --> 00:04:20,016
+que obtengan de su función de herramienta. Incluso si
+
+91
+00:04:20,036 --> 00:04:22,538
+su función de herramienta devuelve algo como un número o
+
+92
+00:04:22,559 --> 00:04:25,182
+un diccionario o una lista, simplemente lo convertirán
+
+93
+00:04:25,202 --> 00:04:27,886
+en una cadena, generalmente convirtiéndolo a JSON plano.
+
+94
+00:04:27,925 --> 00:04:30,428
+Y luego, finalmente, opcionalmente, también podemos
+
+95
+00:04:30,529 --> 00:04:33,033
+incluir un campo is_error. Si
+
+96
+00:04:33,153 --> 00:04:35,716
+algo sale mal al ejecutar su función de herramienta, establecerán esto en
+
+97
+00:04:35,755 --> 00:04:38,639
+true. Por defecto, siempre será false.
+
+98
+00:04:38,721 --> 00:04:41,345
+Ahora que tenemos una mejor idea de qué se trata este bloque de resultado de herramienta,
+
+99
+00:04:41,384 --> 00:04:43,927
+quiero darles un recordatorio rápido de lo que necesitamos
+
+100
+00:04:43,968 --> 00:04:46,471
+hacer a continuación. Así que acabamos de recibir un
+
+101
+00:04:46,531 --> 00:04:49,134
+mensaje de asistente de Claude que nos pidió que ejecutáramos una herramienta.
+
+102
+00:04:49,673 --> 00:04:52,297
+Sabemos que nos pidió que ejecutáramos una herramienta porque tenía un bloque de uso de herramientas
+
+103
+00:04:52,357 --> 00:04:55,079
+dentro de él. Luego ejecutamos nuestra herramienta
+
+104
+00:04:55,180 --> 00:04:58,002
+con los argumentos proporcionados. Así que ahora que tenemos el resultado
+
+105
+00:04:58,142 --> 00:05:00,665
+de la función de herramienta, necesitamos hacer una solicitud de seguimiento
+
+106
+00:05:00,706 --> 00:05:03,310
+de vuelta a Claude. Dentro de esta solicitud,
+
+107
+00:05:03,329 --> 00:05:05,874
+incluiremos nuestro historial completo de mensajes. Así que
+
+108
+00:05:05,913 --> 00:05:08,819
+será nuestro mensaje de usuario original, el mensaje del asistente
+
+109
+00:05:08,858 --> 00:05:11,362
+con un bloque de uso de herramientas dentro de él. Y ahora
+
+110
+00:05:11,403 --> 00:05:14,108
+vamos a añadir un mensaje adicional, un
+
+111
+00:05:14,228 --> 00:05:16,831
+mensaje de usuario, que tiene un bloque de resultado de herramienta.
+
+112
+00:05:16,992 --> 00:05:20,338
+Eso es lo que acabamos de discutir. Así que es esto de aquí.
+
+113
+00:05:20,622 --> 00:05:23,146
+Dentro de este bloque de resultado de herramienta, tendrá el resultado de la
+
+114
+00:05:23,286 --> 00:05:26,009
+llamada real a la función. Así que ahora volvamos a nuestro notebook
+
+115
+00:05:26,170 --> 00:05:28,814
+y obtendremos nuestra lista de mensajes y añadiremos este nuevo
+
+116
+00:05:28,975 --> 00:05:31,478
+mensaje de usuario con el bloque de resultado de herramienta dentro
+
+117
+00:05:31,499 --> 00:05:34,182
+de él. Bien, de vuelta en mi notebook, voy a
+
+118
+00:05:34,202 --> 00:05:36,706
+obtener mi lista de mensajes. Voy a
+
+119
+00:05:36,807 --> 00:05:39,329
+añadir un nuevo mensaje que tenga un rol de usuario
+
+120
+00:05:39,630 --> 00:05:42,649
+y luego un contenido que contendrá solo un bloque,
+
+121
+00:05:42,689 --> 00:05:45,437
+será un bloque de resultado de herramienta. Así que
+
+122
+00:05:45,458 --> 00:05:48,004
+le daremos un tipo de tool_result, un ID de uso de herramienta
+
+123
+00:05:48,004 --> 00:05:50,673
+que coincida con el ID de este
+
+124
+00:05:50,713 --> 00:05:53,302
+bloque de uso de herramientas aquí mismo. Para acceder
+
+125
+00:05:53,502 --> 00:05:56,148
+a ese ID ahí mismo, nos referiremos a
+
+126
+00:05:59,093 --> 00:06:01,860
+response.content[1].id.
+
+127
+00:06:03,021 --> 00:06:05,706
+Y cuando ponga eso, una vez más obtendré un error de tipo.
+
+128
+00:06:06,288 --> 00:06:08,872
+Recuerden, que ignoramos los errores de tipo por ahora. Vamos
+
+129
+00:06:09,314 --> 00:06:11,858
+a ignorarlo y lo corregiremos muy pronto. Luego
+
+130
+00:06:11,879 --> 00:06:15,083
+añadiré algún contenido. Así que ese será el resultado de llamar a mi función aquí mismo.
+
+131
+00:06:15,103 --> 00:06:17,786
+Así que asignaré el resultado de llamar a get current date time a
+
+132
+00:06:17,826 --> 00:06:20,728
+digamos, simplemente result.
+
+133
+00:06:26,975 --> 00:06:29,478
+Volveré a ejecutar eso. Y luego
+
+134
+00:06:29,579 --> 00:06:33,283
+me referiré a content.result. Y
+
+135
+00:06:33,302 --> 00:06:36,225
+luego, finalmente, cuando ejecutamos esta función, no hubo ningún error.
+
+136
+00:06:36,266 --> 00:06:39,108
+Así que pondré is_error false,
+
+137
+00:06:39,129 --> 00:06:41,932
+no es estrictamente necesario, porque ese es el valor por defecto, pero lo
+
+138
+00:06:41,971 --> 00:06:44,627
+pondré de todos modos. Bien,
+
+139
+00:06:44,648 --> 00:06:47,512
+así que ahora que hemos actualizado nuestra lista de mensajes, voy
+
+140
+00:06:47,531 --> 00:06:50,240
+a imprimir la lista solo para asegurarme de que estamos haciendo todo correctamente.
+
+141
+00:06:50,259 --> 00:06:52,863
+Así que ahora tenemos todo nuestro historial de conversación aquí. Tenemos la
+
+142
+00:06:52,923 --> 00:06:55,447
+solicitud de usuario original. Tenemos la solicitud de Claude
+
+143
+00:06:55,507 --> 00:06:58,151
+para que usemos una herramienta. Y ahora hemos añadido
+
+144
+00:06:58,211 --> 00:07:00,894
+un nuevo mensaje de usuario que tiene un bloque de resultado de herramienta
+
+145
+00:07:00,913 --> 00:07:03,737
+dentro de él. Así que ahora la última
+
+146
+00:07:03,858 --> 00:07:06,360
+cosa que necesitas hacer es tomar esta lista de mensajes y enviarla
+
+147
+00:07:06,401 --> 00:07:08,925
+de vuelta a Claude. Voy a añadir otra celda de código
+
+148
+00:07:08,964 --> 00:07:11,627
+aquí abajo. Y una vez más, llamaré a Claude
+
+149
+00:07:11,687 --> 00:07:14,432
+con mi modelo max_tokens.
+
+150
+00:07:15,033 --> 00:07:17,755
+La lista de mensajes. Y luego, siempre que hagamos una solicitud de seguimiento
+
+151
+00:07:19,077 --> 00:07:21,975
+que incluya algún uso de herramienta, también debemos
+
+152
+00:07:22,014 --> 00:07:24,619
+incluir el esquema de herramienta original. Aunque
+
+153
+00:07:24,639 --> 00:07:27,463
+probablemente no usaremos ninguna herramienta aquí, todavía tenemos que
+
+154
+00:07:27,502 --> 00:07:30,007
+informar a Claude sobre la existencia de esta herramienta porque
+
+155
+00:07:30,047 --> 00:07:32,610
+nos estamos refiriendo a ella dentro del bloque de uso de herramientas aquí
+
+156
+00:07:32,670 --> 00:07:35,355
+y también en el bloque de resultado de herramienta aquí. Así que
+
+157
+00:07:35,375 --> 00:07:37,978
+debemos asegurarnos de incluir nuestra lista de herramientas, que
+
+158
+00:07:37,978 --> 00:07:41,184
+sería una lista de esquemas de get current date time. Y
+
+159
+00:07:41,223 --> 00:07:43,927
+eso debería ser todo. Así que ejecutemos esto. Y
+
+160
+00:07:43,947 --> 00:07:47,132
+deberíamos ver una respuesta final de Claude. Y
+
+161
+00:07:47,153 --> 00:07:49,737
+ahí está. Aquí está nuestra respuesta final. Tenemos
+
+162
+00:07:49,757 --> 00:07:52,541
+un bloque de texto que dice la hora actual es 15:04.
+
+163
+00:07:52,562 --> 00:07:55,144
+Bueno, esa es una llamada a herramienta exitosa. Así que hemos
+
+164
+00:07:55,185 --> 00:07:57,708
+completado todo el proceso. Hagamos un resumen muy rápido.
+
+165
+00:07:57,728 --> 00:08:00,411
+Así que todo comenzó con que escribimos una función de herramienta
+
+166
+00:08:00,450 --> 00:08:04,096
+y luego escribimos un esquema de herramienta para describirla.
+
+167
+00:08:04,115 --> 00:08:06,759
+El objetivo del esquema de herramienta era ayudar a Claude a entender las diferentes
+
+168
+00:08:06,798 --> 00:08:09,362
+herramientas disponibles para él y cómo llamar a esas diferentes herramientas.
+
+169
+00:08:09,422 --> 00:08:11,925
+Tenemos que incluir ese esquema de herramienta con cada solicitud que
+
+170
+00:08:12,386 --> 00:08:15,048
+hagamos a partir de ahora. Así que por eso lo muestro aquí y
+
+171
+00:08:15,088 --> 00:08:18,353
+también aquí abajo. Cuando Claude nos respondió, envió
+
+172
+00:08:18,333 --> 00:08:20,915
+un mensaje de asistente que tenía dos bloques separados
+
+173
+00:08:20,935 --> 00:08:23,778
+dentro de él. Así que un bloque de texto aquí y
+
+174
+00:08:23,819 --> 00:08:26,360
+un bloque de uso de herramientas aquí. El bloque de texto está destinado
+
+175
+00:08:26,401 --> 00:08:29,064
+a ser mostrado a un usuario, para que el usuario entienda lo que está pasando.
+
+176
+00:08:29,103 --> 00:08:31,826
+Y el bloque de uso de herramientas incluye
+
+177
+00:08:31,867 --> 00:08:34,629
+información sobre una herramienta que Claude quiere llamar. Así que
+
+178
+00:08:34,669 --> 00:08:37,231
+incluye el nombre de la herramienta que quiere llamar junto con algunos
+
+179
+00:08:37,351 --> 00:08:39,875
+argumentos de entrada para ella. Luego, en nuestro servidor,
+
+180
+00:08:39,894 --> 00:08:42,677
+ejecutamos la función de herramienta, y luego
+
+181
+00:08:42,697 --> 00:08:45,200
+enviamos una solicitud de seguimiento de vuelta a Claude. La
+
+182
+00:08:45,340 --> 00:08:47,883
+solicitud de seguimiento incluyó todo el historial de conversación, junto
+
+183
+00:08:48,003 --> 00:08:50,567
+con la lista de esquemas de herramientas también. El mensaje final
+
+184
+00:08:50,586 --> 00:08:53,110
+dentro de nuestra solicitud fue un mensaje de usuario,
+
+185
+00:08:53,149 --> 00:08:55,972
+que incluía un bloque de resultado de herramienta. El bloque de
+
+186
+00:08:55,972 --> 00:08:58,616
+resultado de herramienta se utiliza para informar a Claude sobre el resultado
+
+187
+00:08:58,657 --> 00:09:01,399
+de la ejecución de alguna función de herramienta. Así que dentro de este bloque,
+
+188
+00:09:01,659 --> 00:09:04,384
+ponemos la hora actual, que es lo que Claude estaba realmente pidiendo.
+
+189
+00:09:04,423 --> 00:09:07,006
+Entonces Claude nos envió un resultado final
+
+190
+00:09:07,106 --> 00:09:09,870
+que era solo un mensaje de asistente con un bloque de texto.
+
+191
+00:09:09,910 --> 00:09:12,553
+Y utilizó la entrada que le proporcionamos a través de
+
+192
+00:09:12,614 --> 00:09:15,510
+este bloque de resultado de herramienta.

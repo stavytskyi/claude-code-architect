@@ -1,0 +1,151 @@
+1
+00:00:00,031 --> 00:00:02,696
+Agora que entendemos como acessar o Claude, vamos mudar
+
+2
+00:00:02,736 --> 00:00:05,240
+um pouco o nosso foco e olhar para dois novos tópicos,
+
+3
+00:00:05,682 --> 00:00:08,207
+engenharia de prompts e avaliação de prompts. Esses
+
+4
+00:00:08,246 --> 00:00:10,811
+dois tópicos são sobre garantir que estamos escrevendo
+
+5
+00:00:10,872 --> 00:00:13,698
+prompts que nos darão o melhor resultado possível do Claude.
+
+6
+00:00:14,400 --> 00:00:17,024
+Engenharia de prompts é uma série de técnicas que usaremos sempre
+
+7
+00:00:17,065 --> 00:00:19,710
+que quisermos escrever ou editar um prompt.
+
+8
+00:00:19,690 --> 00:00:22,393
+Essas técnicas ajudarão o Claude a entender o que
+
+9
+00:00:22,434 --> 00:00:25,818
+estamos pedindo e como queremos que ele responda. Avaliação
+
+10
+00:00:25,859 --> 00:00:28,862
+de prompts, por outro lado, é onde fazemos alguns testes
+
+11
+00:00:28,943 --> 00:00:31,466
+automatizados de um prompt com o objetivo de obter
+
+12
+00:00:31,606 --> 00:00:34,191
+algum tipo de métrica objetiva que nos diga
+
+13
+00:00:34,390 --> 00:00:37,075
+se o nosso prompt é eficaz ou não.
+
+14
+00:00:37,240 --> 00:00:40,183
+Nesta seção, vamos nos concentrar principalmente na avaliação de prompts.
+
+15
+00:00:40,664 --> 00:00:43,468
+Depois de entendermos como medir a eficácia de um prompt,
+
+16
+00:00:43,707 --> 00:00:46,231
+daremos uma olhada em algumas técnicas de engenharia de prompts.
+
+17
+00:00:46,491 --> 00:00:49,335
+Então, vamos lá. A primeira coisa que quero fazer é ajudar você a entender
+
+18
+00:00:49,375 --> 00:00:52,158
+onde a avaliação de prompts se encaixa no processo de escrita
+
+19
+00:00:52,219 --> 00:00:54,962
+de prompts em geral. Sempre que você escreve um prompt,
+
+20
+00:00:55,021 --> 00:00:57,646
+você geralmente tem três caminhos diferentes pela frente. Três maneiras
+
+21
+00:00:57,686 --> 00:01:00,210
+diferentes de seguir a partir daí. Com a opção número um, você pode
+
+22
+00:01:00,331 --> 00:01:02,837
+pegar esse prompt que você montou, talvez testá-lo uma ou
+
+23
+00:01:02,877 --> 00:01:05,543
+duas vezes e decidir que ele é bom o suficiente para usar em produção.
+
+24
+00:01:05,905 --> 00:01:08,772
+Com a opção número dois, você pode testar o prompt algumas vezes
+
+25
+00:01:08,831 --> 00:01:11,778
+com seus próprios inputs personalizados, e talvez ajustá-lo
+
+26
+00:01:11,838 --> 00:01:15,027
+um pouco para lidar com um caso específico ou dois que você percebeu.
+
+27
+00:01:15,007 --> 00:01:17,570
+Imediatamente, quero que você entenda que as opções número um
+
+28
+00:01:17,590 --> 00:01:20,555
+e número dois são armadilhas em que todos os engenheiros
+
+29
+00:01:20,596 --> 00:01:23,421
+caem, eu incluso. Isso acontece
+
+30
+00:01:23,441 --> 00:01:25,945
+com todo mundo. Todos nós começamos a escrever prompts que
+
+31
+00:01:25,986 --> 00:01:28,730
+eventualmente serão usados em aplicações sérias, e
+
+32
+00:01:28,769 --> 00:01:31,795
+nós não os testamos o suficiente para garantir que estão funcionando como esperado.
+
+33
+00:01:32,156 --> 00:01:34,900
+Portanto, sempre que você escrever um prompt, recomendo fortemente ir com a opção
+
+34
+00:01:34,921 --> 00:01:37,430
+número três. Execute seu prompt através de um pipeline de avaliação
+
+35
+00:01:37,490 --> 00:01:40,165
+para obter uma pontuação objetiva que lhe dirá
+
+36
+00:01:40,185 --> 00:01:42,778
+o quão bem seu prompt está performando. Você
+
+37
+00:01:42,819 --> 00:01:45,572
+pode então tentar iterar em seu prompt um pouco e garantir
+
+38
+00:01:45,612 --> 00:01:48,186
+que ele está performando o melhor possível.

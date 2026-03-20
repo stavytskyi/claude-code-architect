@@ -1,0 +1,319 @@
+1
+00:00:00,031 --> 00:00:02,576
+Wir haben einige Funktionalitäten in unserem MCP
+
+2
+00:00:02,596 --> 00:00:05,261
+Server implementiert, aber wir wissen nicht, ob sie funktioniert, also wäre es wirklich
+
+3
+00:00:05,301 --> 00:00:07,985
+toll, wenn wir das irgendwie testen könnten. Es stellt sich heraus, dass
+
+4
+00:00:08,147 --> 00:00:11,032
+wir durch die Verwendung dieses Python SDK automatisch
+
+5
+00:00:11,071 --> 00:00:13,577
+Zugriff auf einen In-Browser-Debugger erhalten, sodass
+
+6
+00:00:13,617 --> 00:00:16,722
+wir sicherstellen können, dass dieser Server wie erwartet funktioniert.
+
+7
+00:00:16,702 --> 00:00:19,446
+Ich zeige Ihnen kurz, wie Sie ihn verwenden. Zurück in
+
+8
+00:00:19,507 --> 00:00:22,571
+meinem Terminal habe ich sichergestellt, dass meine Python-
+
+9
+00:00:22,672 --> 00:00:25,577
+Umgebung aktiviert ist. Denken Sie daran, das ReadMe-
+
+10
+00:00:25,617 --> 00:00:28,181
+Dokument enthält Details zum genauen Befehl, den Sie ausführen müssen,
+
+11
+00:00:28,221 --> 00:00:31,486
+um sicherzustellen, dass Sie diese Umgebung aktiviert haben. Sobald
+
+12
+00:00:31,527 --> 00:00:34,771
+Sie sicher sind, dass sie aktiviert ist, führen wir MCP,
+
+13
+00:00:35,232 --> 00:00:37,877
+Dev und dann den Namen der Datei aus, die
+
+14
+00:00:37,896 --> 00:00:41,783
+unseren Server enthält. In diesem Fall ist es MCPServer.py.
+
+15
+00:00:42,909 --> 00:00:45,695
+Sobald ich das ausführe, werde ich darüber informiert, dass ein Server lauscht
+
+16
+00:00:45,795 --> 00:00:48,381
+auf Port 6277, und ich erhalte eine direkte
+
+17
+00:00:48,643 --> 00:00:51,188
+Adresse, um darauf zuzugreifen. Ich
+
+18
+00:00:51,207 --> 00:00:54,094
+werde diese Adresse in meinem Browser öffnen. Und
+
+19
+00:00:54,155 --> 00:00:56,941
+wenn Sie dort sind, sehen Sie etwas Ähnliches wie hier. Dies
+
+20
+00:00:57,000 --> 00:00:59,707
+ist der MCP Inspector. Nun, sofort gibt es
+
+21
+00:00:59,726 --> 00:01:02,676
+etwas Wichtiges, das ich Ihnen hier erklären möchte. Dieser Inspector
+
+22
+00:01:02,695 --> 00:01:05,444
+ist in aktiver Entwicklung. Wenn Sie also
+
+23
+00:01:05,563 --> 00:01:08,292
+dieses Video sehen, könnte das, was Sie jetzt auf dem Bildschirm sehen,
+
+24
+00:01:08,331 --> 00:01:11,460
+ganz anders sein als das, was ich zeige. Nichtsdestotrotz
+
+25
+00:01:11,621 --> 00:01:14,149
+wird er wahrscheinlich immer noch einige sehr ähnliche Funktionalitäten haben.
+
+26
+00:01:15,108 --> 00:01:18,031
+Auf der linken Seite sehen Sie eine Connect-Schaltfläche. Das
+
+27
+00:01:18,072 --> 00:01:20,775
+startet Ihren MCP-Server, also diese Datei,
+
+28
+00:01:20,814 --> 00:01:23,337
+die wir gerade bearbeitet haben. Ich werde auf
+
+29
+00:01:23,399 --> 00:01:26,001
+Connect klicken und dann sofort sehen wir ein paar verschiedene
+
+30
+00:01:26,022 --> 00:01:28,745
+Dinge auf dem Bildschirm erscheinen. Zuerst möchte ich, dass Sie
+
+31
+00:01:28,784 --> 00:01:31,409
+die obere Menüleiste hier bemerken. Sie listet Ressourcen,
+
+32
+00:01:31,569 --> 00:01:34,231
+Prompts, Tools und ein paar andere Dinge auf. Nochmals,
+
+33
+00:01:34,251 --> 00:01:36,796
+die Benutzeroberfläche kann sich ändern, bis Sie dieses Video sehen,
+
+34
+00:01:37,115 --> 00:01:39,698
+also, wenn Sie diese Menüleiste hier oben nicht sehen, suchen wir eigentlich nur
+
+35
+00:01:39,739 --> 00:01:42,582
+nach einem Tools-Bereich.
+
+36
+00:01:43,542 --> 00:01:46,406
+Wenn ich auf Tools klicke, klicke ich auf List Tools,
+
+37
+00:01:46,965 --> 00:01:49,528
+und ich sehe die Namen der Tools, die wir gerade erstellt haben.
+
+38
+00:01:50,269 --> 00:01:52,772
+Wenn ich auf eines klicke, ändert sich das rechte Panel. Und
+
+39
+00:01:52,832 --> 00:01:55,335
+ich kann dieses Panel hier verwenden, um
+
+40
+00:01:55,456 --> 00:01:58,060
+manuell eines meiner Tools aufzurufen, um sicherzustellen, dass
+
+41
+00:01:58,120 --> 00:02:00,763
+es wie erwartet funktioniert. Das ist also
+
+42
+00:02:00,822 --> 00:02:03,465
+wie wir Live-Entwicklung an unserem MCP-
+
+43
+00:02:03,486 --> 00:02:06,030
+Server durchführen können, ohne ihn tatsächlich mit einer echten
+
+44
+00:02:06,150 --> 00:02:08,793
+Anwendung zu verbinden. Um
+
+45
+00:02:08,832 --> 00:02:11,336
+das Read.Contents-Tool zu verwenden, müssen wir lediglich
+
+46
+00:02:11,376 --> 00:02:13,905
+eine Dokumenten-ID eingeben. Wenn ich
+
+47
+00:02:13,965 --> 00:02:16,649
+zurück zu meinem Editor gehe und
+
+48
+00:02:16,710 --> 00:02:19,454
+zum Docs-Dictionary hier oben gehe, kann ich
+
+49
+00:02:19,493 --> 00:02:21,997
+eine dieser Dokumenten-IDs kopieren, so dass ich
+
+50
+00:02:22,038 --> 00:02:26,063
+die Deposition.md nehme. Ich
+
+51
+00:02:26,084 --> 00:02:28,747
+gebe sie als Doc ID ein und klicke dann
+
+52
+00:02:28,807 --> 00:02:31,412
+auf Run Tool. Ich sollte dann Run
+
+53
+00:02:31,431 --> 00:02:33,975
+Tool Success mit dem Inhalt des Dokuments sehen.
+
+54
+00:02:34,257 --> 00:02:36,820
+Und das ist genau das, was ich hier sehe. Ich
+
+55
+00:02:36,860 --> 00:02:39,669
+kann es überprüfen. Derselbe exakte
+
+56
+00:02:39,710 --> 00:02:42,235
+String ist das, was ich dort sehe. Wir
+
+57
+00:02:42,276 --> 00:02:44,800
+können diese exakt gleiche Technik verwenden, um auch das andere
+
+58
+00:02:44,841 --> 00:02:47,445
+Tool zu testen. Also wechsle ich zu
+
+59
+00:02:47,485 --> 00:02:50,091
+dem Edit Document Tool. Nun gebe ich
+
+60
+00:02:50,231 --> 00:02:52,757
+meine Dokumenten-ID ein. Mein
+
+61
+00:02:52,796 --> 00:02:55,421
+alter String, den ich ersetzen möchte, wie wäre es mit dem Wort
+
+62
+00:02:55,663 --> 00:02:58,228
+"deposition"? Eigentlich gibt es ein einfacheres Wort zum Tippen.
+
+63
+00:02:58,427 --> 00:03:01,419
+Wie wäre es damit? Das ist etwas einfacher.
+
+64
+00:03:01,460 --> 00:03:04,163
+Also mein alter String ist "dies". Denken Sie daran,
+
+65
+00:03:04,223 --> 00:03:07,246
+das ist Groß- und Kleinschreibung, und ich werde es ersetzen
+
+66
+00:03:07,286 --> 00:03:11,350
+durch "report". Und wenn ich das Tool ausführe, erhalte ich eine Erfolgsmeldung. Denken Sie daran,
+
+67
+00:03:11,390 --> 00:03:14,092
+dass dieses Tool nicht tatsächlich den Inhalt des Dokuments zurückgibt. Es bearbeitet nur das Dokument.
+
+68
+00:03:14,153 --> 00:03:16,675
+Also,
+
+69
+00:03:16,716 --> 00:03:19,278
+um zu überprüfen, ob die Bearbeitung korrekt durchgeführt wurde, kann ich
+
+70
+00:03:19,318 --> 00:03:22,062
+zurück zum Read.Contents-
+
+71
+00:03:22,102 --> 00:03:24,623
+Tool gehen, dieses erneut mit derselben Dokumenten-
+
+72
+00:03:24,663 --> 00:03:27,206
+ID ausführen und ich sollte einen Bericht
+
+73
+00:03:27,347 --> 00:03:30,219
+"deposition" und dann blah, blah, blah sehen. Alles klar,
+
+74
+00:03:30,240 --> 00:03:32,763
+wie Sie sehen können, ermöglicht dieser MCP Inspector
+
+75
+00:03:32,823 --> 00:03:35,706
+uns, einen MCP-Server, den wir implementieren,
+
+76
+00:03:35,727 --> 00:03:38,469
+sehr einfach zu debuggen, ohne ihn tatsächlich mit einer Anwendung
+
+77
+00:03:38,509 --> 00:03:41,413
+verbinden zu müssen. Wenn Sie mit dem Erstellen Ihrer eigenen MCP-Server beginnen,
+
+78
+00:03:41,453 --> 00:03:43,955
+erwarte ich, dass Sie dieses Inspektionswerkzeug ziemlich oft verwenden werden. Und wir
+
+79
+00:03:43,975 --> 00:03:46,479
+werden es wahrscheinlich noch ein wenig mehr in diesem Modul verwenden, nur
+
+80
+00:03:46,519 --> 00:03:49,383
+um sicherzustellen, dass unsere Serverentwicklung gut vorankommt.

@@ -1,0 +1,251 @@
+1
+00:00:00,031 --> 00:00:02,794
+In diesem Modul werden wir die Werkzeugnutzung besprechen.
+
+2
+00:00:02,815 --> 00:00:05,679
+Werkzeuge ermöglichen Claude den Zugriff auf Informationen aus der Außenwelt.
+
+3
+00:00:05,740 --> 00:00:08,364
+Die Werkzeugnutzung zu verstehen, kann etwas herausfordernd sein,
+
+4
+00:00:08,423 --> 00:00:10,968
+deshalb gebe ich Ihnen in diesem Video eine sehr sanfte Einführung.
+
+5
+00:00:11,048 --> 00:00:13,872
+Wir werden den gesamten Ablauf der Werkzeugnutzung durchgehen und verstehen,
+
+6
+00:00:13,973 --> 00:00:17,277
+worum es dabei geht. Zuerst möchte ich Ihnen ein Beispiel geben, wo Claude
+
+7
+00:00:17,358 --> 00:00:19,902
+leider manchmal an seine Grenzen stößt.
+
+8
+00:00:19,981 --> 00:00:22,707
+Denken Sie daran, dass Claude standardmäßig nur Zugriff auf Informationen hat,
+
+9
+00:00:22,786 --> 00:00:25,289
+auf denen es tatsächlich trainiert wurde.
+
+10
+00:00:25,329 --> 00:00:27,873
+Daher hat es im Allgemeinen keine Informationen über sehr aktuelle Ereignisse.
+
+11
+00:00:28,333 --> 00:00:30,856
+Als Beispiel dafür, wenn ein Nutzer unseren Chatbot benutzen würde,
+
+12
+00:00:30,977 --> 00:00:33,619
+und Claude eine Frage stellen würde wie: Wie ist das Wetter in San Francisco,
+
+13
+00:00:33,659 --> 00:00:36,664
+Kalifornien gerade jetzt?
+
+14
+00:00:36,723 --> 00:00:39,607
+Und wenn wir das an Claude senden, würden wir wahrscheinlich eine Antwort erhalten wie:
+
+15
+00:00:39,667 --> 00:00:42,551
+Es tut mir leid, aber ich habe keinen Zugriff auf aktuelle Wetterinformationen.
+
+16
+00:00:42,591 --> 00:00:45,255
+Um dies zu beheben und dem Nutzer eine bessere Antwort zu geben,
+
+17
+00:00:45,314 --> 00:00:47,878
+können wir Werkzeuge nutzen.
+
+18
+00:00:47,938 --> 00:00:50,680
+Ich zeige Ihnen nun ein Diagramm, das Werkzeuge mit sehr einfacher Terminologie erklärt.
+
+19
+00:00:50,781 --> 00:00:53,545
+Und ich zeige Ihnen ein weiteres, das Ihnen ein Beispiel dafür gibt,
+
+20
+00:00:53,524 --> 00:00:56,429
+wie wir dieses spezielle Wetterproblem lösen würden.
+
+21
+00:00:56,630 --> 00:00:59,334
+OK, hier ist der gesamte Ablauf, den wir implementieren werden,
+
+22
+00:00:59,393 --> 00:01:02,037
+wenn wir beginnen, Werkzeuge zu nutzen.
+
+23
+00:01:02,158 --> 00:01:05,003
+Wir senden eine anfängliche Anfrage an Claude.
+
+24
+00:01:05,123 --> 00:01:07,887
+Wir stellen eine Frage oder geben Claude eine Aufgabe.
+
+25
+00:01:07,987 --> 00:01:10,751
+Und zusammen mit dieser geben wir Anweisungen, wie Claude
+
+26
+00:01:10,792 --> 00:01:13,635
+zusätzliche Daten aus der Außenwelt abrufen kann.
+
+27
+00:01:13,676 --> 00:01:16,200
+Claude wird dann seine gestellte Frage oder seine Aufgabe betrachten
+
+28
+00:01:16,260 --> 00:01:18,885
+und entscheiden, dass es zusätzliche Daten benötigt.
+
+29
+00:01:18,924 --> 00:01:21,527
+Es wird uns dann eine Antwort zurücksenden, in der es
+
+30
+00:01:21,546 --> 00:01:24,051
+zusätzliche Daten anfordert, und uns Details darüber geben,
+
+31
+00:01:24,090 --> 00:01:26,674
+welche Informationen es genau benötigt.
+
+32
+00:01:26,834 --> 00:01:29,498
+Dann führen wir auf unserem Server ein kleines Stück Code aus, das
+
+33
+00:01:29,539 --> 00:01:32,123
+die von Claude angeforderten Informationen abruft
+
+34
+00:01:32,143 --> 00:01:34,647
+und dann in einer Folgeantwort an Claude zurückmeldet.
+
+35
+00:01:34,706 --> 00:01:37,370
+Jetzt hat Claude alle notwendigen Informationen, theoretisch,
+
+36
+00:01:37,411 --> 00:01:39,974
+um uns eine Antwort zu geben.
+
+37
+00:01:40,015 --> 00:01:42,659
+Es wird also eine endgültige Antwort generieren, die hoffentlich
+
+38
+00:01:42,679 --> 00:01:45,503
+durch die zusätzlichen Daten ergänzt oder verbessert wird.
+
+39
+00:01:46,394 --> 00:01:49,118
+Ich zeige Ihnen nun denselben Ablauf, aber ich werde jeden dieser kleinen Schritte
+
+40
+00:01:49,138 --> 00:01:51,703
+für dieses Szenario anpassen, in dem ein Nutzer uns nach
+
+41
+00:01:51,763 --> 00:01:54,268
+aktuellem Wetter an einem bestimmten Ort fragt.
+
+42
+00:01:54,287 --> 00:01:56,912
+Also, hier ist, was passiert.
+
+43
+00:01:56,933 --> 00:01:59,858
+Wir senden eine anfängliche Anfrage an Claude, und sie enthält einen Prompt,
+
+44
+00:01:59,959 --> 00:02:02,483
+in dem der Nutzer nach dem Wetter fragt.
+
+45
+00:02:02,623 --> 00:02:05,287
+Und innerhalb dieser anfänglichen Anfrage fügen wir Details hinzu,
+
+46
+00:02:05,890 --> 00:02:08,812
+wie genau aktuelle Wetterdaten abzurufen sind.
+
+47
+00:02:08,932 --> 00:02:11,596
+Claude wird sich den Prompt ansehen und entscheiden: Hey, um diese Frage zu beantworten,
+
+48
+00:02:11,675 --> 00:02:14,237
+muss ich aktuelle Wetterdaten abrufen.
+
+49
+00:02:14,397 --> 00:02:17,020
+Es sendet uns eine Antwort zurück, in der wir dann Code ausführen,
+
+50
+00:02:17,039 --> 00:02:19,902
+der eine vielleicht externe Wetter-API kontaktiert
+
+51
+00:02:19,923 --> 00:02:22,625
+und tatsächlich aktuelle Details zum aktuellen Wetter
+
+52
+00:02:22,685 --> 00:02:25,707
+für einen bestimmten Ort abruft.
+
+53
+00:02:25,728 --> 00:02:28,229
+Sobald wir diese Details von der externen API haben,
+
+54
+00:02:28,310 --> 00:02:31,013
+senden wir eine Folgeanfrage an Claude mit diesen aktuellen Wetterdaten.
+
+55
+00:02:31,052 --> 00:02:33,715
+Und jetzt hat Claude alle Informationen, die es benötigt.
+
+56
+00:02:33,754 --> 00:02:36,396
+Es hat den ursprünglichen Prompt zusammen mit den aktuellen Wetterdaten,
+
+57
+00:02:36,437 --> 00:02:39,402
+sodass es eine endgültige Antwort generieren und
+
+58
+00:02:39,604 --> 00:02:42,330
+sie an uns zurücksenden kann.
+
+59
+00:02:42,370 --> 00:02:45,217
+Jetzt hat Claude alle Informationen, die es benötigt.
+
+60
+00:02:45,276 --> 00:02:48,003
+Es hat den ursprünglichen Prompt zusammen mit den aktuellen Wetterdaten,
+
+61
+00:02:48,024 --> 00:02:50,650
+sodass es eine endgültige Antwort generieren und
+
+62
+00:02:50,710 --> 00:02:53,336
+sie an uns zurücksenden kann.
+
+63
+00:02:53,356 --> 00:02:54,318
+und sie an uns zurücksenden kann.

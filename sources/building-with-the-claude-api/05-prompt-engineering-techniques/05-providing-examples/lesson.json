@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Prompt engineering techniques",
+  "section_index": 5,
+  "lesson_number": 28,
+  "lesson_index_in_section": 5,
+  "title": "Providing examples",
+  "lesson_type": "video",
+  "lesson_id": "287746",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287746",
+  "saved_at": "2026-03-19T18:15:57.488Z",
+  "media_id": "Nn7anupZ",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Providing examples in your prompts is one of the most effective prompt engineering techniques you'll use. This approach, known as \"one-shot\" or \"multi-shot\" prompting, involves giving Claude sample input/output pairs to guide its responses. How Examples Work Let's look at a sentiment analysis example. Say you want Claude to categorize whether a tweet is positive or negative: The challenge here is sarcasm. A tweet like \"Yeah, sure, that was the best movie I've seen since 'Plan 9 from Outer Space'",
+  "video": {
+    "duration": 404,
+    "poster": "https://cdn.jwplayer.com/v2/media/Nn7anupZ/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/PjfDjeSy.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/N4lEaqAA.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/vWgwi9fp.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/mVlZAYXQ.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Oj41GHWV.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/jlfeHSv7.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/tmmVSC3Y.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/Nn7anupZ-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/Nn7anupZ.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/Nn7anupZ-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 7620941
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/Nn7anupZ-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 8972030
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/Nn7anupZ-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 11123397
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/Nn7anupZ-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 17497638
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/Nn7anupZ-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 5728217
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/Nn7anupZ-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 25867212
+      }
+    ]
+  }
+}

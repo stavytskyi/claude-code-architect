@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Tool use with Claude",
+  "section_index": 6,
+  "lesson_number": 35,
+  "lesson_index_in_section": 5,
+  "title": "Handling message blocks",
+  "lesson_type": "video",
+  "lesson_id": "287757",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287757",
+  "saved_at": "2026-03-19T18:15:57.509Z",
+  "media_id": "pZ50oXe4",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "When working with Claude's tool functionality, you'll encounter a new type of response structure that's different from the simple text responses you've seen before. Instead of just getting back a single text block, Claude can now return multi-block messages that contain both text and tool usage information. Making Tool-Enabled API Calls To enable Claude to use tools, you need to include a tools parameter in your API call. Here's how to structure the request: messages = [] messages.append({ \"role",
+  "video": {
+    "duration": 344,
+    "poster": "https://cdn.jwplayer.com/v2/media/pZ50oXe4/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/VS4QEpn3.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/iz3Htr7r.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/h341xGZI.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/TiYiypRk.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/FEZCANwU.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/cQEkaUqF.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/alLOiFRl.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/pZ50oXe4-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/pZ50oXe4.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/pZ50oXe4-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 6241221
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/pZ50oXe4-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 7195831
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/pZ50oXe4-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 8569337
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/pZ50oXe4-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 12263893
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/pZ50oXe4-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 4884246
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/pZ50oXe4-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 17571037
+      }
+    ]
+  }
+}

@@ -1,0 +1,379 @@
+1
+00:00:00,031 --> 00:00:02,575
+Lasst uns eine Übung ausprobieren, um unsere Prompt-
+
+2
+00:00:02,595 --> 00:00:05,158
+Evaluierungsworkflow zu verbessern. Hier ist die Aufgabe,
+
+3
+00:00:05,198 --> 00:00:07,804
+die ich Ihnen geben werde. Ich möchte unser Modell
+
+4
+00:00:07,944 --> 00:00:10,747
+ein wenig verbessern, indem ich ihm mehr Kontext
+
+5
+00:00:10,929 --> 00:00:13,432
+gebe, wie eine gute Lösung tatsächlich aussehen sollte.
+
+6
+00:00:14,073 --> 00:00:16,638
+Auf den ersten Blick mag das ein wenig herausfordernd klingen, aber
+
+7
+00:00:16,718 --> 00:00:19,282
+es stellt sich heraus, dass Sie nur zwei Schritte durchlaufen müssen, um
+
+8
+00:00:19,301 --> 00:00:21,966
+diesen zusätzlichen Kontext hinzuzufügen. In Schritt eins
+
+9
+00:00:22,065 --> 00:00:24,987
+würde ich Sie ermutigen, zum Prompt zurückzukehren, wo wir unseren
+
+10
+00:00:25,068 --> 00:00:27,890
+Datensatz generieren. Und innerhalb dieses Prompts versuchen Sie,
+
+11
+00:00:27,931 --> 00:00:30,794
+einige Lösungsrichtlinien einzufordern, die in
+
+12
+00:00:30,814 --> 00:00:33,316
+jedem Testfall enthalten sein sollen. Idealerweise
+
+13
+00:00:33,496 --> 00:00:36,018
+sollte unsere Ausgabe für diese Testfälle jetzt
+
+14
+00:00:36,078 --> 00:00:38,761
+einige zusätzliche Lösungsrichtlinien haben, was
+
+15
+00:00:38,841 --> 00:00:41,622
+vielleicht so aussieht, wie Sie es hier sehen. Es könnte also
+
+16
+00:00:41,683 --> 00:00:44,625
+etwas darüber aussagen, wie eine gute Lösung aussehen würde. Vielleicht sagen Sie,
+
+17
+00:00:44,665 --> 00:00:47,709
+eine gute Lösung würde dieses Merkmal und dieses Merkmal
+
+18
+00:00:47,808 --> 00:00:50,674
+und dieses Merkmal enthalten. Sobald wir diese zusätzlichen
+
+19
+00:00:50,735 --> 00:00:53,439
+Lösungsrichtlinien haben, können wir sie in
+
+20
+00:00:53,460 --> 00:00:56,543
+unseren Grading-Prompt einfügen.
+
+21
+00:00:56,603 --> 00:00:59,247
+Sie finden vielleicht den vorhandenen Bereich dieses Prompts, wo
+
+22
+00:00:59,287 --> 00:01:01,851
+wir unsere Lösung zur Evaluierung einfügen, und dann
+
+23
+00:01:01,911 --> 00:01:04,855
+direkt danach könnten Sie diese neu generierten
+
+24
+00:01:04,896 --> 00:01:07,459
+Lösungsrichtlinien einfügen. Und das wäre alles, was
+
+25
+00:01:07,500 --> 00:01:10,224
+es braucht, um unserem Modell eine etwas
+
+26
+00:01:10,243 --> 00:01:12,927
+bessere Vorstellung davon zu geben, wie eine gute Lösung
+
+27
+00:01:12,968 --> 00:01:15,843
+tatsächlich aussehen sollte. Wie üblich empfehle ich Ihnen, das
+
+28
+00:01:15,862 --> 00:01:18,427
+Video jetzt anzuhalten und diese Übung auszuprobieren.
+
+29
+00:01:19,269 --> 00:01:21,993
+Andernfalls gehen wir jetzt eine Lösung durch.
+
+30
+00:01:22,474 --> 00:01:25,140
+Die Lösung besteht wirklich nur aus diesen beiden getrennten Schritten.
+
+31
+00:01:25,280 --> 00:01:28,004
+Das sollte ziemlich einfach sein. Um zu beginnen, zurück
+
+32
+00:01:28,064 --> 00:01:30,769
+in meinem Notebook, finde ich unsere Funktion zum Generieren des Datensatzes
+
+33
+00:01:30,829 --> 00:01:33,454
+und darin finde ich den wirklich großen Prompt, den
+
+34
+00:01:33,495 --> 00:01:36,076
+wir eingegeben haben. Und dann, wenn wir nach jeder
+
+35
+00:01:36,096 --> 00:01:38,640
+dieser verschiedenen Testfälle fragen, sage ich zusätzlich zu einer
+
+36
+00:01:38,700 --> 00:01:41,284
+Aufgabe im Ausgabeformat, dass ich auch einige
+
+37
+00:01:41,384 --> 00:01:44,067
+Lösungsrichtlinien erhalten möchte.
+
+38
+00:01:45,170 --> 00:01:47,753
+Und dann füge ich hier einen String ein, um unserem Modell
+
+39
+00:01:47,793 --> 00:01:50,918
+eine Vorstellung davon zu geben, wie dieser Schlüssel tatsächlich sein sollte. Also
+
+40
+00:01:50,938 --> 00:01:54,802
+frage ich nach einigen Schlüsselkriterien zur
+
+41
+00:01:54,843 --> 00:01:59,329
+Bewertung der Lösung. Und das
+
+42
+00:01:59,370 --> 00:02:02,513
+ist es im Grunde. Also werde ich die Zelle erneut ausführen.
+
+43
+00:02:02,534 --> 00:02:05,269
+Ich gehe zur Zelle darunter
+
+44
+00:02:05,310 --> 00:02:07,823
+und generiere den Datensatz neu.
+
+45
+00:02:07,843 --> 00:02:11,807
+Okay, nur ein paar Sekunden, dann sollte es fertig sein. Da haben wir es. Also
+
+46
+00:02:11,828 --> 00:02:15,032
+sollten wir jetzt eine aktualisierte Datei data_set.json haben.
+
+47
+00:02:15,072 --> 00:02:17,615
+Ich öffne diese Datei. Und ich sollte jetzt
+
+48
+00:02:17,675 --> 00:02:20,359
+einige aktualisierte Aufgaben darin sehen, immer noch mit dem Format, aber
+
+49
+00:02:20,399 --> 00:02:23,081
+jetzt habe ich auch einige Lösungsrichtlinien.
+
+50
+00:02:23,141 --> 00:02:25,944
+Die Lösungsrichtlinien können wir natürlich
+
+51
+00:02:25,965 --> 00:02:28,508
+durchlesen. Ihre werden natürlich anders aussehen als meine, aber sie geben
+
+52
+00:02:28,549 --> 00:02:31,132
+einen Hinweis darauf, wie eine gute
+
+53
+00:02:31,151 --> 00:02:33,754
+Lösung tatsächlich aussehen wird. Als Nächstes
+
+54
+00:02:33,794 --> 00:02:36,361
+kommen wir zu Schritt zwei. Wir finden unsere Funktion zum Bewerten mit dem Modell
+
+55
+00:02:36,521 --> 00:02:39,167
+und insbesondere den Prompt darin.
+
+56
+00:02:39,206 --> 00:02:41,711
+Und wir werden diese neu generierten Lösungsrichtlinien einfügen.
+
+57
+00:02:41,752 --> 00:02:44,918
+Wiederum, um dem Modell-Bewertungs-Tool zu sagen,
+
+58
+00:02:44,918 --> 00:02:47,622
+wie eine gute Lösung aussieht. Also dafür
+
+59
+00:02:47,924 --> 00:02:50,468
+gehe ich zurück ins Notebook. Ich scrolle nach unten und
+
+60
+00:02:50,508 --> 00:02:53,955
+suche die Funktion zum Bewerten mit dem Modell. Hier
+
+61
+00:02:54,014 --> 00:02:56,520
+ist sie. Ich suche den Prompt. Wir
+
+62
+00:02:56,549 --> 00:02:59,508
+fügen bereits die ursprüngliche Aufgabe ein, die
+
+63
+00:02:59,549 --> 00:03:02,151
+generierte Ausgabe. Und dann direkt danach werde ich
+
+64
+00:03:02,312 --> 00:03:04,814
+eine Notiz an das Modell schreiben und sagen: Hier sind
+
+65
+00:03:04,835 --> 00:03:07,657
+einige Kriterien, die Sie zur Bewertung der Lösung verwenden sollten.
+
+66
+00:03:07,677 --> 00:03:10,381
+Also Kriterien, die Sie
+
+67
+00:03:11,322 --> 00:03:13,903
+zur Bewertung der Lösung verwenden sollten.
+
+68
+00:03:14,125 --> 00:03:17,649
+Ich füge einige Tags ein. Und ich erkläre
+
+69
+00:03:17,690 --> 00:03:21,175
+Ihnen sehr bald, warum wir diese Tags hinzufügen,
+
+70
+00:03:21,216 --> 00:03:24,175
+wenn wir anfangen, über Prompt Engineering zu sprechen.
+
+71
+00:03:24,216 --> 00:03:27,258
+Und dann werde ich aus dem Testfall unsere
+
+72
+00:03:27,457 --> 00:03:30,141
+Lösungsrichtlinien interpolieren.
+
+73
+00:03:30,984 --> 00:03:34,449
+Und dieser Schlüssel dort, erinnern Sie sich, unser Testfall sind wirklich diese
+
+74
+00:03:34,468 --> 00:03:37,312
+Objekte, jedes dieser Objekte nacheinander. Also wir wissen
+
+75
+00:03:37,493 --> 00:03:40,078
+weil wir es hier in dieser Datei sehen, dass es einen Schlüssel in
+
+76
+00:03:40,117 --> 00:03:42,741
+diesem Wörterbuch von Lösungsrichtlinien gibt. Also
+
+77
+00:03:42,782 --> 00:03:45,306
+nehmen wir diesen Satz dort und fügen ihn
+
+78
+00:03:45,325 --> 00:03:47,830
+hier ein. Alles klar, also
+
+79
+00:03:47,851 --> 00:03:50,895
+jetzt ist es Zeit, die Zelle auszuführen. Und
+
+80
+00:03:50,914 --> 00:03:54,617
+wir werden unsere Pipeline erneut ausführen und sehen, wie alles
+
+81
+00:03:54,638 --> 00:03:57,520
+funktioniert. Also ich gehe nach unten zu
+
+82
+00:03:57,561 --> 00:04:01,506
+der Funktion zum Ausführen der Evaluierung. Und dann direkt danach ist, wo
+
+83
+00:04:01,546 --> 00:04:04,929
+wir alles tatsächlich ausführen. Also ich führe das aus.
+
+84
+00:04:08,372 --> 00:04:10,936
+Und dann erhalten wir unseren aktualisierten Score zurück. Nun, ich
+
+85
+00:04:10,955 --> 00:04:13,598
+möchte die Ergebnisse schnell ausgeben, nur damit wir
+
+86
+00:04:13,658 --> 00:04:16,221
+sehen können, wie sich das auf die tatsächliche Ausgabe auswirkt.
+
+87
+00:04:16,742 --> 00:04:19,324
+Wir machen also noch einmal print(json.dumps,
+
+88
+00:04:19,706 --> 00:04:25,105
+results, with an indent of two). Also
+
+89
+00:04:25,144 --> 00:04:27,651
+jetzt können wir die Ausgabe unseres Modells sehen.
+
+90
+00:04:27,672 --> 00:04:30,218
+Das ist die tatsächlich produzierte Ausgabe. Hier ist unser Testfall,
+
+91
+00:04:30,259 --> 00:04:32,785
+sodass wir uns die Aufgabe und die Lösungsrichtlinien ansehen können.
+
+92
+00:04:33,487 --> 00:04:36,293
+Hier ist die Punktzahl, in diesem Fall war es 9, und hoffentlich ist unser
+
+93
+00:04:36,314 --> 00:04:38,940
+Begründungsabschnitt, der vom Modell-Bewertungs-Tool erstellt wird,
+
+94
+00:04:39,281 --> 00:04:41,788
+etwas detaillierter als zuvor,
+
+95
+00:04:42,108 --> 00:04:44,394
+da wir die Lösungsrichtlinien einbeziehen.

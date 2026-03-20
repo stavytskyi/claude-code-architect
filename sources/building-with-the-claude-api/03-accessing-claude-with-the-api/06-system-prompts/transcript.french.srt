@@ -1,0 +1,539 @@
+1
+00:00:00,655 --> 00:00:03,359
+Dans cette vidéo, nous allons examiner comment nous pouvons personnaliser le ton et
+
+2
+00:00:03,419 --> 00:00:06,182
+le style de réponse que Claude génère. Pour
+
+3
+00:00:06,203 --> 00:00:08,987
+vous aider à comprendre pourquoi c'est important, je veux que vous imaginiez
+
+4
+00:00:09,106 --> 00:00:11,910
+que nous créons une sorte de chatbot tuteur de mathématiques.
+
+5
+00:00:12,371 --> 00:00:14,974
+Ainsi, un utilisateur utilisera ce chatbot pour demander de l'aide dans la résolution
+
+6
+00:00:15,035 --> 00:00:17,658
+de problèmes de mathématiques. Par exemple, un utilisateur pourrait demander de l'aide
+
+7
+00:00:17,739 --> 00:00:20,653
+pour résoudre 5x plus 2 égale 3. Maintenant,
+
+8
+00:00:20,693 --> 00:00:23,217
+il y a quelques choses que nous aimerions que notre tuteur de mathématiques fasse
+
+9
+00:00:23,437 --> 00:00:26,542
+et quelques choses que nous ne voudrions absolument pas qu'il fasse. Donc,
+
+10
+00:00:26,582 --> 00:00:29,167
+par exemple, nous pourrions vouloir que Claude ne donne initialement que
+
+11
+00:00:29,207 --> 00:00:31,931
+quelques indices aux étudiants. Peut-être leur donner juste un petit indice
+
+12
+00:00:31,972 --> 00:00:34,756
+ou deux sur la façon dont ils pourraient aborder initialement le problème. Et
+
+13
+00:00:34,795 --> 00:00:37,359
+ensuite, si l'étudiant ne comprend toujours pas comment résoudre le
+
+14
+00:00:37,380 --> 00:00:39,944
+problème, seulement alors peut-être guider l'étudiant
+
+15
+00:00:40,003 --> 00:00:42,526
+à travers une solution étape par étape. Nous pourrions
+
+16
+00:00:42,566 --> 00:00:45,130
+aussi vouloir que Claude montre des solutions pour un problème similaire afin de
+
+17
+00:00:45,189 --> 00:00:47,994
+donner à l'étudiant un peu d'inspiration sur la façon dont il pourrait aborder
+
+18
+00:00:48,054 --> 00:00:50,560
+ce problème particulier. De même, il y a certaines
+
+19
+00:00:50,579 --> 00:00:53,344
+choses que nous ne voudrions absolument pas que Claude fasse. Par
+
+20
+00:00:53,405 --> 00:00:56,270
+exemple, nous ne voudrions pas que Claude réponde immédiatement
+
+21
+00:00:56,289 --> 00:00:59,014
+avec une réponse complète. Et nous ne voudrions pas non plus que Claude
+
+22
+00:00:59,274 --> 00:01:01,899
+dise à l'étudiant de simplement utiliser une calculatrice pour résoudre
+
+23
+00:01:01,920 --> 00:01:04,444
+le problème ou quelque chose de ce genre. Pour résoudre
+
+24
+00:01:04,463 --> 00:01:07,109
+ce problème, nous allons utiliser une technique appelée système
+
+25
+00:01:07,310 --> 00:01:09,894
+de prompting. Les invites système sont utilisées pour personnaliser
+
+26
+00:01:09,915 --> 00:01:12,680
+le style et le ton avec lesquels Claude répondra.
+
+27
+00:01:12,700 --> 00:01:15,346
+Nous définissons une invite système comme une chaîne de caractères simple, puis nous la passons
+
+28
+00:01:15,387 --> 00:01:17,912
+dans l'appel de fonction create. La première
+
+29
+00:01:17,971 --> 00:01:20,558
+ligne d'une invite système attribue généralement un rôle à Claude,
+
+30
+00:01:20,798 --> 00:01:23,603
+nous pourrions donc dire directement à Claude qu'il est un tuteur de mathématiques
+
+31
+00:01:23,623 --> 00:01:26,170
+patient. Cela encouragera Claude à répondre de la même manière
+
+32
+00:01:26,230 --> 00:01:28,837
+qu'un vrai tuteur de mathématiques répondrait. Il
+
+33
+00:01:28,856 --> 00:01:31,444
+serait probablement patient, fournirait beaucoup d'explications,
+
+34
+00:01:31,864 --> 00:01:34,671
+mais ne répondrait probablement pas directement à la question d'un étudiant.
+
+35
+00:01:34,953 --> 00:01:38,034
+Ils le guideraient plutôt vers une solution. Maintenant,
+
+36
+00:01:38,256 --> 00:01:41,180
+pour voir un peu d'action, revenons à notre notebook et voyons comment Claude
+
+37
+00:01:41,301 --> 00:01:43,825
+répond aux questions de mathématiques avec et sans
+
+38
+00:01:43,885 --> 00:01:46,509
+invite système. De retour dans mon notebook,
+
+39
+00:01:47,069 --> 00:01:49,593
+j'ai créé un nouveau notebook et j'ai repris juste notre
+
+40
+00:01:49,653 --> 00:01:52,197
+création initiale de client et ces trois fonctions
+
+41
+00:01:52,259 --> 00:01:54,843
+d'aide. Vous n'avez pas à créer un nouveau notebook, je
+
+42
+00:01:54,862 --> 00:01:57,466
+vous informe juste que je l'ai fait pour organiser mon code.
+
+43
+00:01:58,105 --> 00:02:00,686
+Ensuite, ici dans la cellule suivante, je vais poser une question très
+
+44
+00:02:00,727 --> 00:02:03,590
+simple à Claude. Je vais lui demander de résoudre un problème de mathématiques simple.
+
+45
+00:02:03,609 --> 00:02:06,132
+Et nous verrons comment il répond initialement. Il nous donnera probablement juste
+
+46
+00:02:06,171 --> 00:02:08,794
+une réponse directe. Et ensuite, nous reviendrons en arrière et ajouterons une invite
+
+47
+00:02:08,854 --> 00:02:11,736
+système pour l'encourager à nous donner un peu plus d'explication,
+
+48
+00:02:11,877 --> 00:02:14,580
+une approche de type tuteur. Alors, voyons comment Claude
+
+49
+00:02:14,620 --> 00:02:17,222
+nous répond sans aucune invite système. Je vais
+
+50
+00:02:17,262 --> 00:02:20,125
+créer une liste de messages. J'ajouterai un message utilisateur
+
+51
+00:02:20,485 --> 00:02:23,086
+à ma liste de messages. Et je vais lui demander de
+
+52
+00:02:23,146 --> 00:02:26,289
+résoudre 5x plus 3 égale 2 pour x.
+
+53
+00:02:26,270 --> 00:02:28,843
+J'obtiendrai ensuite une réponse en appelant chat avec ma liste
+
+54
+00:02:28,883 --> 00:02:31,685
+de messages et j'imprimerai la réponse. Et
+
+55
+00:02:31,705 --> 00:02:34,389
+si j'exécute la cellule, je vais probablement voir une solution
+
+56
+00:02:34,549 --> 00:02:37,293
+étape par étape exacte pour résoudre cela. Maintenant,
+
+57
+00:02:37,332 --> 00:02:39,856
+cela sera probablement utile pour un étudiant car cela va lui
+
+58
+00:02:39,877 --> 00:02:42,620
+montrer une solution étape par étape, mais ce n'est pas tout à fait
+
+59
+00:02:42,659 --> 00:02:45,324
+ce que nous recherchons. Nous voulons faire réfléchir un étudiant, et
+
+60
+00:02:45,364 --> 00:02:47,907
+nous voulons qu'il arrive à la solution par lui-même.
+
+61
+00:02:48,127 --> 00:02:50,951
+Nous voulons juste lui donner de petites étapes et le guider dans la bonne direction.
+
+62
+00:02:51,652 --> 00:02:54,236
+Nous allons donc personnaliser la manière dont Claude répond
+
+63
+00:02:54,537 --> 00:02:57,721
+en utilisant une invite système. Laissez-moi vous montrer comment nous faisons cela. En haut
+
+64
+00:02:57,760 --> 00:03:01,086
+dans ma fonction de chat, je vais créer une nouvelle variable système.
+
+65
+00:03:01,758 --> 00:03:05,020
+Je vais lui assigner une chaîne de caractères multilignes. Et
+
+66
+00:03:05,040 --> 00:03:07,543
+à l'intérieur, je vais mettre ensemble une invite système que j'ai écrite
+
+67
+00:03:07,622 --> 00:03:10,164
+à l'avance. Je vais donc dire à Claude qu'il est
+
+68
+00:03:10,185 --> 00:03:12,848
+un tuteur de mathématiques patient. Il ne doit pas directement
+
+69
+00:03:12,948 --> 00:03:15,810
+répondre aux questions des étudiants. Au lieu de cela, donnez-leur un peu de conseils
+
+70
+00:03:15,931 --> 00:03:18,453
+sur la façon de résoudre le problème. Je vais m'assurer de
+
+71
+00:03:18,492 --> 00:03:21,034
+passer l'invite système en tant que
+
+72
+00:03:21,094 --> 00:03:24,198
+argument de mot-clé système dans la fonction create. Je
+
+73
+00:03:24,237 --> 00:03:26,740
+vais ensuite relancer la cellule. Je
+
+74
+00:03:26,780 --> 00:03:29,622
+vais ensuite revenir en arrière et voyons comment Claude répond
+
+75
+00:03:29,682 --> 00:03:32,207
+maintenant. D'accord, cela
+
+76
+00:03:32,247 --> 00:03:34,951
+ressemble à une bien meilleure réponse. Plutôt que de simplement dire directement
+
+77
+00:03:34,972 --> 00:03:37,516
+à l'étudiant comment le problème est résolu, Claude invite maintenant
+
+78
+00:03:37,576 --> 00:03:40,581
+l'utilisateur à parcourir une solution étape par étape. Claude
+
+79
+00:03:40,622 --> 00:03:43,366
+demande à l'étudiant d'isoler d'abord peut-être x
+
+80
+00:03:43,425 --> 00:03:46,070
+d'un côté de l'équation et ensuite demande à l'étudiant comment
+
+81
+00:03:46,131 --> 00:03:48,634
+nous pourrions procéder. Nous avons donc maintenant une expérience
+
+82
+00:03:48,775 --> 00:03:51,359
+beaucoup plus interactive pour l'étudiant. Et cela va
+
+83
+00:03:51,400 --> 00:03:53,924
+l'aider, espérons-le, à comprendre ce qui se passe ici un peu
+
+84
+00:03:53,963 --> 00:03:56,587
+mieux que de simplement lui donner une réponse directe.
+
+85
+00:03:56,568 --> 00:03:59,131
+Alors, clairement, l'utilisation d'une invite système est
+
+86
+00:03:59,191 --> 00:04:01,713
+un outil puissant pour orienter Claude dans une direction particulière
+
+87
+00:04:01,774 --> 00:04:04,355
+sur la manière dont il doit répondre à une entrée utilisateur donnée.
+
+88
+00:04:05,076 --> 00:04:07,719
+Avant de continuer, je veux faire un petit refactoring de notre
+
+89
+00:04:07,759 --> 00:04:10,483
+fonction de chat. Plutôt que d'avoir une invite système codée en dur
+
+90
+00:04:10,522 --> 00:04:13,265
+à l'intérieur, je veux pouvoir spécifier une invite système
+
+91
+00:04:13,286 --> 00:04:15,808
+lorsque nous appelons la fonction de chat. Donc,
+
+92
+00:04:15,908 --> 00:04:19,192
+en d'autres termes, je veux couper ceci ici, le mettre
+
+93
+00:04:19,232 --> 00:04:22,709
+dans la cellule en dessous. Et
+
+94
+00:04:22,728 --> 00:04:25,557
+ensuite je veux pouvoir passer une invite système comme
+
+95
+00:04:25,598 --> 00:04:28,245
+ça. Nous avons donc maintenant une fonction de chat beaucoup plus réutilisable
+
+96
+00:04:28,326 --> 00:04:30,892
+que nous pouvons utiliser pour une grande variété de problèmes différents
+
+97
+00:04:30,973 --> 00:04:33,701
+à l'avenir sans avoir une invite système codée en dur à l'intérieur
+
+98
+00:04:33,721 --> 00:04:36,285
+d'elle. Nous devons donc maintenant nous assurer de prendre cet argument
+
+99
+00:04:36,365 --> 00:04:39,471
+système et de le passer à la fonction create. Maintenant,
+
+100
+00:04:39,730 --> 00:04:42,295
+faire cela nécessitera un peu plus de travail que vous ne le pensez.
+
+101
+00:04:42,336 --> 00:04:44,980
+Laissez-moi vous montrer pourquoi. Je vais très rapidement ajouter
+
+102
+00:04:45,060 --> 00:04:47,586
+un argument de mot-clé système à la fonction de chat, et je
+
+103
+00:04:47,605 --> 00:04:50,211
+le mettrai par défaut à none. Si j'exécute maintenant
+
+104
+00:04:50,250 --> 00:04:53,136
+la cellule, puis exécute la cellule ci-dessous, tout
+
+105
+00:04:53,196 --> 00:04:55,701
+fonctionnera bien, comme prévu.
+
+106
+00:04:55,680 --> 00:04:58,528
+Cependant, si je descends à la fonction de chat et que je décide
+
+107
+00:04:58,588 --> 00:05:01,314
+que je ne veux pas fournir d'invite système ici du tout,
+
+108
+00:05:01,596 --> 00:05:04,122
+donc si je supprime cela et que j'exécute la cellule,
+
+109
+00:05:04,543 --> 00:05:07,370
+j'obtiendrai un message d'erreur. Nous ne sommes donc pas autorisés
+
+110
+00:05:07,391 --> 00:05:10,298
+à passer une invite système de type none.
+
+111
+00:05:10,447 --> 00:05:13,071
+Nous devons donc assembler nos paramètres. Nous allons passer
+
+112
+00:05:13,091 --> 00:05:15,754
+dans la fonction create un peu plus dynamiquement. Et
+
+113
+00:05:15,814 --> 00:05:18,338
+si nous avons un système de type none, nous ne voulons pas
+
+114
+00:05:18,358 --> 00:05:20,980
+inclure ce paramètre du tout. Laissez-moi vous montrer
+
+115
+00:05:21,021 --> 00:05:23,845
+comment nous allons faire cela avec un petit refactoring. Premièrement,
+
+116
+00:05:24,004 --> 00:05:27,149
+je vais créer un dictionnaire de paramètres juste au-dessus. Je
+
+117
+00:05:27,290 --> 00:05:29,973
+vais copier-coller model max
+
+118
+00:05:30,012 --> 00:05:32,656
+tokens et messages. Je
+
+119
+00:05:32,776 --> 00:05:35,360
+vais convertir cela en syntaxe de dictionnaire. Donc
+
+120
+00:05:35,380 --> 00:05:38,043
+j'utilise guillemets doubles, deux points,
+
+121
+00:05:38,264 --> 00:05:41,252
+comme ça. Je
+
+122
+00:05:41,271 --> 00:05:44,074
+vais ensuite vérifier si une invite système a été passée. Donc
+
+123
+00:05:44,154 --> 00:05:46,798
+si une a été passée, alors je veux l'ajouter
+
+124
+00:05:46,838 --> 00:05:49,620
+en tant que clé système à l'intérieur
+
+125
+00:05:49,641 --> 00:05:52,884
+du dictionnaire params, comme ça. Ensuite,
+
+126
+00:05:52,964 --> 00:05:55,887
+je vais mettre à jour l'appel create ici pour faire
+
+127
+00:05:55,947 --> 00:05:58,451
+étoile étoile paramètres. Et c'est
+
+128
+00:05:58,531 --> 00:06:01,733
+tout. Je vais donc relancer cette cellule. Je
+
+129
+00:06:01,754 --> 00:06:04,297
+vais revenir à la suivante. Et si j'appelle chat
+
+130
+00:06:04,377 --> 00:06:07,261
+sans aucun argument de mot-clé système passé, aucun
+
+131
+00:06:07,300 --> 00:06:09,869
+problème. Tout fonctionnera bien. Et
+
+132
+00:06:09,889 --> 00:06:12,762
+si je décide que je veux fournir une invite système, oui,
+
+133
+00:06:12,802 --> 00:06:15,918
+cela fonctionnera également très bien. D'accord,
+
+134
+00:06:15,939 --> 00:06:18,612
+donc cela semble bien. Nous avons donc maintenant le support d'une invite système
+
+135
+00:06:18,692 --> 00:06:20,480
+à l'intérieur de notre fonction de chat.

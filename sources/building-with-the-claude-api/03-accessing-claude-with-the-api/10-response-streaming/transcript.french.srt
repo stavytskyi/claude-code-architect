@@ -1,0 +1,703 @@
+1
+00:00:00,655 --> 00:00:03,198
+Je voudrais revenir à l'exemple d'interface de chat original que nous
+
+2
+00:00:03,238 --> 00:00:05,783
+avons examiné plus tôt dans cette section. Alors, souvenez-vous, le
+
+3
+00:00:05,844 --> 00:00:08,348
+processus de pensée ici est que nous avons une fenêtre de chat qui s'exécute dans
+
+4
+00:00:08,368 --> 00:00:11,112
+une application web ou une application mobile. Un utilisateur va entrer une question.
+
+5
+00:00:11,413 --> 00:00:13,958
+Cela va être soumis à notre serveur. Nous pensons à des choses comme
+
+6
+00:00:14,038 --> 00:00:16,582
+un message utilisateur et l'envoyer à Claude. Claude va
+
+7
+00:00:16,621 --> 00:00:19,126
+alors nous renvoyer un message assistant. Nous
+
+8
+00:00:19,146 --> 00:00:21,710
+allons extraire le texte de celui-ci et le renvoyer à notre
+
+9
+00:00:21,751 --> 00:00:24,335
+application mobile ou web. Et espérons-le, ce contenu
+
+10
+00:00:24,414 --> 00:00:27,039
+va apparaître à l'écran. Maintenant, tout cela semble
+
+11
+00:00:27,339 --> 00:00:29,922
+assez simple et facile à ce stade, mais
+
+12
+00:00:29,943 --> 00:00:32,606
+il y a un petit problème ici que nous n'avons pas vraiment abordé
+
+13
+00:00:32,646 --> 00:00:35,371
+pour l'instant. Vous voyez, le temps entre l'envoi de
+
+14
+00:00:35,390 --> 00:00:38,155
+ce message utilisateur à Claude et ensuite la réception d'un message
+
+15
+00:00:38,195 --> 00:00:40,819
+assistant peut très facilement prendre beaucoup plus de
+
+16
+00:00:40,878 --> 00:00:43,442
+temps que ce que nous attendons. Dans certains cas, cela peut
+
+17
+00:00:43,481 --> 00:00:46,206
+prendre 10 secondes, voire jusqu'à 30 secondes,
+
+18
+00:00:46,286 --> 00:00:48,990
+en fonction de la taille du message utilisateur d'entrée
+
+19
+00:00:49,329 --> 00:00:52,045
+et du message assistant de sortie. Maintenant, pendant
+
+20
+00:00:52,066 --> 00:00:54,911
+tout ce temps pendant que l'utilisateur attend une réponse, nous
+
+21
+00:00:54,951 --> 00:00:57,496
+pourrions simplement afficher un indicateur de chargement à l'écran. Mais ce n'est
+
+22
+00:00:57,536 --> 00:01:00,362
+pas une très bonne expérience utilisateur. La plupart des attentes
+
+23
+00:01:00,523 --> 00:01:03,067
+des utilisateurs sont que chaque fois qu'ils entrent un message initial
+
+24
+00:01:03,128 --> 00:01:05,813
+quelconque, comme qu'est-ce que le calcul quantique, ils
+
+25
+00:01:05,832 --> 00:01:08,399
+devraient presque immédiatement commencer à voir une réponse
+
+26
+00:01:08,659 --> 00:01:11,243
+apparaître à l'écran. Pour obtenir cette meilleure expérience utilisateur,
+
+27
+00:01:11,344 --> 00:01:14,109
+nous allons utiliser une technique appelée streaming.
+
+28
+00:01:14,731 --> 00:01:17,638
+Alors laissez-moi vous expliquer un peu comment fonctionne le streaming. Notre
+
+29
+00:01:17,697 --> 00:01:20,384
+serveur va toujours envoyer un message utilisateur initial
+
+30
+00:01:20,403 --> 00:01:23,390
+à Claude, mais ensuite Claude va presque immédiatement
+
+31
+00:01:23,409 --> 00:01:26,135
+nous renvoyer une réponse initiale. Cette
+
+32
+00:01:26,195 --> 00:01:29,201
+réponse initiale ne contient en réalité aucun contenu textuel.
+
+33
+00:01:29,182 --> 00:01:31,825
+Au lieu de cela, c'est simplement un signal pour notre serveur que Claude
+
+34
+00:01:31,844 --> 00:01:34,388
+a bien reçu notre requête initiale et que Claude est sur le point de
+
+35
+00:01:34,408 --> 00:01:36,971
+commencer à générer une certaine quantité de texte. Nous allons ensuite
+
+36
+00:01:37,010 --> 00:01:39,513
+commencer à recevoir un flux d'événements. Nous allons
+
+37
+00:01:39,554 --> 00:01:42,117
+entrer dans le détail de ce que sont exactement ces événements,
+
+38
+00:01:42,296 --> 00:01:44,819
+mais pour l'instant, comprenez simplement qu'ils contiennent
+
+39
+00:01:44,900 --> 00:01:47,582
+des fragments de la réponse générée que nous voulons renvoyer
+
+40
+00:01:47,662 --> 00:01:50,245
+et afficher finalement à nos utilisateurs. Le nombre
+
+41
+00:01:50,325 --> 00:01:52,929
+d'événements que nous recevons dépend de la quantité de texte que nous générons.
+
+42
+00:01:52,989 --> 00:01:55,774
+Chaque événement contiendra juste un petit
+
+43
+00:01:55,813 --> 00:01:58,459
+morceau du message global qui est généré. Donc,
+
+44
+00:01:58,498 --> 00:02:01,243
+peut-être que le premier événement contient juste le texte "quantique", et
+
+45
+00:02:01,284 --> 00:02:04,310
+le second dit "computing", et le troisième est, et
+
+46
+00:02:04,349 --> 00:02:06,894
+ainsi de suite. Maintenant, chaque événement ne contient pas qu'un seul
+
+47
+00:02:06,954 --> 00:02:09,639
+mot. Il peut contenir plusieurs mots, voire une phrase entière.
+
+48
+00:02:09,719 --> 00:02:12,264
+Cela dépend vraiment du temps qu'il faut à Claude pour générer chaque petit morceau de texte.
+
+49
+00:02:12,305 --> 00:02:14,949
+Maintenant, comme je l'ai mentionné, notre serveur va recevoir ces événements
+
+50
+00:02:14,930 --> 00:02:17,832
+et notre serveur peut éventuellement extraire le texte de chaque
+
+51
+00:02:18,312 --> 00:02:20,875
+événement et l'envoyer immédiatement à notre application web
+
+52
+00:02:20,914 --> 00:02:23,717
+ou application mobile ou autre où nous pouvons afficher
+
+53
+00:02:23,737 --> 00:02:26,460
+cette petite portion de texte à l'écran. Nous pouvons ensuite répéter
+
+54
+00:02:26,500 --> 00:02:29,242
+ce processus pour chaque événement supplémentaire que nous
+
+55
+00:02:29,263 --> 00:02:31,805
+recevons sur notre serveur. Donc, l'effet net est qu'un
+
+56
+00:02:34,407 --> 00:02:36,949
+utilisateur va commencer à voir du texte apparaître
+
+57
+00:02:37,370 --> 00:02:40,052
+morceau par morceau dans l'interface de chat. Revenons
+
+58
+00:02:40,073 --> 00:02:42,634
+maintenant à notre notebook, nous allons écrire un peu de code
+
+59
+00:02:42,675 --> 00:02:45,457
+pour mieux comprendre comment fonctionne le streaming. Très bien,
+
+60
+00:02:45,478 --> 00:02:48,201
+de retour dans mon notebook, j'ai toujours ces trois fonctions d'aide
+
+61
+00:02:48,222 --> 00:02:51,086
+mises en place. Maintenant, nous allons ignorer
+
+62
+00:02:51,126 --> 00:02:53,669
+la fonction de chat dans cette vidéo, car
+
+63
+00:02:53,689 --> 00:02:56,334
+quand nous commencerons à utiliser le streaming, cela ne fonctionnera pas aussi bien avec
+
+64
+00:02:56,354 --> 00:02:58,877
+la fonction de chat telle que nous l'avons implémentée. Donc,
+
+65
+00:02:58,918 --> 00:03:01,622
+je vais plutôt, ici, faire une liste de messages,
+
+66
+00:03:01,943 --> 00:03:04,566
+puis appeler manuellement la fonction `clientmessages.create`.
+
+67
+00:03:04,627 --> 00:03:07,264
+Je vais faire une liste vide
+
+68
+00:03:07,284 --> 00:03:09,926
+de messages. J'ajouterai un message utilisateur
+
+69
+00:03:10,627 --> 00:03:13,811
+à la liste `messages`. Et je vais demander à Claude d'écrire
+
+70
+00:03:13,911 --> 00:03:16,593
+une description en une phrase d'une fausse
+
+71
+00:03:16,734 --> 00:03:19,257
+base de données. Je vais ensuite
+
+72
+00:03:19,296 --> 00:03:21,878
+appeler `client messages create`.
+
+73
+00:03:23,020 --> 00:03:25,823
+Je vais passer le nom du modèle. Toujours
+
+74
+00:03:25,862 --> 00:03:29,347
+besoin de fournir un nombre maximum de tokens. Je fournis
+
+75
+00:03:29,407 --> 00:03:32,367
+ma liste de messages. Et puis enfin,
+
+76
+00:03:32,788 --> 00:03:35,634
+nous allons mettre un argument de mot-clé supplémentaire ici : `stream is`
+
+77
+00:03:35,814 --> 00:03:38,640
+`true`. Et cela nous renverra non pas
+
+78
+00:03:38,760 --> 00:03:41,366
+une réponse finale, mais plutôt un flux
+
+79
+00:03:41,445 --> 00:03:44,070
+de différents événements. Nous pouvons itérer à travers cela
+
+80
+00:03:44,391 --> 00:03:47,137
+car c'est un itérateur normal. Donc nous pouvons dire `for event`
+
+81
+00:03:47,557 --> 00:03:50,985
+`in stream` et ensuite imprimer `event`.
+
+82
+00:03:51,606 --> 00:03:54,308
+Maintenant, si j'exécute cela, nous allons très rapidement voir un flux
+
+83
+00:03:54,409 --> 00:03:57,271
+de différents événements ici à l'écran. Donc chacun
+
+84
+00:03:57,292 --> 00:03:59,834
+de ceux-ci représente un fragment de données différent qui est
+
+85
+00:03:59,854 --> 00:04:02,356
+renvoyé par Claude. Vous remarquerez que
+
+86
+00:04:02,377 --> 00:04:04,979
+nous commençons par un événement nommé `raw message store`
+
+87
+00:04:04,998 --> 00:04:07,641
+`event`. Nous obtenons ensuite un `raw content block`
+
+88
+00:04:07,662 --> 00:04:10,223
+`start`, un `raw content block delta`.
+
+89
+00:04:10,663 --> 00:04:13,167
+Nous en obtenons plusieurs en fait. Et
+
+90
+00:04:13,206 --> 00:04:16,209
+ensuite, vers le bas, nous obtenons finalement un événement
+
+91
+00:04:16,348 --> 00:04:18,971
+`content block stop`, un `message delta`
+
+92
+00:04:19,031 --> 00:04:21,593
+`event` et un `message stop event`. Donc,
+
+93
+00:04:21,613 --> 00:04:24,137
+ce sont tous des événements qui nous sont envoyés dans
+
+94
+00:04:24,177 --> 00:04:26,701
+le cadre d'une seule requête, provenant tous de
+
+95
+00:04:26,740 --> 00:04:29,343
+Claude. Chacun de ces différents événements a une signification
+
+96
+00:04:29,363 --> 00:04:31,947
+dans le contexte de la réponse globale que nous recevons de
+
+97
+00:04:32,007 --> 00:04:34,569
+Claude. Cependant, il existe un type d'événement
+
+98
+00:04:34,610 --> 00:04:37,334
+qui nous intéresse généralement un peu plus que tous les autres, et
+
+99
+00:04:37,374 --> 00:04:40,177
+c'est le `raw content block Delta`
+
+100
+00:04:40,237 --> 00:04:42,939
+`event`. Cet événement est ce qui contient le texte réel
+
+101
+00:04:43,000 --> 00:04:45,624
+qui est généré par Claude et renvoyé
+
+102
+00:04:45,663 --> 00:04:48,233
+morceau par morceau. En pratique,
+
+103
+00:04:48,613 --> 00:04:51,319
+nous recevons généralement la même séquence d'événements encore
+
+104
+00:04:51,360 --> 00:04:54,125
+et encore. Donc, lorsque nous recevons une réponse de Claude, nous allons presque
+
+105
+00:04:54,165 --> 00:04:56,771
+toujours commencer par un `message start`, puis un
+
+106
+00:04:56,810 --> 00:04:59,817
+`content block start`, et ensuite nous obtiendrons une séquence
+
+107
+00:04:59,997 --> 00:05:02,502
+de `content block deltas`. Et encore une fois, ce sont
+
+108
+00:05:02,523 --> 00:05:05,129
+ceux qui contiennent le texte réel. Nous voulons donc généralement
+
+109
+00:05:05,209 --> 00:05:07,793
+collecter tous ces différents événements et en extraire le texte
+
+110
+00:05:08,074 --> 00:05:10,838
+et renvoyer ce texte à notre application web ou mobile
+
+111
+00:05:10,858 --> 00:05:13,403
+ou tout autre chose que nous utilisons. Maintenant, de retour
+
+112
+00:05:13,423 --> 00:05:15,947
+dans notre notebook, dans cette boucle `for` ici, nous pourrions
+
+113
+00:05:16,048 --> 00:05:18,552
+ajouter une vérification pour regarder et déterminer quel
+
+114
+00:05:18,632 --> 00:05:21,197
+type d'événement nous traitons. Et ensuite, si c'est un
+
+115
+00:05:21,218 --> 00:05:23,740
+de ces événements `raw content block delta`, nous pourrions
+
+116
+00:05:23,761 --> 00:05:26,324
+y accéder et obtenir le texte qui nous intéresse réellement. Mais cela
+
+117
+00:05:26,345 --> 00:05:29,108
+nécessiterait beaucoup de code supplémentaire de notre part. Heureusement,
+
+118
+00:05:29,129 --> 00:05:31,752
+le SDK Anthropic expose une manière différente
+
+119
+00:05:31,791 --> 00:05:34,336
+de créer un flux par rapport à ce que je vous montre ici.
+
+120
+00:05:34,375 --> 00:05:36,879
+Cette autre façon de créer un flux, que je vais vous montrer dans un instant, rend beaucoup plus facile
+
+121
+00:05:36,978 --> 00:05:39,682
+d'extraire simplement le texte de la réponse. Et encore une fois,
+
+122
+00:05:39,702 --> 00:05:42,406
+le texte est généralement la partie de la réponse qui nous intéresse
+
+123
+00:05:42,447 --> 00:05:44,990
+le plus. Alors laissez-moi vous montrer une autre façon de
+
+124
+00:05:45,031 --> 00:05:47,574
+streamer une réponse. Je vais descendre
+
+125
+00:05:47,733 --> 00:05:50,317
+dans la cellule de code suivante. Donc ici, je vais
+
+126
+00:05:50,377 --> 00:05:53,382
+encore faire une liste de messages, ajouter
+
+127
+00:05:56,305 --> 00:05:58,908
+un message utilisateur avec
+
+128
+00:05:59,048 --> 00:06:01,951
+la demande d'écrire une description en une phrase
+
+129
+00:06:01,992 --> 00:06:05,336
+d'une fausse base de données. Et
+
+130
+00:06:05,355 --> 00:06:07,879
+ensuite, nous allons appeler une fonction légèrement différente et l'envelopper
+
+131
+00:06:07,939 --> 00:06:10,562
+dans un bloc `with`. Donc disons `with`
+
+132
+00:06:11,002 --> 00:06:13,725
+`client messages dot stream`.
+
+133
+00:06:14,706 --> 00:06:18,351
+Et à l'intérieur, nous allons encore mettre notre modèle, nos
+
+134
+00:06:18,411 --> 00:06:21,038
+tokens maximum, et
+
+135
+00:06:21,158 --> 00:06:23,901
+nos messages. Mais
+
+136
+00:06:23,922 --> 00:06:26,867
+nous n'avons pas besoin d'ajouter l'argument `stream to true`.
+
+137
+00:06:27,668 --> 00:06:30,411
+Nous dirons ensuite `as stream`, deux-points, tout
+
+138
+00:06:30,432 --> 00:06:36,901
+ce qui suit est indenté, et à l'intérieur, il sera dit `for text in stream.textstream`,
+
+139
+00:06:37,180 --> 00:06:39,745
+comme ceci. Donc maintenant `text` sera
+
+140
+00:06:40,024 --> 00:06:42,588
+juste la partie texte de ces différents événements. Donc juste
+
+141
+00:06:42,608 --> 00:06:45,233
+le texte qui nous intéresse réellement, encore une fois, c'est presque toujours ce
+
+142
+00:06:45,252 --> 00:06:48,016
+qui nous intéresse le plus lorsque nous streamons notre réponse
+
+143
+00:06:48,057 --> 00:06:50,805
+de Claude. Maintenant, pour vous montrer comment cela fonctionne réellement,
+
+144
+00:06:50,985 --> 00:06:53,630
+je vais ajouter une instruction `print` et enregistrer
+
+145
+00:06:53,711 --> 00:06:56,497
+ce texte. Je vais ajouter `end=`, une chaîne vide,
+
+146
+00:06:56,697 --> 00:06:59,302
+`end=` une chaîne vide, juste pour
+
+147
+00:06:59,322 --> 00:07:01,869
+s'assurer que ces instructions `print` n'ajouteront pas un nouveau caractère de ligne
+
+148
+00:07:01,928 --> 00:07:04,694
+à la fin de l'instruction `print`. Donc nous verrons chaque morceau
+
+149
+00:07:04,735 --> 00:07:07,240
+de texte s'afficher les uns à côté des autres. Maintenant,
+
+150
+00:07:07,259 --> 00:07:09,785
+je vais exécuter cela et cela se produira très rapidement,
+
+151
+00:07:10,086 --> 00:07:12,810
+mais vous verrez que maintenant nous recevons une réponse streamée
+
+152
+00:07:12,911 --> 00:07:15,596
+morceau par morceau. Alors laissez-moi le refaire.
+
+153
+00:07:15,615 --> 00:07:18,360
+Alors j'exécute à nouveau. Je verrai morceau, morceau, morceau. Voilà.
+
+154
+00:07:18,380 --> 00:07:21,206
+Vous remarquerez que chaque morceau contient plusieurs
+
+155
+00:07:21,225 --> 00:07:23,992
+mots différents. Donc encore une fois, nous ne sommes pas garantis de
+
+156
+00:07:24,031 --> 00:07:26,576
+recevoir qu'un seul mot dans chaque événement.
+
+157
+00:07:26,857 --> 00:07:29,422
+Nous pouvons en recevoir plusieurs. Il y a une dernière fonctionnalité ici que
+
+158
+00:07:29,482 --> 00:07:32,165
+je veux vous montrer. Maintenant, comme je l'ai mentionné, nous voulons très
+
+159
+00:07:32,245 --> 00:07:34,850
+souvent streamer une réponse vers une application mobile ou
+
+160
+00:07:34,870 --> 00:07:37,692
+une application web afin qu'un utilisateur puisse voir chaque morceau
+
+161
+00:07:37,733 --> 00:07:40,557
+de texte apparaître à l'écran dès que possible. Mais
+
+162
+00:07:40,677 --> 00:07:43,360
+une autre chose que nous voulons très souvent faire après avoir terminé un stream
+
+163
+00:07:43,661 --> 00:07:46,725
+est de prendre le message entier et de le stocker peut-être dans une base de données.
+
+164
+00:07:46,745 --> 00:07:49,269
+Ainsi, nous avons un enregistrement de toute la conversation qui a eu lieu
+
+165
+00:07:49,348 --> 00:07:52,074
+avec un utilisateur particulier. Laissez-moi vous montrer comment nous pouvons collecter
+
+166
+00:07:52,093 --> 00:07:54,620
+tous ces différents événements et les présenter tous assemblés
+
+167
+00:07:54,639 --> 00:07:57,425
+en un seul message final.
+
+168
+00:07:57,446 --> 00:08:00,012
+Je vais remplacer cette instruction `print` ici par un
+
+169
+00:08:00,213 --> 00:08:03,059
+`pass`, juste pour qu'il n'y ait pas d'impression. Et
+
+170
+00:08:03,079 --> 00:08:08,531
+ensuite, je ferai `stream.getfinalmessage`.
+
+171
+00:08:08,512 --> 00:08:11,043
+Et maintenant, si j'exécute cela à nouveau, nous streamons toujours
+
+172
+00:08:11,084 --> 00:08:13,795
+une réponse et nous pourrions l'imprimer si nous le voulions, mais
+
+173
+00:08:13,836 --> 00:08:16,387
+nous allons également prendre tous les événements individuels
+
+174
+00:08:16,447 --> 00:08:19,321
+que nous recevons et les assembler en un seul message final,
+
+175
+00:08:19,380 --> 00:08:22,153
+que nous pourrions ensuite stocker dans la base de données ou faire
+
+176
+00:08:22,194 --> 00:08:23,922
+ce que nous devons en faire.

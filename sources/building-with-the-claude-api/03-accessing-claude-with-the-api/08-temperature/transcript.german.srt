@@ -1,0 +1,499 @@
+1
+00:00:00,031 --> 00:00:02,774
+Vorhin in diesem Kurs haben wir ganz kurz
+
+2
+00:00:02,874 --> 00:00:05,536
+darüber gesprochen, wie Claude eigentlich Text generiert. Erinnern Sie sich,
+
+3
+00:00:05,657 --> 00:00:08,240
+wir geben eine Textmenge in Claude ein, wie zum Beispiel
+
+4
+00:00:08,279 --> 00:00:11,462
+die Wörter „what do you think“. Claude wird diesen Text dann tokenisieren
+
+5
+00:00:11,483 --> 00:00:14,746
+oder in kleinere Teile zerlegen. Claude
+
+6
+00:00:14,787 --> 00:00:17,410
+geht dann durch eine Vorhersagephase, in der es entscheidet,
+
+7
+00:00:17,750 --> 00:00:20,413
+welche möglichen Wörter als nächstes kommen könnten, und weist
+
+8
+00:00:20,432 --> 00:00:23,135
+jedem dieser verschiedenen Optionen eine Wahrscheinlichkeit zu.
+
+9
+00:00:23,115 --> 00:00:25,617
+Schließlich wird in der Sampling-Phase ein Token
+
+10
+00:00:25,899 --> 00:00:29,001
+basierend auf diesen Wahrscheinlichkeiten ausgewählt. Also,
+
+11
+00:00:29,041 --> 00:00:31,623
+in diesem Diagramm, das ich auf dem Bildschirm habe, bei den Eingaben
+
+12
+00:00:31,864 --> 00:00:34,426
+von „what do you think“ könnten die nächsten möglichen Token
+
+13
+00:00:34,767 --> 00:00:37,588
+etwa „wood“ sein und so weiter. Alles, was Sie hier auf der rechten Seite sehen.
+
+14
+00:00:37,668 --> 00:00:40,591
+Jeder davon erhält eine Wahrscheinlichkeit zugewiesen. Und dann vielleicht
+
+15
+00:00:40,631 --> 00:00:43,334
+in diesem Fall entscheidet sich Claude für „about“
+
+16
+00:00:43,414 --> 00:00:46,057
+als das bestmögliche nächste Token. Also
+
+17
+00:00:46,097 --> 00:00:48,658
+hätten wir eine Phrase: „what do you think about?“
+
+18
+00:00:48,698 --> 00:00:51,942
+Dieser gesamte Prozess wird dann wiederholt, um den Satz
+
+19
+00:00:52,207 --> 00:00:55,225
+oder die gesamte Nachricht zu vervollständigen. Nun,
+
+20
+00:00:55,265 --> 00:00:58,292
+nur um sicherzustellen, dass die Dinge wirklich klar sind: Die Zahlen, die ich hier
+
+21
+00:00:58,332 --> 00:01:00,874
+zeige, sind Wahrscheinlichkeiten, die prozentuale
+
+22
+00:01:00,914 --> 00:01:03,457
+Chance, dass jeder Token ausgewählt wird. Und
+
+23
+00:01:03,557 --> 00:01:06,659
+um die Dinge mit diesen Wahrscheinlichkeiten etwas klarer zu machen, zeige ich
+
+24
+00:01:06,679 --> 00:01:09,581
+sie in einem Diagramm für den Rest dieses Videos.
+
+25
+00:01:09,602 --> 00:01:12,164
+Also immer noch die gleichen Wahrscheinlichkeiten, nur in einem
+
+26
+00:01:12,224 --> 00:01:14,766
+Format, das für uns leichter zu verstehen ist. Sie
+
+27
+00:01:14,867 --> 00:01:17,489
+bemerken auch, dass ich sie von links nach rechts sortiert habe. Es gibt
+
+28
+00:01:17,509 --> 00:01:20,370
+keine tatsächliche interne Sortierung. Ich sortiere sie nur
+
+29
+00:01:20,391 --> 00:01:23,274
+von der höchsten zur niedrigsten Wahrscheinlichkeit, um dieses Diagramm
+
+30
+00:01:23,313 --> 00:01:25,876
+etwas einfacher verständlich zu machen. Also
+
+31
+00:01:25,896 --> 00:01:29,000
+jetzt, da wir eine Erinnerung daran haben, wie Claude Text generiert,
+
+32
+00:01:29,040 --> 00:01:31,847
+möchte ich Ihnen eine Möglichkeit zeigen, wie wir diese Wahrscheinlichkeiten direkt beeinflussen
+
+33
+00:01:32,228 --> 00:01:35,057
+und steuern können, welchen Token Claude tatsächlich auswählen könnte.
+
+34
+00:01:35,137 --> 00:01:37,683
+Wir können diese Wahrscheinlichkeiten also über einen Parameter steuern,
+
+35
+00:01:37,724 --> 00:01:40,591
+der Temperatur genannt wird. Temperatur ist ein Dezimalwert
+
+36
+00:01:41,111 --> 00:01:44,036
+zwischen 0 und 1, den wir bei unserem Modellaufruf angeben.
+
+37
+00:01:44,135 --> 00:01:47,379
+Wenn wir also diese „converse“-Funktion aufrufen, beeinflusst die Temperatur
+
+38
+00:01:47,439 --> 00:01:50,043
+die genaue Verteilung der Wahrscheinlichkeiten.
+
+39
+00:01:50,084 --> 00:01:52,647
+Das ist ein wenig schwierig zu verstehen. Sie können sich also die Grafik
+
+40
+00:01:52,686 --> 00:01:55,311
+oder diese Diagramme ansehen, die ich hier habe. Oder alternativ habe ich
+
+41
+00:01:55,350 --> 00:01:58,394
+eine kurze Demo mit einer eigenen Grafik zusammengestellt,
+
+42
+00:01:59,156 --> 00:02:01,959
+um Ihnen eine bessere Vorstellung davon zu geben, was vor sich geht. Lassen Sie mich Ihnen diese Demo zeigen.
+
+43
+00:02:02,019 --> 00:02:04,543
+Okay, das ist das gleiche Diagramm, das wir gerade in dieser Grafik
+
+44
+00:02:04,582 --> 00:02:07,305
+vor einem Moment gesehen haben. Wenn wir einen Temperaturwert
+
+45
+00:02:07,346 --> 00:02:10,090
+gegen Null eingeben, wie Sie sehen werden, habe ich hier die Temperatur,
+
+46
+00:02:10,728 --> 00:02:13,473
+die höchste Wahrscheinlichkeit wird wahrscheinlicher.
+
+47
+00:02:13,592 --> 00:02:16,457
+Unsere höchste Wahrscheinlichkeit war also „about“, und sie wird
+
+48
+00:02:16,518 --> 00:02:19,043
+bis zu 100 % steigen.
+
+49
+00:02:19,103 --> 00:02:21,888
+Bei Temperaturen von Null erhalten wir also das, was wir als deterministische
+
+50
+00:02:21,927 --> 00:02:24,573
+Ausgabe bezeichnen, bei der wir immer den Token auswählen, der die höchste
+
+51
+00:02:24,712 --> 00:02:27,298
+anfängliche Wahrscheinlichkeit hat. Wenn wir dann die Temperatur erhöhen,
+
+52
+00:02:27,318 --> 00:02:30,022
+erhöht dies die Chancen, dass wir einen Token auswählen, der eine geringere anfängliche Wahrscheinlichkeit hat.
+
+53
+00:02:30,122 --> 00:02:33,590
+Wir gehen also von vielleicht 0 % Chance, „we“ als nächsten Token auszuwählen,
+
+54
+00:02:33,750 --> 00:02:36,615
+zu einer 9%igen Chance. Dies ist also die Theorie
+
+55
+00:02:36,715 --> 00:02:39,300
+hinter Temperatur, aber was bedeutet das in der realen Welt?
+
+56
+00:02:39,340 --> 00:02:42,045
+Nun, wir verwenden unterschiedliche Temperaturwerte, abhängig von der eigentlichen Aufgabe, die wir
+
+57
+00:02:42,126 --> 00:02:45,391
+erfüllen wollen. Dies sind einige Beispielbereiche und Aufgaben, die in jeden Stichprobenbereich passen könnten.
+
+58
+00:02:45,372 --> 00:02:47,914
+Für etwas wie Datenerfassung wollen wir nicht viel Zufälligkeit
+
+59
+00:02:47,955 --> 00:02:50,557
+oder Kreativität. Wenn wir Claude einen großen Textblock geben
+
+60
+00:02:50,877 --> 00:02:53,681
+und ihn bitten, sehr spezifische Informationen zu extrahieren,
+
+61
+00:02:53,762 --> 00:02:56,465
+ist keine wirkliche Kreativität erforderlich. Wir wollen nur, dass Claude den genauen Text betrachtet,
+
+62
+00:02:56,504 --> 00:02:59,427
+den wir bereitgestellt haben, und die relevantesten Informationen extrahiert.
+
+63
+00:02:59,729 --> 00:03:02,532
+Und auf der Seite mit höherer Temperatur ist es hier, wo wir kreativer werden
+
+64
+00:03:02,632 --> 00:03:05,275
+und weniger gebräuchliche Token verwenden. Wir werden wahrscheinlich
+
+65
+00:03:05,395 --> 00:03:08,038
+höhere Temperaturen verwenden, wann immer wir kreative Aufgaben durchführen, wie Brainstorming,
+
+66
+00:03:08,299 --> 00:03:11,223
+Schreiben, vielleicht wirklich kreatives Marketing, oder so etwas wie ein Witz, bei dem viele Witze
+
+67
+00:03:11,324 --> 00:03:14,088
+darauf beruhen, Wörter auf eine Weise zu verwenden, die nicht immer ganz erwartet wird.
+
+68
+00:03:14,128 --> 00:03:16,913
+Nachdem wir nun verstanden haben, worum es bei Temperatur geht,
+
+69
+00:03:16,973 --> 00:03:19,878
+kehren wir zu unserem Notebook zurück und sehen uns an, wie wir die Temperatur
+
+70
+00:03:19,899 --> 00:03:22,483
+on the fly anpassen können. Ich möchte unsere Chat-Funktion aktualisieren,
+
+71
+00:03:22,522 --> 00:03:25,908
+damit sie ein Temperaturargument entgegennimmt, das wir an unseren „create“-Funktionsaufruf übergeben werden.
+
+72
+00:03:25,889 --> 00:03:28,491
+Also füge ich innerhalb der Liste der Argumente die Temperatur hinzu und setze meine Temperatur auf 1,0.
+
+73
+00:03:28,651 --> 00:03:31,294
+Ich möchte also eher auf der kreativen Seite sein. Dann
+
+74
+00:03:31,336 --> 00:03:33,838
+nehme ich dieses Argument entgegen und füge es als Temperatur in das Params-Objekt ein.
+
+75
+00:03:33,878 --> 00:03:36,562
+Und das ist alles, was wir tun müssen, um die Unterstützung für die Anpassung der Temperatur
+
+76
+00:03:36,581 --> 00:03:39,985
+in unserer Anwendung hinzuzufügen. Um das zu testen, führe ich nun diese Zelle erneut aus.
+
+77
+00:03:40,366 --> 00:03:42,989
+Ich gehe dann zur nächsten Zelle und bitte Claude, eine einzeilige Filmidee zu generieren.
+
+78
+00:03:43,028 --> 00:03:45,733
+Und zunächst gebe ich eine Temperatur von 0,0 an.
+
+79
+00:03:45,793 --> 00:03:48,496
+Theoretisch sollte ich nun Filmideen zurückbekommen, die immer ein wenig ähnlich sind.
+
+80
+00:03:48,575 --> 00:03:51,438
+Ich führe das also aus. Und
+
+81
+00:03:51,498 --> 00:03:54,062
+beim ersten Mal bekomme ich einen Zeitreise-Archäologen.
+
+82
+00:03:54,102 --> 00:03:56,743
+Sie werden sehen, dass dies ein sehr häufiges Muster ist, zumindest für mich.
+
+83
+00:03:56,804 --> 00:03:59,426
+Sehr oft, wenn ich eine Temperatur von Null habe, bekomme ich Filmideen,
+
+84
+00:03:59,546 --> 00:04:02,310
+die sich um einen Zeitreisenden drehen. Wenn ich das also noch einmal ausführe, werde ich wahrscheinlich wieder etwas
+
+85
+00:04:02,349 --> 00:04:04,951
+mit Zeitreise sehen. Ja, das Gleiche. Vielleicht noch einmal.
+
+86
+00:04:04,991 --> 00:04:07,735
+Und ja, die gleiche Art von Idee, ein verbitterter Zeitreisehistoriker.
+
+87
+00:04:08,175 --> 00:04:11,117
+Lassen Sie uns nun unsere Temperatur ein wenig anpassen, um Claude hoffentlich zu ermutigen, uns
+
+88
+00:04:11,138 --> 00:04:13,661
+originellere oder kreativere Ideen zu geben. Ich versuche, meine Temperatur auf 1,0 zu erhöhen.
+
+89
+00:04:13,800 --> 00:04:17,593
+Wenn ich das nun noch einmal ausführe, werde ich hoffentlich keine Idee über einen verbitterten Zeitreisenden oder Ähnliches bekommen.
+
+90
+00:04:17,632 --> 00:04:20,136
+Und fast sofort sehen Sie, dass ich das tue. Das sollten Sie also beachten.
+
+91
+00:04:20,156 --> 00:04:22,838
+Nur weil Sie die Temperatur erhöhen, bedeutet das nicht, dass Sie immer dramatisch andere Ideen bekommen.
+
+92
+00:04:22,877 --> 00:04:25,620
+Es erhöht lediglich die Chancen, eine andere zu bekommen. Wenn ich das also
+
+93
+00:04:25,661 --> 00:04:28,264
+noch einmal ausführe, bekomme ich vielleicht eine kreativere Idee.
+
+94
+00:04:28,324 --> 00:04:31,466
+Okay, das ist definitiv kreativer. Diesmal nichts mit Zeitreisen. Und
+
+95
+00:04:31,666 --> 00:04:34,370
+hier ist noch ein Test. Und
+
+96
+00:04:34,389 --> 00:04:36,992
+da haben wir es wieder, nichts mit Zeitreisen oder so etwas.
+
+97
+00:04:37,673 --> 00:04:40,495
+Alles klar, das ist also Temperatur. Denken Sie daran, es gibt allgemeine Richtlinien: Immer wenn
+
+98
+00:04:40,536 --> 00:04:43,218
+wir Aufgaben erledigen, die weniger Kreativität erfordern, oder wenn wir eine sehr deterministische Ausgabe wünschen,
+
+99
+00:04:44,100 --> 00:04:46,738
+wollen wir diesen niedrigeren Temperaturwert verwenden. Und wenn wir eine Aufgabe haben,
+
+100
+00:04:46,778 --> 00:04:49,985
+die etwas mehr Kreativität erfordert, dann sollten wir darüber nachdenken, die Temperatur
+
+101
+00:04:50,386 --> 00:04:53,031
+ein wenig zu erhöhen.
+
+102
+00:04:53,050 --> 00:04:55,735
+Das ist alles, was wir tun müssen, um die Unterstützung für die Anpassung der Temperatur
+
+103
+00:04:55,776 --> 00:04:58,439
+in unserer Anwendung hinzuzufügen. Um das zu testen, führe ich nun diese Zelle erneut aus.
+
+104
+00:04:59,040 --> 00:05:01,646
+Ich gehe dann zur nächsten Zelle und bitte Claude, eine einzeilige Filmidee zu generieren.
+
+105
+00:05:01,685 --> 00:05:04,350
+Und zunächst gebe ich eine Temperatur von 0,0 an.
+
+106
+00:05:04,391 --> 00:05:07,235
+Theoretisch sollte ich nun Filmideen zurückbekommen, die immer ein wenig ähnlich sind.
+
+107
+00:05:07,276 --> 00:05:10,125
+Ich führe das also aus. Und beim ersten Mal bekomme ich einen Zeitreise-Archäologen.
+
+108
+00:05:10,185 --> 00:05:12,836
+Sie werden sehen, dass dies ein sehr häufiges Muster ist, zumindest für mich.
+
+109
+00:05:12,855 --> 00:05:15,745
+Sehr oft, wenn ich eine Temperatur von Null habe, bekomme ich Filmideen, die sich um einen Zeitreisenden drehen.
+
+110
+00:05:15,766 --> 00:05:18,314
+Wenn ich das also noch einmal ausführe, werde ich wahrscheinlich wieder etwas mit Zeitreise sehen.
+
+111
+00:05:18,355 --> 00:05:21,139
+Ja, das Gleiche. Vielleicht noch einmal.
+
+112
+00:05:21,240 --> 00:05:24,144
+Und ja, die gleiche Art von Idee, ein verbitterter Zeitreisehistoriker.
+
+113
+00:05:24,185 --> 00:05:26,730
+Lassen Sie uns nun unsere Temperatur ein wenig anpassen, um Claude hoffentlich zu ermutigen, uns originellere
+
+114
+00:05:26,769 --> 00:05:29,334
+oder kreativere Ideen zu geben. Ich versuche, meine Temperatur auf 1,0 zu erhöhen.
+
+115
+00:05:29,375 --> 00:05:31,939
+Wenn ich das nun noch einmal ausführe, werde ich hoffentlich keine Idee über einen verbitterten Zeitreisenden oder Ähnliches bekommen.
+
+116
+00:05:32,279 --> 00:05:35,225
+Und fast sofort sehen Sie, dass ich das tue. Das sollten Sie also beachten.
+
+117
+00:05:35,264 --> 00:05:38,029
+Nur weil Sie die Temperatur erhöhen, bedeutet das nicht, dass Sie immer dramatisch andere Ideen bekommen.
+
+118
+00:05:38,490 --> 00:05:40,995
+Es erhöht lediglich die Chancen, eine andere zu bekommen. Wenn ich das also noch einmal ausführe, bekomme ich vielleicht eine
+
+119
+00:05:41,035 --> 00:05:44,093
+kreativere Idee. Okay, das ist definitiv kreativer. Diesmal nichts mit Zeitreisen. Und
+
+120
+00:05:44,314 --> 00:05:46,918
+hier ist noch ein Test. Und da haben wir es wieder, nichts mit Zeitreisen oder so etwas.
+
+121
+00:05:46,999 --> 00:05:49,584
+Alles klar, das ist also Temperatur.
+
+122
+00:05:49,884 --> 00:05:52,408
+Denken Sie daran, es gibt allgemeine Richtlinien: Immer wenn wir Aufgaben erledigen, die weniger Kreativität erfordern,
+
+123
+00:05:52,449 --> 00:05:55,213
+oder wenn wir eine sehr deterministische Ausgabe wünschen, wollen wir diesen
+
+124
+00:05:55,235 --> 00:05:57,838
+niedrigeren Temperaturwert verwenden. Und wenn wir eine Aufgabe haben, die etwas mehr Kreativität erfordert,
+
+125
+00:05:57,879 --> 00:06:00,444
+dann sollten wir darüber nachdenken, die Temperatur ein wenig zu erhöhen.

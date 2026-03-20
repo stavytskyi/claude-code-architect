@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Features of Claude",
+  "section_index": 8,
+  "lesson_number": 56,
+  "lesson_index_in_section": 6,
+  "title": "Rules of prompt caching",
+  "lesson_type": "video",
+  "lesson_id": "287770",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287770",
+  "saved_at": "2026-03-19T18:15:57.565Z",
+  "media_id": "iYim3gm0",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Prompt caching in Claude works by storing the computational work done on your messages so it can be reused in follow-up requests. This makes subsequent requests both faster and cheaper to execute, but only when you're repeatedly sending identical content. The process is straightforward: your initial request writes processing work to the cache, and follow-up requests can read from that cache instead of reprocessing the same content. The cache lives for one hour, so this feature is only useful if ",
+  "video": {
+    "duration": 401,
+    "poster": "https://cdn.jwplayer.com/v2/media/iYim3gm0/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/5z8iFYXN.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ljUcUD5S.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/t55izbjo.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Vrem8zgi.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/J52q8Iqn.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/wlrjlQit.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/m10xmr8a.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/iYim3gm0-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/iYim3gm0.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/iYim3gm0-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 6928748
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/iYim3gm0-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 7685185
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/iYim3gm0-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 9008083
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/iYim3gm0-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 12089612
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/iYim3gm0-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 5684982
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/iYim3gm0-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 16110018
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Features of Claude",
+  "section_index": 8,
+  "lesson_number": 57,
+  "lesson_index_in_section": 7,
+  "title": "Prompt caching in action",
+  "lesson_type": "video",
+  "lesson_id": "287774",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287774",
+  "saved_at": "2026-03-19T18:15:57.568Z",
+  "media_id": "ir6DA8Ye",
+  "downloads": [
+    "003_caching.ipynb"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Prompt caching is a powerful optimization feature that makes your API requests both faster and cheaper when you're repeatedly sending the same content to Claude. Let's explore how to implement it effectively in your applications. How Prompt Caching Works When you enable prompt caching, the first request writes content to a cache that lives for one hour. Follow-up requests can then read from this cache instead of processing the same content again. This is particularly valuable when you're sending",
+  "video": {
+    "duration": 441,
+    "poster": "https://cdn.jwplayer.com/v2/media/ir6DA8Ye/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/RbN1JjEv.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/cNABLntQ.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/AaMXVnTG.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/sDeKE5xJ.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/eN1p9QwO.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/olHggv17.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ReZRFd98.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/ir6DA8Ye-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/ir6DA8Ye.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ir6DA8Ye-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 8335127
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ir6DA8Ye-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 9847551
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ir6DA8Ye-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 11725057
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ir6DA8Ye-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 17230184
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ir6DA8Ye-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 6253938
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ir6DA8Ye-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 24595272
+      }
+    ]
+  }
+}

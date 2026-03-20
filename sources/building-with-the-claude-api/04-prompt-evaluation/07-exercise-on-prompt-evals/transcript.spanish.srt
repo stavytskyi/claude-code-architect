@@ -1,0 +1,351 @@
+1
+00:00:00,031 --> 00:00:02,575
+Probemos un ejercicio para mejorar nuestro flujo de trabajo de
+
+2
+00:00:02,595 --> 00:00:05,158
+evaluación de prompts. Aquí está la tarea que les daré. Quiero mejorar
+
+3
+00:00:05,198 --> 00:00:07,804
+nuestro modelo un poco más proporcionándole más contexto sobre cómo
+
+4
+00:00:07,944 --> 00:00:10,747
+debe ser una buena solución en realidad.
+
+5
+00:00:10,929 --> 00:00:13,432
+A primera vista, esto podría sonar un poco desafiante, pero resulta
+
+6
+00:00:14,073 --> 00:00:16,638
+que solo tienes que seguir dos pasos para agregar este contexto
+
+7
+00:00:16,718 --> 00:00:19,282
+adicional. Así que en el paso uno,
+
+8
+00:00:19,301 --> 00:00:21,966
+les animo a volver al prompt donde generamos nuestro conjunto de datos.
+
+9
+00:00:22,065 --> 00:00:24,987
+Y dentro de ese prompt, intenten pedirle algunos criterios de solución
+
+10
+00:00:25,068 --> 00:00:27,890
+para que se incluyan en cada caso de prueba.
+
+11
+00:00:27,931 --> 00:00:30,794
+Así que, idealmente, nuestros casos de prueba que podrían salir
+
+12
+00:00:30,814 --> 00:00:33,316
+ahora deberían tener alguna clave de criterios de solución adicional,
+
+13
+00:00:33,496 --> 00:00:36,018
+que podría parecerse a lo que ven aquí.
+
+14
+00:00:36,078 --> 00:00:38,761
+Así que podría decir algo sobre cómo sería una buena solución.
+
+15
+00:00:38,841 --> 00:00:41,622
+Tal vez digan, bueno, una buena solución incluiría esta característica
+
+16
+00:00:41,683 --> 00:00:44,625
+y esta característica y esta característica.
+
+17
+00:00:44,665 --> 00:00:47,709
+Una vez que tengamos estos criterios de solución adicionales,
+
+18
+00:00:47,808 --> 00:00:50,674
+podemos insertarlos en nuestro prompt de modelo calificador.
+
+19
+00:00:50,735 --> 00:00:53,439
+Así que podrían encontrar el área existente de ese prompt
+
+20
+00:00:53,460 --> 00:00:56,543
+donde ponemos nuestra solución a evaluar, y luego justo después
+
+21
+00:00:56,603 --> 00:00:59,247
+de ella, podrían añadir esos criterios de solución recién generados.
+
+22
+00:00:59,287 --> 00:01:01,851
+Y eso es todo lo que realmente se necesitaría para darle a nuestro modelo calificador
+
+23
+00:01:01,911 --> 00:01:04,855
+una mejor idea de cómo sería una buena solución.
+
+24
+00:01:04,896 --> 00:01:07,459
+Como siempre, les animo a pausar el video ahora mismo
+
+25
+00:01:07,500 --> 00:01:10,224
+y a intentar este ejercicio.
+
+26
+00:01:10,243 --> 00:01:12,927
+De lo contrario, vamos a repasar una solución ahora mismo.
+
+27
+00:01:12,968 --> 00:01:15,843
+Así que la solución realmente serán solo estos dos pasos separados.
+
+28
+00:01:15,862 --> 00:01:18,427
+Debería ser bastante sencillo.
+
+29
+00:01:19,269 --> 00:01:21,993
+Para empezar, de vuelta en mi cuaderno, voy a encontrar nuestra función
+
+30
+00:01:22,474 --> 00:01:25,140
+"generar conjunto de datos". Y dentro de ella, encontraré el prompt
+
+31
+00:01:25,280 --> 00:01:28,004
+realmente grande que pusimos. Y luego, cuando pidamos cada uno
+
+32
+00:01:28,064 --> 00:01:30,769
+de estos diferentes casos de prueba, diré que además de una tarea
+
+33
+00:01:30,829 --> 00:01:33,454
+en el formato de salida, también quiero obtener algunos criterios de solución.
+
+34
+00:01:33,495 --> 00:01:36,076
+Y luego pondré una cadena de texto aquí solo para darle a nuestro modelo
+
+35
+00:01:36,096 --> 00:01:38,640
+una indicación de cuál debería ser esta clave en realidad.
+
+36
+00:01:38,700 --> 00:01:41,284
+Así que pediré algunos criterios clave para evaluar la solución.
+
+37
+00:01:41,384 --> 00:01:44,067
+Y eso es prácticamente todo.
+
+38
+00:01:45,170 --> 00:01:47,753
+Así que voy a volver a ejecutar la celda.
+
+39
+00:01:47,793 --> 00:01:50,918
+Voy a ir a la celda de abajo y regenerar el conjunto de datos.
+
+40
+00:01:50,938 --> 00:01:54,802
+Ok, solo un par de segundos, debería estar hecho.
+
+41
+00:01:54,843 --> 00:01:59,329
+Ahí está. Así que ahora deberíamos tener un archivo actualizado "dataset.json".
+
+42
+00:01:59,370 --> 00:02:02,513
+Voy a abrir ese archivo.
+
+43
+00:02:02,534 --> 00:02:05,269
+Y ahora debería ver algunas tareas actualizadas aquí, todavía con el formato,
+
+44
+00:02:05,310 --> 00:02:07,823
+pero ahora también tengo algunos criterios de solución.
+
+45
+00:02:07,843 --> 00:02:11,807
+Así que los criterios de solución, podemos repasarlos, por supuesto,
+
+46
+00:02:11,828 --> 00:02:15,032
+los suyos serán diferentes a los míos, pero dará una idea de cómo
+
+47
+00:02:15,072 --> 00:02:17,615
+será una buena solución en realidad.
+
+48
+00:02:17,675 --> 00:02:20,359
+Siguiente es el paso número dos.
+
+49
+00:02:20,399 --> 00:02:23,081
+Vamos a encontrar nuestra función "calificar por modelo"
+
+50
+00:02:23,141 --> 00:02:25,944
+y específicamente el prompt dentro de ella.
+
+51
+00:02:25,965 --> 00:02:28,508
+Y vamos a incluir estos criterios de solución recién generados.
+
+52
+00:02:28,549 --> 00:02:31,132
+De nuevo, solo para decirle al modelo calificador cómo es una buena solución.
+
+53
+00:02:31,151 --> 00:02:33,754
+Así que para eso, volveré al cuaderno.
+
+54
+00:02:33,794 --> 00:02:36,361
+Me desplazaré hacia abajo y encontraré esa función "calificar por modelo".
+
+55
+00:02:36,521 --> 00:02:39,167
+Aquí está justo aquí.
+
+56
+00:02:39,206 --> 00:02:41,711
+Así que voy a encontrar el prompt.
+
+57
+00:02:42,233 --> 00:02:44,877
+Ya estamos incluyendo la tarea original, la salida que se generó.
+
+58
+00:02:44,918 --> 00:02:47,622
+Y luego, justo después de eso, voy a poner una nota al modelo
+
+59
+00:02:47,924 --> 00:02:50,468
+y simplemente decir, aquí hay algunos criterios que deben usar para evaluar la solución.
+
+60
+00:02:50,508 --> 00:02:53,955
+Así que criterios que deben usar para evaluar la solución.
+
+61
+00:02:54,014 --> 00:02:56,520
+Voy a poner algunas etiquetas.
+
+62
+00:02:56,539 --> 00:02:59,508
+Y les diré por qué estamos añadiendo estas etiquetas muy pronto
+
+63
+00:02:59,549 --> 00:03:02,151
+mientras empezamos a discutir la ingeniería de prompts.
+
+64
+00:03:02,312 --> 00:03:04,814
+Y luego voy a interpolar desde el caso de prueba,
+
+65
+00:03:04,835 --> 00:03:07,657
+nuestros criterios de solución.
+
+66
+00:03:07,677 --> 00:03:10,381
+Y esa clave de ahí, recuerden que nuestro caso de prueba son realmente estos objetos,
+
+67
+00:03:11,322 --> 00:03:13,903
+cada uno de estos objetos uno por uno.
+
+68
+00:03:14,125 --> 00:03:17,649
+Así que sabemos porque lo vemos aquí dentro de este archivo,
+
+69
+00:03:17,677 --> 00:03:20,402
+hay una clave dentro de ese diccionario de criterios de solución.
+
+70
+00:03:20,442 --> 00:03:22,945
+Así que estamos tomando esa frase de ahí y poniéndola aquí.
+
+71
+00:03:23,346 --> 00:03:25,709
+Todo bien, así que ahora es hora de ejecutar la celda.
+
+72
+00:03:25,889 --> 00:03:28,572
+Y vamos a volver a ejecutar nuestra pipeline y ver cómo está funcionando todo.
+
+73
+00:03:28,632 --> 00:03:31,455
+Así que bajaré a la función "ejecutar evaluación"
+
+74
+00:03:31,476 --> 00:03:34,281
+y justo después es donde ejecutamos todo.
+
+75
+00:03:34,321 --> 00:03:36,945
+Así que ejecutaré eso.
+
+76
+00:03:37,725 --> 00:03:40,208
+Y luego obtenemos nuestra puntuación actualizada de vuelta.
+
+77
+00:03:40,227 --> 00:03:42,909
+Ahora quiero imprimir los resultados muy rápidamente, solo para que podamos ver
+
+78
+00:03:42,949 --> 00:03:45,613
+cómo esto va a afectar la salida real.
+
+79
+00:03:45,654 --> 00:03:48,377
+Así que haremos otra impresión de JSON.dumps,
+
+80
+00:03:48,738 --> 00:04:00,102
+resultados con una indentación de dos.
+
+81
+00:04:00,123 --> 00:04:02,606
+Así que ahora podemos ver la salida de nuestro modelo.
+
+82
+00:04:02,626 --> 00:04:05,190
+Esa es la salida producida real.
+
+83
+00:04:05,231 --> 00:04:07,774
+Aquí está nuestro caso de prueba, así que podemos echar un vistazo a la tarea
+
+84
+00:04:07,814 --> 00:04:10,458
+y a los criterios de solución.
+
+85
+00:04:10,579 --> 00:04:13,261
+Aquí está la puntuación, en este caso fue 9,
+
+86
+00:04:13,280 --> 00:04:16,004
+y ahora esperamos que nuestra sección de razonamiento, que es producida por el modelo calificador,
+
+87
+00:04:16,024 --> 00:04:18,607
+sea un poco más detallada de lo que era antes
+
+88
+00:04:18,626 --> 00:04:21,249
+porque estamos incluyendo esos criterios de solución.

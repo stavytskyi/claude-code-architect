@@ -1,0 +1,130 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Prompt evaluation",
+  "section_index": 4,
+  "lesson_number": 22,
+  "lesson_index_in_section": 7,
+  "title": "Exercise on prompt evals",
+  "lesson_type": "video",
+  "lesson_id": "287738",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287738",
+  "saved_at": "2026-03-19T18:15:57.472Z",
+  "media_id": "0TnV7jUw",
+  "downloads": [
+    "001_prompt_evals_complete.ipynb"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Exercise on prompt evals This video is still being processed. Please check back later and refresh the page. Uh oh! Something went wrong, please try again. Downloads 001_prompt_evals_complete.ipynb",
+  "video": {
+    "duration": 284,
+    "poster": "https://cdn.jwplayer.com/v2/media/0TnV7jUw/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/8BUTCpzr.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/xKTptsKf.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/2L3o7JQX.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/bQdupGTb.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/W7nimnec.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/UaUbVKJU.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ltj92vVx.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/0TnV7jUw-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/0TnV7jUw.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/0TnV7jUw-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 5690231
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/0TnV7jUw-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 6900957
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/0TnV7jUw-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 8474521
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/0TnV7jUw-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 13745793
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/0TnV7jUw-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 4031661
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/0TnV7jUw-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 21777902
+      }
+    ]
+  }
+}

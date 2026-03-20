@@ -1,0 +1,375 @@
+1
+00:00:00,031 --> 00:00:02,694
+En este módulo, nos centraremos en flujos de trabajo y
+
+2
+00:00:02,714 --> 00:00:05,216
+agentes. Sumerjámonos de inmediato para entender
+
+3
+00:00:05,237 --> 00:00:07,799
+qué son estas cosas. Los flujos de trabajo y agentes
+
+4
+00:00:07,839 --> 00:00:10,563
+son estrategias que utilizamos para manejar las tareas del usuario que
+
+5
+00:00:10,622 --> 00:00:13,766
+Claude no puede completar en una sola solicitud. Créelo
+
+6
+00:00:13,805 --> 00:00:16,349
+o no, ya has estado creando flujos de trabajo y
+
+7
+00:00:16,489 --> 00:00:19,132
+agentes a lo largo de este curso. Por ejemplo, al aprender
+
+8
+00:00:19,172 --> 00:00:21,914
+sobre herramientas, alimentamos tareas a Claude y
+
+9
+00:00:21,954 --> 00:00:24,538
+confiamos en Claude para que descubriera cómo completarlas usando
+
+10
+00:00:24,617 --> 00:00:27,961
+algunas herramientas proporcionadas. Ese fue un ejemplo de agente.
+
+11
+00:00:27,942 --> 00:00:30,466
+Ahora, aquí está la regla general que usamos cada vez que intentamos
+
+12
+00:00:30,506 --> 00:00:33,329
+decidir si crear un flujo de trabajo o un agente.
+
+13
+00:00:33,951 --> 00:00:36,475
+Si tenemos una idea muy precisa de la tarea que necesitamos
+
+14
+00:00:36,515 --> 00:00:39,058
+completar y conocemos la secuencia exacta de pasos que se
+
+15
+00:00:39,118 --> 00:00:42,103
+utilizan para completarla, usaremos un flujo de trabajo. De lo contrario,
+
+16
+00:00:42,124 --> 00:00:44,868
+si no estamos muy seguros de los detalles de una tarea que Claude
+
+17
+00:00:44,908 --> 00:00:47,531
+necesita resolver, usaremos un agente. En este video
+
+18
+00:00:47,652 --> 00:00:50,176
+y los próximos, nos enfocaremos al 100% en
+
+19
+00:00:50,216 --> 00:00:52,740
+flujos de trabajo. Les mostraré varios ejemplos de
+
+20
+00:00:52,780 --> 00:00:55,384
+flujos de trabajo, así que echemos un vistazo al primero ahora mismo.
+
+21
+00:00:55,424 --> 00:00:58,469
+Imaginemos que estamos construyendo una pequeña aplicación web.
+
+22
+00:00:58,850 --> 00:01:01,673
+El objetivo de esta aplicación es permitir a un usuario arrastrar y soltar una imagen
+
+23
+00:01:01,795 --> 00:01:04,438
+de alguna pieza metálica en la pantalla.
+
+24
+00:01:04,459 --> 00:01:07,423
+Luego tomaremos esa imagen y de alguna manera construiremos un modelo 3D
+
+25
+00:01:07,563 --> 00:01:10,227
+a partir de ella. Luego le devolveremos al usuario algo
+
+26
+00:01:10,268 --> 00:01:12,911
+llamado un archivo STEP. Ahora, si no estás familiarizado con un archivo STEP,
+
+27
+00:01:12,932 --> 00:01:15,594
+no te preocupes, un archivo STEP es simplemente un estándar
+
+28
+00:01:15,614 --> 00:01:18,378
+de la industria para comunicar o compartir modelos 3D.
+
+29
+00:01:18,858 --> 00:01:21,501
+Así que, esencialmente, estamos haciendo un modelo 3D a partir de una imagen.
+
+30
+00:01:22,082 --> 00:01:24,787
+Ahora, incluso si no estás muy familiarizado con el modelado 3D, con un poco
+
+31
+00:01:24,807 --> 00:01:27,370
+de ayuda y un poco de tiempo, te apuesto a que podrías averiguar
+
+32
+00:01:27,390 --> 00:01:30,173
+una forma de implementar esta aplicación. Así es
+
+33
+00:01:30,192 --> 00:01:32,736
+como podríamos hacerlo. Podríamos tomar la imagen que el usuario
+
+34
+00:01:32,796 --> 00:01:35,299
+subió y dársela a Claude pidiéndole que
+
+35
+00:01:35,359 --> 00:01:37,944
+describa este objeto con gran detalle. Luego
+
+36
+00:01:37,963 --> 00:01:40,609
+podríamos tomar esa descripción, dársela de nuevo a Claude
+
+37
+00:01:40,670 --> 00:01:43,537
+por separado y pedirle a Claude que use una biblioteca de Python
+
+38
+00:01:43,596 --> 00:01:46,424
+llamada CAD Query para modelar el objeto. CAD
+
+39
+00:01:46,444 --> 00:01:49,090
+Query es una biblioteca de Python que te permite hacer modelado
+
+40
+00:01:49,251 --> 00:01:51,778
+sólido en 3D, y puedes generar un archivo STEP
+
+41
+00:01:51,817 --> 00:01:54,382
+a partir de ese proceso. Ahora, es totalmente posible
+
+42
+00:01:54,462 --> 00:01:57,248
+que Claude no obtenga este modelo completamente
+
+43
+00:01:57,388 --> 00:01:59,974
+preciso la primera vez. Así que, una vez que construyamos este
+
+44
+00:02:00,093 --> 00:02:02,698
+modelo inicial, podríamos decidir añadir un pequeño paso de
+
+45
+00:02:02,759 --> 00:02:05,364
+verificación de errores, donde podríamos crear una representación
+
+46
+00:02:05,384 --> 00:02:08,028
+como una imagen plana, y luego darle esa imagen
+
+47
+00:02:08,189 --> 00:02:11,034
+de nuevo a Claude y preguntarle qué tan bien
+
+48
+00:02:11,134 --> 00:02:14,241
+esta imagen representa la imagen original que subió el usuario.
+
+49
+00:02:14,355 --> 00:02:17,181
+Y si Claude decide que hay problemas importantes en nuestra representación,
+
+50
+00:02:17,641 --> 00:02:20,325
+entonces podemos volver al segundo paso y pedirle a Claude que intente
+
+51
+00:02:20,366 --> 00:02:22,871
+renderizar la pieza de nuevo. Podemos repetir este
+
+52
+00:02:22,911 --> 00:02:25,495
+proceso una y otra vez hasta que, con suerte, finalmente terminemos
+
+53
+00:02:25,555 --> 00:02:28,360
+con algún tipo de modelo preciso de la pieza original.
+
+54
+00:02:28,800 --> 00:02:31,305
+Ahora, lo importante de entender aquí es que este es un
+
+55
+00:02:31,485 --> 00:02:34,050
+flujo completo de pasos que podemos imaginar
+
+56
+00:02:34,090 --> 00:02:36,633
+de antemano. Podemos sentarnos y diseñar todo
+
+57
+00:02:36,673 --> 00:02:39,395
+este proceso. Podríamos escribir fácilmente algo de código para implementarlo.
+
+58
+00:02:39,455 --> 00:02:42,138
+De hecho, he implementado previamente
+
+59
+00:02:42,198 --> 00:02:45,341
+algo casi exactamente igual a esto. Debido a que podemos enumerar explícitamente
+
+60
+00:02:45,381 --> 00:02:48,264
+y detallar todos estos pasos de antemano,
+
+61
+00:02:48,283 --> 00:02:50,885
+nos referiremos a esto como un flujo de trabajo. Recuerda,
+
+62
+00:02:50,925 --> 00:02:53,588
+definimos un flujo de trabajo como una serie de llamadas
+
+63
+00:02:53,609 --> 00:02:56,170
+a Claude destinadas a resolver un problema muy específico,
+
+64
+00:02:56,290 --> 00:02:58,793
+donde sabemos exactamente cuáles se supone que son esos pasos
+
+65
+00:02:58,832 --> 00:03:01,716
+de antemano. Este flujo de trabajo de modelado que he descrito
+
+66
+00:03:01,735 --> 00:03:04,318
+es un ejemplo de algo que llamamos un evaluador
+
+67
+00:03:04,538 --> 00:03:07,141
+optimizador. La idea detrás de este flujo de trabajo es que
+
+68
+00:03:07,201 --> 00:03:10,085
+introducimos alguna entrada en algo llamado productor. En
+
+69
+00:03:10,224 --> 00:03:12,908
+nuestro caso, el productor es Claude usando la biblioteca
+
+70
+00:03:12,989 --> 00:03:15,651
+CAD Query para modelar una pieza y luego generar
+
+71
+00:03:15,671 --> 00:03:18,294
+una representación de la misma. Esta salida, la
+
+72
+00:03:18,335 --> 00:03:21,318
+representación, se introduce en algo llamado calificador. El
+
+73
+00:03:21,359 --> 00:03:24,383
+calificador mirará la salida y decidirá si cumple algunos criterios.
+
+74
+00:03:24,923 --> 00:03:27,425
+Si lo hace, el flujo de trabajo termina. De lo contrario,
+
+75
+00:03:27,486 --> 00:03:30,008
+si la salida no cumple algunos criterios, se proporciona
+
+76
+00:03:30,088 --> 00:03:33,112
+retroalimentación al productor, que tiene la oportunidad
+
+77
+00:03:33,193 --> 00:03:35,756
+de mejorar la salida de alguna manera. Este ciclo
+
+78
+00:03:35,795 --> 00:03:38,479
+se repetirá hasta que finalmente el calificador
+
+79
+00:03:38,498 --> 00:03:41,081
+acepte la salida. Ahora, en este momento, probablemente
+
+80
+00:03:41,102 --> 00:03:43,985
+tienes una idea algo razonable de qué es esto del
+
+81
+00:03:44,025 --> 00:03:46,848
+evaluador optimizador. Pero probablemente te estés preguntando, vale,
+
+82
+00:03:47,288 --> 00:03:50,051
+¿qué está pasando exactamente con estos flujos de trabajo? Así que hay
+
+83
+00:03:50,072 --> 00:03:52,854
+algo que quiero aclarar aquí muy rápidamente. Identificar
+
+84
+00:03:52,895 --> 00:03:55,437
+flujos de trabajo no nos hace nada inherentemente.
+
+85
+00:03:55,497 --> 00:03:58,239
+Todavía tenemos que escribir el código real para implementarlos.
+
+86
+00:03:58,278 --> 00:04:00,820
+La única razón por la que estamos
+
+87
+00:04:00,841 --> 00:04:03,423
+discutiendo flujos de trabajo y la razón por la que verás los flujos de trabajo como
+
+88
+00:04:03,503 --> 00:04:06,105
+un tema de discusión popular es que muchos otros
+
+89
+00:04:06,205 --> 00:04:09,027
+ingenieros han implementado flujos de trabajo utilizando estos mismos
+
+90
+00:04:09,048 --> 00:04:11,871
+patrones y han encontrado mucho éxito. Así que
+
+91
+00:04:11,890 --> 00:04:14,492
+la razón por la que te muestro estos diferentes flujos de trabajo es para que puedas
+
+92
+00:04:14,693 --> 00:04:17,595
+usar estos mismos patrones en tus propios proyectos y
+
+93
+00:04:17,656 --> 00:04:20,317
+esperemos encontrar algo de éxito con ellos porque han funcionado
+
+94
+00:04:20,358 --> 00:04:21,798
+bien para otros ingenieros.

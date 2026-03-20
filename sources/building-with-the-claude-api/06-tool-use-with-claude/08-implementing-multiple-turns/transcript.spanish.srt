@@ -1,0 +1,1335 @@
+1
+00:00:00,419 --> 00:00:02,942
+Ahora que hemos terminado esa refactorización, vamos a empezar a implementar
+
+2
+00:00:03,041 --> 00:00:05,905
+una función como esta función de conversación. Y
+
+3
+00:00:05,985 --> 00:00:08,810
+en realidad, nuestra implementación real va a ser casi idéntica
+
+4
+00:00:08,849 --> 00:00:11,474
+a lo que ven aquí en el lado derecho. Recuerden, el
+
+5
+00:00:11,534 --> 00:00:14,377
+objetivo de esta función es seguir llamando
+
+6
+00:00:14,416 --> 00:00:17,381
+a Claude hasta que ya no pida usar una herramienta. Cuando
+
+7
+00:00:17,420 --> 00:00:19,945
+ya no pida usar una herramienta, esa es una señal para nosotros de que
+
+8
+00:00:19,984 --> 00:00:22,568
+Claude tiene una respuesta final lista para que la enviemos
+
+9
+00:00:22,608 --> 00:00:25,692
+de vuelta a nuestros usuarios. Y lo primero que debemos entender
+
+10
+00:00:25,751 --> 00:00:28,335
+aquí es cómo sabemos si Claude quiere
+
+11
+00:00:28,396 --> 00:00:30,920
+usar una herramienta o no. Podemos simplemente echar un vistazo a
+
+12
+00:00:30,960 --> 00:00:33,804
+la respuesta del mensaje y ver si hay un bloque de uso de herramienta
+
+13
+00:00:33,884 --> 00:00:36,506
+dentro. Pero hay una forma un poco más conveniente
+
+14
+00:00:36,588 --> 00:00:39,091
+de hacer esto. De vuelta en mi cuaderno, voy a
+
+15
+00:00:39,131 --> 00:00:41,774
+ejecutar esa pequeña muestra de nuevo, donde estoy utilizando
+
+16
+00:00:41,895 --> 00:00:44,499
+mensajes de cliente, crear directamente, sin usar nuestra función de chat.
+
+17
+00:00:44,539 --> 00:00:47,103
+Puedo ejecutar eso, y aquí está mi
+
+18
+00:00:47,325 --> 00:00:49,832
+respuesta del mensaje. Ahora, justo aquí, notarán
+
+19
+00:00:49,851 --> 00:00:52,639
+que hay un campo llamado 'Stop Reason', y
+
+20
+00:00:52,679 --> 00:00:55,807
+está establecido en una cadena 'tool_use'.
+
+21
+00:00:55,828 --> 00:00:58,729
+Así que déjenme hablarles un poco sobre ese campo. Este
+
+22
+00:00:58,770 --> 00:01:01,273
+campo nos dice por qué Claude decidió dejar de
+
+23
+00:01:01,332 --> 00:01:03,935
+generar más texto. Nuestro valor actual de
+
+24
+00:01:03,975 --> 00:01:06,518
+'tool_use' es una señal para nosotros de que Claude ha decidido
+
+25
+00:01:06,537 --> 00:01:09,501
+que necesita llamar a una herramienta. Así que si nuestro mensaje de respuesta,
+
+26
+00:01:09,561 --> 00:01:12,102
+el mensaje del asistente que recibimos de Claude tiene
+
+27
+00:01:12,162 --> 00:01:14,665
+un 'stop_reason' de 'tool_use', esa es una señal muy clara e
+
+28
+00:01:14,706 --> 00:01:17,748
+inmediata de que Claude quiere usar una herramienta. Hay
+
+29
+00:01:17,808 --> 00:01:20,331
+otros posibles valores para 'stop_reason'. Y
+
+30
+00:01:20,370 --> 00:01:23,013
+podríamos verificar estos, pero definitivamente el que vas a verificar con más frecuencia
+
+31
+00:01:23,054 --> 00:01:25,897
+probablemente será 'tool_use'.
+
+32
+00:01:25,917 --> 00:01:28,459
+Así que así es como implementaremos esa pequeña declaración if.
+
+33
+00:01:29,587 --> 00:01:32,102
+Bien, volvamos a nuestro cuaderno. Empezaremos a
+
+34
+00:01:32,162 --> 00:01:35,260
+implementar esta función 'run_conversation'. Así que
+
+35
+00:01:35,281 --> 00:01:37,980
+aquí, voy a borrar esa celda. Solo
+
+36
+00:01:38,000 --> 00:01:40,644
+estaba ahí para fines de demostración. Voy a
+
+37
+00:01:40,664 --> 00:01:43,468
+definir mi función 'run_conversation'.
+
+38
+00:01:43,507 --> 00:01:46,010
+Tomará una lista de mensajes,
+
+39
+00:01:46,352 --> 00:01:48,974
+y luego configuraremos nuestro bucle. Dentro de aquí,
+
+40
+00:01:48,995 --> 00:01:51,918
+obtendremos una respuesta de llamar a Claude a través de nuestra
+
+41
+00:01:52,019 --> 00:01:54,802
+función de chat recién actualizada, que ahora admite herramientas. Así que
+
+42
+00:01:54,843 --> 00:01:57,367
+pasaré mi lista de mensajes, junto con algunas herramientas que
+
+43
+00:01:57,406 --> 00:01:59,989
+Claude puede llamar. En este caso, actualmente solo tenemos una
+
+44
+00:02:00,030 --> 00:02:02,554
+herramienta. Así que la añadiré aquí. Es nuestro esquema 'get_current_date_time'.
+
+45
+00:02:03,155 --> 00:02:06,935
+Luego
+
+46
+00:02:06,974 --> 00:02:09,960
+tomaré esa respuesta que recibo y la añadiré a mi historial de
+
+47
+00:02:10,120 --> 00:02:12,883
+conversación utilizando la función 'add_assistant_message' recién actualizada.
+
+48
+00:02:13,344 --> 00:02:16,729
+Luego imprimiré esa respuesta usando la función 'text_from_message'
+
+49
+00:02:16,770 --> 00:02:19,554
+que acabamos de preparar. La imprimo
+
+50
+00:02:19,593 --> 00:02:22,237
+para que tengamos una idea de lo que Claude está haciendo actualmente. Así que
+
+51
+00:02:22,337 --> 00:02:25,002
+imprimiré 'text_from_message'
+
+52
+00:02:25,021 --> 00:02:27,725
+con la respuesta. Bien,
+
+53
+00:02:27,745 --> 00:02:30,269
+ahora aquí está la parte donde vamos a usar el 'stop_reason'.
+
+54
+00:02:30,289 --> 00:02:32,912
+Necesitamos echar un vistazo al mensaje que acabamos de recibir de Claude
+
+55
+00:02:33,192 --> 00:02:35,835
+y entender si Claude quiere usar una herramienta o no. Si
+
+56
+00:02:36,074 --> 00:02:38,677
+no quiere usar una herramienta, entonces queremos romper inmediatamente
+
+57
+00:02:38,797 --> 00:02:41,582
+este bucle while. Así que diremos, si 'response.stop_reason'
+
+58
+00:02:41,602 --> 00:02:44,386
+no es igual a 'tool_use', entonces
+
+59
+00:02:44,406 --> 00:02:47,009
+esa es una señal de que Claude ha terminado y no necesita usar
+
+60
+00:02:47,029 --> 00:02:49,653
+más herramientas. Así que romperemos inmediatamente.
+
+61
+00:02:49,653 --> 00:02:52,236
+Si pasamos esa declaración if, entonces sabemos que Claude quiere
+
+62
+00:02:52,276 --> 00:02:55,160
+llamar a una herramienta. Así que prepararemos una nueva
+
+63
+00:02:55,380 --> 00:02:58,003
+función en un momento. La llamaremos 'RunTools'.
+
+64
+00:02:58,424 --> 00:03:01,389
+Le pasaremos el mensaje que acabamos de recibir de Claude. El
+
+65
+00:03:01,429 --> 00:03:04,093
+objetivo de 'RunTools' es echar un vistazo a todos los bloques de uso de herramientas
+
+66
+00:03:04,174 --> 00:03:06,757
+dentro de este mensaje y ejecutar la herramienta apropiada
+
+67
+00:03:06,838 --> 00:03:09,503
+para cada una. Voy a definir la función 'RunTools'
+
+68
+00:03:09,542 --> 00:03:12,225
+en una nueva celda justo encima de 'RunConversation'.
+
+69
+00:03:12,927 --> 00:03:16,130
+Así que aquí arriba, prepararé una nueva función llamada 'RunTools', y
+
+70
+00:03:16,190 --> 00:03:18,753
+esta recibirá un solo
+
+71
+00:03:18,913 --> 00:03:21,506
+mensaje. Ahora, esta función será
+
+72
+00:03:21,526 --> 00:03:24,049
+un poco difícil de preparar porque tenemos que escribirla
+
+73
+00:03:24,088 --> 00:03:26,732
+asumiendo que podría haber múltiples llamadas a herramientas dentro
+
+74
+00:03:26,752 --> 00:03:29,495
+de ella. Así que déjenme mostrarles un diagrama para asegurarme de que quede muy
+
+75
+00:03:29,555 --> 00:03:32,359
+claro qué necesita suceder dentro de 'RunTools'. Como
+
+76
+00:03:32,439 --> 00:03:35,304
+un recordatorio muy rápido, cada vez que Claude nos devuelve un mensaje de asistente,
+
+77
+00:03:35,644 --> 00:03:38,489
+puede tener más de un bloque de uso de herramientas
+
+78
+00:03:38,608 --> 00:03:41,351
+dentro. Y ya vimos esto. Así que
+
+79
+00:03:41,471 --> 00:03:44,174
+si le pedimos inicialmente a Claude que sume 10 más 10
+
+80
+00:03:44,594 --> 00:03:47,216
+y 30 más 30, puede enviarnos dos
+
+81
+00:03:47,296 --> 00:03:49,759
+bloques de uso de herramientas separados. Uno podría pedirnos que ejecutemos
+
+82
+00:03:49,800 --> 00:03:52,584
+una herramienta de calculadora para evaluar 10 más 10. Y
+
+83
+00:03:52,625 --> 00:03:55,188
+el segundo bloque de uso de herramientas podría pedirnos que evaluemos
+
+84
+00:03:55,209 --> 00:03:57,991
+30 más 30. Así que necesitamos configurar esta
+
+85
+00:03:58,172 --> 00:04:00,914
+función 'RunTools', asumiendo que podríamos tener más
+
+86
+00:04:00,954 --> 00:04:03,577
+de un bloque de uso de herramientas. Así que así es como esta
+
+87
+00:04:03,618 --> 00:04:06,041
+función va a funcionar. Echarémos un vistazo a
+
+88
+00:04:06,142 --> 00:04:08,884
+ese mensaje que acabamos de recibir, específicamente la propiedad 'content'
+
+89
+00:04:08,923 --> 00:04:11,467
+en él. Recuerden que esa propiedad 'content' será una lista
+
+90
+00:04:11,507 --> 00:04:14,051
+de bloques. Dentro de ella, podríamos tener un bloque de texto
+
+91
+00:04:14,070 --> 00:04:16,573
+que nos dice en qué está pensando Claude actualmente
+
+92
+00:04:16,614 --> 00:04:19,257
+o qué está haciendo. Realmente no nos importa ese bloque de texto
+
+93
+00:04:19,338 --> 00:04:22,222
+demasiado, así que lo eliminaré de este diagrama. Y
+
+94
+00:04:22,302 --> 00:04:25,025
+entonces nos quedan solo los dos bloques de uso de herramientas separados, o posiblemente más,
+
+95
+00:04:25,065 --> 00:04:28,092
+si es que los hay. Así que
+
+96
+00:04:28,173 --> 00:04:31,037
+dentro de esta función 'RunTools', vamos a iterar
+
+97
+00:04:31,138 --> 00:04:33,981
+sobre todos los diferentes bloques de uso de herramientas que recibimos. Y
+
+98
+00:04:34,021 --> 00:04:36,644
+para cada uno, ejecutaremos la herramienta especificada con las
+
+99
+00:04:36,725 --> 00:04:39,547
+entradas dadas. Así que echaremos un vistazo a este campo 'name',
+
+100
+00:04:39,568 --> 00:04:42,129
+encontraremos la función de herramienta apropiada
+
+101
+00:04:42,171 --> 00:04:45,754
+para ejecutar, y la ejecutaremos con la entrada dada.
+
+102
+00:04:45,775 --> 00:04:48,458
+Luego tomaremos todas las salidas de cada una de estas diferentes
+
+103
+00:04:48,477 --> 00:04:51,199
+ejecuciones de herramientas, y las ensamblaremos en bloques de resultados de herramientas
+
+104
+00:04:51,239 --> 00:04:54,204
+separados. Recuerden, un resultado de herramienta
+
+105
+00:04:54,284 --> 00:04:56,786
+es cómo comunicamos el resultado de ejecutar
+
+106
+00:04:56,807 --> 00:04:59,428
+una herramienta de vuelta a Claude. Una vez que tengamos
+
+107
+00:04:59,668 --> 00:05:02,310
+ensamblados todos estos diferentes bloques de resultados de herramientas,
+
+108
+00:05:02,331 --> 00:05:05,014
+los juntaremos en una lista y los devolveremos
+
+109
+00:05:05,033 --> 00:05:07,817
+desde la función 'RunTools'. Bien,
+
+110
+00:05:07,837 --> 00:05:10,480
+así que intentemos implementar esto. Sé que es confuso, sé que hay
+
+111
+00:05:10,499 --> 00:05:13,341
+mucho aquí, pero el código en sí no es
+
+112
+00:05:13,401 --> 00:05:16,024
+tan malo como podría parecer inicialmente. Así que de vuelta
+
+113
+00:05:16,044 --> 00:05:18,867
+aquí, dentro de 'RunTools', lo primero
+
+114
+00:05:18,887 --> 00:05:21,730
+que voy a hacer es echar un vistazo a la propiedad 'content' de este mensaje.
+
+115
+00:05:21,770 --> 00:05:24,413
+Esa es la lista de bloques.
+
+116
+00:05:25,054 --> 00:05:27,919
+Y voy a extraer solo los bloques de uso de herramientas.
+
+117
+00:05:28,370 --> 00:05:31,375
+Así que diré 'tool_request'
+
+118
+00:05:32,858 --> 00:05:36,422
+es 'block' para 'block' en 'message.content'
+
+119
+00:05:37,203 --> 00:05:39,847
+si 'block.type' es igual a 'tool_use'. Así que de nuevo, un poco una operación de filtrado aquí.
+
+120
+00:05:40,248 --> 00:05:42,772
+Estamos obteniendo solo los bloques de uso de herramientas porque son los
+
+121
+00:05:42,912 --> 00:05:45,595
+únicos que nos importan. Y lo llamo específicamente
+
+122
+00:05:45,615 --> 00:05:48,279
+'tool_request' porque creo que tiene un poco más de sentido que
+
+123
+00:05:48,319 --> 00:05:51,002
+'tool_use'. Estas son solicitudes de Claude para que
+
+124
+00:05:51,021 --> 00:05:53,725
+usemos una herramienta. Luego crearé
+
+125
+00:05:53,765 --> 00:05:57,115
+una lista vacía llamada 'tool_result_blocks'.
+
+126
+00:05:57,285 --> 00:05:59,788
+Esto contendrá eventualmente todos los diferentes resultados de herramientas
+
+127
+00:05:59,827 --> 00:06:02,391
+que creemos. Luego
+
+128
+00:06:02,410 --> 00:06:05,295
+iteraré sobre todas estas diferentes solicitudes de herramientas.
+
+129
+00:06:05,315 --> 00:06:08,017
+Así que para 'tool_request'
+
+130
+00:06:08,418 --> 00:06:11,282
+en 'tool_request'. Así que ahora estamos iterando
+
+131
+00:06:11,323 --> 00:06:14,226
+sobre cada solicitud de herramienta individual. Así que aquí es donde
+
+132
+00:06:14,245 --> 00:06:16,968
+necesitamos ejecutar una herramienta especificada con las
+
+133
+00:06:17,107 --> 00:06:19,771
+entradas dadas. Y sabemos qué herramienta queremos ejecutar basándonos
+
+134
+00:06:19,872 --> 00:06:23,756
+en esta propiedad 'name'. Así que diremos, si
+
+135
+00:06:23,736 --> 00:06:26,319
+'tool_request.name' es igual
+
+136
+00:06:26,339 --> 00:06:29,202
+a la única herramienta que tenemos, que es 'get_current_date_time'. Entonces quiero ejecutar
+
+137
+00:06:29,379 --> 00:06:32,102
+la función 'get_current_date_time'
+
+138
+00:06:32,764 --> 00:06:35,447
+con los '**inputs' de la solicitud de herramienta.
+
+139
+00:06:35,648 --> 00:06:40,252
+Así que 'tool_request.input'.
+
+140
+00:06:40,272 --> 00:06:42,915
+Eso me dará alguna salida de herramienta.
+
+141
+00:06:44,179 --> 00:06:46,921
+Y ahora tomaré esta salida de herramienta y la usaré para ensamblar
+
+142
+00:06:46,941 --> 00:06:49,505
+un nuevo bloque de resultado de herramienta.
+
+143
+00:06:49,525 --> 00:06:52,108
+Ha pasado un tiempo desde que usamos un bloque de resultado de herramienta,
+
+144
+00:06:52,189 --> 00:06:55,073
+así que permítanme darles un recordatorio rápido de qué son estas cosas. Bien,
+
+145
+00:06:55,113 --> 00:06:58,177
+así que en el lado izquierdo hay un bloque de uso de herramientas. Este
+
+146
+00:06:58,217 --> 00:07:00,780
+es con el que estamos trabajando actualmente. Esta es la solicitud de Claude
+
+147
+00:07:00,819 --> 00:07:03,363
+para usar una herramienta. En el lado derecho está un
+
+148
+00:07:03,444 --> 00:07:06,047
+bloque de resultado de herramienta. Así que esta es la respuesta
+
+149
+00:07:06,086 --> 00:07:08,751
+que estamos formulando a la solicitud de Claude para ejecutar una
+
+150
+00:07:08,811 --> 00:07:11,574
+herramienta. Recuerden que un bloque de resultado de herramienta
+
+151
+00:07:11,654 --> 00:07:14,679
+tiene un par de propiedades diferentes que necesitamos asignarle. Primero,
+
+152
+00:07:14,779 --> 00:07:17,323
+tendrá un 'tool_use_id'. Esto debe
+
+153
+00:07:17,343 --> 00:07:20,025
+ser exactamente igual al ID del
+
+154
+00:07:20,065 --> 00:07:22,911
+bloque de uso de herramientas que nos está haciendo ejecutar
+
+155
+00:07:22,991 --> 00:07:25,554
+una herramienta en particular. Tengan en cuenta que el
+
+156
+00:07:25,855 --> 00:07:28,438
+campo 'ID' aquí en el lado izquierdo, se llama 'ID', y
+
+157
+00:07:28,478 --> 00:07:31,221
+luego en el bloque de resultado de herramienta, es una propiedad completamente diferente. Es un 'tool_use_id',
+
+158
+00:07:31,280 --> 00:07:33,983
+pero deben ser exactamente iguales. Luego,
+
+159
+00:07:34,043 --> 00:07:36,846
+el 'content' será la salida de nuestra ejecución de herramienta,
+
+160
+00:07:36,866 --> 00:07:39,571
+así que la función de herramienta real. Necesitamos asegurarnos de codificarla
+
+161
+00:07:39,651 --> 00:07:42,316
+como una cadena, no hay problema. Luego también podemos agregar
+
+162
+00:07:42,335 --> 00:07:45,139
+esa propiedad opcional 'is_error', si ocurrió un error
+
+163
+00:07:45,159 --> 00:07:47,864
+cuando ejecutamos la herramienta. Y luego, finalmente, también
+
+164
+00:07:47,883 --> 00:07:50,527
+necesitamos agregar un tipo de 'tool_result'. Bien, así que volviendo
+
+165
+00:07:50,547 --> 00:07:53,511
+aquí, ahora que tenemos nuestra salida de herramienta, vamos a ensamblar nuestro
+
+166
+00:07:53,550 --> 00:07:56,154
+bloque de resultado de herramienta. Y tendrá todas esas
+
+167
+00:07:56,193 --> 00:07:59,357
+propiedades que les acabo de señalar. Tendrá un tipo
+
+168
+00:07:59,577 --> 00:08:02,442
+de 'tool_result', un
+
+169
+00:08:02,541 --> 00:08:05,507
+'tool_use_id' del
+
+170
+00:08:05,547 --> 00:08:08,051
+'tool_request.id'.
+
+171
+00:08:09,714 --> 00:08:12,353
+Tendrá un 'content'. Y voy a
+
+172
+00:08:12,373 --> 00:08:14,976
+tomar lo que sea que obtenga de mi herramienta, y voy
+
+173
+00:08:14,996 --> 00:08:17,759
+a codificarlo como JSON usando 'json.dumps'.
+
+174
+00:08:17,799 --> 00:08:20,952
+Necesito asegurarme de importar 'json', así que lo haré en la parte superior de esta
+
+175
+00:08:20,992 --> 00:08:24,414
+celda. Allí
+
+176
+00:08:24,435 --> 00:08:27,057
+vamos. Y
+
+177
+00:08:27,077 --> 00:08:29,700
+luego, finalmente, el 'is_error'. Voy
+
+178
+00:08:29,719 --> 00:08:32,303
+a establecerlo en 'false' por ahora, y agregaremos
+
+179
+00:08:32,343 --> 00:08:35,793
+un poco más de manejo de errores robusto en un momento. Así que
+
+180
+00:08:35,832 --> 00:08:38,458
+ahora que hemos creado nuestro bloque de resultado de herramienta, vamos a agregar
+
+181
+00:08:38,478 --> 00:08:41,241
+lo a nuestra lista de bloques de resultado de herramienta. Así que
+
+182
+00:08:41,261 --> 00:08:45,489
+luego haré 'tool_result_blocks.append(tool_result_block)'.
+
+183
+00:08:45,509 --> 00:08:47,549
+...
+
+184
+00:08:47,609 --> 00:08:49,731
+...
+
+185
+00:08:49,970 --> 00:08:52,674
+...
+
+186
+00:08:52,713 --> 00:08:55,577
+...
+
+187
+00:08:55,616 --> 00:08:58,281
+...
+
+188
+00:08:58,301 --> 00:09:01,124
+...
+
+189
+00:09:01,144 --> 00:09:05,272
+...
+
+190
+00:09:05,773 --> 00:09:08,356
+...
+
+191
+00:09:10,199 --> 00:09:12,882
+Y luego, finalmente, fuera del bucle, devolveré
+
+192
+00:09:12,902 --> 00:09:17,340
+'tool_result_blocks'. Bien,
+
+193
+00:09:17,821 --> 00:09:20,528
+así que este es el comienzo de nuestra función 'run_tools'.
+
+194
+00:09:21,068 --> 00:09:23,674
+Así que al menos tenemos una idea de lo que hace por nosotros. Vamos a
+
+195
+00:09:23,695 --> 00:09:26,498
+filtrar todos los diferentes bloques de uso de herramientas, para cada
+
+196
+00:09:26,579 --> 00:09:29,363
+uno, vamos a ejecutar alguna función de herramienta dada y
+
+197
+00:09:29,383 --> 00:09:32,066
+luego poner el resultado en un bloque de resultado de herramienta, ensamblar
+
+198
+00:09:32,086 --> 00:09:34,651
+todos los resultados y devolver esa lista. Así que ahora vamos
+
+199
+00:09:34,712 --> 00:09:37,855
+a agregar dos mejoras rápidas a esta función. Primero,
+
+200
+00:09:37,875 --> 00:09:40,539
+vamos a agregar un manejo de errores un poco mejor. Así que
+
+201
+00:09:40,639 --> 00:09:43,443
+actualmente siempre decimos que no hay error. Eso
+
+202
+00:09:43,543 --> 00:09:46,247
+definitivamente no es exacto. Puede haber un escenario en el que nos encontremos con algún
+
+203
+00:09:46,266 --> 00:09:49,109
+tipo de error mientras ejecutamos nuestra función de herramienta. Así que
+
+204
+00:09:49,148 --> 00:09:51,772
+voy a hacer inmediatamente una pequeña mejora aquí para capturar cualquier
+
+205
+00:09:51,952 --> 00:09:55,196
+error que pueda ocurrir mientras ejecutamos nuestra herramienta para
+
+206
+00:09:55,235 --> 00:09:58,079
+hacerlo, voy a envolver eso con
+
+207
+00:09:58,160 --> 00:10:00,762
+una declaración 'try...except'.
+
+208
+00:10:00,943 --> 00:10:05,602
+Voy a arreglar mi indentación así. Y
+
+209
+00:10:05,641 --> 00:10:08,204
+luego, si bajamos a la declaración 'except' aquí abajo,
+
+210
+00:10:08,224 --> 00:10:10,726
+todavía queremos preparar un bloque de resultado de herramienta y
+
+211
+00:10:10,846 --> 00:10:13,450
+agregarla a esta lista. Pero ahora quiero tener un
+
+212
+00:10:13,610 --> 00:10:16,214
+'is_error' de 'true'. Y probablemente quiero tomar el mensaje de error
+
+213
+00:10:16,273 --> 00:10:18,956
+y ponerlo en el campo 'content' aquí mismo para
+
+214
+00:10:18,975 --> 00:10:22,139
+que Claude tenga una mejor comprensión de qué error ocurrió. Así que
+
+215
+00:10:22,158 --> 00:10:25,101
+voy a copiar el bloque 'tool_result_block' aquí, pegarlo
+
+216
+00:10:25,159 --> 00:10:27,943
+abajo dentro de la declaración 'except'. Voy
+
+217
+00:10:27,963 --> 00:10:30,746
+a cambiar 'is_error' a 'true'. Y
+
+218
+00:10:30,766 --> 00:10:33,891
+luego, para 'content', voy a poner una cadena f donde
+
+219
+00:10:33,910 --> 00:10:36,534
+pongo 'error con E'.
+
+220
+00:10:37,336 --> 00:10:39,960
+Así que de nuevo, proporciono información a Claude, para ayudarle a
+
+221
+00:10:40,020 --> 00:10:42,623
+entender por qué ocurrió un error. Y recuerden, cada vez que
+
+222
+00:10:42,642 --> 00:10:45,406
+ocurre un error, Claude podría intentar ejecutar su herramienta
+
+223
+00:10:45,426 --> 00:10:49,072
+de nuevo con argumentos mejores o argumentos mejor formados.
+
+224
+00:10:49,052 --> 00:10:51,735
+Bien, esa es nuestra primera mejora. Ahora, la segunda
+
+225
+00:10:51,755 --> 00:10:54,797
+mejora que quiero hacer ahora, actualmente solo consideramos
+
+226
+00:10:54,836 --> 00:10:57,680
+un solo tipo de herramienta, la herramienta 'get_current_date_time'. Recuerden, más adelante podríamos tener
+
+227
+00:10:57,700 --> 00:11:00,684
+múltiples herramientas diferentes. Así que además de 'get_current_date_time',
+
+228
+00:11:00,703 --> 00:11:03,687
+vamos a admitir eventualmente la operación 'add_to_datetime'
+
+229
+00:11:03,707 --> 00:11:06,350
+y 'set_reminder'. Y honestamente, vamos a
+
+230
+00:11:06,369 --> 00:11:08,973
+agregar otra más después de esa. Así que usando
+
+231
+00:11:09,074 --> 00:11:11,776
+este patrón aquí, donde tenemos una declaración if que solo
+
+232
+00:11:11,816 --> 00:11:14,558
+verifica 'get_current_date_time', realmente no va a escalar
+
+233
+00:11:14,577 --> 00:11:17,220
+muy bien. Así que para averiguar qué herramienta ejecutar
+
+234
+00:11:17,240 --> 00:11:19,983
+y ejecutarla, voy a crear otra función auxiliar
+
+235
+00:11:20,464 --> 00:11:23,187
+justo encima de 'run_tools'. Y la llamaré 'run_tool'.
+
+236
+00:11:23,227 --> 00:11:25,750
+Esto recibirá
+
+237
+00:11:25,850 --> 00:11:28,776
+un nombre de herramienta y una entrada
+
+238
+00:11:28,955 --> 00:11:31,500
+para esa herramienta. Y luego, dentro de aquí, aquí es donde
+
+239
+00:11:31,540 --> 00:11:34,083
+haremos una serie de declaraciones if o cualquier tipo de verificación para
+
+240
+00:11:34,103 --> 00:11:36,786
+averiguar qué función de herramienta necesitamos ejecutar y luego ejecutarla
+
+241
+00:11:36,806 --> 00:11:39,790
+y devolver los resultados. Así que si 'tool_name' es 'get_current_date_time',
+
+242
+00:11:39,970 --> 00:11:42,613
+entonces devolveré
+
+243
+00:11:42,953 --> 00:11:45,576
+'get_current_date_time' con
+
+244
+00:11:45,615 --> 00:11:48,438
+'**tool_input'.
+
+245
+00:11:49,600 --> 00:11:52,243
+Así que con este enfoque, si alguna vez agregamos herramientas adicionales,
+
+246
+00:11:52,363 --> 00:11:55,105
+podemos simplemente agregar más verificaciones de if aquí. Así que
+
+247
+00:11:55,185 --> 00:11:57,747
+si 'tool_name' es la otra herramienta que tenemos,
+
+248
+00:11:57,767 --> 00:12:00,351
+podemos ejecutar esa función de herramienta en particular. Así que vamos
+
+249
+00:12:00,370 --> 00:12:02,974
+a volver muy pronto a 'run_tool' y agregar algunas herramientas adicionales
+
+250
+00:12:03,075 --> 00:12:05,637
+en un momento. Bien, así que ahora para usar
+
+251
+00:12:05,717 --> 00:12:08,240
+esa función, volveré aquí abajo.
+
+252
+00:12:08,573 --> 00:12:11,156
+Voy a indentar ese bloque
+
+253
+00:12:11,176 --> 00:12:13,959
+ahí mismo, al 'try', al 'except', y a los 'tool_results'.
+
+254
+00:12:14,180 --> 00:12:16,763
+Voy a eliminar la declaración if y
+
+255
+00:12:16,783 --> 00:12:19,746
+luego reemplazar 'get_current_date_time' aquí con 'run_tool'.
+
+256
+00:12:20,026 --> 00:12:22,929
+Y le pasaré nuestro
+
+257
+00:12:23,008 --> 00:12:26,672
+'tool_request.name' y 'tool_request.input'.
+
+258
+00:12:26,692 --> 00:12:29,535
+Ahí vamos. Bien, así que esto fue
+
+259
+00:12:29,574 --> 00:12:32,238
+un refactor un poco doloroso, pero esta
+
+260
+00:12:32,339 --> 00:12:34,922
+es nuestra función 'run_tools'. No se requieren más cambios.
+
+261
+00:12:35,321 --> 00:12:37,904
+Va a funcionar bastante bien. Y también tenemos nuestra
+
+262
+00:12:37,943 --> 00:12:40,786
+función 'run_tool' lista, también funciona bastante bien. Así que
+
+263
+00:12:40,826 --> 00:12:43,751
+ahora, lo último que necesitamos hacer es volver abajo
+
+264
+00:12:43,852 --> 00:12:46,414
+a nuestra función de conversación y
+
+265
+00:12:46,453 --> 00:12:49,417
+hacer uso de 'run_tools'. Así que
+
+266
+00:12:49,456 --> 00:12:52,300
+aquí está nuestra llamada a 'run_tools'. Así que 'run_tools'
+
+267
+00:12:52,460 --> 00:12:55,943
+ahora nos devolverá nuestra lista de bloques de resultados de herramientas.
+
+268
+00:12:55,963 --> 00:12:58,546
+Así que obtengo 'tool_results'. Voy a agregar
+
+269
+00:12:58,585 --> 00:13:01,670
+eso a mi historial de conversación. Así que 'add_user_message' con 'messages' y 'tool_results'.
+
+270
+00:13:11,057 --> 00:13:13,779
+Luego, fuera del
+
+271
+00:13:13,798 --> 00:13:16,701
+bucle while, así que me aseguro de que sea fuera del while,
+
+272
+00:13:16,740 --> 00:13:19,602
+devolveré la lista de mensajes. Y
+
+273
+00:13:19,622 --> 00:13:22,525
+eso es todo. Bien, así que ahora esta función 'run_conversation'
+
+274
+00:13:22,584 --> 00:13:25,589
+captura todo ese bucle que discutimos. Así que
+
+275
+00:13:25,668 --> 00:13:28,551
+cada vez que entramos en 'run_conversation', llamaremos
+
+276
+00:13:28,652 --> 00:13:31,394
+a Claude, recibiremos algún mensaje de asistente.
+
+277
+00:13:31,975 --> 00:13:34,537
+Si el mensaje del asistente solicita alguna herramienta, entonces
+
+278
+00:13:34,557 --> 00:13:37,200
+continuaremos más allá de la declaración if. Ejecutaremos
+
+279
+00:13:37,240 --> 00:13:40,083
+esas herramientas, obtendremos los resultados y los agregaremos como
+
+280
+00:13:40,103 --> 00:13:42,686
+un mensaje de usuario a nuestra lista de mensajes. Luego
+
+281
+00:13:42,705 --> 00:13:45,468
+volveremos al principio del bucle while de nuevo, y
+
+282
+00:13:45,549 --> 00:13:48,232
+llamaremos a Claude otra vez con la lista
+
+283
+00:13:48,252 --> 00:13:51,015
+de resultados de herramientas dentro de esos mensajes. Y
+
+284
+00:13:51,035 --> 00:13:53,758
+repetiremos este proceso una y otra vez hasta que Claude
+
+285
+00:13:53,839 --> 00:13:56,544
+ya no pida un uso de herramienta. Así que
+
+286
+00:13:56,583 --> 00:13:59,187
+aquí es donde, con suerte, todo funcionará. Haremos una prueba rápida aquí abajo. Así que
+
+287
+00:13:59,206 --> 00:14:01,830
+voy a crear una lista de mensajes. Añadiré
+
+288
+00:14:01,850 --> 00:14:04,494
+un mensaje de usuario a ella.
+
+289
+00:14:04,975 --> 00:14:07,819
+Y le pediré a Claude que haga algo que probablemente requerirá
+
+290
+00:14:07,858 --> 00:14:10,422
+dos llamadas de herramienta separadas. Así que le pediré a Claude cuál es la
+
+291
+00:14:10,442 --> 00:14:13,307
+hora actual en nuestro formato hora, hora, minuto,
+
+292
+00:14:13,368 --> 00:14:16,311
+y luego lo mismo para el formato de segundos. Así que, en teoría, Claude
+
+293
+00:14:16,350 --> 00:14:18,914
+probablemente dividirá esto en dos llamadas de herramienta separadas.
+
+294
+00:14:18,934 --> 00:14:21,717
+Luego llamaré a 'run_conversation'
+
+295
+00:14:21,837 --> 00:14:24,520
+y le pasaré la lista de mensajes. Voy
+
+296
+00:14:24,559 --> 00:14:27,363
+a volver a ejecutar todas las celdas de este cuaderno porque
+
+297
+00:14:27,424 --> 00:14:30,047
+hemos cambiado una cantidad tremenda. Así que haremos un 'run_all',
+
+298
+00:14:30,087 --> 00:14:32,770
+y luego echaremos un vistazo a la respuesta que obtenemos.
+
+299
+00:14:33,491 --> 00:14:36,054
+Así que definitivamente parece que es la respuesta correcta aquí, pero quiero
+
+300
+00:14:36,074 --> 00:14:38,977
+echar un vistazo a la lista de mensajes para entender realmente qué está sucediendo.
+
+301
+00:14:38,957 --> 00:14:41,561
+Así que inicialmente, tenemos nuestro mensaje de usuario. Luego recibimos
+
+302
+00:14:41,581 --> 00:14:44,184
+la respuesta inicial de Claude. Tiene un bloque de texto
+
+303
+00:14:44,464 --> 00:14:47,047
+y un bloque de uso de herramientas. Así que una vez más, un mensaje
+
+304
+00:14:47,128 --> 00:14:49,792
+con múltiples bloques dentro. Y por eso es tan crítico ahora
+
+305
+00:14:49,912 --> 00:14:52,675
+asegurarnos de que todo nuestro código maneje correctamente múltiples bloques diferentes.
+
+306
+00:14:52,914 --> 00:14:55,578
+Dentro de este primer mensaje, tenemos un bloque de uso de herramientas
+
+307
+00:14:55,617 --> 00:14:58,261
+donde Claude está intentando obtener la hora actual en
+
+308
+00:14:58,500 --> 00:15:01,063
+formato de hora, minuto. Luego
+
+309
+00:15:01,103 --> 00:15:04,067
+respondemos con un resultado de herramienta. Y luego aquí está la parte interesante. Claude luego decide hacer una segunda llamada de herramienta
+
+310
+00:15:04,127 --> 00:15:06,710
+de vuelta a nosotros. Así que en la segunda llamada de herramienta,
+
+311
+00:15:06,749 --> 00:15:09,532
+ya no tenemos una parte de texto, lo que una vez más resalta
+
+312
+00:15:09,552 --> 00:15:12,175
+la importancia de manejar correctamente múltiples partes de herramientas diferentes
+
+313
+00:15:12,195 --> 00:15:14,958
+dentro de un solo mensaje. Dentro
+
+314
+00:15:14,977 --> 00:15:17,683
+de este segundo mensaje, ahora tenemos un bloque de uso de herramientas. Claude ahora intentará llamar a 'get_current_date_time'
+
+315
+00:15:17,843 --> 00:15:20,447
+en formato de segundos. Luego enviamos el
+
+316
+00:15:20,486 --> 00:15:23,030
+resultado de vuelta a Claude, y luego recibimos una respuesta final
+
+317
+00:15:23,049 --> 00:15:25,792
+de Claude que tiene solo un bloque de texto que dice: aquí está
+
+318
+00:15:25,812 --> 00:15:28,575
+la respuesta a su consulta original. Así que este
+
+319
+00:15:28,656 --> 00:15:31,639
+es un resultado perfecto que resalta definitivamente cada
+
+320
+00:15:31,678 --> 00:15:34,262
+paso que acabamos de dar. Todo el proceso de
+
+321
+00:15:34,622 --> 00:15:37,586
+ejecutar nuestra conversación hasta que tengamos una respuesta
+
+322
+00:15:37,605 --> 00:15:40,168
+que no solicita el uso de herramientas. Y
+
+323
+00:15:40,208 --> 00:15:42,914
+dentro de nuestra función 'run_tools',
+
+324
+00:15:43,375 --> 00:15:45,977
+la importancia de echar un vistazo a todos los bloques diferentes
+
+325
+00:15:45,997 --> 00:15:48,860
+que recibimos, extraer solo los bloques de uso de herramientas, y
+
+326
+00:15:48,880 --> 00:15:51,703
+luego ejecutar una herramienta para cada uno de esos bloques, formulando
+
+327
+00:15:51,723 --> 00:15:54,346
+la respuesta en un resultado de herramienta, y luego enviando todos
+
+328
+00:15:54,386 --> 00:15:57,169
+los diferentes resultados de herramientas de vuelta a Claude. Este video
+
+329
+00:15:57,208 --> 00:16:00,072
+ha sido largo y probablemente bastante confuso, pero ahora tenemos
+
+330
+00:16:00,111 --> 00:16:02,715
+un excelente ejemplo de llamadas a herramientas multivuelta.
+
+331
+00:16:02,754 --> 00:16:05,537
+Así que ahora, lo último que debemos hacer dentro de
+
+332
+00:16:05,557 --> 00:16:08,240
+este proyecto es asegurarnos de que podamos admitir múltiples
+
+333
+00:16:08,260 --> 00:16:11,023
+herramientas diferentes. Necesitamos agregar soporte para la herramienta 'add_to_datetime'
+
+334
+00:16:11,043 --> 00:16:13,954
+y la herramienta 'set_reminder' también.

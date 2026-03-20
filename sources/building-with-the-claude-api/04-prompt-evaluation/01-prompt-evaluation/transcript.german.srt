@@ -1,0 +1,151 @@
+1
+00:00:00,031 --> 00:00:02,696
+Nachdem wir nun verstanden haben, wie wir auf Claude zugreifen können, werden wir
+
+2
+00:00:02,736 --> 00:00:05,240
+unseren Fokus etwas verlagern und uns zwei neue Themen ansehen:
+
+3
+00:00:05,682 --> 00:00:08,207
+Prompt Engineering und Prompt-Auswertung. Diese
+
+4
+00:00:08,246 --> 00:00:10,811
+beiden Themen drehen sich darum, sicherzustellen, dass wir
+
+5
+00:00:10,872 --> 00:00:13,698
+Prompts schreiben, die uns die bestmögliche Ausgabe von Claude liefern.
+
+6
+00:00:14,400 --> 00:00:17,024
+Prompt Engineering ist eine Reihe von Techniken, die wir jedes Mal anwenden werden,
+
+7
+00:00:17,065 --> 00:00:19,710
+wenn wir einen Prompt schreiben oder bearbeiten wollen.
+
+8
+00:00:19,690 --> 00:00:22,393
+Diese Techniken helfen Claude zu verstehen, was
+
+9
+00:00:22,434 --> 00:00:25,818
+wir von ihm verlangen und wie er antworten soll. Prompt-
+
+10
+00:00:25,859 --> 00:00:28,862
+Auswertung hingegen ist, wo wir automatisierte
+
+11
+00:00:28,943 --> 00:00:31,466
+Tests eines Prompts durchführen, mit dem Ziel,
+
+12
+00:00:31,606 --> 00:00:34,191
+eine Art objektiven Metrik zu erhalten, die uns sagt,
+
+13
+00:00:34,390 --> 00:00:37,075
+ob unser Prompt effektiv ist oder nicht.
+
+14
+00:00:37,240 --> 00:00:40,183
+In diesem Abschnitt werden wir uns hauptsächlich auf die Prompt-Auswertung konzentrieren.
+
+15
+00:00:40,664 --> 00:00:43,468
+Nachdem wir verstanden haben, wie wir die Effektivität eines Prompts messen können,
+
+16
+00:00:43,707 --> 00:00:46,231
+werden wir uns dann einige Prompt-Engineering-Techniken ansehen.
+
+17
+00:00:46,491 --> 00:00:49,335
+Also legen wir los. Das erste, was ich tun möchte, ist Ihnen zu helfen zu verstehen,
+
+18
+00:00:49,375 --> 00:00:52,158
+wo die Prompt-Auswertung in den Prozess des Prompt-Schreibens
+
+19
+00:00:52,219 --> 00:00:54,962
+im Allgemeinen passt. Wann immer Sie einen Prompt schreiben,
+
+20
+00:00:55,021 --> 00:00:57,646
+haben Sie im Allgemeinen drei verschiedene Wege vor sich. Drei verschiedene
+
+21
+00:00:57,686 --> 00:01:00,210
+Möglichkeiten, wie Sie von dort aus vorgehen können. Bei Option Nummer eins könnten Sie
+
+22
+00:01:00,331 --> 00:01:02,837
+den von Ihnen erstellten Prompt nehmen, ihn vielleicht ein- oder
+
+23
+00:01:02,877 --> 00:01:05,543
+zweimal testen und entscheiden, dass er gut genug ist, um ihn in der Produktion zu verwenden.
+
+24
+00:01:05,905 --> 00:01:08,772
+Bei Option Nummer zwei könnten Sie den Prompt ein paar Mal
+
+25
+00:01:08,831 --> 00:01:11,778
+mit Ihren eigenen benutzerdefinierten Eingaben testen und ihn vielleicht
+
+26
+00:01:11,838 --> 00:01:15,027
+ein wenig anpassen, um einen oder zwei Randfälle zu behandeln, die Sie bemerkt haben.
+
+27
+00:01:15,007 --> 00:01:17,570
+Sofort möchte ich, dass Sie verstehen, dass Optionen Nummer eins
+
+28
+00:01:17,590 --> 00:01:20,555
+und Nummer zwei eine Art Falle sind, in die alle Ingenieure
+
+29
+00:01:20,596 --> 00:01:23,421
+geraten, einschließlich mir selbst. Das passiert
+
+30
+00:01:23,441 --> 00:01:25,945
+jedem. Wir alle fangen an, Prompts zu schreiben, die
+
+31
+00:01:25,986 --> 00:01:28,730
+schließlich in ernsthaften Anwendungen verwendet werden, und
+
+32
+00:01:28,769 --> 00:01:31,795
+wir testen sie nicht wirklich genug, um sicherzustellen, dass sie wie erwartet funktionieren.
+
+33
+00:01:32,156 --> 00:01:34,900
+Wenn Sie also einen Prompt schreiben, empfehle ich dringend, Option
+
+34
+00:01:34,921 --> 00:01:37,430
+Nummer drei zu wählen. Lassen Sie Ihren Prompt durch eine Auswertungs-
+
+35
+00:01:37,490 --> 00:01:40,165
+Pipeline laufen, um einen objektiven Score zu erhalten, der Ihnen sagt,
+
+36
+00:01:40,185 --> 00:01:42,778
+wie gut Ihr Prompt funktioniert. Sie
+
+37
+00:01:42,819 --> 00:01:45,572
+können dann versuchen, Ihren Prompt ein wenig zu iterieren und sicherzustellen,
+
+38
+00:01:45,612 --> 00:01:48,186
+dass er so gut wie möglich funktioniert.

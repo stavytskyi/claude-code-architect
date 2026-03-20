@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Tool use with Claude",
+  "section_index": 6,
+  "lesson_number": 31,
+  "lesson_index_in_section": 1,
+  "title": "Introducing tool use",
+  "lesson_type": "video",
+  "lesson_id": "287747",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287747",
+  "saved_at": "2026-03-19T18:15:57.497Z",
+  "media_id": "EYMBO8qx",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Tools allow Claude to access information from the outside world, extending its capabilities beyond what it learned during training. By default, Claude only knows information from its training data and can't access current events, real-time data, or external systems. Tool use solves this limitation by creating a structured way for Claude to request and receive fresh information. The Problem Without Tools When users ask Claude for current information, it hits a wall. For example, if someone asks \"",
+  "video": {
+    "duration": 174,
+    "poster": "https://cdn.jwplayer.com/v2/media/EYMBO8qx/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/3uJ40Ukg.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/5qT7bk8a.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/8pqkLRgg.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/i8EtIcqv.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/6gO5tz4M.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/HcVfooj2.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/73ezMlan.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/EYMBO8qx-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/EYMBO8qx.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/EYMBO8qx-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 2866059
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/EYMBO8qx-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 3048084
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/EYMBO8qx-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 3408028
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/EYMBO8qx-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 4113827
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/EYMBO8qx-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 2475606
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/EYMBO8qx-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 5148150
+      }
+    ]
+  }
+}

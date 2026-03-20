@@ -1,0 +1,203 @@
+1
+00:00:00,031 --> 00:00:02,553
+Para aprender mais sobre ferramentas, vamos nos propor
+
+2
+00:00:02,573 --> 00:00:05,117
+um pequeno objetivo. Este será um pequeno projeto que
+
+3
+00:00:05,157 --> 00:00:07,700
+implementaremos dentro de um notebook Jupyter. Vamos
+
+4
+00:00:07,740 --> 00:00:10,282
+tentar ensinar Claude a definir lembretes
+
+5
+00:00:10,622 --> 00:00:13,326
+que ocorrem em algum momento futuro. Isso
+
+6
+00:00:13,406 --> 00:00:15,909
+exigirá que implementemos várias ferramentas diferentes.
+
+7
+00:00:16,349 --> 00:00:18,871
+E, no momento, vamos nos concentrar em uma ferramenta por vez,
+
+8
+00:00:19,272 --> 00:00:22,096
+mas saiba que eventualmente teremos que lidar com múltiplas
+
+9
+00:00:22,135 --> 00:00:24,940
+ferramentas. Então, eu quero eventualmente poder enviar
+
+10
+00:00:24,960 --> 00:00:27,504
+uma mensagem para Claude algo como, defina um lembrete
+
+11
+00:00:27,605 --> 00:00:30,169
+para minha consulta médica, é daqui a uma semana de quinta-feira.
+
+12
+00:00:30,789 --> 00:00:33,354
+E eu quero que Claude responda algo como, ok,
+
+13
+00:00:33,515 --> 00:00:36,460
+eu te lembrarei naquele momento. Quando
+
+14
+00:00:36,500 --> 00:00:39,365
+você olhar para esta tarefa pela primeira vez, você pode achar que parece muito fácil,
+
+15
+00:00:39,646 --> 00:00:42,490
+mas acontece que existem vários desafios diferentes
+
+16
+00:00:42,530 --> 00:00:45,195
+que teremos que abordar, e resolveremos todos eles
+
+17
+00:00:45,295 --> 00:00:48,191
+através do uso de ferramentas. Então, em particular,
+
+18
+00:00:48,451 --> 00:00:51,033
+Claude conhece a data atual. Em outras palavras,
+
+19
+00:00:51,154 --> 00:00:53,856
+se você abrir um prompt agora, você pode perguntar qual é a data atual
+
+20
+00:00:53,896 --> 00:00:56,479
+e ele lhe dará uma resposta exata.
+
+21
+00:00:57,079 --> 00:00:59,923
+No entanto, Claude nem sempre sabe a hora exata
+
+22
+00:01:00,043 --> 00:01:02,725
+do dia. Então, se pedíssemos a Claude para fazer algo como
+
+23
+00:01:03,186 --> 00:01:05,849
+definir um lembrete para daqui a 24 horas
+
+24
+00:01:05,890 --> 00:01:08,533
+e esperássemos que fossem exatamente
+
+25
+00:01:08,552 --> 00:01:11,174
+24 horas, Claude realmente não sabe o que
+
+26
+00:01:11,194 --> 00:01:14,018
+são 24 horas a partir de agora porque ele não
+
+27
+00:01:14,058 --> 00:01:16,661
+sabe a hora atual. Em segundo lugar, Claude
+
+28
+00:01:16,680 --> 00:01:19,343
+nem sempre lida perfeitamente com adições baseadas em tempo.
+
+29
+00:01:19,823 --> 00:01:23,707
+Então, se eu perguntasse, qual é o resultado de 379 dias
+
+30
+00:01:23,748 --> 00:01:27,430
+a partir de 13 de janeiro de 1973? Claude
+
+31
+00:01:27,570 --> 00:01:30,353
+muito frequentemente lhe dará a resposta correta, mas às vezes
+
+32
+00:01:30,394 --> 00:01:32,936
+ele errará nessa adição. E
+
+33
+00:01:33,016 --> 00:01:35,599
+finalmente, Claude simplesmente não sabe o que significa definir
+
+34
+00:01:35,659 --> 00:01:38,221
+um lembrete, pois não tem nenhum conceito disso. Ele sabe
+
+35
+00:01:38,481 --> 00:01:41,043
+conceitualmente o que é definir um lembrete, mas não há
+
+36
+00:01:41,084 --> 00:01:43,605
+mecanismo dentro de Claude para definir
+
+37
+00:01:43,626 --> 00:01:46,188
+lembretes no futuro. Para resolver cada
+
+38
+00:01:46,209 --> 00:01:49,034
+um desses problemas, vamos criar uma ferramenta dedicada.
+
+39
+00:01:49,515 --> 00:01:52,120
+Então temos três problemas aqui. Vamos criar três
+
+40
+00:01:52,239 --> 00:01:54,823
+ferramentas separadas, uma de cada vez. Eis o que
+
+41
+00:01:54,843 --> 00:01:57,509
+cada ferramenta fará. Teremos uma ferramenta muito
+
+42
+00:01:57,569 --> 00:02:00,132
+simples para começar. Ela irá
+
+43
+00:02:00,153 --> 00:02:02,798
+nos ajudar a entender o que é a chamada de ferramenta. Seu
+
+44
+00:02:02,938 --> 00:02:05,561
+único trabalho é obter a data e hora atuais. Então,
+
+45
+00:02:05,602 --> 00:02:08,266
+isso significa a data atual mais a hora.
+
+46
+00:02:08,247 --> 00:02:10,840
+A segunda ferramenta que criaremos adicionará uma duração
+
+47
+00:02:10,961 --> 00:02:13,513
+a uma data e hora. Então isso nos permitirá
+
+48
+00:02:13,533 --> 00:02:16,045
+dizer algo como pegar a data atual e adicionar
+
+49
+00:02:16,066 --> 00:02:18,699
+20 dias a ela e qual seria o dia resultante
+
+50
+00:02:18,759 --> 00:02:21,715
+. E então, finalmente, criaremos uma ferramenta
+
+51
+00:02:21,875 --> 00:02:23,201
+de configuração de lembretes também.

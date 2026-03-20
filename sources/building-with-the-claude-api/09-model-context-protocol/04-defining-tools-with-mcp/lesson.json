@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Model Context Protocol",
+  "section_index": 9,
+  "lesson_number": 63,
+  "lesson_index_in_section": 4,
+  "title": "Defining tools with MCP",
+  "lesson_type": "video",
+  "lesson_id": "287797",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287797",
+  "saved_at": "2026-03-19T18:15:57.584Z",
+  "media_id": "eLnsfV8v",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Building an MCP server becomes much simpler when you use the official Python SDK. Instead of manually writing complex JSON schemas for tools, the SDK handles all that complexity for you with decorators and type hints. In this example, we're creating an MCP server that manages documents stored in memory. The server will provide two essential tools: one to read document contents and another to update them through find-and-replace operations. Setting Up the MCP Server The Python MCP SDK makes serve",
+  "video": {
+    "duration": 423,
+    "poster": "https://cdn.jwplayer.com/v2/media/eLnsfV8v/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/FuXy0eJq.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/yYEUYY8Z.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/yInkO3SX.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/svHMNe8K.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/hksqVck0.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/eArfceK0.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/mYPqVs4X.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/eLnsfV8v-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/eLnsfV8v.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/eLnsfV8v-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 8345563
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/eLnsfV8v-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 9980366
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/eLnsfV8v-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 12207381
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/eLnsfV8v-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 18421959
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/eLnsfV8v-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 6003732
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/eLnsfV8v-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 27181367
+      }
+    ]
+  }
+}

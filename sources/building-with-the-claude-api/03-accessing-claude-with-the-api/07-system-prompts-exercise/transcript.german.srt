@@ -1,0 +1,123 @@
+1
+00:00:00,031 --> 00:00:02,537
+Machen wir eine kurze Übung zu System-
+
+2
+00:00:02,577 --> 00:00:05,144
+Prompts. Ich habe mein Notebook aktualisiert und frage jetzt
+
+3
+00:00:05,205 --> 00:00:07,812
+Claude, eine Python-Funktion zu schreiben, die einen String prüft
+
+4
+00:00:07,852 --> 00:00:10,439
+auf doppelte Zeichen. Wenn ich das ausführe
+
+5
+00:00:10,660 --> 00:00:13,246
+und das Ergebnis ausdrucke, werde ich eine gewaltige
+
+6
+00:00:13,346 --> 00:00:15,933
+Menge an Code generiert sehen. Ein Teil
+
+7
+00:00:15,974 --> 00:00:19,042
+davon wird etwas Code sein, aber es wird auch viele Erklärungen
+
+8
+00:00:19,141 --> 00:00:21,748
+und auch viele Kommentare geben. Ich möchte
+
+9
+00:00:21,789 --> 00:00:24,777
+also eine Übung machen, bei der wir versuchen,
+
+10
+00:00:24,817 --> 00:00:27,422
+die Menge des generierten Codes zu reduzieren. Ich möchte
+
+11
+00:00:27,483 --> 00:00:30,050
+eine möglichst prägnante Implementierung dieser Funktion
+
+12
+00:00:30,210 --> 00:00:32,734
+erhalten. Dazu möchte ich einen
+
+13
+00:00:32,835 --> 00:00:35,820
+System-Prompt schreiben und ihn an den Chat-Funktionsaufruf übergeben. Ihr
+
+14
+00:00:35,901 --> 00:00:38,585
+System-Prompt sollte Claude eine Rolle zuweisen und ihn dazu anregen,
+
+15
+00:00:38,645 --> 00:00:41,429
+so prägnant wie möglich zu antworten.
+
+16
+00:00:41,469 --> 00:00:44,194
+Also, pausieren Sie das Video hier, probieren Sie es aus
+
+17
+00:00:44,573 --> 00:00:47,418
+und wir werden die Lösung jetzt besprechen.
+
+18
+00:00:47,399 --> 00:00:49,923
+Um dies zu lösen, werde ich einen System-Prompt an
+
+19
+00:00:49,963 --> 00:00:52,848
+den Chat-Funktionsaufruf übergeben. Und darin werde ich
+
+20
+00:00:52,868 --> 00:00:55,634
+Claude eine Rolle zuweisen, die ihn dazu anregt, sehr prägnanten Code zu schreiben.
+
+21
+00:00:56,054 --> 00:00:59,159
+Ich sage: "Du bist ein Python-Entwickler, der
+
+22
+00:00:59,320 --> 00:01:02,185
+sehr prägnanten Code schreibt."
+
+23
+00:01:02,204 --> 00:01:04,769
+Lasst uns jetzt die Zelle ausführen und sehen, welche Antwort wir zurückbekommen.
+
+24
+00:01:04,829 --> 00:01:07,456
+Gut, das ist definitiv mehr
+
+25
+00:01:07,495 --> 00:01:10,280
+im Einklang mit dem, was ich gesucht habe. Sie werden sehen, dass der tatsächliche
+
+26
+00:01:10,340 --> 00:01:12,983
+Code, den wir schreiben mussten, um diese Einzigartigkeits-
+
+27
+00:01:13,043 --> 00:01:15,746
+prüfung zu implementieren, sehr, sehr kurz ist, viel kürzer
+
+28
+00:01:15,787 --> 00:01:18,471
+als der Code, den wir gerade gesehen haben. Hoffentlich hatten Sie Erfolg
+
+29
+00:01:18,510 --> 00:01:21,293
+bei dieser Übung. Und wenn nicht, ist das völlig in Ordnung.
+
+30
+00:01:21,575 --> 00:01:24,078
+Es wird im Laufe des Kurses viele weitere Übungen geben, bei denen
+
+31
+00:01:24,097 --> 00:01:25,540
+Sie Ihre Fähigkeiten testen können.

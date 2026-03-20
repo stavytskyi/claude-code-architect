@@ -1,0 +1,247 @@
+1
+00:00:00,031 --> 00:00:02,794
+Dans ce module, nous allons discuter de l'utilisation des outils.
+
+2
+00:00:02,815 --> 00:00:05,679
+Les outils permettent à Claude d'accéder à des informations provenant de l'extérieur
+
+3
+00:00:05,740 --> 00:00:08,364
+du monde. Maintenant, comprendre l'utilisation des outils peut être un peu
+
+4
+00:00:08,423 --> 00:00:10,968
+compliqué, alors dans cette vidéo, je vais vous donner une introduction très
+
+5
+00:00:11,048 --> 00:00:13,872
+douce. Nous allons parcourir l'intégralité
+
+6
+00:00:13,973 --> 00:00:17,277
+du flux d'utilisation des outils et comprendre de quoi il s'agit. Je
+
+7
+00:00:17,358 --> 00:00:19,902
+veux d'abord commencer par vous donner un exemple où Claude
+
+8
+00:00:19,981 --> 00:00:22,707
+peut, malheureusement, parfois atteindre ses
+
+9
+00:00:22,786 --> 00:00:25,289
+limites. Rappelez-vous, par défaut, Claude
+
+10
+00:00:25,329 --> 00:00:27,873
+n'a accès qu'aux informations sur lesquelles il a été entraîné.
+
+11
+00:00:28,333 --> 00:00:30,856
+Donc, en général, il n'a pas vraiment d'informations sur des événements
+
+12
+00:00:30,977 --> 00:00:33,619
+récents ou actuels. Par exemple,
+
+13
+00:00:33,659 --> 00:00:36,664
+si nous avions un utilisateur utilisant notre chatbot, posant
+
+14
+00:00:36,723 --> 00:00:39,607
+une question du type : quel temps fait-il à San Francisco,
+
+15
+00:00:39,667 --> 00:00:42,551
+Californie en ce moment ? Et donc si nous demandions cela à Claude, nous
+
+16
+00:00:42,591 --> 00:00:45,255
+obtiendrions probablement une réponse du type : je suis
+
+17
+00:00:45,314 --> 00:00:47,878
+désolé, mais je n'ai pas accès à des informations météorologiques à jour
+
+18
+00:00:47,938 --> 00:00:50,680
+comme celles-ci. Pour résoudre ce problème et donner à l'utilisateur
+
+19
+00:00:50,781 --> 00:00:53,545
+une meilleure réponse, nous pouvons utiliser des outils.
+
+20
+00:00:53,524 --> 00:00:56,429
+Laissez-moi vous montrer un schéma qui va décomposer les outils avec une terminologie très
+
+21
+00:00:56,630 --> 00:00:59,334
+simple. Et je vous montrerai un autre qui
+
+22
+00:00:59,393 --> 00:01:02,037
+donnera un exemple de la façon dont nous résoudrions ce problème spécifique
+
+23
+00:01:02,158 --> 00:01:05,003
+de météo. OK, voici donc le flux
+
+24
+00:01:05,123 --> 00:01:07,887
+entier que nous allons finalement implémenter lorsque nous commencerons à utiliser
+
+25
+00:01:07,987 --> 00:01:10,751
+les outils. Nous allons envoyer une requête initiale
+
+26
+00:01:10,792 --> 00:01:13,635
+à Claude. Nous allons poser une question ou peut-être
+
+27
+00:01:13,676 --> 00:01:16,200
+donner une tâche à Claude. Et en plus de cela, nous allons
+
+28
+00:01:16,260 --> 00:01:18,885
+inclure des instructions sur la façon dont Claude peut obtenir des informations
+
+29
+00:01:18,924 --> 00:01:21,527
+supplémentaires du monde extérieur. Claude
+
+30
+00:01:21,546 --> 00:01:24,051
+examinera alors la question qui lui a été posée ou la tâche
+
+31
+00:01:24,090 --> 00:01:26,674
+qui lui a été donnée, et il pourrait décider qu'il doit
+
+32
+00:01:26,834 --> 00:01:29,498
+demander des données supplémentaires. Il renverra donc une réponse
+
+33
+00:01:29,539 --> 00:01:32,123
+qui nous demandera des données supplémentaires, et il nous donnera
+
+34
+00:01:32,143 --> 00:01:34,647
+des détails sur les informations exactes dont il
+
+35
+00:01:34,706 --> 00:01:37,370
+a besoin. Ensuite, sur notre serveur, nous
+
+36
+00:01:37,411 --> 00:01:39,974
+exécuterons un peu de code qui ira chercher les informations
+
+37
+00:01:40,015 --> 00:01:42,659
+demandées par Claude, puis répondra
+
+38
+00:01:42,679 --> 00:01:45,503
+avec ces informations dans une requête de suivi à Claude.
+
+39
+00:01:46,394 --> 00:01:49,118
+Maintenant, Claude a toutes les informations dont elle a besoin, en théorie,
+
+40
+00:01:49,138 --> 00:01:51,703
+pour nous donner une réponse. Elle générera donc une réponse finale
+
+41
+00:01:51,763 --> 00:01:54,268
+qui sera, espérons-le, augmentée ou
+
+42
+00:01:54,287 --> 00:01:56,912
+améliorée par ces données supplémentaires. Maintenant,
+
+43
+00:01:56,933 --> 00:01:59,858
+je vais vous montrer exactement le même flux, mais je vais personnaliser
+
+44
+00:01:59,959 --> 00:02:02,483
+chacune de ces petites étapes pour ce scénario où un utilisateur
+
+45
+00:02:02,623 --> 00:02:05,287
+nous demande la météo actuelle dans un lieu particulier.
+
+46
+00:02:05,890 --> 00:02:08,812
+Voici donc ce qui se passerait. Nous enverrions une requête initiale
+
+47
+00:02:08,932 --> 00:02:11,596
+à Claude, et elle inclurait une invite où l'utilisateur demande
+
+48
+00:02:11,675 --> 00:02:14,237
+la météo. Et dans cette requête initiale,
+
+49
+00:02:14,397 --> 00:02:17,020
+nous inclurons des détails sur la manière spécifique de
+
+50
+00:02:17,039 --> 00:02:19,902
+récupérer les données météorologiques actuelles. Claude
+
+51
+00:02:19,923 --> 00:02:22,625
+examinerait l'invite et déciderait : pour répondre à cette
+
+52
+00:02:22,685 --> 00:02:25,707
+question, j'ai besoin d'obtenir des données météorologiques actuelles. Elle
+
+53
+00:02:25,728 --> 00:02:28,229
+renverrait une réponse nous indiquant que nous exécuterions alors
+
+54
+00:02:28,310 --> 00:02:31,013
+du code qui contacterait une API météorologique tierce
+
+55
+00:02:31,052 --> 00:02:33,715
+pour obtenir des détails en temps réel sur la météo
+
+56
+00:02:33,754 --> 00:02:36,396
+actuelle pour un lieu particulier. Une fois que nous aurions ces détails
+
+57
+00:02:36,437 --> 00:02:39,402
+provenant de cette API externe, nous ferions une
+
+58
+00:02:39,604 --> 00:02:42,330
+requête de suivi à Claude avec ces données météorologiques actuelles. Et
+
+59
+00:02:42,370 --> 00:02:45,217
+maintenant, Claude a toutes les informations nécessaires. Elle a
+
+60
+00:02:45,276 --> 00:02:48,003
+l'invite originale ainsi que les données météorologiques à jour
+
+61
+00:02:48,024 --> 00:02:50,650
+pour pouvoir générer une réponse finale et
+
+62
+00:02:50,710 --> 00:02:53,336
+nous la renvoyer.

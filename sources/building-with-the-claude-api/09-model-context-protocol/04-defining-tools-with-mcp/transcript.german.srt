@@ -1,0 +1,535 @@
+1
+00:00:00,031 --> 00:00:02,673
+Lass uns einen MCP-Server für unseren
+
+2
+00:00:02,734 --> 00:00:05,296
+CLI-Chatbot erstellen. Wie ihr gesehen habt, funktioniert
+
+3
+00:00:05,336 --> 00:00:07,900
+die CLI selbst bereits, und wir können bereits mit
+
+4
+00:00:07,980 --> 00:00:10,864
+Claude chatten, aber es gibt noch keine zusätzliche Funktionalität rund um den MCP-
+
+5
+00:00:10,884 --> 00:00:13,586
+Server, die damit verbunden ist. Wir werden uns also darum kümmern,
+
+6
+00:00:13,666 --> 00:00:16,410
+diesen MCP-Server einzubauen, der derzeit zwei Tools enthalten
+
+7
+00:00:16,489 --> 00:00:19,272
+wird. Er wird ein Tool zum Lesen eines Dokuments
+
+8
+00:00:19,594 --> 00:00:22,376
+und ein Tool zum Aktualisieren des Inhalts eines Dokuments haben.
+
+9
+00:00:22,777 --> 00:00:25,841
+Die Implementierung des Servers wird in der Datei MCP-
+
+10
+00:00:25,902 --> 00:00:28,425
+server.py im Stammverzeichnis des Projekts platziert werden.
+
+11
+00:00:28,464 --> 00:00:31,088
+Hier drin habe ich bereits ein wenig
+
+12
+00:00:31,108 --> 00:00:34,331
+Arbeit geleistet, um einen grundlegenden MCP-Server einzurichten. Und
+
+13
+00:00:34,371 --> 00:00:37,054
+dann habe ich eine Sammlung von Dokumenten definiert, die nur
+
+14
+00:00:37,234 --> 00:00:39,878
+im Speicher existieren werden. Und dann habe ich schließlich einige
+
+15
+00:00:39,898 --> 00:00:42,460
+verschiedene To-do-Aufgaben zusammengestellt. Das sind also verschiedene Aufgaben, die Sie
+
+16
+00:00:42,500 --> 00:00:45,344
+und ich in dieser Datei erledigen werden.
+
+17
+00:00:45,384 --> 00:00:48,067
+Derzeit, wie ich gerade erwähnt habe, werden wir uns nur auf diese ersten
+
+18
+00:00:48,106 --> 00:00:51,322
+beiden Punkte konzentrieren, nämlich das Schreiben von zwei Tools. Jetzt
+
+19
+00:00:51,362 --> 00:00:53,984
+haben wir schon einmal Tools erstellt und gesehen, dass
+
+20
+00:00:54,585 --> 00:00:57,490
+es dort viel Syntax gab. Es gibt diese großen JSON-
+
+21
+00:00:57,509 --> 00:01:00,533
+Schemata. Aber ich habe gute Nachrichten für Sie. In
+
+22
+00:01:00,573 --> 00:01:03,676
+diesem Projekt verwenden wir das offizielle MCP-
+
+23
+00:01:03,898 --> 00:01:07,441
+Python-SDK. Das ist also das MCP-
+
+24
+00:01:07,501 --> 00:01:10,204
+Paket, das wir hier verwenden. Dieses
+
+25
+00:01:10,365 --> 00:01:13,129
+MCP-Paket erstellt unseren MCP-Server
+
+26
+00:01:13,269 --> 00:01:15,932
+für uns mit nur einer Codezeile, wie Sie hier sehen.
+
+27
+00:01:15,951 --> 00:01:18,536
+Dieses SDK macht es auch
+
+28
+00:01:18,596 --> 00:01:21,340
+wirklich einfach, Tools zu definieren. Um ein
+
+29
+00:01:21,361 --> 00:01:23,944
+Tool zu definieren, müssen wir nur das schreiben, was Sie auf der rechten Seite
+
+30
+00:01:23,984 --> 00:01:26,909
+hier sehen. Dies erstellt ein Tool namens Add
+
+31
+00:01:26,989 --> 00:01:29,513
+Integers mit dieser Beschreibung und
+
+32
+00:01:29,634 --> 00:01:32,397
+zwei Argumenten, die als erforderlich übergeben werden müssen
+
+33
+00:01:32,477 --> 00:01:35,123
+müssen. Sobald wir eine Tool-Definition wie
+
+34
+00:01:35,143 --> 00:01:37,927
+diese schreiben, generiert MCP im Hintergrund
+
+35
+00:01:37,947 --> 00:01:40,691
+ein Tool-JSON-Schema für uns, das
+
+36
+00:01:40,751 --> 00:01:43,280
+wir an Claude weitergeben können. So
+
+37
+00:01:43,340 --> 00:01:45,843
+sehen Sie sofort, es wird einfacher, grundlegende Dinge wie das Definieren von Tools zu tun.
+
+38
+00:01:45,903 --> 00:01:48,487
+Nun, wie ich erwähnt habe, wird unsere erste Aufgabe darin bestehen, diese beiden
+
+39
+00:01:48,528 --> 00:01:51,272
+verschiedenen Tools zu implementieren. Kehren wir also
+
+40
+00:01:51,352 --> 00:01:54,296
+zu unserer MCP-server.py-Datei zurück und beginnen wir mit der Implementierung
+
+41
+00:01:54,456 --> 00:01:57,221
+des ersten Tools zum Lesen eines Dokuments. Das
+
+42
+00:01:57,281 --> 00:02:00,126
+einzige Ziel hier ist es, den Namen eines Dokuments
+
+43
+00:02:00,165 --> 00:02:02,950
+zu erhalten und seinen Inhalt zurückzugeben. Alle unsere
+
+44
+00:02:03,191 --> 00:02:05,728
+Dokumente befinden sich bereits in diesem Docs-Wörterbuch.
+
+45
+00:02:05,769 --> 00:02:08,332
+Die Schlüssel sind die IDs oder im Wesentlichen die Namen
+
+46
+00:02:08,913 --> 00:02:11,415
+eines Dokuments, und der Wert ist der Inhalt eines Dokuments. Also
+
+47
+00:02:11,496 --> 00:02:14,780
+ist unser Tool wirklich einfach. Wir erhalten eine
+
+48
+00:02:14,919 --> 00:02:17,743
+dieser Zeichenketten, suchen den entsprechenden Wert
+
+49
+00:02:17,764 --> 00:02:20,287
+in diesem Docs-Wörterbuch und geben ihn zurück. Das ist alles,
+
+50
+00:02:20,347 --> 00:02:22,889
+was wir tun müssen. Um dies zu implementieren,
+
+51
+00:02:22,930 --> 00:02:25,473
+finde ich die erste To-do-Aufgabe und direkt darunter werde ich
+
+52
+00:02:25,954 --> 00:02:28,817
+ein neues Tool definieren, indem ich @
+
+53
+00:02:28,856 --> 00:02:31,781
+mcp.tool schreibe. Ich werde
+
+54
+00:02:32,061 --> 00:02:34,669
+diesem Tool den Namen read_contents
+
+55
+00:02:34,710 --> 00:02:37,574
+und die Beschreibung "Lies den Inhalt
+
+56
+00:02:39,034 --> 00:02:41,758
+eines Dokuments und gib ihn als Zeichenkette zurück."
+
+57
+00:02:41,959 --> 00:02:45,102
+Und denkt daran, im Idealfall geben wir hier eine sehr detaillierte
+
+58
+00:02:45,122 --> 00:02:47,945
+Beschreibung ein, um sicherzustellen, dass sie für Claude super klar ist,
+
+59
+00:02:47,966 --> 00:02:50,467
+wann genau dieses Tool verwendet werden soll. Aber im Moment, nur
+
+60
+00:02:50,769 --> 00:02:53,292
+wie üblich, um etwas Zeit zu sparen und dich davon abzuhalten,
+
+61
+00:02:53,335 --> 00:02:59,117
+viel Text hier einzugeben, lasse ich nur eine sehr einfache Beschreibung stehen. Dann definiere ich meine
+
+62
+00:02:59,157 --> 00:03:01,707
+eigentliche Tool-Funktion. Das ist die Funktion, die ausgeführt wird,
+
+63
+00:03:01,807 --> 00:03:04,335
+wenn wir uns entscheiden, dieses Tool auszuführen. Ich
+
+64
+00:03:04,375 --> 00:03:07,082
+werde sie read_document nennen. Sie
+
+65
+00:03:07,122 --> 00:03:10,954
+wird ein Argument namens doc_id entgegennehmen, das
+
+66
+00:03:10,973 --> 00:03:13,621
+eine Zeichenkette sein wird. Ich
+
+67
+00:03:13,661 --> 00:03:16,258
+werde sie einem Feld mit der Beschreibung
+
+68
+00:03:16,277 --> 00:03:18,901
+"ID des zu lesenden Dokuments" zuordnen.
+
+69
+00:03:18,942 --> 00:03:22,347
+Und dann müssen wir sicherstellen, dass wir diese
+
+70
+00:03:22,387 --> 00:03:25,031
+Feldklasse oben importieren. Ich werde also
+
+71
+00:03:25,050 --> 00:03:27,574
+ganz nach oben gehen und einen Import
+
+72
+00:03:27,614 --> 00:03:30,138
+von pydantic import field hinzufügen.
+
+73
+00:03:31,038 --> 00:03:33,823
+Dann zurück hier in den Funktionskörper
+
+74
+00:03:33,856 --> 00:03:39,270
+werde ich meine eigentliche Implementierung einfügen. Zuerst
+
+75
+00:03:39,270 --> 00:03:41,932
+werde ich sicherstellen, dass ich den Fall behandle, in dem
+
+76
+00:03:41,953 --> 00:03:44,495
+Claude ein Dokument anfordert, das nicht existiert.
+
+77
+00:03:44,555 --> 00:03:47,356
+Ich sage also: if doc_id
+
+78
+00:03:47,978 --> 00:03:50,580
+not in docs. Das heißt, wenn die angegebene
+
+79
+00:03:50,759 --> 00:03:53,481
+Dokumenten-ID nicht als Schlüssel in diesem Wörterbuch gefunden wird,
+
+80
+00:03:53,521 --> 00:03:56,444
+dann löse ich einen ValueError aus mit
+
+81
+00:03:57,205 --> 00:04:00,527
+einer f-String von "doc with id {doc_id} not found".
+
+82
+00:04:00,608 --> 00:04:04,170
+ID not found. Und
+
+83
+00:04:04,251 --> 00:04:06,776
+wenn wir diese Prüfung bestehen, gebe ich das eigentliche
+
+84
+00:04:06,796 --> 00:04:09,414
+Dokument zurück. Ich gebe also docs[doc_id] zurück.
+
+85
+00:04:13,492 --> 00:04:16,476
+Das war's, das ist alles, was nötig ist, um ein Tool zu definieren. Wir
+
+86
+00:04:16,516 --> 00:04:19,079
+haben den Namen des Tools, seine Beschreibung,
+
+87
+00:04:19,600 --> 00:04:22,223
+das erwartete Argument, seinen Typ,
+
+88
+00:04:22,764 --> 00:04:25,827
+und auch eine Beschreibung für dieses Argument angegeben. All
+
+89
+00:04:25,867 --> 00:04:28,732
+diese verschiedenen Dekoratoren und Feldtypen und was auch immer
+
+90
+00:04:28,872 --> 00:04:31,776
+wird von diesem Python MCP SDK zusammengeführt, und es generiert ein JSON-
+
+91
+00:04:31,915 --> 00:04:34,439
+Schema für uns. Jetzt, da wir
+
+92
+00:04:34,459 --> 00:04:37,382
+dieses erste Tool implementiert haben, werde ich die To-do-Aufgabe dort entfernen.
+
+93
+00:04:37,403 --> 00:04:39,906
+Und dann werden wir unser anderes Tool implementieren, das zum
+
+94
+00:04:40,408 --> 00:04:43,012
+Bearbeiten eines Dokuments. Wir werden also
+
+95
+00:04:43,151 --> 00:04:45,875
+denselben Prozess wiederholen. Ich sage MCP-
+
+96
+00:04:45,915 --> 00:04:49,019
+dot tool. Ich gebe ihm den Namen edit_document
+
+97
+00:04:49,079 --> 00:04:52,262
+mit der Beschreibung "Bearbeite ein Dokument,
+
+98
+00:04:53,805 --> 00:04:56,829
+indem du einen String im Kontext
+
+99
+00:04:56,988 --> 00:04:59,831
+des Dokuments oder dessen Inhalt durch einen neuen String ersetzt.
+
+100
+00:05:00,632 --> 00:05:03,716
+Dann für die Implementierung nenne ich diese Funktion edit_doc.
+
+101
+00:05:06,750 --> 00:05:10,355
+Oder um konsistent zu sein, nenne ich sie edit_document. Und
+
+102
+00:05:10,355 --> 00:05:14,338
+dann werden wir hier ein paar verschiedene Argumente entgegennehmen. Zuerst
+
+103
+00:05:14,358 --> 00:05:17,002
+ist die Dokumenten-ID und dann ein alter
+
+104
+00:05:17,062 --> 00:05:19,685
+String, der gefunden werden soll, und dann ein neuer String, der
+
+105
+00:05:19,745 --> 00:05:22,267
+den alten String ersetzen soll. Schreiben wir das also
+
+106
+00:05:22,307 --> 00:05:24,870
+alles auf. Wir werden eine doc_id haben. Das
+
+107
+00:05:24,930 --> 00:05:27,634
+wird eine Zeichenkette sein mit der Beschreibung
+
+108
+00:05:27,653 --> 00:05:30,257
+"ID des zu bearbeitenden Dokuments".
+
+109
+00:05:30,476 --> 00:05:33,199
+old_string wird eine Zeichenkette sein
+
+110
+00:05:33,360 --> 00:05:35,980
+mit der Beschreibung "Der zu ersetzende Text
+
+111
+00:05:36,040 --> 00:05:39,266
+muss exakt übereinstimmen, einschließlich
+
+112
+00:05:39,307 --> 00:05:43,456
+Leerzeichen." Und
+
+113
+00:05:43,516 --> 00:05:46,581
+dann unser new_string. Der
+
+114
+00:05:46,581 --> 00:05:50,009
+neue Text, der anstelle
+
+115
+00:05:50,048 --> 00:05:53,555
+des alten Textes eingefügt werden soll. Unsere Dokumentenbearbeitung
+
+116
+00:05:53,576 --> 00:05:58,329
+ist also nur eine sehr einfache Suche und Ersetzung. Das war's. Sobald
+
+117
+00:05:58,369 --> 00:06:00,913
+wir wieder hier sind, werde ich sicherstellen, dass Claude
+
+118
+00:06:00,954 --> 00:06:03,538
+nach einem Dokument fragt, das tatsächlich existiert. Wenn also doc_id
+
+119
+00:06:03,577 --> 00:06:08,466
+nicht in docs ist, löse einen
+
+120
+00:06:08,505 --> 00:06:11,411
+ValueError mit einem f-String aus
+
+121
+00:06:11,451 --> 00:06:14,096
+von "doc with id {doc_id} not
+
+122
+00:06:14,245 --> 00:06:17,321
+found" aus. Und wenn wir das richtige
+
+123
+00:06:17,360 --> 00:06:20,045
+Dokument finden, hier ist, wie wir die Bearbeitung durchführen werden. Wir sagen: docs
+
+124
+00:06:20,245 --> 00:06:23,694
+[doc_id] = docs[doc_id].
+
+125
+00:06:26,617 --> 00:06:29,442
+replace(old_string, new_string).
+
+126
+00:06:30,057 --> 00:06:33,281
+Und das war's. Alles klar.
+
+127
+00:06:33,747 --> 00:06:36,572
+So haben wir gerade zwei Tool-Implementierungen erstellt,
+
+128
+00:06:36,572 --> 00:06:40,036
+wirklich, wirklich schnell. Ich kann es nicht oft genug wiederholen: Das Definieren
+
+129
+00:06:40,057 --> 00:06:43,281
+von Tools mit diesem MCP Python SDK ist
+
+130
+00:06:43,370 --> 00:06:46,594
+wesentlich einfacher als das manuelle Schreiben der Schema-Definition.
+
+131
+00:06:46,646 --> 00:06:49,230
+Jetzt, da wir beide Tools erstellt haben, entferne ich die
+
+132
+00:06:49,370 --> 00:06:52,694
+Tudu dort. Okay, das
+
+133
+00:06:53,062 --> 00:06:55,593
+ist ein guter Anfang. Wir haben unseren MCP-
+
+134
+00:06:55,653 --> 00:06:58,184
+Server erstellt und zwei Tools darin implementiert.

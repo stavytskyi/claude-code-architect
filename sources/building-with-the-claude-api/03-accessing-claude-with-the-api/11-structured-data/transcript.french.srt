@@ -1,0 +1,495 @@
+1
+00:00:00,031 --> 00:00:02,573
+les séquences d'arrêt, et le préremplissage des messages de l'assistant
+
+2
+00:00:02,593 --> 00:00:05,097
+peuvent être combinés de manière très puissante.
+
+3
+00:00:05,477 --> 00:00:08,560
+Quelque chose que vous finirez probablement par faire assez fréquemment, à chaque fois
+
+4
+00:00:08,580 --> 00:00:11,083
+que vous aurez besoin de générer une sorte de données structurées. Donc
+
+5
+00:00:11,243 --> 00:00:13,805
+pour vous aider à comprendre comment ces choses fonctionnent ensemble, nous allons
+
+6
+00:00:13,826 --> 00:00:16,329
+vous guider à travers un exemple très rapide. Imaginons que
+
+7
+00:00:16,368 --> 00:00:19,492
+nous construisions une application web comme celle que vous voyez à l'écran. Ceci
+
+8
+00:00:19,573 --> 00:00:22,275
+est une application web qui va générer des règles
+
+9
+00:00:22,396 --> 00:00:24,919
+EventBridge basées sur une entrée utilisateur. Si vous
+
+10
+00:00:24,958 --> 00:00:27,582
+n'êtes pas familier avec elles, les règles EventBridge sont utilisées dans AWS,
+
+11
+00:00:27,783 --> 00:00:30,367
+ce sont essentiellement de petits extraits JSON. Donc, l'utilisateur
+
+12
+00:00:30,388 --> 00:00:32,951
+va entrer une invite comme celle-ci, puis cliquer sur générer.
+
+13
+00:00:33,593 --> 00:00:36,798
+Il y a de fortes chances que l'utilisateur veuille voir une règle générée
+
+14
+00:00:36,878 --> 00:00:39,601
+juste ici qu'il peut très facilement
+
+15
+00:00:39,642 --> 00:00:42,305
+sélectionner immédiatement ou cliquer sur ce petit bouton copier
+
+16
+00:00:42,587 --> 00:00:45,250
+et l'utiliser ailleurs. L'idée est
+
+17
+00:00:45,290 --> 00:00:47,875
+que la partie de l'expérience utilisateur critique ici
+
+18
+00:00:47,914 --> 00:00:50,579
+est que nous voulons afficher uniquement le JSON de la règle générée
+
+19
+00:00:50,899 --> 00:00:53,743
+et rien d'autre. Donc, si nous affichions
+
+20
+00:00:53,762 --> 00:00:56,267
+une réponse qui ressemble à ceci, ce ne serait certainement pas
+
+21
+00:00:56,307 --> 00:00:58,869
+aussi utile pour nos utilisateurs. Nous générons toujours
+
+22
+00:00:58,929 --> 00:01:01,753
+la règle, mais maintenant elle a aussi cet en-tête en haut et
+
+23
+00:01:01,793 --> 00:01:04,337
+ce pied de page de commentaires en bas. Donc maintenant
+
+24
+00:01:04,358 --> 00:01:06,962
+un utilisateur ne peut pas vraiment utiliser ce bouton tout copier.
+
+25
+00:01:07,201 --> 00:01:09,906
+Il faudrait aller sélectionner manuellement ce JSON
+
+26
+00:01:09,926 --> 00:01:12,674
+là. C'est donc un exemple où nous ne voulons vraiment
+
+27
+00:01:12,715 --> 00:01:15,484
+pas que Claude soit si utile et explique son
+
+28
+00:01:15,525 --> 00:01:18,034
+travail. Nous voulons juste des données très particulières
+
+29
+00:01:18,096 --> 00:01:20,820
+et rien d'autre. Maintenant, pour être clair, ceci
+
+30
+00:01:20,921 --> 00:01:23,563
+n'est pas un problème qui se limite à la génération
+
+31
+00:01:23,623 --> 00:01:26,188
+de JSON. Il s'avère que chaque fois que vous utilisez Claude pour
+
+32
+00:01:26,227 --> 00:01:29,150
+générer des données structurées, que ce soit JSON,
+
+33
+00:01:29,512 --> 00:01:32,254
+ou du Python, ou même juste une liste à puces
+
+34
+00:01:32,355 --> 00:01:35,097
+d'éléments textuels. Claude va très souvent
+
+35
+00:01:35,158 --> 00:01:37,781
+essayer d'insérer un en-tête, un pied de page ou un
+
+36
+00:01:37,941 --> 00:01:40,765
+commentaire supplémentaire. Et dans bon nombre de ces scénarios,
+
+37
+00:01:40,885 --> 00:01:43,427
+vous ne voulez pas ce commentaire supplémentaire. Vous voulez juste
+
+38
+00:01:43,447 --> 00:01:46,531
+le contenu brut que vous avez demandé à Claude de créer.
+
+39
+00:01:46,512 --> 00:01:49,114
+Donc, pour aider à maintenir Claude sur la bonne voie et à ne nous donner
+
+40
+00:01:49,176 --> 00:01:51,959
+que le contenu brut demandé et aucun contenu
+
+41
+00:01:52,019 --> 00:01:54,703
+supplémentaire, en-tête, pied de page ou commentaire,
+
+42
+00:01:55,164 --> 00:01:57,927
+nous pouvons utiliser notre séquence d'arrêt en combinaison
+
+43
+00:01:58,188 --> 00:02:00,751
+avec un message d'assistant pré-rempli. Laissez-moi vous montrer
+
+44
+00:02:00,771 --> 00:02:03,534
+comment. Je vais retourner à mon notebook.
+
+45
+00:02:04,615 --> 00:02:07,781
+Je vais continuer en créant une nouvelle cellule ici. Je vais
+
+46
+00:02:07,801 --> 00:02:10,925
+à nouveau créer une liste de messages. J'ajouterai
+
+47
+00:02:11,004 --> 00:02:14,010
+un message utilisateur. Je
+
+48
+00:02:14,031 --> 00:02:16,824
+dirai quelque chose comme "génère
+
+49
+00:02:16,924 --> 00:02:19,616
+une règle EventBridge très courte en JSON". Je vais ensuite passer cela
+
+50
+00:02:23,287 --> 00:02:25,991
+comme ceci, et voyons ce que nous obtenons avec ce type
+
+51
+00:02:26,031 --> 00:02:28,554
+d'approche initiale. Donc, immédiatement, nous pouvons voir que
+
+52
+00:02:28,593 --> 00:02:31,397
+nous obtenons du JSON, mais il a malheureusement
+
+53
+00:02:31,418 --> 00:02:33,920
+ces trois backticks,
+
+54
+00:02:33,941 --> 00:02:36,664
+JSON, puis un bloc fermant correspondant là-bas.
+
+55
+00:02:36,705 --> 00:02:39,508
+Et pour que ce soit très clair, ces
+
+56
+00:02:39,609 --> 00:02:42,372
+backticks sont en place pour formater tout cela en markdown.
+
+57
+00:02:42,532 --> 00:02:45,256
+Donc, c'est très joliment formaté si vous le rendiez comme
+
+58
+00:02:45,436 --> 00:02:48,180
+texte markdown. Mais dans notre cas, nous ne voulons pas
+
+59
+00:02:48,360 --> 00:02:51,145
+de ces caractères supplémentaires. Nous voulons juste le JSON brut
+
+60
+00:02:51,264 --> 00:02:53,968
+tout seul. Donc, pour ce faire, nous
+
+61
+00:02:54,008 --> 00:02:56,532
+pouvons faire deux choses. Nous allons utiliser à la fois un message d'assistant et
+
+62
+00:02:56,552 --> 00:02:59,056
+une séquence d'arrêt. Pour l'instant, nous allons juste écrire le
+
+63
+00:02:59,076 --> 00:03:01,881
+code pour le faire. Et ensuite, je vous montrerai un schéma qui explique comment
+
+64
+00:03:01,961 --> 00:03:04,465
+tout cela fonctionne. Premièrement, je vais pré-remplir un
+
+65
+00:03:04,564 --> 00:03:07,528
+message d'assistant. Donc, disons, ajouter un message d'assistant.
+
+66
+00:03:09,331 --> 00:03:11,975
+Et mon message pré-rempli sera trois backticks,
+
+67
+00:03:12,096 --> 00:03:14,879
+JSON. Et ensuite, sur
+
+68
+00:03:14,939 --> 00:03:17,925
+mon appel de chat, j'ajouterai des séquences d'arrêt.
+
+69
+00:03:19,649 --> 00:03:22,274
+Et chaque fois que nous verrons trois backticks,
+
+70
+00:03:22,294 --> 00:03:24,897
+je veux que la génération s'arrête immédiatement.
+
+71
+00:03:24,979 --> 00:03:27,502
+Donc, exécutons maintenant la cellule
+
+72
+00:03:27,582 --> 00:03:30,106
+et voyons ce que nous obtenons. D'accord,
+
+73
+00:03:30,127 --> 00:03:32,751
+donc maintenant nous obtenons juste le JSON tout seul. Vous
+
+74
+00:03:32,790 --> 00:03:35,694
+remarquerez qu'il y a des caractères de nouvelle ligne ici, mais c'est tout à fait
+
+75
+00:03:35,754 --> 00:03:38,478
+acceptable. Nous pouvons très facilement supprimer ces
+
+76
+00:03:38,557 --> 00:03:41,421
+nouvelles lignes supplémentaires en analysant la réponse en JSON
+
+77
+00:03:41,801 --> 00:03:44,645
+ou en faisant un appel strip. Donc je pourrais dire
+
+78
+00:03:44,806 --> 00:03:47,969
+texte est chat. Je vais imprimer le texte
+
+79
+00:03:48,009 --> 00:03:50,794
+et ensuite dans la cellule suivante, je pourrais importer JSON
+
+80
+00:03:52,795 --> 00:03:55,659
+et faire un JSON loads avec
+
+81
+00:03:55,759 --> 00:03:58,263
+le texte et un strip sur
+
+82
+00:03:58,323 --> 00:04:01,526
+le texte également. Et si j'exécute cela, oui,
+
+83
+00:04:01,546 --> 00:04:04,192
+nous obtenons certainement du JSON très bien formaté
+
+84
+00:04:04,231 --> 00:04:07,478
+ici que nous pouvons accéder de la manière que nous attendons. Très bien,
+
+85
+00:04:07,497 --> 00:04:10,163
+alors qu'est-ce qui se passe exactement avec le message de l'assistant
+
+86
+00:04:10,323 --> 00:04:12,967
+et la séquence d'arrêt ? Eh bien, laissez-moi vous montrer un schéma pour tout décomposer
+
+87
+00:04:13,008 --> 00:04:16,211
+et m'assurer que c'est très clair. Donc
+
+88
+00:04:16,271 --> 00:04:18,814
+une fois de plus, nous faisons notre message utilisateur. Nous fournissons
+
+89
+00:04:18,855 --> 00:04:21,517
+un assistant pré-rempli et une séquence d'arrêt.
+
+90
+00:04:22,358 --> 00:04:25,002
+Claude va examiner toutes les différentes parties de cette requête.
+
+91
+00:04:25,362 --> 00:04:27,906
+Il va d'abord examiner le contenu de ce message utilisateur et dire,
+
+92
+00:04:27,946 --> 00:04:30,468
+d'accord, il est très clair que je dois écrire
+
+93
+00:04:30,608 --> 00:04:33,151
+une règle complète. Et je devrais probablement aussi la décrire.
+
+94
+00:04:33,331 --> 00:04:36,055
+Donc, peut-être mettre un en-tête et un pied de page, car c'est ce que
+
+95
+00:04:36,074 --> 00:04:38,898
+Claude veut naturellement faire. Il veut expliquer
+
+96
+00:04:38,918 --> 00:04:41,622
+le travail qu'il fait. Mais ensuite, il va rencontrer
+
+97
+00:04:41,641 --> 00:04:44,425
+ce message d'assistant. Et tout comme nous l'avons appris dans la dernière vidéo,
+
+98
+00:04:44,786 --> 00:04:47,411
+Claude va supposer qu'il l'a déjà écrit dans
+
+99
+00:04:47,451 --> 00:04:50,235
+sa réponse. Donc, il va dire, oh, j'ai déjà
+
+100
+00:04:50,295 --> 00:04:52,939
+commencé la partie JSON. Donc maintenant, tout ce que j'ai à faire
+
+101
+00:04:52,978 --> 00:04:55,483
+est d'écrire le JSON réel. Il
+
+102
+00:04:55,523 --> 00:04:58,408
+va alors écrire tout ce JSON
+
+103
+00:04:58,588 --> 00:05:01,211
+dans la réponse. Et puis, en arrivant à la toute
+
+104
+00:05:01,391 --> 00:05:03,956
+fin, il va naturellement vouloir fermer
+
+105
+00:05:04,136 --> 00:05:06,639
+ce bloc de code markdown qu'il pensait avoir créé
+
+106
+00:05:06,680 --> 00:05:09,785
+précédemment. Donc Claude va vouloir mettre trois backticks de fermeture. Dès qu'il le fera,
+
+107
+00:05:10,004 --> 00:05:12,509
+il
+
+108
+00:05:12,528 --> 00:05:15,093
+rencontrera la séquence d'arrêt, qui
+
+109
+00:05:15,132 --> 00:05:17,817
+arrête la génération entièrement et nous renvoie immédiatement
+
+110
+00:05:17,916 --> 00:05:20,502
+la réponse. Donc, vous pouvez vraiment imaginer que ce qui
+
+111
+00:05:20,521 --> 00:05:23,567
+se passe vraiment ici, c'est que nous disons en quelque sorte, commence par ceci
+
+112
+00:05:23,588 --> 00:05:26,512
+et termine par cela, et donne-nous tout
+
+113
+00:05:26,552 --> 00:05:29,057
+ce qu'il y a entre les deux. Et cela résulte en ce que nous obtenons
+
+114
+00:05:29,098 --> 00:05:31,742
+juste la partie qui nous intéresse vraiment, juste le JSON tout
+
+115
+00:05:31,802 --> 00:05:34,454
+seul. Et comme je l'ai mentionné, c'est une technique vraiment
+
+116
+00:05:34,514 --> 00:05:37,218
+puissante que nous utiliserons très souvent. Chaque fois
+
+117
+00:05:37,259 --> 00:05:39,802
+que nous voulons générer une sorte de données structurées et
+
+118
+00:05:39,843 --> 00:05:42,466
+obtenir juste ces données sans rien d'autre.
+
+119
+00:05:43,127 --> 00:05:45,932
+Et rappelez-vous, cette technique peut être utilisée pour n'importe quel type de données structurées.
+
+120
+00:05:46,112 --> 00:05:48,675
+Elle ne se limite pas à être utilisée sur du JSON.
+
+121
+00:05:48,937 --> 00:05:51,721
+Donc, chaque fois que nous avons un contenu très spécifique que nous voulons générer
+
+122
+00:05:51,800 --> 00:05:54,404
+et obtenir juste ce contenu sans commentaire supplémentaire
+
+123
+00:05:54,464 --> 00:05:57,189
+sur celui-ci, nous allons envisager d'utiliser le préremplissage de messages d'assistant
+
+124
+00:05:57,209 --> 00:05:59,353
+associé aux séquences d'arrêt.

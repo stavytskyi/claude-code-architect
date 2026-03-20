@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Accessing Claude with the API",
+  "section_index": 3,
+  "lesson_number": 6,
+  "lesson_index_in_section": 4,
+  "title": "Multi-Turn conversations",
+  "lesson_type": "video",
+  "lesson_id": "287735",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287735",
+  "saved_at": "2026-03-19T18:15:57.429Z",
+  "media_id": "6owq0WNb",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "When working with the Anthropic API and Claude, there's a crucial concept you need to understand: Claude doesn't store any of your conversation history . Each request you make is completely independent, with no memory of previous exchanges. This means if you want to have a multi-turn conversation where Claude remembers context from earlier messages, you need to handle the conversation state yourself. The Problem with Stateless Conversations Let's say you ask Claude \"What is quantum computing?\" a",
+  "video": {
+    "duration": 534,
+    "poster": "https://cdn.jwplayer.com/v2/media/6owq0WNb/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Cz5m0Pua.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/x4EiPxc2.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/cqxzi9wJ.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/SMzaRTPV.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/7yltL0Ti.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Wz8zyNbt.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Upm9yKN8.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/6owq0WNb-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/6owq0WNb.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/6owq0WNb-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 9683989
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/6owq0WNb-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 11027567
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/6owq0WNb-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 12809326
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/6owq0WNb-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 17890841
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/6owq0WNb-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 7583072
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/6owq0WNb-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 24588363
+      }
+    ]
+  }
+}

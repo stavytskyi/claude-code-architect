@@ -1,0 +1,203 @@
+1
+00:00:00,031 --> 00:00:02,553
+Pour en savoir plus sur les outils, nous allons nous fixer
+
+2
+00:00:02,573 --> 00:00:05,117
+un petit objectif. Il s'agira d'un petit projet que
+
+3
+00:00:05,157 --> 00:00:07,700
+nous implémenterons dans un notebook Jupyter. Nous allons
+
+4
+00:00:07,740 --> 00:00:10,282
+essayer d'apprendre à Claude à définir des rappels
+
+5
+00:00:10,622 --> 00:00:13,326
+qui se produisent à un moment donné dans le futur. Cela
+
+6
+00:00:13,406 --> 00:00:15,909
+va nous obliger à implémenter plusieurs outils différents.
+
+7
+00:00:16,349 --> 00:00:18,871
+Et pour l'instant, nous allons nous concentrer sur un seul outil à la fois,
+
+8
+00:00:19,272 --> 00:00:22,096
+mais sachez que nous devrons éventuellement gérer plusieurs
+
+9
+00:00:22,135 --> 00:00:24,940
+outils. Je souhaite donc pouvoir éventuellement envoyer
+
+10
+00:00:24,960 --> 00:00:27,504
+un message à Claude, du genre : "mets un rappel
+
+11
+00:00:27,605 --> 00:00:30,169
+pour mon rendez-vous chez le médecin, c'est dans une semaine à partir de jeudi".
+
+12
+00:00:30,789 --> 00:00:33,354
+Et je veux que Claude réponde par quelque chose comme : "D'accord,
+
+13
+00:00:33,515 --> 00:00:36,460
+je vous rappellerai à ce moment-là". Quand
+
+14
+00:00:36,500 --> 00:00:39,365
+vous regardez cette tâche pour la première fois, vous pourriez penser qu'elle semble très facile,
+
+15
+00:00:39,646 --> 00:00:42,490
+mais il s'avère qu'il y a en fait plusieurs défis différents
+
+16
+00:00:42,530 --> 00:00:45,195
+que nous devrons relever, et nous allons tous les résoudre
+
+17
+00:00:45,295 --> 00:00:48,191
+grâce à l'utilisation d'outils. Donc, en particulier,
+
+18
+00:00:48,451 --> 00:00:51,033
+Claude connaît la date actuelle. En d'autres termes,
+
+19
+00:00:51,154 --> 00:00:53,856
+si vous ouvrez une invite dès maintenant, vous pourriez lui demander quelle est la date actuelle
+
+20
+00:00:53,896 --> 00:00:56,479
+et il vous donnera une réponse exacte.
+
+21
+00:00:57,079 --> 00:00:59,923
+Cependant, Claude ne connaît pas toujours l'heure exacte
+
+22
+00:01:00,043 --> 00:01:02,725
+de la journée. Donc, si nous demandions à Claude de faire quelque chose comme
+
+23
+00:01:03,186 --> 00:01:05,849
+définir un rappel pour dans 24 heures
+
+24
+00:01:05,890 --> 00:01:08,533
+et en attendre exactement
+
+25
+00:01:08,552 --> 00:01:11,174
+24 heures, Claude ne sait pas vraiment ce que
+
+26
+00:01:11,194 --> 00:01:14,018
+représentent 24 heures à partir de maintenant, car il ne
+
+27
+00:01:14,058 --> 00:01:16,661
+connaît pas l'heure actuelle. Deuxièmement, Claude
+
+28
+00:01:16,680 --> 00:01:19,343
+ne gère pas toujours parfaitement l'addition basée sur le temps.
+
+29
+00:01:19,823 --> 00:01:23,707
+Donc, si je lui demandais, quel est le 379e jour
+
+30
+00:01:23,748 --> 00:01:27,430
+à partir du 13 janvier 1973 ? Claude
+
+31
+00:01:27,570 --> 00:01:30,353
+vous donnera très souvent la bonne réponse, mais parfois
+
+32
+00:01:30,394 --> 00:01:32,936
+il se trompera dans ce calcul. Et
+
+33
+00:01:33,016 --> 00:01:35,599
+enfin, Claude ne sait tout simplement pas ce que signifie définir
+
+34
+00:01:35,659 --> 00:01:38,221
+un rappel, il n'en a aucune notion. Il sait
+
+35
+00:01:38,481 --> 00:01:41,043
+conceptuellement ce que signifie définir un rappel, mais il n'y a
+
+36
+00:01:41,084 --> 00:01:43,605
+aucun mécanisme dans Claude pour définir
+
+37
+00:01:43,626 --> 00:01:46,188
+des rappels à l'avenir. Pour résoudre chacun
+
+38
+00:01:46,209 --> 00:01:49,034
+de ces problèmes, nous allons créer un outil dédié.
+
+39
+00:01:49,515 --> 00:01:52,120
+Nous avons donc trois problèmes ici. Nous allons créer trois
+
+40
+00:01:52,239 --> 00:01:54,823
+outils distincts, un à la fois. Voici ce que
+
+41
+00:01:54,843 --> 00:01:57,509
+chaque outil va faire. Nous allons avoir un outil très
+
+42
+00:01:57,569 --> 00:02:00,132
+simple pour commencer. Il va
+
+43
+00:02:00,153 --> 00:02:02,798
+nous aider à comprendre ce qu'est l'appel d'outil. Son
+
+44
+00:02:02,938 --> 00:02:05,561
+unique rôle est d'obtenir la date et l'heure actuelles. Donc,
+
+45
+00:02:05,602 --> 00:02:08,266
+cela signifie la date actuelle plus l'heure.
+
+46
+00:02:08,247 --> 00:02:10,840
+Le deuxième outil que nous créerons ajoutera une durée
+
+47
+00:02:10,961 --> 00:02:13,513
+à une date et heure. Donc, cela nous permettra
+
+48
+00:02:13,533 --> 00:02:16,045
+de dire quelque chose comme : prenez la date actuelle et ajoutez
+
+49
+00:02:16,066 --> 00:02:18,699
+20 jours, et quel serait le jour résultant ?
+
+50
+00:02:18,759 --> 00:02:21,715
+Et puis enfin, nous créerons également un outil de définition
+
+51
+00:02:21,875 --> 00:02:23,201
+de rappel.

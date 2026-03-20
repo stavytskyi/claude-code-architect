@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Agents and workflows",
+  "section_index": 11,
+  "lesson_number": 76,
+  "lesson_index_in_section": 1,
+  "title": "Parallelization workflows",
+  "lesson_type": "video",
+  "lesson_id": "287796",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287796",
+  "saved_at": "2026-03-19T18:15:57.618Z",
+  "media_id": "ZVhWpyWr",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Workflows and agents are strategies for handling user tasks that can't be completed by Claude in a single request. You've actually been creating both throughout this course - when you used tools and let Claude figure out how to complete tasks, that was an agent. When to Use Workflows vs Agents The decision comes down to how well you understand the task: Use workflows when you can picture the exact flow or steps that Claude should go through to solve a problem, or when your app's UX constrains us",
+  "video": {
+    "duration": 262,
+    "poster": "https://cdn.jwplayer.com/v2/media/ZVhWpyWr/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/wGkqKjiB.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/aFFDcTyR.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/tP1gB2nc.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/yT91dSAC.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/eVyC52BX.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/pBXiwy8b.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/8hCMcMrB.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/ZVhWpyWr-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/ZVhWpyWr.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ZVhWpyWr-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 4491123
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ZVhWpyWr-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 4923268
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ZVhWpyWr-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 5729458
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ZVhWpyWr-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 7556377
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ZVhWpyWr-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 3716223
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ZVhWpyWr-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 10054411
+      }
+    ]
+  }
+}

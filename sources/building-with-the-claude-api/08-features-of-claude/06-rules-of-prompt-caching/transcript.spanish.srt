@@ -1,0 +1,575 @@
+1
+00:00:00,031 --> 00:00:02,755
+Ahora que entendemos la teoría, vamos a explorar cómo el prompt
+
+2
+00:00:02,775 --> 00:00:05,299
+caching de Claude funciona realmente. La idea central de
+
+3
+00:00:05,339 --> 00:00:08,005
+prompt caching es idéntica a lo que discutimos en el último
+
+4
+00:00:08,044 --> 00:00:10,728
+video. Haremos una solicitud inicial a
+
+5
+00:00:10,750 --> 00:00:13,374
+Claude. Claude hará algo de procesamiento
+
+6
+00:00:13,413 --> 00:00:15,917
+en ese mensaje inicial, y luego Claude
+
+7
+00:00:15,958 --> 00:00:18,562
+guardará todo ese trabajo en una caché temporal.
+
+8
+00:00:19,657 --> 00:00:22,242
+Luego, si hacemos una solicitud posterior en algún momento futuro
+
+9
+00:00:22,283 --> 00:00:24,968
+y incluimos el mensaje idéntico exacto
+
+10
+00:00:25,088 --> 00:00:27,754
+mismo, en lugar de procesar ese mensaje
+
+11
+00:00:27,794 --> 00:00:30,620
+nuevamente, Claude irá a la caché en su lugar,
+
+12
+00:00:31,001 --> 00:00:33,706
+encontrará el trabajo que ya había guardado y lo cargará.
+
+13
+00:00:33,726 --> 00:00:36,332
+Para ser claros, el trabajo que se guarda en la caché
+
+14
+00:00:36,371 --> 00:00:39,018
+no persiste para siempre. Solo se almacena
+
+15
+00:00:39,037 --> 00:00:41,701
+allí durante una hora. Encontrarás que prompt caching es
+
+16
+00:00:41,741 --> 00:00:44,487
+más útil cada vez que envíes repetidamente
+
+17
+00:00:44,527 --> 00:00:47,210
+el mismo contenido a Claude una y otra vez,
+
+18
+00:00:47,610 --> 00:00:50,515
+porque realmente es este tipo de proceso de dos fases. Tenemos
+
+19
+00:00:50,555 --> 00:00:53,079
+que hacer esa solicitud inicial para escribir algunos datos en la
+
+20
+00:00:53,100 --> 00:00:55,624
+caché, y solo las solicitudes de seguimiento van a
+
+21
+00:00:55,664 --> 00:00:58,287
+poder aprovechar ese trabajo que se hizo con antelación.
+
+22
+00:00:58,328 --> 00:01:00,851
+Este sistema de caché no está habilitado por
+
+23
+00:01:00,892 --> 00:01:03,415
+defecto con Claude. En su lugar, para activar
+
+24
+00:01:03,456 --> 00:01:06,099
+la caché, tenemos que añadir manualmente un punto de interrupción de caché
+
+25
+00:01:06,079 --> 00:01:08,584
+a un bloque dentro de uno de nuestros diferentes mensajes. Y
+
+26
+00:01:08,623 --> 00:01:11,528
+he mostrado un ejemplo de eso en el lado derecho en este ejemplo
+
+27
+00:01:11,629 --> 00:01:14,533
+de mensaje de usuario. Así que todo lo que tenemos que hacer para activar la caché
+
+28
+00:01:14,552 --> 00:01:17,096
+es introducir ese pequeño campo de control de caché. Y
+
+29
+00:01:17,117 --> 00:01:19,921
+hay muchas reglas sobre lo que hace realmente ese control de caché.
+
+30
+00:01:19,981 --> 00:01:22,605
+Pero antes de entrar en esas reglas y explicar realmente
+
+31
+00:01:22,646 --> 00:01:25,311
+lo que está sucediendo, quiero darte un pequeño consejo
+
+32
+00:01:25,350 --> 00:01:28,155
+aquí, algo que te facilitará un poco la vida.
+
+33
+00:01:28,135 --> 00:01:31,021
+A lo largo de este curso, hemos estado utilizando un pequeño atajo
+
+34
+00:01:31,120 --> 00:01:33,745
+para escribir bloques de texto con mucha frecuencia. Y estoy
+
+35
+00:01:33,786 --> 00:01:36,471
+mostrando eso en el lado izquierdo. Así que este es un mensaje de usuario
+
+36
+00:01:36,772 --> 00:01:39,537
+que utiliza el atajo para definir un bloque de texto.
+
+37
+00:01:40,218 --> 00:01:42,763
+Si tenemos un mensaje de usuario que solo tiene un poco de
+
+38
+00:01:42,783 --> 00:01:45,427
+texto asignado, podemos asignar una cadena directamente
+
+39
+00:01:45,507 --> 00:01:48,167
+al campo de contenido. Hay otra forma
+
+40
+00:01:48,206 --> 00:01:51,093
+en la que podemos escribir un bloque de texto, y estoy mostrando esta forma alternativa
+
+41
+00:01:51,132 --> 00:01:53,879
+de escribir un bloque de texto en el lado derecho. Así que
+
+42
+00:01:53,918 --> 00:01:56,563
+el método alternativo es escribir un campo de contenido,
+
+43
+00:01:57,225 --> 00:01:59,850
+asignarle una lista, y luego, dentro de ella, poner un diccionario
+
+44
+00:01:59,870 --> 00:02:02,397
+que tenga un tipo de texto, y luego un campo de texto
+
+45
+00:02:02,417 --> 00:02:04,981
+que contenga tu texto real. Ahora no hemos
+
+46
+00:02:05,022 --> 00:02:07,625
+utilizado realmente esa forma larga, pero
+
+47
+00:02:07,665 --> 00:02:10,549
+si quieres usar control de caché, quieres activar esta función
+
+48
+00:02:10,588 --> 00:02:13,171
+de prompt caching, tienes que escribir estos campos de texto
+
+49
+00:02:13,552 --> 00:02:16,235
+en forma larga. Así que puedes añadir ese
+
+50
+00:02:16,377 --> 00:02:19,060
+campo de control de caché. En otras palabras, tenemos
+
+51
+00:02:19,080 --> 00:02:21,703
+que escribir control de caché en algún lugar, y aquí en el lado derecho,
+
+52
+00:02:21,743 --> 00:02:24,407
+tenemos un lugar para ponerlo. Si usamos la forma corta, no
+
+53
+00:02:24,486 --> 00:02:27,091
+hay lugar para ponerlo. Cuando añadimos un punto de interrupción
+
+54
+00:02:27,191 --> 00:02:29,836
+en un bloque, todo el contenido de nuestra solicitud completa
+
+55
+00:02:29,955 --> 00:02:32,621
+va a ser almacenado en caché hasta e incluyendo ese
+
+56
+00:02:32,681 --> 00:02:35,466
+punto de interrupción. Así que en este escenario, si enviamos una solicitud
+
+57
+00:02:35,485 --> 00:02:38,412
+como esta donde el primer bloque tiene un punto de interrupción, Claude
+
+58
+00:02:38,431 --> 00:02:40,996
+hará una cierta cantidad de trabajo procesando este texto aquí mismo.
+
+59
+00:02:41,015 --> 00:02:43,621
+Y resultará en una cierta cantidad de trabajo realizado.
+
+60
+00:02:43,640 --> 00:02:46,406
+Debido a que este bloque de texto tiene un punto de interrupción,
+
+61
+00:02:46,947 --> 00:02:49,711
+este trabajo se almacenará en la caché.
+
+62
+00:02:49,692 --> 00:02:52,396
+Pero este trabajo posterior está después del punto de interrupción,
+
+63
+00:02:52,556 --> 00:02:55,241
+así que no se guardará en caché. Si luego enviamos una solicitud de seguimiento
+
+64
+00:02:55,262 --> 00:02:57,825
+más tarde, Claude buscará en la
+
+65
+00:02:57,846 --> 00:03:00,471
+caché y encontrará que ya se hizo algo de trabajo para
+
+66
+00:03:00,531 --> 00:03:03,135
+procesar este primer bloque. Así que recuperará
+
+67
+00:03:03,175 --> 00:03:05,980
+ese trabajo y lo usará para ahorrarse un poco de esfuerzo.
+
+68
+00:03:06,341 --> 00:03:08,846
+Una cosa a tener en cuenta es que nuestra solicitud de seguimiento debe
+
+69
+00:03:08,906 --> 00:03:11,469
+tener contenido idéntico en ella hasta
+
+70
+00:03:11,509 --> 00:03:14,174
+ese punto de interrupción. Así que, por ejemplo, si nuestro texto inicial
+
+71
+00:03:14,234 --> 00:03:16,977
+bloque aquí mismo que tenía un punto de interrupción, si añadiéramos solo
+
+72
+00:03:17,016 --> 00:03:19,661
+la palabra "por favor" a él. Ya no es este contenido
+
+73
+00:03:19,741 --> 00:03:22,283
+idéntico, y por lo tanto este trabajo no habría sido
+
+74
+00:03:22,343 --> 00:03:25,447
+utilizado desde la caché. En su lugar, Claude reprocesaría
+
+75
+00:03:25,507 --> 00:03:28,411
+todo este bloque y todo el contenido anterior. Los puntos de interrupción de caché
+
+76
+00:03:28,431 --> 00:03:30,954
+pueden abarcar múltiples mensajes diferentes
+
+77
+00:03:31,153 --> 00:03:33,896
+y múltiples bloques diferentes. Así que, por ejemplo, si enviamos
+
+78
+00:03:33,977 --> 00:03:36,760
+un mensaje de usuario y luego uno de asistente y luego otro
+
+79
+00:03:36,860 --> 00:03:39,443
+de usuario, y el último mensaje aquí tiene un bloque con
+
+80
+00:03:39,503 --> 00:03:42,187
+un punto de interrupción, todo se almacenará en caché hasta
+
+81
+00:03:42,227 --> 00:03:44,871
+e incluyendo este bloque aquí mismo. Así que
+
+82
+00:03:44,890 --> 00:03:47,614
+imaginaríamos que el trabajo que se realiza para procesar los tres
+
+83
+00:03:47,633 --> 00:03:50,858
+mensajes se almacenará en la caché. Luego,
+
+84
+00:03:50,877 --> 00:03:53,861
+cuando hagamos nuestra solicitud de seguimiento más tarde, siempre y cuando todo
+
+85
+00:03:53,901 --> 00:03:56,745
+hasta e incluyendo ese punto de interrupción sea idéntico, el
+
+86
+00:03:56,805 --> 00:03:59,408
+trabajo se recuperará de la caché. Y de nuevo, nos
+
+87
+00:03:59,429 --> 00:04:02,271
+ahorraremos un poco de esfuerzo. No estamos restringidos
+
+88
+00:04:02,331 --> 00:04:04,915
+a añadir puntos de interrupción en bloques de texto. También
+
+89
+00:04:04,996 --> 00:04:07,599
+podemos añadirlos en casi cualquier otro tipo de bloque, como
+
+90
+00:04:07,620 --> 00:04:10,645
+un bloque de imagen o un uso de herramienta o un resultado de herramienta.
+
+91
+00:04:10,664 --> 00:04:13,468
+También podemos añadirlos en esquemas de herramientas y
+
+92
+00:04:13,609 --> 00:04:16,372
+en prompts del sistema también. Y he mostrado un ejemplo
+
+93
+00:04:16,473 --> 00:04:19,057
+de ambos en el lado derecho. Muy a menudo habilitarás
+
+94
+00:04:19,096 --> 00:04:21,600
+el caching para tus herramientas y para tu prompt del sistema
+
+95
+00:04:21,620 --> 00:04:24,706
+también. Porque resulta que para la mayoría de las aplicaciones,
+
+96
+00:04:24,865 --> 00:04:27,410
+no todas, pero para muchas aplicaciones, tu prompt del sistema
+
+97
+00:04:27,550 --> 00:04:30,254
+y tu lista de herramientas no cambian. Así que estos
+
+98
+00:04:30,293 --> 00:04:33,017
+son lugares excelentes para colocar un punto de interrupción de caché.
+
+99
+00:04:33,379 --> 00:04:36,182
+En total, podemos aplicar un punto de interrupción a esquemas de herramientas, prompts del sistema
+
+100
+00:04:36,202 --> 00:04:38,807
+y bloques de mensajes. Ahora, estos
+
+101
+00:04:38,846 --> 00:04:41,471
+no son tres sistemas de caché separados. Y
+
+102
+00:04:41,690 --> 00:04:44,615
+déjame mostrarte exactamente a qué me refiero con eso. Cada vez
+
+103
+00:04:44,675 --> 00:04:47,540
+que añades herramientas, un prompt del sistema y mensajes, detrás
+
+104
+00:04:47,579 --> 00:04:50,124
+de las escenas, todo esto se une cuando se
+
+105
+00:04:50,184 --> 00:04:52,887
+alimenta a Claude, y se unen en ese orden particular.
+
+106
+00:04:52,968 --> 00:04:55,752
+Son primero las herramientas, luego el prompt del sistema,
+
+107
+00:04:55,992 --> 00:04:58,576
+y luego tu lista de mensajes. Así que si colocas un
+
+108
+00:04:58,617 --> 00:05:01,322
+punto de interrupción de caché en tu última herramienta, todo
+
+109
+00:05:01,362 --> 00:05:04,108
+hasta e incluyendo esa última herramienta será
+
+110
+00:05:04,149 --> 00:05:06,694
+almacenado en caché. Pero el prompt del sistema y tu lista
+
+111
+00:05:06,733 --> 00:05:09,279
+de mensajes no se almacenarán en caché. Así que si luego
+
+112
+00:05:09,339 --> 00:05:12,105
+hacemos una solicitud de seguimiento y cambiamos ese mensaje de asistente
+
+113
+00:05:12,125 --> 00:05:14,803
+justo ahí, entonces. Todavía vamos
+
+114
+00:05:14,843 --> 00:05:17,548
+a ahorrarnos un poco de trabajo porque la lista de herramientas
+
+115
+00:05:17,869 --> 00:05:20,634
+fue cacheada con antelación. Lo último que quiero mencionar muy rápidamente
+
+116
+00:05:20,673 --> 00:05:23,218
+es que podemos añadir múltiples puntos de interrupción de caché diferentes,
+
+117
+00:05:23,579 --> 00:05:26,204
+hasta cuatro en total. Así que podría decidir añadir
+
+118
+00:05:26,244 --> 00:05:28,827
+un punto de interrupción de caché en el último esquema de herramienta que
+
+119
+00:05:28,889 --> 00:05:31,673
+paso, y luego tal vez añadir un punto de interrupción de caché
+
+120
+00:05:31,793 --> 00:05:34,298
+en este mensaje de asistente de abajo. Si luego hago
+
+121
+00:05:34,358 --> 00:05:36,860
+una solicitud de seguimiento y cambio el mensaje de usuario de abajo
+
+122
+00:05:36,901 --> 00:05:39,725
+aquí, no hay problema. Nos ahorraremos
+
+123
+00:05:39,745 --> 00:05:42,548
+el trabajo de tener que reprocesar toda la lista de herramientas
+
+124
+00:05:42,910 --> 00:05:45,694
+y el prompt del sistema y el mensaje de usuario también. Del mismo modo,
+
+125
+00:05:45,874 --> 00:05:48,377
+si cambiamos el primer mensaje de usuario, bueno, entonces vamos
+
+126
+00:05:48,398 --> 00:05:50,920
+a invalidar la caché para todo lo que está aquí abajo, pero
+
+127
+00:05:50,940 --> 00:05:53,785
+seguiremos teniendo el trabajo en caché para nuestra lista de herramientas.
+
+128
+00:05:53,764 --> 00:05:56,408
+Así que muy a menudo añadiremos múltiples puntos de interrupción de caché diferentes
+
+129
+00:05:56,468 --> 00:05:59,033
+si es apropiado. Podríamos decidir
+
+130
+00:05:59,074 --> 00:06:01,718
+guardar en caché toda nuestra lista de herramientas y el prompt del sistema
+
+131
+00:06:01,997 --> 00:06:05,002
+y quizás un número de mensajes también. Exactamente
+
+132
+00:06:05,062 --> 00:06:07,607
+dónde colocas estos diferentes puntos de interrupción depende realmente de
+
+133
+00:06:07,646 --> 00:06:10,290
+tu aplicación particular. Lo último que quiero compartir
+
+134
+00:06:10,310 --> 00:06:13,175
+contigo es que hay una longitud mínima de contenido para el caching.
+
+135
+00:06:13,675 --> 00:06:16,500
+Así que para almacenar en caché una cierta cantidad de contenido, debemos almacenar en caché
+
+136
+00:06:16,620 --> 00:06:19,163
+al menos 1,024 tokens. Así que
+
+137
+00:06:19,204 --> 00:06:21,908
+en el ejemplo superior derecho, tengo un punto de interrupción de caché
+
+138
+00:06:22,028 --> 00:06:24,672
+en un mensaje que solo tiene el texto "Hola". Esto
+
+139
+00:06:24,733 --> 00:06:27,396
+definitivamente no tiene 1,024 tokens de longitud, así que
+
+140
+00:06:27,435 --> 00:06:30,060
+este contenido no se escribiría en la caché. Pero
+
+141
+00:06:30,100 --> 00:06:32,713
+si tomara ese bloque de texto y lo duplicara
+
+142
+00:06:32,733 --> 00:06:35,245
+500 veces, ahora probablemente
+
+143
+00:06:35,346 --> 00:06:38,057
+tengo más de 1,024 tokens, así que
+
+144
+00:06:38,098 --> 00:06:41,052
+toda esta lista de bloques diferentes se almacenaría en caché.

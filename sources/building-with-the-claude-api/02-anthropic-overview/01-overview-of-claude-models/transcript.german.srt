@@ -1,0 +1,339 @@
+1
+00:00:00,031 --> 00:00:02,556
+In diesem Video werden wir Claude's
+
+2
+00:00:02,755 --> 00:00:05,421
+drei Modellfamilien untersuchen und verstehen, welche davon für
+
+3
+00:00:05,520 --> 00:00:08,146
+Ihren spezifischen Anwendungsfall die richtige ist. Um Ihnen zu helfen, zu verstehen, wie
+
+4
+00:00:08,185 --> 00:00:10,710
+sich diese Modelle unterscheiden, werde ich Sie durch die wichtigsten
+
+5
+00:00:10,789 --> 00:00:13,335
+Merkmale jedes Modells führen und Ihnen dann einen einfachen
+
+6
+00:00:13,375 --> 00:00:15,939
+Rahmen für die Auswahl des richtigen Modells zeigen. Bevor wir
+
+7
+00:00:15,980 --> 00:00:18,943
+uns mit den Details befassen, möchte ich eines klarstellen. Alle
+
+8
+00:00:18,963 --> 00:00:21,827
+drei dieser Modelle teilen die Kernfähigkeiten von Claude, sodass
+
+9
+00:00:21,867 --> 00:00:24,510
+sie alle Textgenerierung, Programmierung, Bildanalyse
+
+10
+00:00:24,570 --> 00:00:27,213
+und viele andere Aufgaben bewältigen können. Der wirkliche
+
+11
+00:00:27,253 --> 00:00:29,955
+Unterschied zwischen ihnen liegt darin, wie sie optimiert sind. Eines
+
+12
+00:00:29,995 --> 00:00:32,558
+ist auf Intelligenz ausgerichtet, eines auf Geschwindigkeit und
+
+13
+00:00:32,618 --> 00:00:35,182
+Kosteneffizienz und eines auf eine ausgewogenere
+
+14
+00:00:35,222 --> 00:00:37,966
+Mischung aus Intelligenz und Geschwindigkeit. Das erste ist
+
+15
+00:00:37,985 --> 00:00:40,491
+Opus. Opus ist Claude's leistungsfähigstes
+
+16
+00:00:40,551 --> 00:00:43,057
+Modell. Und wenn ich leistungsfähig sage, meine ich, dass es sich um ein
+
+17
+00:00:43,097 --> 00:00:45,664
+Modell handelt, das die höchste Intelligenz liefert, die Sie
+
+18
+00:00:45,683 --> 00:00:48,228
+von Claude erhalten können. In der Praxis bedeutet das,
+
+19
+00:00:48,268 --> 00:00:51,155
+dass Opus für Szenarien konzipiert ist, in denen Sie komplexe
+
+20
+00:00:51,195 --> 00:00:53,762
+Anforderungen haben, die ein hohes Maß an Intelligenz und
+
+21
+00:00:53,822 --> 00:00:56,466
+Planung erfordern. Es kann unabhängig an
+
+22
+00:00:56,566 --> 00:00:59,328
+komplexen Projekten über einen langen Zeitraum arbeiten, wie
+
+23
+00:00:59,347 --> 00:01:01,890
+eine Aufgabe, die mehrere Stunden dauern kann, bei der das Modell
+
+24
+00:01:01,930 --> 00:01:04,712
+mehrstufige Prozesse verwalten und viele verschiedene
+
+25
+00:01:04,733 --> 00:01:07,335
+Anforderungen eigenständig bewältigen muss, ohne viel
+
+26
+00:01:07,396 --> 00:01:09,918
+menschliches Eingreifen. Opus unterstützt das, was wir
+
+27
+00:01:09,957 --> 00:01:12,501
+Reasoning nennen, was bedeutet, dass es eine schnelle Antwort
+
+28
+00:01:12,540 --> 00:01:15,043
+für einfache Aufgaben liefern kann oder auch Zeit zum Nachdenken
+
+29
+00:01:15,082 --> 00:01:17,885
+für komplexere Aufgaben aufwenden kann. Der Nachteil
+
+30
+00:01:17,926 --> 00:01:20,427
+ist, dass Opus eine moderate Latenz und
+
+31
+00:01:20,628 --> 00:01:23,751
+höhere Kosten hat, und das ist wirklich der Kompromiss, den Sie eingehen.
+
+32
+00:01:23,730 --> 00:01:26,356
+Sie erhalten zwar eine sehr hohe Intelligenz, aber es dauert auch etwas
+
+33
+00:01:26,376 --> 00:01:28,962
+mehr Zeit und kostet mehr für jede Anfrage, die Sie stellen.
+
+34
+00:01:29,584 --> 00:01:32,149
+Als nächstes kommt Sonnet. Sonnet liegt in einer Art
+
+35
+00:01:32,228 --> 00:01:35,015
+idealer Position in Claude's Angebot. Es hat eine gute Balance
+
+36
+00:01:35,156 --> 00:01:37,661
+aus Intelligenz, Geschwindigkeit und Kosten, was es
+
+37
+00:01:37,721 --> 00:01:40,828
+für die meisten praktischen Anwendungsfälle sehr nützlich macht.
+
+38
+00:01:40,808 --> 00:01:43,570
+Was Sonnet großartig macht, ist seine starke Programmierfähigkeit zusammen
+
+39
+00:01:43,611 --> 00:01:46,474
+mit seiner schnellen Textgenerierung. Viele Entwickler
+
+40
+00:01:46,734 --> 00:01:49,379
+schätzen seine Fähigkeit, präzise Bearbeitungen an komplexen
+
+41
+00:01:49,418 --> 00:01:52,262
+Codebasen vorzunehmen, was bedeutet, dass es Änderungen an einem Projekt
+
+42
+00:01:52,343 --> 00:01:55,186
+vornehmen kann, ohne dabei viel vorhandene Funktionalität zu beeinträchtigen. Schließlich
+
+43
+00:01:55,225 --> 00:01:58,170
+haben wir Haiku. Haiku ist Claude's schnellstes
+
+44
+00:01:58,230 --> 00:02:00,933
+Modell und wurde speziell für Anwendungen entwickelt, bei denen
+
+45
+00:02:00,953 --> 00:02:03,897
+die Antwortzeit sehr wichtig ist. Eine wichtige
+
+46
+00:02:03,918 --> 00:02:06,844
+Sache, die man bei Haiku beachten sollte, ist, dass es nicht die
+
+47
+00:02:06,864 --> 00:02:09,670
+Reasoning-Fähigkeiten unterstützt, die Opus und Sonnet haben. Stattdessen
+
+48
+00:02:09,852 --> 00:02:12,356
+ist Haiku auf Geschwindigkeit und Kosteneffizienz optimiert.
+
+49
+00:02:12,698 --> 00:02:15,403
+Und das macht Haiku zu einer sehr guten Wahl für benutzerorientierte
+
+50
+00:02:15,444 --> 00:02:18,290
+Apps, die Echtzeitinteraktionen benötigen.
+
+51
+00:02:18,270 --> 00:02:20,877
+Lassen Sie uns nun darüber sprechen, wie Sie entscheiden, welches dieser drei Modelle
+
+52
+00:02:20,917 --> 00:02:23,502
+Sie für Ihre spezielle Anwendung verwenden. Die Art und Weise, wie
+
+53
+00:02:23,543 --> 00:02:26,068
+Sie die Modellauswahl betrachten, besteht wirklich darin, den
+
+54
+00:02:26,128 --> 00:02:28,693
+Kompromiss zwischen diesen verschiedenen Modellen zu verstehen. Auf
+
+55
+00:02:28,753 --> 00:02:31,379
+der einen Seite haben Sie wirklich hohe Intelligenz und
+
+56
+00:02:31,419 --> 00:02:34,407
+auf der anderen Seite haben Sie mehr Kosten und Geschwindigkeit.
+
+57
+00:02:34,387 --> 00:02:37,253
+Opus steht auf der Seite der Intelligenz. Es ist wirklich intelligent,
+
+58
+00:02:37,634 --> 00:02:40,663
+teurer und hat auch eine höhere Latenz. Haiku
+
+59
+00:02:40,682 --> 00:02:43,330
+steht auf der Seite der Kosten und Geschwindigkeit. Es hat
+
+60
+00:02:43,349 --> 00:02:46,117
+moderate Intelligenz, geringe Kosten und die höchste Geschwindigkeit. Und
+
+61
+00:02:46,138 --> 00:02:48,865
+Sonnet liegt genau dazwischen und bietet eine gute Balance zwischen
+
+62
+00:02:48,884 --> 00:02:51,390
+diesen verschiedenen Qualitäten. Hier ist also, wie Sie entscheiden, welches
+
+63
+00:02:51,431 --> 00:02:54,157
+Modell Sie verwenden. Sie müssen wirklich identifizieren oder herausfinden,
+
+64
+00:02:54,198 --> 00:02:57,264
+was für Ihren spezifischen Anwendungsfall am wichtigsten ist. Wenn
+
+65
+00:02:57,324 --> 00:02:59,830
+Intelligenz Ihre höchste Priorität hat, das heißt, Sie haben eine
+
+66
+00:02:59,931 --> 00:03:02,657
+komplexe Aufgabe, die wirklich starkes Reasoning erfordert, dann
+
+67
+00:03:02,698 --> 00:03:05,403
+möchten Sie wahrscheinlich Opus nutzen. Sie wählen
+
+68
+00:03:05,544 --> 00:03:08,129
+Qualität gegenüber Geschwindigkeit und Kosten. Wenn Geschwindigkeit
+
+69
+00:03:08,150 --> 00:03:10,974
+Ihre Priorität ist, das heißt, Sie haben Echtzeit-Benutzerinteraktionen
+
+70
+00:03:11,134 --> 00:03:13,818
+oder Sie haben eine hohe Volumensverarbeitung, bei der Sie einige
+
+71
+00:03:13,859 --> 00:03:16,524
+Antworten so schnell wie möglich erhalten müssen, dann sollten Sie
+
+72
+00:03:16,563 --> 00:03:19,608
+Haiku wählen. Wenn Sie mehr eine Balance zwischen Intelligenz,
+
+73
+00:03:19,748 --> 00:03:22,513
+Geschwindigkeit und Kosten benötigen, was oft für die meisten
+
+74
+00:03:22,573 --> 00:03:25,538
+Anwendungen der Fall ist, dann ist Sonnet wahrscheinlich Ihre beste Wahl.
+
+75
+00:03:25,518 --> 00:03:28,201
+Eine wichtige Anmerkung hierbei ist, dass viele Teams nicht
+
+76
+00:03:28,241 --> 00:03:30,745
+nur ein Modell auswählen und dabei bleiben. Stattdessen könnten
+
+77
+00:03:30,805 --> 00:03:33,508
+Sie mehrere verschiedene Modelle in derselben Anwendung verwenden.
+
+78
+00:03:33,829 --> 00:03:36,652
+Sie könnten Haiku für benutzerorientierte Interaktionen verwenden,
+
+79
+00:03:36,733 --> 00:03:39,317
+wo Geschwindigkeit wirklich wichtig ist, vielleicht Sonnet für Ihre
+
+80
+00:03:39,356 --> 00:03:42,159
+Hauptgeschäftslogik und Opus für die wirklich komplexen
+
+81
+00:03:42,199 --> 00:03:44,843
+Aufgaben, die ein tieferes Reasoning erfordern. Das deckt also
+
+82
+00:03:44,943 --> 00:03:47,647
+Claude's drei Modellfamilien und die Auswahl zwischen ihnen ab.
+
+83
+00:03:47,668 --> 00:03:50,311
+Nur damit Sie es wissen, wir werden Claude
+
+84
+00:03:50,371 --> 00:03:52,875
+Sonnet in diesem Kurs am häufigsten verwenden, einfach weil es uns eine wirklich
+
+85
+00:03:52,914 --> 00:03:55,237
+fantastische Balance dieser drei verschiedenen Qualitäten bietet.

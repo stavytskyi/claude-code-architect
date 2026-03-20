@@ -1,0 +1,203 @@
+1
+00:00:00,031 --> 00:00:02,553
+Para aprender más sobre las herramientas, nos vamos a fijar
+
+2
+00:00:02,573 --> 00:00:05,117
+un pequeño objetivo. Este va a ser un pequeño proyecto que
+
+3
+00:00:05,157 --> 00:00:07,700
+implementaremos dentro de un notebook de Jupyter. Vamos
+
+4
+00:00:07,740 --> 00:00:10,282
+a intentar enseñarle a Claude a configurar recordatorios
+
+5
+00:00:10,622 --> 00:00:13,326
+que ocurran en algún momento en el futuro. Esto
+
+6
+00:00:13,406 --> 00:00:15,909
+va a requerir que implementemos varias herramientas diferentes.
+
+7
+00:00:16,349 --> 00:00:18,871
+Y ahora mismo, nos vamos a centrar en una herramienta a la vez,
+
+8
+00:00:19,272 --> 00:00:22,096
+pero que sepas que eventualmente tendremos que lidiar con múltiples
+
+9
+00:00:22,135 --> 00:00:24,940
+herramientas. Así que quiero poder enviar eventualmente
+
+10
+00:00:24,960 --> 00:00:27,504
+un mensaje a Claude como, pon un recordatorio
+
+11
+00:00:27,605 --> 00:00:30,169
+para mi cita médica, es dentro de una semana a partir del jueves.
+
+12
+00:00:30,789 --> 00:00:33,354
+Y quiero que Claude responda algo como, de acuerdo,
+
+13
+00:00:33,515 --> 00:00:36,460
+te lo recordaré en ese momento. Cuando
+
+14
+00:00:36,500 --> 00:00:39,365
+veas esta tarea por primera vez, podrías pensar que parece muy fácil,
+
+15
+00:00:39,646 --> 00:00:42,490
+pero resulta que en realidad hay varios desafíos diferentes
+
+16
+00:00:42,530 --> 00:00:45,195
+que tendremos que abordar, y resolveremos todos
+
+17
+00:00:45,295 --> 00:00:48,191
+ellos mediante el uso de herramientas. Así que, en particular,
+
+18
+00:00:48,451 --> 00:00:51,033
+Claude sí conoce la fecha actual. En otras palabras,
+
+19
+00:00:51,154 --> 00:00:53,856
+si abres un prompt ahora mismo, podrías preguntarle cuál es la fecha actual
+
+20
+00:00:53,896 --> 00:00:56,479
+y te dará una respuesta exactamente correcta.
+
+21
+00:00:57,079 --> 00:00:59,923
+Sin embargo, Claude no siempre conoce la hora exacta
+
+22
+00:01:00,043 --> 00:01:02,725
+del día. Así que si le pidiéramos a Claude que hiciera algo como
+
+23
+00:01:03,186 --> 00:01:05,849
+poner un recordatorio para dentro de 24 horas
+
+24
+00:01:05,890 --> 00:01:08,533
+y esperara que fueran exactamente
+
+25
+00:01:08,552 --> 00:01:11,174
+24 horas, Claude realmente no sabe qué
+
+26
+00:01:11,194 --> 00:01:14,018
+son las 24 horas a partir de ahora porque no
+
+27
+00:01:14,058 --> 00:01:16,661
+conoce la hora actual. En segundo lugar, Claude
+
+28
+00:01:16,680 --> 00:01:19,343
+no siempre maneja perfectamente la suma basada en el tiempo.
+
+29
+00:01:19,823 --> 00:01:23,707
+Así que si le preguntara, ¿cuántos días faltan 379 días
+
+30
+00:01:23,748 --> 00:01:27,430
+a partir del 13 de enero de 1973? Claude
+
+31
+00:01:27,570 --> 00:01:30,353
+muy a menudo te dará la respuesta correcta, pero a veces
+
+32
+00:01:30,394 --> 00:01:32,936
+se equivocará en esa suma. Y
+
+33
+00:01:33,016 --> 00:01:35,599
+finalmente, Claude simplemente no sabe qué significa poner
+
+34
+00:01:35,659 --> 00:01:38,221
+un recordatorio, no tiene concepto de ello. Sí conoce
+
+35
+00:01:38,481 --> 00:01:41,043
+conceptualmente qué es poner un recordatorio, pero no hay
+
+36
+00:01:41,084 --> 00:01:43,605
+ningún mecanismo dentro de Claude para configurar
+
+37
+00:01:43,626 --> 00:01:46,188
+recordatorios en el futuro. Para resolver cada
+
+38
+00:01:46,209 --> 00:01:49,034
+uno de estos problemas, vamos a crear una herramienta dedicada.
+
+39
+00:01:49,515 --> 00:01:52,120
+Así que tenemos tres problemas aquí. Vamos a crear tres
+
+40
+00:01:52,239 --> 00:01:54,823
+herramientas separadas, una a la vez. Esto es lo que
+
+41
+00:01:54,843 --> 00:01:57,509
+hará cada herramienta. Tendremos una herramienta muy
+
+42
+00:01:57,569 --> 00:02:00,132
+sencilla con la que empezaremos. Nos ayudará
+
+43
+00:02:00,153 --> 00:02:02,798
+a entender de qué se trata la llamada a herramientas. Su
+
+44
+00:02:02,938 --> 00:02:05,561
+único trabajo es obtener la fecha y hora actuales. Así
+
+45
+00:02:05,602 --> 00:02:08,266
+que eso significa la fecha actual más la hora.
+
+46
+00:02:08,247 --> 00:02:10,840
+La segunda herramienta que haremos agregará una duración
+
+47
+00:02:10,961 --> 00:02:13,513
+a una fecha y hora. Así que esto nos permitirá
+
+48
+00:02:13,533 --> 00:02:16,045
+decir algo como toma la fecha actual y agrega
+
+49
+00:02:16,066 --> 00:02:18,699
+20 días a ella, y ¿cuál sería el día resultante?
+
+50
+00:02:18,759 --> 00:02:21,715
+Y luego, finalmente, crearemos una herramienta de configuración
+
+51
+00:02:21,875 --> 00:02:23,201
+de recordatorios también.

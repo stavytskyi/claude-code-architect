@@ -1,0 +1,375 @@
+1
+00:00:00,031 --> 00:00:02,596
+Jetzt, da wir unsere Tool-Funktion erstellt haben, werden wir
+
+2
+00:00:02,636 --> 00:00:05,182
+zu Schritt zwei übergehen, wo wir
+
+3
+00:00:05,222 --> 00:00:07,968
+ein JSON-Schema aufschreiben werden. Wir werden das
+
+4
+00:00:08,007 --> 00:00:10,612
+gesamte hier an Claude senden. Claude wird es
+
+5
+00:00:10,653 --> 00:00:13,239
+nutzen, um die verschiedenen verfügbaren Tool-Funktionen und die
+
+6
+00:00:13,259 --> 00:00:15,984
+verschiedenen Argumente zu verstehen, die für diese Tool-Funktionen
+
+7
+00:00:16,024 --> 00:00:18,708
+bereitgestellt werden müssen. Das Erste, was ich hier
+
+8
+00:00:18,748 --> 00:00:21,853
+verstehen lassen möchte, ist, worum es bei JSON-Schema genau geht.
+
+9
+00:00:21,893 --> 00:00:24,437
+Dieses gesamte Objekt, das Sie auf der rechten Seite sehen, ist
+
+10
+00:00:24,516 --> 00:00:27,902
+technisch gesehen kein JSON-Schema an sich. Stattdessen
+
+11
+00:00:28,001 --> 00:00:30,524
+gibt es ganz oben einen Namen und eine Beschreibung. Ich werde
+
+12
+00:00:30,545 --> 00:00:33,048
+Ihnen gleich mehr über diese erzählen. Darunter
+
+13
+00:00:33,128 --> 00:00:35,753
+gibt es einen Schlüssel namens "input_schema" und
+
+14
+00:00:35,832 --> 00:00:38,817
+dem ist dieses Dictionary zugewiesen. Was
+
+15
+00:00:38,857 --> 00:00:41,442
+ich jetzt hervorgehoben habe, das ist technisch gesehen ein
+
+16
+00:00:41,481 --> 00:00:44,027
+JSON-Schema. Also nochmals, lassen Sie mich Ihnen etwas
+
+17
+00:00:44,046 --> 00:00:46,832
+mehr Hintergrund geben. Die Idee des JSON-Schemas
+
+18
+00:00:46,972 --> 00:00:49,595
+ist nicht speziell an Sprachmodelle oder Tool-Aufrufe
+
+19
+00:00:49,615 --> 00:00:52,159
+oder ähnliches gebunden. JSON-Schema ist
+
+20
+00:00:52,219 --> 00:00:54,764
+eine Spezifikation zur Datenvalidierung. Also
+
+21
+00:00:54,804 --> 00:00:57,448
+ist es ein Satz von Regeln, der verwendet werden kann, um jede Art
+
+22
+00:00:57,548 --> 00:01:00,152
+von JSON-Daten zu validieren. Also nochmals, es ist nicht speziell
+
+23
+00:01:00,231 --> 00:01:02,774
+an Sprachmodelle oder Tools oder ähnliches gebunden.
+
+24
+00:01:03,155 --> 00:01:05,759
+Die Community der Sprachmodelle hat irgendwann beschlossen,
+
+25
+00:01:05,920 --> 00:01:08,483
+dass JSON-Schema eine sehr praktische Möglichkeit ist,
+
+26
+00:01:08,522 --> 00:01:11,186
+Tool-Aufrufe zu verknüpfen und zu handhaben. Dies ist eine
+
+27
+00:01:11,346 --> 00:01:14,290
+weit verbreitete Technologie, die es seit vielen, vielen Jahren gibt.
+
+28
+00:01:14,331 --> 00:01:16,856
+Nun, zu diesem Zeitpunkt habe ich immer noch nicht
+
+29
+00:01:16,876 --> 00:01:19,864
+wirklich erklärt, worum es bei der JSON-Schema-Spezifikation geht. Also,
+
+30
+00:01:19,944 --> 00:01:22,533
+insgesamt wird dieses Ding verwendet, um Claude
+
+31
+00:01:22,692 --> 00:01:25,219
+über die verschiedenen Tools zu informieren, die ihm zur Verfügung stehen. Wir
+
+32
+00:01:25,239 --> 00:01:28,087
+werden dem Tool einen Namen geben, in diesem Fall wäre das vielleicht GetWeather,
+
+33
+00:01:28,509 --> 00:01:31,156
+und dann eine Beschreibung für das Tool. Diese Beschreibung
+
+34
+00:01:31,195 --> 00:01:33,762
+soll Claude sagen, was das Tool tut, wann
+
+35
+00:01:33,802 --> 00:01:36,867
+es verwendet werden soll und welche Daten es zurückgeben wird.
+
+36
+00:01:36,888 --> 00:01:39,534
+Best Practice ist es, eine Beschreibung von etwa drei bis
+
+37
+00:01:39,593 --> 00:01:42,239
+vier Sätzen zu haben. Auch wenn ich hier nur
+
+38
+00:01:42,338 --> 00:01:44,965
+das Abrufen des aktuellen Wetters zeige, würde ich in Wirklichkeit
+
+39
+00:01:45,045 --> 00:01:48,067
+definitiv eine viel längere Beschreibung benötigen. Dann,
+
+40
+00:01:48,569 --> 00:01:51,114
+unter diesem Schlüssel "input_schema" befindet sich die eigentliche
+
+41
+00:01:51,194 --> 00:01:53,780
+JSON-Schema-Spezifikation. Dies wird die
+
+42
+00:01:53,819 --> 00:01:56,926
+verschiedenen Argumente beschreiben, die in unsere Funktion übergeben werden sollen.
+
+43
+00:01:57,025 --> 00:01:59,870
+In diesem Beispiel hier, wenn ich eine GetWeather-Funktion hätte,
+
+44
+00:02:00,012 --> 00:02:02,516
+die nur einen Standort erhält, würde ich hier
+
+45
+00:02:02,536 --> 00:02:05,402
+in "input_schema" den Standort angeben.
+
+46
+00:02:05,421 --> 00:02:08,206
+Es muss eine Zeichenkette sein, und hier ist eine Beschreibung des Zwecks
+
+47
+00:02:08,348 --> 00:02:11,231
+dieses Arguments. Wiederum möchten wir, dass diese Beschreibung
+
+48
+00:02:11,372 --> 00:02:14,094
+des Arguments ebenfalls etwa drei bis vier Sätze
+
+49
+00:02:14,155 --> 00:02:16,737
+lang ist und Claude genau hilft zu verstehen, was
+
+50
+00:02:16,777 --> 00:02:19,580
+dieses Argument steuert und wie es den gesamten Funktionsaufruf
+
+51
+00:02:19,621 --> 00:02:22,384
+beeinflusst. Nun, wie ich bereits erwähnt habe, mag es ein wenig einschüchternd
+
+52
+00:02:22,465 --> 00:02:25,448
+sein zu denken, dass man diese gesamte Konfiguration selbst schreiben muss. Glücklicherweise
+
+53
+00:02:25,568 --> 00:02:28,431
+habe ich einen Trick, der Ihnen helfen wird, ein fast perfektes
+
+54
+00:02:28,471 --> 00:02:31,014
+JSON-Schema für jedes Tool, das Sie jemals erstellen, zu
+
+55
+00:02:31,054 --> 00:02:33,737
+erstellen. Lassen Sie mich Ihnen also den Trick zeigen. Zuerst
+
+56
+00:02:33,818 --> 00:02:36,521
+gehe ich zurück zu meinem Editor und suche meine
+
+57
+00:02:36,622 --> 00:02:39,125
+Tool-Funktion. Bei uns ist das die Funktion "get_current_date_time". Ich werde
+
+58
+00:02:39,145 --> 00:02:42,389
+dies dann in ein Claude-Fenster übertragen. Ich bin hier bei
+
+59
+00:02:42,490 --> 00:02:45,996
+Claude.ai. Ich werde einen sehr einfachen Prompt schreiben. Ich werde
+
+60
+00:02:46,036 --> 00:02:48,800
+Claude bitten, ein gültiges
+
+61
+00:02:48,819 --> 00:02:51,484
+JSON-Schema für Tool-Aufrufe für diese Funktion zu
+
+62
+00:02:51,644 --> 00:02:54,328
+schreiben.
+
+63
+00:02:54,367 --> 00:02:57,573
+Und dann bitte ich Claude auch, die
+
+64
+00:02:58,895 --> 00:03:02,211
+in der angehängten Dokumentation aufgeführten Best Practices zu befolgen. Dann
+
+65
+00:03:02,231 --> 00:03:04,754
+werde ich meine Tool-Funktion einfügen,
+
+66
+00:03:04,895 --> 00:03:07,538
+so. Und dann kommt der eigentliche Trick. Ich werde
+
+67
+00:03:07,557 --> 00:03:10,080
+zu den Anthropic API-Dokumentationen gehen. Im
+
+68
+00:03:10,120 --> 00:03:12,643
+Abschnitt "User Guide" gibt es eine ganze Seite zum
+
+69
+00:03:12,682 --> 00:03:15,665
+Tool-Einsatz mit Claude. Diese gesamte Seite enthält
+
+70
+00:03:15,686 --> 00:03:18,348
+viele verschiedene Best Practices und Beispiele für gute
+
+71
+00:03:18,408 --> 00:03:21,131
+Tool-Beschreibungen und schlechte Tool-Beschreibungen. Also
+
+72
+00:03:21,151 --> 00:03:23,713
+werde ich einfach den gesamten Text hier kopieren,
+
+73
+00:03:23,774 --> 00:03:26,917
+zurück zu meinem Claude-Fenster gehen, ihn als Anhang einfügen
+
+74
+00:03:26,997 --> 00:03:29,680
+und dies ausführen. Claude wird dann wahrscheinlich mit einem sehr guten
+
+75
+00:03:29,740 --> 00:03:32,288
+JSON-Schema antworten. Ich werde das jetzt kopieren,
+
+76
+00:03:32,348 --> 00:03:35,253
+zurück zu meinem Editor bringen und
+
+77
+00:03:35,294 --> 00:03:38,098
+es direkt unter meiner bestehenden Funktion "get_current_date_time" einfügen.
+
+78
+00:03:38,259 --> 00:03:40,865
+Ich werde sagen: "get_current_date_time_schema",
+
+79
+00:03:40,884 --> 00:03:43,569
+so.
+
+80
+00:03:43,590 --> 00:03:46,093
+Nun, als kleines Namensmuster, das ich hier gerne verwende, gebe ich meiner Tool-Funktion
+
+81
+00:03:46,414 --> 00:03:49,460
+einen beliebigen Namen und das passende Schema ist dann
+
+82
+00:03:49,741 --> 00:03:52,346
+"_<name>_schema". Also derselbe Name,
+
+83
+00:03:53,889 --> 00:03:56,694
+_<name>_schema. Und das erleichtert das Verwalten meiner
+
+84
+00:03:56,735 --> 00:03:59,520
+verschiedenen Schemata. Es gibt noch eine letzte Sache, die ich tun werde.
+
+85
+00:03:59,680 --> 00:04:02,224
+Am Anfang der Zelle füge ich ein Import von
+
+86
+00:04:02,264 --> 00:04:04,909
+"anthropic.types" ein. Ich werde
+
+87
+00:04:04,930 --> 00:04:07,474
+"tool_param" importieren. Ich werde
+
+88
+00:04:07,514 --> 00:04:10,020
+dieses "tool_param" um dieses gesamte Dictionary wickeln.
+
+89
+00:04:10,240 --> 00:04:13,186
+Ich füge also hier "tool_param" ein, eine öffnende
+
+90
+00:04:13,225 --> 00:04:16,151
+Klammer und dann eine schließende Klammer unten
+
+91
+00:04:16,492 --> 00:04:19,197
+am Ende. Das Hinzufügen dieses "tool_param"
+
+92
+00:04:19,237 --> 00:04:22,067
+ist nicht unbedingt erforderlich. Mit anderen Worten, unser Code
+
+93
+00:04:22,468 --> 00:04:25,478
+wird auch ohne funktionieren, aber es verhindert einen Typfehler
+
+94
+00:04:25,517 --> 00:04:28,086
+später, wenn wir dieses Schema verwenden.

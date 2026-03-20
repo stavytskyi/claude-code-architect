@@ -1,0 +1,175 @@
+1
+00:00:00,031 --> 00:00:02,575
+Con una calificación inicial de 2,32, podemos
+
+2
+00:00:02,615 --> 00:00:05,160
+definitivamente solo subir. Así que, teniendo esto en cuenta, vamos a echar un
+
+3
+00:00:05,179 --> 00:00:07,684
+vistazo a nuestra primera técnica de ingeniería de prompts que vamos a usar
+
+4
+00:00:07,743 --> 00:00:10,810
+para mejorar nuestro prompt. Muy bien,
+
+5
+00:00:10,849 --> 00:00:13,454
+así que vamos a discutir la idea de ser claros y
+
+6
+00:00:13,554 --> 00:00:16,199
+directos. Estas dos reglas se refieren realmente
+
+7
+00:00:16,219 --> 00:00:18,821
+a la primera línea de tu prompt. La primera línea
+
+8
+00:00:18,841 --> 00:00:21,524
+de tu prompt tiende a ser la más importante. En esa primera
+
+9
+00:00:21,585 --> 00:00:24,468
+línea, quieres usar un lenguaje simple y directo,
+
+10
+00:00:24,487 --> 00:00:27,771
+hasta Claude, con una especie de verbo de acción, exactamente
+
+11
+00:00:27,832 --> 00:00:30,335
+cuál es su tarea. Así que, por ejemplo, podríamos
+
+12
+00:00:30,375 --> 00:00:33,279
+querer que la primera línea de un prompt sea algo así como "escribe
+
+13
+00:00:33,338 --> 00:00:36,061
+tres párrafos sobre cómo funcionan los paneles solares".
+
+14
+00:00:36,042 --> 00:00:38,667
+Eso le dice a Claude que va a tener un trabajo y que debe usar para escribir
+
+15
+00:00:38,686 --> 00:00:41,732
+o generar o crear algo. También aclara
+
+16
+00:00:41,753 --> 00:00:44,417
+un poco de información sobre la salida esperada y
+
+17
+00:00:44,438 --> 00:00:47,082
+exactamente qué debe contener esa salida. Así que
+
+18
+00:00:47,122 --> 00:00:49,667
+realmente estamos estableciendo una acción y proporcionando una
+
+19
+00:00:49,728 --> 00:00:52,929
+tarea en esa primera línea. Otro
+
+20
+00:00:52,969 --> 00:00:55,912
+gran ejemplo sería "identifica tres países que usan energía geotérmica
+
+21
+00:00:55,993 --> 00:00:58,576
+y para cada uno incluye estadísticas de generación".
+
+22
+00:00:59,216 --> 00:01:01,780
+De nuevo, le estamos diciendo a Claude que haga algo o le damos una
+
+23
+00:01:01,899 --> 00:01:04,483
+tarea inmediata y un poco de información sobre la
+
+24
+00:01:04,543 --> 00:01:07,144
+salida esperada. Llevaremos esta idea de
+
+25
+00:01:07,185 --> 00:01:09,808
+ser claros y directos en la primera línea de nuestro prompt y
+
+26
+00:01:09,828 --> 00:01:12,590
+veremos si podemos usarla para mejorar los resultados de nuestro prompt
+
+27
+00:01:12,650 --> 00:01:15,174
+en el que estamos trabajando actualmente. Usando esa regla que
+
+28
+00:01:15,213 --> 00:01:17,757
+acabamos de aprender, podría actualizar esta línea para decir algo como,
+
+29
+00:01:18,197 --> 00:01:21,000
+"genera un plan de comidas de un día,
+
+30
+00:01:21,165 --> 00:01:24,272
+para un atleta que
+
+31
+00:01:24,373 --> 00:01:28,203
+cumpla sus restricciones dietéticas".
+
+32
+00:01:29,105 --> 00:01:31,611
+Así que, de nuevo, estoy siendo directo al usar un verbo de
+
+33
+00:01:31,691 --> 00:01:34,378
+acción al principio, y luego en lenguaje muy simple,
+
+34
+00:01:34,477 --> 00:01:37,926
+estoy proporcionando una tarea directa para que Claude la cumpla.
+
+35
+00:01:38,040 --> 00:01:40,584
+Ahora volvamos a ejecutar la celda para obtener nuestro prompt
+
+36
+00:01:40,603 --> 00:01:43,468
+actualizado y luego volvamos a ejecutar la evaluación. Y
+
+37
+00:01:43,528 --> 00:01:46,212
+veamos si esto hace algo para mejorar nuestra puntuación. Y apuesto a que, como
+
+38
+00:01:46,231 --> 00:01:48,754
+puedes adivinar, sí, probablemente lo haremos un poco
+
+39
+00:01:48,954 --> 00:01:51,618
+mejor que antes. Creo que antes
+
+40
+00:01:51,778 --> 00:01:54,582
+tenía un 2,32, ahora estoy en un 3,92.
+
+41
+00:01:54,843 --> 00:01:57,587
+Definitivamente una mejora, pero
+
+42
+00:01:57,626 --> 00:02:00,189
+todavía no es genial. Así que pasemos al siguiente video
+
+43
+00:02:00,430 --> 00:02:02,974
+y echemos un vistazo a nuestro próximo tema de ingeniería de prompts para
+
+44
+00:02:02,993 --> 00:02:05,296
+mejorar un poco más nuestro prompt.

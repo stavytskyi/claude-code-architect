@@ -1,0 +1,335 @@
+1
+00:00:00,031 --> 00:00:02,694
+O próximo tópico que vamos examinar é a ideia de
+
+2
+00:00:02,734 --> 00:00:05,658
+fornecer estrutura ao seu prompt usando tags XML.
+
+3
+00:00:06,379 --> 00:00:09,464
+Agora, deixe-me dar um pouco de contexto sobre isso. Muitas
+
+4
+00:00:09,564 --> 00:00:12,307
+vezes, sempre que escrevemos um prompt, vamos interpolar alguma
+
+5
+00:00:12,407 --> 00:00:15,471
+quantidade de conteúdo nele. E já estamos fazendo isso. Dentro
+
+6
+00:00:15,492 --> 00:00:18,315
+do nosso exemplo, temos interpolado algumas alturas, peso, objetivo,
+
+7
+00:00:18,376 --> 00:00:21,021
+e restrições. Agora, cada um desses valores é bastante
+
+8
+00:00:21,060 --> 00:00:23,606
+pequeno, mas é totalmente possível que a gente
+
+9
+00:00:23,646 --> 00:00:26,150
+eventualmente escreva um prompt onde precisamos colocar muito
+
+10
+00:00:26,251 --> 00:00:28,977
+conteúdo em um prompt. Por exemplo, examine
+
+11
+00:00:28,996 --> 00:00:31,582
+o prompt do lado direito. Podemos decidir colar
+
+12
+00:00:31,702 --> 00:00:34,487
+20 páginas de registros de vendas e
+
+13
+00:00:34,548 --> 00:00:37,192
+tentar fazer o Claude analisá-las de alguma forma.
+
+14
+00:00:37,173 --> 00:00:39,896
+Quando despejamos muito conteúdo em um prompt, pode
+
+15
+00:00:39,996 --> 00:00:42,841
+ser um pouco desafiador para o Claude descobrir exatamente
+
+16
+00:00:42,881 --> 00:00:45,404
+qual texto significa o quê ou
+
+17
+00:00:45,463 --> 00:00:48,067
+como o texto está agrupado. Uma maneira de
+
+18
+00:00:48,088 --> 00:00:50,792
+tornar a estrutura do nosso prompt um pouco mais óbvia é
+
+19
+00:00:50,851 --> 00:00:53,896
+envolvendo diferentes pedaços de conteúdo em
+
+20
+00:00:53,936 --> 00:00:56,700
+tags XML. Por exemplo, eu posso fornecer um pouco
+
+21
+00:00:56,719 --> 00:00:59,564
+mais de estrutura a este prompt à direita, envolvendo
+
+22
+00:00:59,603 --> 00:01:02,628
+os registros de vendas aqui com uma tag XML
+
+23
+00:01:02,667 --> 00:01:06,754
+de registros de vendas. Assim.
+
+24
+00:01:06,793 --> 00:01:09,396
+Agora, não existe uma
+
+25
+00:01:09,596 --> 00:01:12,319
+tag XML oficial chamada especificamente registros de vendas.
+
+26
+00:01:12,400 --> 00:01:15,082
+Este é o nome de uma tag que eu acabei de
+
+27
+00:01:15,123 --> 00:01:18,085
+inventar que provavelmente dará ao Claude um pouco de insight
+
+28
+00:01:18,225 --> 00:01:20,769
+sobre a natureza do conteúdo que existe dentro dessas
+
+29
+00:01:20,828 --> 00:01:24,192
+tags. Eu poderia ter chamado isso de registros,
+
+30
+00:01:25,034 --> 00:01:27,677
+ou talvez até mesmo dados. Mas, claro,
+
+31
+00:01:27,697 --> 00:01:30,280
+ser um pouco mais específico aqui é definitivamente
+
+32
+00:01:30,319 --> 00:01:33,123
+melhor. Portanto, fornecer uma tag de algo como registros de vendas
+
+33
+00:01:33,362 --> 00:01:35,965
+provavelmente nos daria o melhor resultado. Agora
+
+34
+00:01:35,986 --> 00:01:38,510
+quero ter certeza de que fique muito claro por que tags XML como
+
+35
+00:01:38,551 --> 00:01:41,495
+esta são necessárias. Então, deixe-me mostrar um exemplo um pouco exagerado.
+
+36
+00:01:41,536 --> 00:01:44,140
+No prompt do lado esquerdo, tenho
+
+37
+00:01:44,280 --> 00:01:47,064
+uma linha inicial de "depure meu código abaixo usando
+
+38
+00:01:47,105 --> 00:01:50,030
+a documentação fornecida". Então, isso meio que implica
+
+39
+00:01:50,069 --> 00:01:52,614
+duas coisas. Implica que, abaixo desta
+
+40
+00:01:52,814 --> 00:01:55,379
+declaração de cabeçalho aqui, tenho alguma quantidade de código que
+
+41
+00:01:55,399 --> 00:01:58,003
+foi escrito por mim, que está com defeito, e alguma quantidade
+
+42
+00:01:58,043 --> 00:02:00,567
+de documentação também. E se você
+
+43
+00:02:00,608 --> 00:02:03,371
+apenas olhar o código listado aqui, não está absolutamente
+
+44
+00:02:03,492 --> 00:02:06,236
+nada claro qual conteúdo é o código e
+
+45
+00:02:06,275 --> 00:02:08,799
+qual conteúdo é a documentação real. Uma maneira de
+
+46
+00:02:08,818 --> 00:02:11,643
+esclarecer isso para o Claude seria envolver cada
+
+47
+00:02:11,723 --> 00:02:14,888
+bloco de código com tags XML apropriadas. Por
+
+48
+00:02:14,948 --> 00:02:17,510
+exemplo, no lado direito, eu posso envolver meu código com
+
+49
+00:02:17,550 --> 00:02:20,134
+algumas tags XML que simplesmente dizem "meu código",
+
+50
+00:02:20,275 --> 00:02:23,019
+sendo muito direto e óbvio, e então o código
+
+51
+00:02:23,058 --> 00:02:26,223
+que representa alguma quantidade de documentação em uma tag de documento,
+
+52
+00:02:26,484 --> 00:02:29,046
+novamente, sendo muito claro e óbvio. Agora
+
+53
+00:02:29,187 --> 00:02:31,850
+é muito mais fácil para o Claude entender qual código
+
+54
+00:02:31,890 --> 00:02:34,675
+ele está tentando depurar e qual código fornece alguma
+
+55
+00:02:34,735 --> 00:02:37,520
+fonte de documentação. Vamos pegar essa ideia
+
+56
+00:02:37,659 --> 00:02:40,424
+de fornecer estrutura via tags XML e tentar
+
+57
+00:02:40,443 --> 00:02:42,986
+usá-la para melhorar nosso prompt no qual estamos trabalhando de volta em nosso
+
+58
+00:02:43,027 --> 00:02:45,812
+notebook. Agora, infelizmente neste cenário particular,
+
+59
+00:02:45,852 --> 00:02:48,414
+nós não temos realmente um grande bloco
+
+60
+00:02:48,596 --> 00:02:51,719
+de conteúdo que realmente precisamos delinear de alguma forma.
+
+61
+00:02:51,699 --> 00:02:54,262
+Todo o nosso conteúdo interpolado, como altura, peso,
+
+62
+00:02:54,282 --> 00:02:56,784
+objetivo e restrições, são suficientemente curtos para que o Claude
+
+63
+00:02:56,824 --> 00:03:00,207
+provavelmente não ficará confuso com eles de forma alguma. Independentemente,
+
+64
+00:03:00,467 --> 00:03:03,090
+ainda podemos usar algumas tags XML para deixar muito claro que
+
+65
+00:03:03,110 --> 00:03:05,693
+este é algum tipo de entrada externa ou talvez
+
+66
+00:03:05,733 --> 00:03:08,354
+alguma informação sobre o atleta que deve ser considerada
+
+67
+00:03:08,395 --> 00:03:10,896
+ao gerar o plano de refeições. Então, podemos decidir
+
+68
+00:03:10,917 --> 00:03:13,520
+envolver todo este bloco aqui com algumas tags XML
+
+69
+00:03:13,560 --> 00:03:16,122
+que apenas deixam muito claro que esta é informação
+
+70
+00:03:16,461 --> 00:03:19,044
+sobre o atleta. Então, posso colocar tags como
+
+71
+00:03:19,724 --> 00:03:22,328
+informações do atleta. E
+
+72
+00:03:22,348 --> 00:03:25,010
+então uma tag de fechamento do outro lado. Agora
+
+73
+00:03:25,072 --> 00:03:27,794
+vamos tentar medir e ver se isso tem algum tipo de impacto
+
+74
+00:03:27,974 --> 00:03:30,538
+na qualidade da saída. Então, vou reexecutar a
+
+75
+00:03:30,579 --> 00:03:33,902
+célula, vou descer para minha célula de avaliação e
+
+76
+00:03:33,983 --> 00:03:36,687
+executar esta. E você pode se lembrar que antes de adicionar
+
+77
+00:03:36,706 --> 00:03:39,390
+essas tags XML, eu tinha uma pontuação de 7,3.
+
+78
+00:03:40,472 --> 00:03:43,027
+Então, vamos ver se sobe ou desce. E
+
+79
+00:03:43,087 --> 00:03:46,375
+acaba subindo bastante. Agora, você
+
+80
+00:03:46,435 --> 00:03:49,140
+provavelmente não verá uma melhoria tão grande. Como
+
+81
+00:03:49,181 --> 00:03:51,787
+lembrete, estou usando um modelo um pouco mais simples e básico
+
+82
+00:03:51,926 --> 00:03:54,532
+apenas para obter alguns retornos exagerados
+
+83
+00:03:54,652 --> 00:03:57,338
+nessas melhorias no prompt. Então, se você não vir
+
+84
+00:03:57,438 --> 00:04:00,485
+um salto tão grande na qualidade, tudo bem.

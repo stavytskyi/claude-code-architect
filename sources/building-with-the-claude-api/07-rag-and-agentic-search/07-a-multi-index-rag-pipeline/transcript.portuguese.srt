@@ -1,0 +1,555 @@
+1
+00:00:00,031 --> 00:00:02,640
+Temos agora uma implementação para busca semântica
+
+2
+00:00:02,920 --> 00:00:05,509
+e uma implementação para busca lexical. Então agora
+
+3
+00:00:05,549 --> 00:00:08,058
+precisamos conectar essas coisas. Deixe-me mostrar como
+
+4
+00:00:08,099 --> 00:00:10,781
+vamos fazer isso. A primeira coisa a notar é
+
+5
+00:00:10,801 --> 00:00:13,644
+que a implementação para ambas essas funcionalidades de busca
+
+6
+00:00:14,025 --> 00:00:16,568
+têm a API pública quase idêntica.
+
+7
+00:00:17,009 --> 00:00:19,652
+Então temos uma classe de índice vetorial no lado esquerdo
+
+8
+00:00:19,972 --> 00:00:22,657
+que tem métodos como add document e search, e
+
+9
+00:00:22,696 --> 00:00:25,721
+temos métodos quase idênticos dentro do nosso BM25
+
+10
+00:00:25,942 --> 00:00:28,445
+índice também. Então, para conectar essas duas coisas
+
+11
+00:00:28,484 --> 00:00:31,208
+em um único pipeline de busca, vamos encapsular
+
+12
+00:00:31,228 --> 00:00:34,273
+em uma nova classe que chamaremos de retriever.
+
+13
+00:00:34,253 --> 00:00:37,118
+Este retriever receberá uma pergunta do usuário e
+
+14
+00:00:37,139 --> 00:00:39,945
+então a encaminhará para os métodos de busca do vetor
+
+15
+00:00:40,006 --> 00:00:42,731
+índice e índice BM25. O retriever
+
+16
+00:00:42,811 --> 00:00:45,438
+então receberá os resultados de ambos e descobrirá alguma
+
+17
+00:00:45,478 --> 00:00:48,426
+maneira de mesclar os resultados. Agora
+
+18
+00:00:48,447 --> 00:00:50,969
+descobrimos que a operação de mesclagem é na verdade um
+
+19
+00:00:51,130 --> 00:00:53,853
+pouco complicada. Então, quero entrar em um pouco de detalhe
+
+20
+00:00:53,972 --> 00:00:56,555
+sobre como você pode mesclar resultados que vêm dessas
+
+21
+00:00:56,595 --> 00:00:59,399
+diferentes metodologias de busca. Para combinar os resultados,
+
+22
+00:00:59,478 --> 00:01:02,082
+usaremos uma técnica conhecida como fusão de rank recíproco.
+
+23
+00:01:02,222 --> 00:01:04,986
+A maneira mais fácil de entender essa técnica
+
+24
+00:01:05,165 --> 00:01:08,168
+é passar por um exemplo. Então vamos fazer isso agora. Vamos
+
+25
+00:01:08,209 --> 00:01:10,792
+imaginar que executamos uma busca no índice vetorial e obtemos
+
+26
+00:01:10,811 --> 00:01:13,375
+os resultados da seção 27 e
+
+27
+00:01:13,415 --> 00:01:16,037
+depois 6. E então fazemos a mesma busca exata em
+
+28
+00:01:16,097 --> 00:01:18,762
+BM25 e obtemos 6, 2 e
+
+29
+00:01:18,781 --> 00:01:21,564
+7. Então agora precisamos pegar essas duas
+
+30
+00:01:21,704 --> 00:01:24,409
+listas de resultados e combiná-las de alguma forma. Para
+
+31
+00:01:24,448 --> 00:01:27,272
+fazer isso, pegarei todos os resultados da busca e os colocarei
+
+32
+00:01:27,293 --> 00:01:29,816
+em uma única tabela, assim. Então, agora tenho
+
+33
+00:01:29,855 --> 00:01:32,358
+o trecho de texto 27 e 6
+
+34
+00:01:32,578 --> 00:01:35,222
+e registrei o rank da saída do índice vetorial
+
+35
+00:01:35,643 --> 00:01:38,566
+e o rank da saída do índice BM25.
+
+36
+00:01:38,546 --> 00:01:41,094
+E para ser claro, quando falo de rank, quero dizer apenas a
+
+37
+00:01:41,135 --> 00:01:43,823
+posição de saída da busca. Então rank 1,
+
+38
+00:01:43,843 --> 00:01:46,391
+2, 3, rank 1, 2, 3, estou apenas colocando
+
+39
+00:01:46,433 --> 00:01:49,316
+esses mesmos números exatos nesta tabela aqui embaixo. Uma vez
+
+40
+00:01:49,376 --> 00:01:52,542
+que eu tiver todos esses ranks no lugar, eu vou aplicar uma fórmula.
+
+41
+00:01:53,242 --> 00:01:55,966
+Aqui está a fórmula exata e eu sei que parece muito
+
+42
+00:01:56,046 --> 00:01:58,650
+ruim, mas não se preocupe, não é tão complicado quanto
+
+43
+00:01:58,710 --> 00:02:01,694
+parece. É assim que funciona. Para cada coluna de rank
+
+44
+00:02:01,834 --> 00:02:04,539
+que temos, como aquela coluna ali e aquela coluna
+
+45
+00:02:04,558 --> 00:02:07,082
+ali, vamos escrever um termo separado. Então
+
+46
+00:02:07,123 --> 00:02:09,787
+aqui está o termo para a primeira coluna, aqui está o termo
+
+47
+00:02:09,806 --> 00:02:12,450
+para a segunda coluna. No primeiro termo, vamos
+
+48
+00:02:12,471 --> 00:02:15,195
+escrever 1 sobre 1 mais
+
+49
+00:02:15,616 --> 00:02:18,121
+qualquer que seja o número ali. Então obtemos
+
+50
+00:02:18,140 --> 00:02:20,665
+1 sobre 1 mais 1. E
+
+51
+00:02:20,686 --> 00:02:23,250
+então o segundo termo será 1 sobre 1 mais
+
+52
+00:02:23,631 --> 00:02:26,235
+qualquer que seja o número ali. Então 1 sobre 1 mais 2.
+
+53
+00:02:26,917 --> 00:02:29,420
+Uma vez que calculamos a pontuação para cada trecho de texto,
+
+54
+00:02:29,441 --> 00:02:32,186
+então classificaremos a tabela com base na pontuação, da maior
+
+55
+00:02:32,366 --> 00:02:35,352
+para a menor. Então teremos algo como isto.
+
+56
+00:02:35,331 --> 00:02:38,015
+Então teríamos o trecho de texto para a seção 2
+
+57
+00:02:38,356 --> 00:02:41,221
+como o resultado de busca mais relevante. A seção
+
+58
+00:02:41,241 --> 00:02:43,846
+6 seria o segundo mais e a seção 7
+
+59
+00:02:43,885 --> 00:02:46,590
+seria o menos relevante. E isso
+
+60
+00:02:46,650 --> 00:02:49,514
+faz sentido. Podemos confirmar visualmente que estas
+
+61
+00:02:49,574 --> 00:02:52,239
+saídas fazem sentido se você olhar para os ranks individuais
+
+62
+00:02:52,338 --> 00:02:55,324
+de cada metodologia de busca. Então a seção
+
+63
+00:02:55,343 --> 00:02:57,927
+2 foi rank 1 e 2. Isso significa,
+
+64
+00:02:58,348 --> 00:03:01,152
+ei, em geral, está subindo em direção ao topo.
+
+65
+00:03:01,133 --> 00:03:03,735
+A seção 6 é 1 e 3. Isso é tipo
+
+66
+00:03:03,756 --> 00:03:06,679
+no meio. Tem uma boa pontuação e uma pontuação ruim. E
+
+67
+00:03:06,699 --> 00:03:09,201
+então a seção 7 é 2 e 3. E então ela tende
+
+68
+00:03:09,262 --> 00:03:11,784
+para baixo em direção à parte inferior. Então, com uma inspeção visual, os
+
+69
+00:03:11,824 --> 00:03:14,587
+resultados, eu acho, fazem um bom sentido. Tudo
+
+70
+00:03:14,608 --> 00:03:17,350
+bem. Então, agora que entendemos como vamos combinar os resultados,
+
+71
+00:03:17,671 --> 00:03:20,335
+vamos voltar ao nosso notebook Jupyter. E vamos dar uma olhada
+
+72
+00:03:20,414 --> 00:03:23,557
+em uma implementação de amostra de uma classe retriever
+
+73
+00:03:23,598 --> 00:03:26,140
+e uma implementação de amostra de
+
+74
+00:03:26,322 --> 00:03:28,872
+mesclagem dos resultados. Ok, então de volta aqui
+
+75
+00:03:28,912 --> 00:03:31,537
+eu passo para o próximo notebook, que é
+
+76
+00:03:31,556 --> 00:03:34,103
+005 hybrid. Mais uma vez, há
+
+77
+00:03:34,122 --> 00:03:36,728
+muita configuração aqui em cima. Então, tenho a
+
+78
+00:03:36,968 --> 00:03:40,216
+implementação do banco de dados vetorial, a implementação VM25,
+
+79
+00:03:40,556 --> 00:03:43,421
+e agora adicionei uma implementação para a classe retriever
+
+80
+00:03:43,442 --> 00:03:46,137
+também. O retriever tem um método add document. E se você chamar add document,
+
+81
+00:03:46,157 --> 00:03:48,681
+ele apenas pegará qualquer documento que você passar e passará
+
+82
+00:03:48,760 --> 00:03:51,444
+para cada um dos diferentes índices que estão
+
+83
+00:03:51,485 --> 00:03:54,109
+contidos dentro do retriever. Então, no nosso caso, nossos índices
+
+84
+00:03:54,149 --> 00:03:56,933
+são o índice vetorial e o índice BM25.
+
+85
+00:04:00,117 --> 00:04:03,203
+Então, o retriever também tem uma função de busca.
+
+86
+00:04:03,182 --> 00:04:05,770
+Se você passar algum texto de consulta para ele, esse
+
+87
+00:04:05,810 --> 00:04:08,516
+texto de consulta será passado para cada um dos diferentes índices
+
+88
+00:04:08,978 --> 00:04:11,504
+que estão contidos dentro do retriever. Em seguida, pegamos
+
+89
+00:04:11,544 --> 00:04:14,072
+todos os resultados que retornam e os combinamos.
+
+90
+00:04:14,111 --> 00:04:16,678
+Então, aqui está a lógica de mesclagem que
+
+91
+00:04:16,819 --> 00:04:20,502
+implementa essa fusão de rank recíproco. Tudo
+
+92
+00:04:20,521 --> 00:04:23,065
+bem, então é hora de fazer um pequeno teste. Agora, eu quero que você
+
+93
+00:04:23,086 --> 00:04:25,910
+lembre o que nos levou a todo esse caminho foi
+
+94
+00:04:25,949 --> 00:04:29,093
+de volta à nossa implementação de banco de dados vetorial.
+
+95
+00:04:29,975 --> 00:04:32,778
+Então este notebook aqui, descobrimos que se buscarmos por algo
+
+96
+00:04:32,819 --> 00:04:35,382
+como o que aconteceu com o incidente de 2023,
+
+97
+00:04:35,983 --> 00:04:38,507
+obtivemos resultados inesperados onde
+
+98
+00:04:38,547 --> 00:04:41,471
+tivemos a seção 10, que era boa como primeiro resultado.
+
+99
+00:04:41,490 --> 00:04:44,213
+E então a seção três foi o segundo resultado. E isso foi realmente
+
+100
+00:04:44,355 --> 00:04:46,918
+inesperado. Queremos que o segundo resultado seja
+
+101
+00:04:46,937 --> 00:04:49,983
+engenharia de software. Então, quando executarmos esta abordagem híbrida
+
+102
+00:04:50,084 --> 00:04:52,911
+que combina múltiplos índices diferentes, minha
+
+103
+00:04:53,012 --> 00:04:55,678
+esperança é que obteremos primeiro a seção 10 e
+
+104
+00:04:55,720 --> 00:04:58,286
+então qualquer seção que seja a de engenharia de software. Eu acho
+
+105
+00:04:58,326 --> 00:05:00,833
+que é a seção dois. Então vamos testar isso dentro
+
+106
+00:05:00,872 --> 00:05:03,480
+do nosso novo notebook. Vou descer até o final.
+
+107
+00:05:03,562 --> 00:05:06,206
+E farei um results = retriever,
+
+108
+00:05:07,247 --> 00:05:09,870
+search o que aconteceu com
+
+109
+00:05:10,891 --> 00:05:13,495
+o incidente 2023 Q4011.
+
+110
+00:05:15,237 --> 00:05:17,982
+E vou obter os três primeiros resultados da busca.
+
+111
+00:05:18,603 --> 00:05:23,649
+E então, mais uma vez, vou imprimi-los todos como
+
+112
+00:05:23,709 --> 00:05:27,415
+assim. E farei a pontuação, uma
+
+113
+00:05:27,475 --> 00:05:30,620
+nova linha, o
+
+114
+00:05:30,680 --> 00:05:35,088
+conteúdo do documento, mas apenas as primeiras 200 linhas. E
+
+115
+00:05:35,129 --> 00:05:38,574
+então apenas um pequeno separador entre cada trecho. Então
+
+116
+00:05:38,595 --> 00:05:41,098
+vou executar isso. E agora obtemos, ei,
+
+117
+00:05:41,278 --> 00:05:44,103
+alguns resultados de busca muito melhores do que tínhamos antes. Então
+
+118
+00:05:44,144 --> 00:05:47,088
+tenho a seção 10 e depois a seção 2, exatamente
+
+119
+00:05:47,108 --> 00:05:49,653
+o que queríamos. E então a seção 5, mas essa não é
+
+120
+00:05:49,692 --> 00:05:52,377
+muito relevante aqui. Então temos um
+
+121
+00:05:52,478 --> 00:05:55,002
+resultado muito melhor ao combinar essas duas
+
+122
+00:05:55,182 --> 00:05:57,725
+técnicas de busca diferentes. E a coisa boa sobre isso
+
+123
+00:05:57,846 --> 00:06:00,509
+é que pudemos criar cada um desses índices
+
+124
+00:06:00,528 --> 00:06:03,552
+isoladamente. São suas próprias classes separadas. E
+
+125
+00:06:03,591 --> 00:06:06,113
+como fizemos com que cada implementação tivesse a mesma API
+
+126
+00:06:06,194 --> 00:06:08,857
+exata com essa função de busca e a função add document,
+
+127
+00:06:08,896 --> 00:06:11,439
+fomos capazes de encapsulá-las facilmente nesta
+
+128
+00:06:11,478 --> 00:06:14,081
+classe retriever maior. Então, se você quisesse,
+
+129
+00:06:14,141 --> 00:06:16,925
+poderíamos absolutamente adicionar algum índice de busca
+
+130
+00:06:17,045 --> 00:06:20,127
+adicional aqui que talvez implementasse alguma outra funcionalidade de busca
+
+131
+00:06:20,187 --> 00:06:22,831
+completamente diferente. E contanto que ela tenha essa
+
+132
+00:06:23,011 --> 00:06:25,552
+função de busca e a função add document, nós
+
+133
+00:06:25,612 --> 00:06:28,978
+podemos adicioná-la muito facilmente, fazê-la gerar
+
+134
+00:06:28,997 --> 00:06:31,620
+alguns resultados e, em seguida, mesclar os resultados junto com os
+
+135
+00:06:31,661 --> 00:06:35,786
+resultados provenientes das outras metodologias de busca também. Ok,
+
+136
+00:06:35,807 --> 00:06:38,410
+então, vamos dizer que isso é um bom sucesso, mas nós
+
+137
+00:06:38,470 --> 00:06:41,012
+não terminamos ainda. Ainda há algumas outras técnicas
+
+138
+00:06:41,033 --> 00:06:43,677
+que vamos abordar para melhorar a precisão do nosso
+
+139
+00:06:43,716 --> 00:06:44,798
+pipeline de rag.

@@ -1,0 +1,395 @@
+1
+00:00:00,031 --> 00:00:02,954
+Neste módulo, vamos focar no contexto do modelo
+
+2
+00:00:03,033 --> 00:00:05,716
+protocolo. MCP é uma camada de comunicação
+
+3
+00:00:06,035 --> 00:00:08,898
+projetada para fornecer ao Claude contexto e ferramentas
+
+4
+00:00:09,278 --> 00:00:11,781
+sem exigir que você, o desenvolvedor, escreva um
+
+5
+00:00:11,820 --> 00:00:14,364
+montão de código tedioso. Quando você começa
+
+6
+00:00:14,403 --> 00:00:17,146
+com MCP, você verá diagramas que se parecem com este muito
+
+7
+00:00:17,225 --> 00:00:19,827
+frequentemente. Ele mostra dois elementos principais do
+
+8
+00:00:19,968 --> 00:00:22,911
+MCP, nomeadamente o cliente e o servidor. O
+
+9
+00:00:22,951 --> 00:00:25,573
+servidor geralmente contém um número de componentes internos,
+
+10
+00:00:26,094 --> 00:00:28,696
+chamados ferramentas, recursos e prompts. E
+
+11
+00:00:28,716 --> 00:00:31,468
+há muita terminologia aqui. Então, para ajudar você a entender
+
+12
+00:00:31,547 --> 00:00:34,058
+tudo isso, vamos imaginar que estamos construindo
+
+13
+00:00:34,079 --> 00:00:36,850
+um pequeno aplicativo e ver como o MCP se encaixa
+
+14
+00:00:36,970 --> 00:00:40,045
+nele. Nosso aplicativo de exemplo será outra
+
+15
+00:00:40,125 --> 00:00:42,648
+interface de chat. Ele permitirá que um usuário
+
+16
+00:00:42,667 --> 00:00:45,692
+converse com o Claude sobre seus dados do GitHub.
+
+17
+00:00:45,713 --> 00:00:48,276
+Então, se um usuário fizer uma pergunta como quais solicitações
+
+18
+00:00:48,316 --> 00:00:50,939
+de pull abertas eu tenho em todos os meus diferentes repositórios,
+
+19
+00:00:51,420 --> 00:00:53,944
+a expectativa é que o Claude provavelmente
+
+20
+00:00:53,984 --> 00:00:56,807
+usará uma ferramenta para contatar o GitHub,
+
+21
+00:00:56,828 --> 00:00:59,371
+acessar a conta do usuário e ver quais solicitações
+
+22
+00:00:59,392 --> 00:01:01,896
+de pull abertas ele tem, talvez repositórios
+
+23
+00:01:01,956 --> 00:01:04,680
+abertos ou qualquer outra coisa. O ponto aqui é que implementaríamos
+
+24
+00:01:04,719 --> 00:01:08,295
+isso provavelmente usando um conjunto de ferramentas. Agora,
+
+25
+00:01:08,314 --> 00:01:10,837
+uma coisa que quero mencionar rapidamente é que o GitHub tem
+
+26
+00:01:10,858 --> 00:01:13,641
+uma quantidade tremenda de funcionalidade. Existem
+
+27
+00:01:13,762 --> 00:01:16,546
+repositórios, solicitações de pull, issues,
+
+28
+00:01:16,646 --> 00:01:19,590
+projetos e toneladas de outras coisas. Então,
+
+29
+00:01:19,650 --> 00:01:22,272
+para ter um chatbot completo do GitHub, nós
+
+30
+00:01:22,313 --> 00:01:24,816
+teríamos que criar um número tremendo de
+
+31
+00:01:24,897 --> 00:01:27,680
+ferramentas. Se quiséssemos criar esse aplicativo de exemplo,
+
+32
+00:01:27,719 --> 00:01:30,364
+seríamos responsáveis por criar todos esses esquemas e
+
+33
+00:01:30,463 --> 00:01:32,966
+todas essas funções. E todo esse é código que você e
+
+34
+00:01:33,186 --> 00:01:35,771
+eu, como desenvolvedores, teríamos que escrever, testar
+
+35
+00:01:35,870 --> 00:01:38,534
+e manter. Isso é muito esforço, muito
+
+36
+00:01:38,554 --> 00:01:41,236
+fardo colocado sobre nós. Esse
+
+37
+00:01:41,358 --> 00:01:43,960
+desafio de fazer os desenvolvedores manterem um grande
+
+38
+00:01:44,001 --> 00:01:46,963
+conjunto de integrações é uma das principais dificuldades
+
+39
+00:01:47,144 --> 00:01:50,447
+que o contexto do modelo visa resolver. MCP
+
+40
+00:01:50,608 --> 00:01:53,111
+desloca o fardo de definir e executar ferramentas
+
+41
+00:01:53,552 --> 00:01:56,596
+do seu servidor para algo chamado servidor MCP.
+
+42
+00:01:56,635 --> 00:01:59,418
+Então, não teríamos mais que criar
+
+43
+00:01:59,459 --> 00:02:02,102
+esta ferramenta aqui. Em vez disso, ela seria criada e
+
+44
+00:02:02,362 --> 00:02:05,025
+executada em outro lugar dentro deste servidor MCP.
+
+45
+00:02:05,165 --> 00:02:07,728
+Esses servidores MCP podem realmente ser pensados como
+
+46
+00:02:07,888 --> 00:02:10,673
+uma interface para algum serviço externo. Então,
+
+47
+00:02:10,772 --> 00:02:13,575
+eu posso ter um servidor MCP do GitHub que fornece
+
+48
+00:02:13,756 --> 00:02:16,778
+acesso a dados e funcionalidades fornecidas especificamente
+
+49
+00:02:16,960 --> 00:02:19,883
+pelo GitHub, onde essencialmente envolvemos muita funcionalidade
+
+50
+00:02:20,002 --> 00:02:22,665
+ao redor do GitHub e a colocamos neste servidor MCP
+
+51
+00:02:22,906 --> 00:02:25,688
+na forma de um conjunto de ferramentas. Então, neste ponto,
+
+52
+00:02:25,830 --> 00:02:28,431
+temos uma compreensão muito básica do que é um servidor MCP.
+
+53
+00:02:28,451 --> 00:02:31,175
+Ele nos dá acesso a um conjunto de ferramentas
+
+54
+00:02:31,475 --> 00:02:34,299
+que expõe funcionalidades relacionadas a algum serviço externo.
+
+55
+00:02:34,338 --> 00:02:36,847
+E o benefício aqui é que você e eu não precisamos
+
+56
+00:02:37,068 --> 00:02:39,759
+criar todos esses diferentes esquemas de ferramentas
+
+57
+00:02:39,881 --> 00:02:42,395
+e funções e assim por diante. Agora que temos
+
+58
+00:02:42,435 --> 00:02:45,038
+essa compreensão básica, quero abordar algumas
+
+59
+00:02:45,079 --> 00:02:47,703
+perguntas muito comuns que muitas pessoas têm
+
+60
+00:02:47,742 --> 00:02:50,646
+quando aprendem sobre servidores MCP pela primeira vez. Então,
+
+61
+00:02:50,806 --> 00:02:53,350
+três perguntas comuns que parecem sempre surgir. A primeira
+
+62
+00:02:53,390 --> 00:02:56,194
+pergunta comum é, quem cria esses servidores MCP?
+
+63
+00:02:56,694 --> 00:02:59,359
+A resposta é qualquer um. Qualquer um pode fazer uma implementação
+
+64
+00:02:59,378 --> 00:03:01,983
+de servidor MCP. Mas muito frequentemente, você
+
+65
+00:03:02,022 --> 00:03:04,586
+encontrará provedores de serviços criando suas próprias
+
+66
+00:03:04,705 --> 00:03:07,550
+implementações oficiais. Então, por exemplo, a AWS pode
+
+67
+00:03:07,590 --> 00:03:10,212
+decidir lançar sua própria implementação oficial
+
+68
+00:03:10,272 --> 00:03:13,096
+de servidor MCP, e dentro dela, pode haver uma ampla
+
+69
+00:03:13,135 --> 00:03:15,638
+variedade de ferramentas diferentes disponíveis para você
+
+70
+00:03:15,758 --> 00:03:19,081
+usar. A segunda pergunta comum é, como
+
+71
+00:03:19,141 --> 00:03:21,645
+o uso de um servidor MCP é diferente de apenas
+
+72
+00:03:21,724 --> 00:03:24,487
+chamar diretamente a API de um serviço? Bem,
+
+73
+00:03:24,687 --> 00:03:27,350
+como acabamos de ver, se quiséssemos chamar uma API
+
+74
+00:03:27,411 --> 00:03:29,993
+diretamente, como o GitHub, então teríamos
+
+75
+00:03:30,014 --> 00:03:32,997
+que criar essa ferramenta nós mesmos.
+
+76
+00:03:33,431 --> 00:03:36,457
+E agora podemos chamar
+
+77
+00:03:36,478 --> 00:03:39,502
+o GitHub diretamente. Então, o que ganhamos aqui? Bem,
+
+78
+00:03:39,764 --> 00:03:42,348
+tudo o que realmente mudou foi que agora precisamos criar o
+
+79
+00:03:42,468 --> 00:03:45,394
+esquema nós mesmos e a implementação da função nós mesmos.
+
+80
+00:03:46,034 --> 00:03:48,780
+Então, simplesmente adicionando o servidor MCP, nós
+
+81
+00:03:48,819 --> 00:03:51,544
+estamos economizando um pouco de tempo. A pergunta final
+
+82
+00:03:51,585 --> 00:03:54,187
+é mais uma crítica comum
+
+83
+00:03:54,268 --> 00:03:56,931
+que você verá as pessoas terem em relação ao MCP. E
+
+84
+00:03:56,951 --> 00:03:59,594
+essa crítica geralmente vem de pessoas que não
+
+85
+00:03:59,715 --> 00:04:02,459
+entendem completamente o que o MCP representa. Então,
+
+86
+00:04:02,498 --> 00:04:05,042
+muito frequentemente, você verá pessoas dizendo que MCP e
+
+87
+00:04:05,081 --> 00:04:07,645
+o uso de ferramentas são a mesma coisa. Bem, como eu
+
+88
+00:04:07,686 --> 00:04:10,389
+acabei de expor para você, servidores MCP e uso de ferramentas,
+
+89
+00:04:10,408 --> 00:04:13,013
+eles são complementares. São coisas diferentes, mas
+
+90
+00:04:13,032 --> 00:04:15,816
+são complementares. A ideia por trás do MCP
+
+91
+00:04:15,915 --> 00:04:18,839
+é que você não precisa criar a função da ferramenta
+
+92
+00:04:19,040 --> 00:04:21,605
+e o esquema da ferramenta. Isso é algo feito para você
+
+93
+00:04:21,665 --> 00:04:24,692
+por outra pessoa e está sendo envolvido dentro deste servidor MCP.
+
+94
+00:04:24,733 --> 00:04:27,259
+Então, em algum nível, sim,
+
+95
+00:04:27,278 --> 00:04:29,985
+eles são meio que semelhantes porque estamos falando de uso de ferramentas
+
+96
+00:04:30,045 --> 00:04:32,732
+em ambos os casos, mas os servidores MCP estão realmente
+
+97
+00:04:32,771 --> 00:04:35,519
+falando sobre quem está fazendo o trabalho real. Então,
+
+98
+00:04:35,559 --> 00:04:38,165
+se você vir essa crítica, novamente, geralmente é porque
+
+99
+00:04:38,185 --> 00:04:40,951
+as pessoas não entendem completamente o que o MCP representa.

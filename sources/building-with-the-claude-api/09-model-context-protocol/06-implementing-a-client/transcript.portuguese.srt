@@ -1,0 +1,627 @@
+1
+00:00:00,031 --> 00:00:02,694
+Agora que nosso servidor está em um bom lugar, vamos mudar
+
+2
+00:00:02,734 --> 00:00:05,299
+um pouco o foco e começar a trabalhar em nosso cliente MCP.
+
+3
+00:00:05,860 --> 00:00:08,845
+O cliente pode ser encontrado dentro do arquivo MCP client.py
+
+4
+00:00:08,904 --> 00:00:11,489
+no diretório raiz do projeto. Agora, antes de fazermos
+
+5
+00:00:11,509 --> 00:00:14,292
+qualquer coisa neste arquivo, quero dar uma lembrança muito rápida
+
+6
+00:00:14,352 --> 00:00:16,937
+aqui. Lembrem-se do que eu falei para vocês antes. Geralmente
+
+7
+00:00:16,957 --> 00:00:19,762
+em um projeto típico, nós usamos um cliente
+
+8
+00:00:20,001 --> 00:00:22,745
+ou implementamos um servidor. É apenas neste
+
+9
+00:00:22,966 --> 00:00:25,751
+projeto em particular em que estamos trabalhando que fazemos ambos. Novamente,
+
+10
+00:00:25,830 --> 00:00:28,541
+apenas para que vocês vejam ambos os lados do quebra-cabeça. Agora
+
+11
+00:00:28,561 --> 00:00:31,065
+o próprio cliente MCP dentro deste
+
+12
+00:00:31,126 --> 00:00:33,652
+arquivo consiste em uma única classe. Vocês notarão
+
+13
+00:00:33,671 --> 00:00:36,296
+que há muito código dentro aqui e que não parece tão
+
+14
+00:00:36,396 --> 00:00:39,082
+bonito quanto algum do código que acabamos de escrever no servidor.
+
+15
+00:00:39,563 --> 00:00:42,128
+Então, deixe-me explicar exatamente o que está acontecendo neste arquivo e exatamente
+
+16
+00:00:42,228 --> 00:00:44,789
+por que ele é tão grande. Ok, então
+
+17
+00:00:44,829 --> 00:00:47,414
+neste arquivo, estamos criando a classe do cliente
+
+18
+00:00:47,575 --> 00:00:50,320
+MCP. Essa classe irá encapsular
+
+19
+00:00:50,380 --> 00:00:53,206
+algo chamado sessão de cliente. A sessão de cliente
+
+20
+00:00:53,225 --> 00:00:55,731
+é a conexão real com nosso servidor MCP.
+
+21
+00:00:56,192 --> 00:00:58,976
+Esta sessão de cliente faz parte do SDK Python
+
+22
+00:00:59,116 --> 00:01:01,741
+da Anthropic. Então, novamente, esta sessão
+
+23
+00:01:01,862 --> 00:01:04,647
+é o que nos dá essa conexão com o servidor externo.
+
+24
+00:01:04,628 --> 00:01:07,731
+A própria sessão requer um pouco de limpeza de recursos.
+
+25
+00:01:07,751 --> 00:01:10,435
+Em outras palavras, sempre que fechamos nosso programa ou decidimos
+
+26
+00:01:10,454 --> 00:01:12,977
+que não precisamos mais do servidor, temos que passar por um pequeno
+
+27
+00:01:12,998 --> 00:01:15,581
+processo de limpeza. E eu já escrevi
+
+28
+00:01:15,620 --> 00:01:18,263
+muito desse código de limpeza dentro da classe
+
+29
+00:01:18,403 --> 00:01:21,126
+MCP client. Então é por isso que esta classe
+
+30
+00:01:21,227 --> 00:01:23,730
+existe, apenas para tornar essa limpeza um pouco
+
+31
+00:01:23,769 --> 00:01:26,474
+mais fácil. Vocês podem ver parte desse código de limpeza dentro
+
+32
+00:01:26,493 --> 00:01:29,337
+da função Connect e um pouco mais abaixo.
+
+33
+00:01:30,817 --> 00:01:33,423
+Nas funções cleanup, async enter e async
+
+34
+00:01:33,543 --> 00:01:36,088
+exit também. Então é uma prática muito comum
+
+35
+00:01:36,108 --> 00:01:38,754
+não apenas fazer uso desta
+
+36
+00:01:39,135 --> 00:01:41,700
+sessão de cliente diretamente, mas sim envolver
+
+37
+00:01:41,739 --> 00:01:44,284
+ela dentro de uma classe maior que irá gerenciar alguns destes
+
+38
+00:01:44,305 --> 00:01:46,810
+recursos diferentes para você. A
+
+39
+00:01:46,849 --> 00:01:49,614
+próxima coisa que quero esclarecer é por que este cliente existe
+
+40
+00:01:49,653 --> 00:01:52,456
+aqui. Então, em outras palavras, o que o cliente realmente está fazendo
+
+41
+00:01:52,516 --> 00:01:55,021
+para nós aqui? Bem, lembrem-se, este arquivo
+
+42
+00:01:55,061 --> 00:01:57,664
+que vimos um pouco atrás. Então, tínhamos nosso código aqui
+
+43
+00:01:57,683 --> 00:02:00,606
+e em certos momentos, precisávamos, digamos,
+
+44
+00:02:00,808 --> 00:02:03,510
+uma lista de ferramentas para enviar para o Claude. E então, mais tarde,
+
+45
+00:02:03,570 --> 00:02:06,114
+depois disso, também precisávamos executar uma ferramenta
+
+46
+00:02:06,415 --> 00:02:08,981
+que foi solicitada pelo Claude. Para
+
+47
+00:02:09,022 --> 00:02:11,686
+alcançar nosso servidor MCP e obter essa lista
+
+48
+00:02:11,746 --> 00:02:14,308
+de ferramentas ou executar uma ferramenta, é aí que estamos
+
+49
+00:02:14,348 --> 00:02:17,073
+utilizando o cliente MCP. Então, podemos imaginar
+
+50
+00:02:17,112 --> 00:02:19,876
+que este cliente está expondo alguma funcionalidade que
+
+51
+00:02:19,936 --> 00:02:23,060
+pertence ao servidor para o resto do nosso codebase. Então,
+
+52
+00:02:23,120 --> 00:02:25,864
+dentro do nosso codebase, dentro deste projeto, especificamente dentro
+
+53
+00:02:25,883 --> 00:02:28,706
+do diretório core, há muito código já
+
+54
+00:02:28,907 --> 00:02:31,570
+lá dentro que eu preparei que está utilizando
+
+55
+00:02:31,610 --> 00:02:34,133
+esta classe. Então, há algum outro código que irá
+
+56
+00:02:34,193 --> 00:02:36,818
+chamar algumas das diferentes funções que vocês veem aqui,
+
+57
+00:02:36,937 --> 00:02:39,581
+como list tools, call tool, list prompts, get prompt, e assim
+
+58
+00:02:39,662 --> 00:02:42,346
+por diante. Por agora, neste vídeo, vamos nos concentrar em implementar
+
+59
+00:02:42,466 --> 00:02:44,969
+duas funções: list tools e call tool.
+
+60
+00:02:45,251 --> 00:02:48,094
+Então, como vocês acabaram de ver no diagrama, que vimos há pouco, estas
+
+61
+00:02:48,115 --> 00:02:50,679
+duas funções serão usadas em diferentes partes do nosso codebase
+
+62
+00:02:50,739 --> 00:02:53,323
+para obter uma lista de ferramentas para fornecer ao Claude, e
+
+63
+00:02:53,342 --> 00:02:55,986
+então executar uma ferramenta quando o Claude solicitar para executar
+
+64
+00:02:56,046 --> 00:02:58,591
+uma ferramenta. Implementar essas duas funções será
+
+65
+00:02:58,610 --> 00:03:01,215
+muito simples e direto. Então, deixe-me mostrar como vamos
+
+66
+00:03:01,235 --> 00:03:03,800
+fazer isso. Começaremos com list tools. Vou
+
+67
+00:03:03,840 --> 00:03:06,525
+remover o "to do" que está lá e substituí-lo
+
+68
+00:03:06,564 --> 00:03:11,854
+por result é await self.session.
+
+69
+00:03:12,054 --> 00:03:14,960
+Vou chamar isso como uma função list underscore
+
+70
+00:03:15,300 --> 00:03:17,905
+tools. E então retornarei result
+
+71
+00:03:17,944 --> 00:03:20,550
+.tools. E é isso. Então
+
+72
+00:03:20,569 --> 00:03:23,294
+isso vai acessar nossa sessão, que é nossa
+
+73
+00:03:23,474 --> 00:03:25,979
+conexão real com o servidor MCP. Ela vai
+
+74
+00:03:26,020 --> 00:03:28,645
+chamar uma função interna para obter uma definição ou uma lista
+
+75
+00:03:28,685 --> 00:03:31,471
+de todas as diferentes ferramentas que são implementadas por aquele servidor. Vou
+
+76
+00:03:31,510 --> 00:03:34,156
+receber o resultado e então apenas retornar as ferramentas e
+
+77
+00:03:34,195 --> 00:03:36,781
+é isso. Então podemos implementar call
+
+78
+00:03:36,820 --> 00:03:39,406
+tool aqui de forma muito semelhante. Então isso
+
+79
+00:03:39,445 --> 00:03:42,418
+será return a
+
+80
+00:03:42,437 --> 00:03:45,082
+waitself.session, call
+
+81
+00:03:45,383 --> 00:03:49,129
+tool, tool name e tool input.
+
+82
+00:03:49,150 --> 00:03:51,754
+Mais uma vez, obtendo acesso à sessão, que é nossa
+
+83
+00:03:51,814 --> 00:03:54,419
+conexão com o servidor, e vou tentar chamar
+
+84
+00:03:54,439 --> 00:03:57,064
+uma ferramenta muito específica, o nome da ferramenta que passamos,
+
+85
+00:03:57,205 --> 00:03:59,949
+junto com os parâmetros de entrada ou argumentos de entrada para ela, que
+
+86
+00:03:59,969 --> 00:04:02,596
+foram fornecidos pelo Claude. Agora, neste ponto,
+
+87
+00:04:02,616 --> 00:04:05,139
+gostaria de testar rapidamente essas duas funções.
+
+88
+00:04:05,760 --> 00:04:08,406
+Para fazer isso, vamos descer até o final deste arquivo, onde
+
+89
+00:04:08,425 --> 00:04:11,510
+preparei um pequeno sistema de teste para nós. Então,
+
+90
+00:04:11,591 --> 00:04:14,235
+aqui embaixo, vocês notarão que preparei este
+
+91
+00:04:14,455 --> 00:04:17,281
+bloco de teste, para que possamos executar este arquivo
+
+92
+00:04:17,701 --> 00:04:20,367
+MCP client.py diretamente. E se fizermos isso, nós
+
+93
+00:04:20,387 --> 00:04:23,110
+estabeleceremos uma conexão com nosso servidor MCP e
+
+94
+00:04:23,130 --> 00:04:25,675
+então poderemos executar alguns comandos contra ele e ver o que recebemos
+
+95
+00:04:25,716 --> 00:04:28,331
+de volta. Notem que na versão de vocês do código,
+
+96
+00:04:28,411 --> 00:04:31,156
+há um comentário lá sobre mudar o comando e args
+
+97
+00:04:31,175 --> 00:04:33,899
+aqui caso vocês não estejam usando UV. Então,
+
+98
+00:04:33,920 --> 00:04:36,605
+se vocês não estiverem usando UV, certifiquem-se de olhar aquele comentário.
+
+99
+00:04:37,687 --> 00:04:40,250
+Dentro deste bloco "with", vou
+
+100
+00:04:40,271 --> 00:04:42,855
+adicionar um pouco de código de teste. Então eu vou
+
+101
+00:04:42,896 --> 00:04:45,639
+dizer result é await underscore
+
+102
+00:04:45,680 --> 00:04:48,305
+client list tools. E
+
+103
+00:04:48,324 --> 00:04:50,908
+então vou apenas imprimir o resultado que recebemos
+
+104
+00:04:50,928 --> 00:04:53,685
+de volta. Então isso deve iniciar
+
+105
+00:04:53,745 --> 00:04:56,387
+uma cópia do nosso servidor MCP, então
+
+106
+00:04:56,447 --> 00:04:59,310
+tentar obter uma lista de todas as diferentes ferramentas que são definidas
+
+107
+00:04:59,350 --> 00:05:02,595
+por ele, e então apenas imprimir o resultado. Para
+
+108
+00:05:02,634 --> 00:05:06,519
+testar isso, vou voltar para o meu terminal e
+
+109
+00:05:06,538 --> 00:05:09,502
+executar UV run, MCP underscore
+
+110
+00:05:09,603 --> 00:05:12,185
+client.py. E como sempre, se você
+
+111
+00:05:12,245 --> 00:05:15,189
+não estiver usando UV, você apenas executará Python
+
+112
+00:05:15,310 --> 00:05:17,896
+MCP client.py. Ok, então vou executar
+
+113
+00:05:17,937 --> 00:05:20,483
+isso, e aí está nossa lista de
+
+114
+00:05:20,523 --> 00:05:24,372
+definições de ferramentas. Então eu posso ver aqui que eu tenho a ferramenta read.contents,
+
+115
+00:05:24,392 --> 00:05:27,279
+que preparamos há pouco, e nossa ferramenta edit
+
+116
+00:05:27,339 --> 00:05:30,487
+document também. Cada uma tem uma descrição
+
+117
+00:05:30,507 --> 00:05:33,314
+e um esquema de entrada também.
+
+118
+00:05:33,295 --> 00:05:36,081
+Então esta é a nossa definição de ferramenta, que eventualmente
+
+119
+00:05:36,120 --> 00:05:38,706
+será passada para o Claude. Agora, antes de prosseguirmos, há
+
+120
+00:05:38,725 --> 00:05:41,632
+mais uma coisa que quero testar. Lembrem-se, nós
+
+121
+00:05:41,673 --> 00:05:44,298
+acabamos de implementar a função que nos permitirá
+
+122
+00:05:44,338 --> 00:05:47,043
+listar ferramentas e passá-las para o Claude e
+
+123
+00:05:47,084 --> 00:05:49,749
+a função que nos permitirá chamar uma ferramenta que é implementada
+
+124
+00:05:49,829 --> 00:05:52,535
+pelo servidor MCP e então passar o resultado para o Claude
+
+125
+00:05:52,555 --> 00:05:55,199
+também. Eu já implementei o código que vai
+
+126
+00:05:55,238 --> 00:05:57,742
+chamar list tools e call tool
+
+127
+00:05:57,942 --> 00:06:00,485
+para nós em algum outro lugar dentro deste projeto. Então agora
+
+128
+00:06:00,505 --> 00:06:03,009
+que adicionamos essa funcionalidade, agora que definimos
+
+129
+00:06:03,028 --> 00:06:06,072
+essas ferramentas e a capacidade de chamar uma ferramenta específica, nós
+
+130
+00:06:06,112 --> 00:06:08,836
+podemos agora executar nossa CLI novamente e tentar
+
+131
+00:06:08,877 --> 00:06:11,420
+fazer com que o Claude utilize essas ferramentas. Em outras
+
+132
+00:06:11,439 --> 00:06:14,043
+palavras, podemos pedir ao Claude para inspecionar o conteúdo
+
+133
+00:06:14,244 --> 00:06:17,026
+de algum documento específico e até mesmo editar um documento.
+
+134
+00:06:17,427 --> 00:06:20,132
+Então deixe-me mostrar como fazemos isso. Dentro do meu
+
+135
+00:06:20,391 --> 00:06:23,057
+servidor MCP, só quero dar uma lembrança de que existe
+
+136
+00:06:23,177 --> 00:06:26,524
+um documento com um ID de report.pdf,
+
+137
+00:06:26,543 --> 00:06:29,569
+e ele tem um texto algo como uma torre de
+
+138
+00:06:29,629 --> 00:06:32,254
+condensador de 20 metros. Vou voltar
+
+139
+00:06:32,274 --> 00:06:34,879
+para o meu terminal, e vou executar
+
+140
+00:06:34,920 --> 00:06:38,487
+meu projeto com um UV run main.py.
+
+141
+00:06:39,478 --> 00:06:42,562
+E então vou perguntar ao Claude qual é o conteúdo
+
+142
+00:06:42,961 --> 00:06:46,766
+do documento report.pdf.
+
+143
+00:06:46,786 --> 00:06:49,528
+E certifique-se de colocar exatamente report.pdf
+
+144
+00:06:49,548 --> 00:06:52,130
+aqui. E quando executarmos isso, estamos
+
+145
+00:06:52,151 --> 00:06:54,774
+enviando junto com a solicitação nossa lista de ferramentas.
+
+146
+00:06:55,274 --> 00:06:57,956
+O Claude decidirá usar a ferramenta read document.
+
+147
+00:06:58,396 --> 00:07:00,920
+E ele obterá o conteúdo do documento. E então veremos
+
+148
+00:07:01,019 --> 00:07:03,581
+que sim, o Claude foi capaz de obter o conteúdo do
+
+149
+00:07:03,601 --> 00:07:06,144
+documento. Somos informados que o relatório é algo
+
+150
+00:07:06,185 --> 00:07:08,687
+sobre uma torre de condensador de 20 metros. Tudo
+
+151
+00:07:08,728 --> 00:07:11,418
+bem, então neste ponto, adicionamos funcionalidade em torno
+
+152
+00:07:11,459 --> 00:07:14,069
+do nosso cliente. Lembrem-se, o cliente é o que nos permite
+
+153
+00:07:14,149 --> 00:07:16,822
+acessar alguma funcionalidade que está implementada
+
+154
+00:07:16,862 --> 00:07:19,512
+dentro do servidor MCP. Neste ponto, nós
+
+155
+00:07:19,793 --> 00:07:22,605
+fomos capazes de listar algumas ferramentas que são criadas
+
+156
+00:07:22,665 --> 00:07:25,577
+pelo servidor e executar uma ferramenta que foi implementada
+
+157
+00:07:25,637 --> 00:07:26,360
+pelo servidor.

@@ -1,0 +1,1807 @@
+1
+00:00:00,976 --> 00:00:03,924
+이번 영상에서는 툴 사용과 스트리밍을 결합하는 방법을 살펴보겠습니다.
+
+2
+00:00:03,944 --> 00:00:06,451
+이전에 API 스트리밍에 대해 논의했던 것을 기억하실 겁니다. 스트리밍은
+
+3
+00:00:06,472 --> 00:00:09,240
+사용자에게 저희 앱에서 무슨 일이 일어나고 있는지 더 잘 알 수 있게 해줍니다.
+
+4
+00:00:09,320 --> 00:00:12,369
+따라서 스트리밍이 활성화된 상태에서 요청을 보내면
+
+5
+00:00:12,551 --> 00:00:15,217
+Claude에, 초기 응답을 받게 됩니다.
+
+6
+00:00:15,237 --> 00:00:17,742
+그리고 일련의 다른 이벤트를 받게 됩니다. 각 이벤트는
+
+7
+00:00:18,003 --> 00:00:20,748
+추가 텍스트 조각을 포함하며, 이는 사용자에게 표시하고 싶을 수 있습니다.
+
+8
+00:00:20,827 --> 00:00:23,474
+애플리케이션 내에서 처리해야 할 수 있는 다양한 유형의 이벤트가
+
+9
+00:00:23,513 --> 00:00:26,018
+많다는 것을 기억하실 수 있습니다. 그리고 우리가
+
+10
+00:00:26,039 --> 00:00:28,664
+주의해야 할 매우 일반적인 것은 Content Block Delta입니다.
+
+11
+00:00:28,684 --> 00:00:31,410
+스트리밍과 함께 도구를 사용하려면
+
+12
+00:00:31,449 --> 00:00:34,155
+처리해야 할 추가 유형의 이벤트를 추가해야 합니다.
+
+13
+00:00:34,134 --> 00:00:36,718
+이는 입력 JSON 이벤트라고 합니다.
+
+14
+00:00:36,758 --> 00:00:39,320
+이제 스트리밍을 켜고 도구를 사용하려고 하면
+
+15
+00:00:39,359 --> 00:00:41,862
+Claude가 입력 JSON 이벤트라는
+
+16
+00:00:41,942 --> 00:00:44,524
+새로운 유형의 이벤트를 보낼 수 있습니다.
+
+17
+00:00:44,564 --> 00:00:47,228
+이 객체에는 두 개의 중요한 속성이 있습니다.
+
+18
+00:00:47,268 --> 00:00:49,890
+먼저 부분 JSON이 있습니다. 이 부분은
+
+19
+00:00:49,970 --> 00:00:52,552
+Claude가 저희 도구로 보내고 싶어하는
+
+20
+00:00:52,692 --> 00:00:55,216
+인수 일부를 나타내는 JSON 조각입니다.
+
+21
+00:00:55,235 --> 00:00:57,777
+또한 스냅샷이라는 것을 받게 됩니다.
+
+22
+00:00:57,878 --> 00:01:00,561
+이것은 지금까지 받은 모든 부분 JSON 조각의 누적 합계입니다.
+
+23
+00:01:00,942 --> 00:01:03,484
+이것이 어떻게 작동하는지 더 잘 이해하기 위해
+
+24
+00:01:03,463 --> 00:01:06,046
+003 툴 스트리밍이라는 새 노트북을 준비했습니다.
+
+25
+00:01:06,066 --> 00:01:08,650
+이 노트북은 이 강의에 첨부되어 있습니다.
+
+26
+00:01:08,709 --> 00:01:11,453
+이 노트북에는 수정된 run conversation 함수가 포함되어 있습니다.
+
+27
+00:01:11,492 --> 00:01:14,137
+이 함수는 chat stream이라는 새 함수를 사용하여
+
+28
+00:01:14,177 --> 00:01:16,819
+Anthropic API에서 응답 스트림을 엽니다.
+
+29
+00:01:16,859 --> 00:01:19,483
+그런 다음 해당 스트림의 각 청크에 대해
+
+30
+00:01:19,522 --> 00:01:22,186
+청크 유형에 따라 각 청크를 처리합니다.
+
+31
+00:01:22,225 --> 00:01:25,069
+입력 JSON 청크를 받는 경우
+
+32
+00:01:25,088 --> 00:01:27,653
+지금 할 일은 그것을 출력하는 것입니다.
+
+33
+00:01:27,733 --> 00:01:30,399
+따라서 프롬프트와 함께
+
+34
+00:01:30,680 --> 00:01:33,325
+save article schema라는 새 도구를 사용하여
+
+35
+00:01:33,406 --> 00:01:36,251
+미리 준비해 둔 곳으로 내려가겠습니다.
+
+36
+00:01:36,272 --> 00:01:38,858
+이 노트북을 실행하고 무슨 일이 일어나는지 살펴보겠습니다.
+
+37
+00:01:38,878 --> 00:01:41,804
+꽤 빨리, 응답의 각 청크가 들어오는 것을 볼 수 있습니다.
+
+38
+00:01:41,864 --> 00:01:44,811
+툴 호출에 대한 인수도 포함해서요.
+
+39
+00:01:44,790 --> 00:01:47,415
+이 노트북도 학술 기사를 생성하고 있다는 것을 알아차릴 수 있습니다.
+
+40
+00:01:47,715 --> 00:01:50,459
+이전과 비교하여 몇 가지 다른 속성만으로요.
+
+41
+00:01:50,498 --> 00:01:53,343
+솔직히 말해서, 툴 스트리밍은 이 외에
+
+42
+00:01:53,522 --> 00:01:56,046
+별로 할 것이 없습니다.
+
+43
+00:01:56,167 --> 00:01:59,350
+정말로 처리해야 하는 추가 유형의 이벤트를 처리하기만 하면 됩니다.
+
+44
+00:01:59,510 --> 00:02:02,155
+하지만 툴 스트리밍의 다른 측면이 하나 있는데,
+
+45
+00:02:02,194 --> 00:02:04,757
+아마도 전혀 사용할 필요가 없을 수도 있는
+
+46
+00:02:04,879 --> 00:02:07,423
+매우 특정한 기능에 관한 것입니다.
+
+47
+00:02:07,462 --> 00:02:09,967
+그래서 아주 간략하게 개요를 알려드리고
+
+48
+00:02:09,987 --> 00:02:12,513
+이 매우 전문화된 기능을 듣고 싶을지
+
+49
+00:02:12,834 --> 00:02:15,580
+여부를 결정할 수 있도록 하겠습니다.
+
+50
+00:02:15,599 --> 00:02:18,445
+이 노트북을 다시 실행하면
+
+51
+00:02:18,626 --> 00:02:21,252
+스트리밍 동작이 나타나는 것을 알 수 있습니다.
+
+52
+00:02:21,292 --> 00:02:24,057
+텍스트가 청크별로 나타납니다.
+
+53
+00:02:24,318 --> 00:02:27,025
+하지만 특히 툴 호출 인수의 경우,
+
+54
+00:02:27,064 --> 00:02:29,570
+몇 초 동안 기다려야 합니다.
+
+55
+00:02:30,173 --> 00:02:33,060
+그러면 갑자기 많은 양의 텍스트가 나타납니다.
+
+56
+00:02:33,080 --> 00:02:35,645
+이런 큰 지연이 있고 나서 많은 양의 텍스트가 나오는 것은
+
+57
+00:02:35,967 --> 00:02:39,435
+아무렇지도 않을 수 있습니다.
+
+58
+00:02:39,414 --> 00:02:42,019
+하지만 사용자에게 가능한 한 빨리
+
+59
+00:02:42,079 --> 00:02:44,801
+정확한 콘텐츠 업데이트를 표시하는 것이
+
+60
+00:02:44,861 --> 00:02:47,566
+매우 중요한 애플리케이션에서 작업하고 있을 수 있습니다.
+
+61
+00:02:47,605 --> 00:02:50,189
+또는 가능한 한 빨리 툴 호출의 일부를
+
+62
+00:02:50,349 --> 00:02:52,993
+받아서 가능한 한 빨리
+
+63
+00:02:53,634 --> 00:02:56,157
+처리 작업을 시작할 수 있습니다.
+
+64
+00:02:56,298 --> 00:02:59,021
+따라서 이 영상의 나머지 부분에서는
+
+65
+00:02:59,222 --> 00:03:01,806
+왜 그런 큰 지연과 함께 많은 양의 텍스트가
+
+66
+00:03:01,847 --> 00:03:04,455
+나오는지 이해하도록 돕겠습니다.
+
+67
+00:03:04,495 --> 00:03:07,223
+그리고 지연을 없애는 Anthropic API의
+
+68
+00:03:07,243 --> 00:03:10,032
+기능을 보여드리겠습니다.
+
+69
+00:03:10,133 --> 00:03:12,700
+시작합시다.
+
+70
+00:03:12,741 --> 00:03:15,407
+가장 먼저 이 노트북에 추가한 도구를
+
+71
+00:03:15,508 --> 00:03:18,009
+명확히 하고 싶습니다.
+
+72
+00:03:18,450 --> 00:03:21,092
+이전에 학술 기사를 생성했던 도구를
+
+73
+00:03:21,112 --> 00:03:24,115
+약간 수정했습니다.
+
+74
+00:03:24,156 --> 00:03:26,937
+여전히 기사를 생성하고 있지만,
+
+75
+00:03:26,957 --> 00:03:29,599
+입력 구조가 약간 다릅니다.
+
+76
+00:03:29,699 --> 00:03:32,302
+왼쪽 하단에 예상 입력 예제가 있습니다.
+
+77
+00:03:32,342 --> 00:03:35,044
+따라서 abstract라는 키를 받고
+
+78
+00:03:35,085 --> 00:03:37,727
+이는 학술 논문의 요약과 같으며
+
+79
+00:03:37,747 --> 00:03:40,509
+meta 객체를 받습니다.
+
+80
+00:03:40,689 --> 00:03:43,451
+meta 객체에는 단어 수와 검토가 포함됩니다.
+
+81
+00:03:43,491 --> 00:03:46,036
+그리고 이론에서의 검토는
+
+82
+00:03:46,056 --> 00:03:48,680
+생성된 특정 논문에 대한 긴 검토일 수 있습니다.
+
+83
+00:03:48,740 --> 00:03:51,364
+이 예시 입력에서 제가
+
+84
+00:03:52,044 --> 00:03:54,969
+정말 빠르게 살펴보고 싶은 것이 있습니다.
+
+85
+00:03:55,030 --> 00:03:57,814
+이 큰 객체 안에는 두 개의 최상위 키가 있습니다.
+
+86
+00:03:57,854 --> 00:04:00,598
+다른 말로 하면, 전체 큰 객체 안의
+
+87
+00:04:00,800 --> 00:04:04,164
+최상위 키는 abstract와 meta입니다.
+
+88
+00:04:04,145 --> 00:04:06,868
+Meta는 추가적인
+
+89
+00:04:06,929 --> 00:04:09,472
+키-값 쌍을 가진 객체를 가리킵니다.
+
+90
+00:04:09,512 --> 00:04:12,034
+하지만 다시 말하면, 최상위 키는 abstract와 meta입니다.
+
+91
+00:04:12,094 --> 00:04:14,618
+잠시 동안만 기억해 두세요.
+
+92
+00:04:14,658 --> 00:04:17,382
+이제 Anthropic API 내부에서
+
+93
+00:04:17,442 --> 00:04:20,485
+툴 호출에 대한 인수를 생성할 때
+
+94
+00:04:20,505 --> 00:04:23,129
+무슨 일이 일어나는지 이해하도록 돕고 싶습니다.
+
+95
+00:04:23,149 --> 00:04:26,016
+기대했던 것과는 다르게 작동합니다.
+
+96
+00:04:26,036 --> 00:04:28,641
+이 다이어그램의 왼쪽 상단에는
+
+97
+00:04:28,680 --> 00:04:31,223
+Anthropic API로 전송되는 저희 호출이 있습니다.
+
+98
+00:04:31,264 --> 00:04:33,848
+요청을 받으면 Claude는 JSON 생성을 시작합니다.
+
+99
+00:04:33,887 --> 00:04:36,531
+이것은 툴 호출의 입력이 될 것입니다.
+
+100
+00:04:36,630 --> 00:04:39,175
+JSON은 한 번에 생성되지 않습니다.
+
+101
+00:04:39,214 --> 00:04:42,057
+대신 청크별로 생성됩니다.
+
+102
+00:04:42,158 --> 00:04:44,961
+이 시점에서 약간 놀라운 일이 발생합니다.
+
+103
+00:04:45,161 --> 00:04:47,745
+Anthropic API는
+
+104
+00:04:47,805 --> 00:04:50,348
+이러한 청크를 즉시 받아
+
+105
+00:04:50,369 --> 00:04:53,153
+저희 서버로 바로 보내지 않습니다.
+
+106
+00:04:53,132 --> 00:04:56,137
+대신 잠시 동안 보관합니다.
+
+107
+00:04:56,237 --> 00:04:58,742
+청크를 보관하는 이유는 Claude가
+
+108
+00:04:58,781 --> 00:05:01,565
+종종 유효하지 않은 JSON을 생성할 수 있기 때문입니다.
+
+109
+00:05:01,586 --> 00:05:04,129
+따라서 각 청크를 즉시 보내는 대신,
+
+110
+00:05:04,149 --> 00:05:06,714
+API는 유효한 JSON을 보내는지
+
+111
+00:05:07,375 --> 00:05:10,180
+확인하는 유효성 검사 단계를 시도합니다.
+
+112
+00:05:10,319 --> 00:05:12,884
+유효성 검사 단계가 어떻게 작동하는지 보여드리겠습니다.
+
+113
+00:05:12,903 --> 00:05:15,855
+먼저, 리마인더로, 툴 호출에 두 개의 최상위 키인
+
+114
+00:05:15,894 --> 00:05:18,579
+abstract와 meta가 있습니다.
+
+115
+00:05:18,619 --> 00:05:21,202
+따라서 API는 유효성 검사를 위해
+
+116
+00:05:21,242 --> 00:05:23,766
+전체 객체가 생성될 때까지 기다리지 않습니다.
+
+117
+00:05:23,786 --> 00:05:26,310
+대신 단일 최상위 키-값 쌍이
+
+118
+00:05:26,511 --> 00:05:29,014
+생성될 때까지 기다립니다.
+
+119
+00:05:29,093 --> 00:05:32,158
+따라서 abstract 키의 경우, Anthropic API는
+
+120
+00:05:32,278 --> 00:05:34,862
+abstract 값 문자열의 닫는 따옴표를 볼 때까지 기다립니다.
+
+121
+00:05:34,923 --> 00:05:37,927
+네 번째 청크의 맨 오른쪽에서 해당 닫는 따옴표를 보자마자
+
+122
+00:05:37,947 --> 00:05:40,670
+API는 최소한 하나의 키-값 쌍이
+
+123
+00:05:40,711 --> 00:05:43,355
+생성되었다는 것을 알게 됩니다.
+
+124
+00:05:43,574 --> 00:05:46,079
+이 경우 abstract 키-값 쌍입니다.
+
+125
+00:05:46,119 --> 00:05:48,884
+API는 해당 키-값 쌍만
+
+126
+00:05:49,404 --> 00:05:52,009
+독립적으로 유효성을 검사하려고 시도합니다.
+
+127
+00:05:52,050 --> 00:05:54,954
+제공된 JSON 스키마와 비교하여
+
+128
+00:05:55,014 --> 00:05:57,598
+유효한 JSON이 생성되었는지 확인합니다.
+
+129
+00:05:57,639 --> 00:06:00,483
+유효한 경우, 원래 생성된
+
+130
+00:06:00,463 --> 00:06:02,968
+각 청크가 저희 서버로 다시 전송됩니다.
+
+131
+00:06:03,009 --> 00:06:05,774
+개별 청크가 아닌 각 개별 청크를 받는다는 점에 유의하세요.
+
+132
+00:06:05,814 --> 00:06:08,399
+저희 노트북에서 받는 모든 다른 청크를
+
+133
+00:06:08,420 --> 00:06:11,245
+로그로 기록한다면, 수많은
+
+134
+00:06:11,326 --> 00:06:14,130
+개별 청크를 받는다는 것을 볼 수 있습니다.
+
+135
+00:06:14,151 --> 00:06:16,817
+단지 API에 버퍼링되어
+
+136
+00:06:16,857 --> 00:06:19,622
+이 유효성 검사 단계를 거칠 수 있기 때문에
+
+137
+00:06:19,802 --> 00:06:22,879
+거의 동시에 도착할 뿐입니다.
+
+138
+00:06:22,899 --> 00:06:25,622
+그런 다음 이 생성 프로세스는
+
+139
+00:06:25,742 --> 00:06:28,305
+meta 최상위 키로 계속됩니다.
+
+140
+00:06:28,444 --> 00:06:30,968
+따라서 다시 말하지만, API는
+
+141
+00:06:31,048 --> 00:06:33,630
+meta 최상위 키-값 쌍 전체가
+
+142
+00:06:33,711 --> 00:06:36,254
+생성될 때까지 기다렸다가
+
+143
+00:06:36,293 --> 00:06:38,956
+유효성을 검사한 다음
+
+144
+00:06:38,997 --> 00:06:41,680
+개별 청크를 저희 서버로 다시 전송합니다.
+
+145
+00:06:42,100 --> 00:06:44,783
+이것이 스트리밍이 활성화된 상태에서도
+
+146
+00:06:44,882 --> 00:06:47,425
+큰 지연이 발생하고
+
+147
+00:06:47,446 --> 00:06:50,028
+갑자기 많은 양의 청크 또는
+
+148
+00:06:50,278 --> 00:06:52,802
+많은 양의 텍스트가 한 번에 나타나는 이유입니다.
+
+149
+00:06:52,862 --> 00:06:55,867
+다시 말하지만, 이 동작은 괜찮을 수 있습니다.
+
+150
+00:06:55,887 --> 00:06:58,630
+버퍼링 및 유효성 검사 단계가
+
+151
+00:06:58,771 --> 00:07:01,396
+신경 쓰이지 않을 수 있습니다.
+
+152
+00:07:01,435 --> 00:07:04,120
+하지만 사용자에게 가능한 한 빨리
+
+153
+00:07:04,360 --> 00:07:06,863
+업데이트를 표시하려는 UI를 구축하거나
+
+154
+00:07:07,144 --> 00:07:09,668
+툴 처리를 가능한 한 빨리
+
+155
+00:07:09,747 --> 00:07:12,252
+수행하려면 이 큰 지연이
+
+156
+00:07:12,913 --> 00:07:15,596
+약간 짜증스러울 수 있습니다.
+
+157
+00:07:15,716 --> 00:07:18,281
+만약 그렇다면, 좋은 소식이 있습니다.
+
+158
+00:07:18,321 --> 00:07:21,226
+API에는 Fine-Grained Tool Calling이라는 기능이 있습니다.
+
+159
+00:07:21,326 --> 00:07:24,172
+핵심적으로 Fine-Grained Tool Calling은
+
+160
+00:07:24,752 --> 00:07:27,418
+단 하나의 일을 합니다. JSON 유효성 검사
+
+161
+00:07:27,538 --> 00:07:30,182
+단계를 비활성화합니다.
+
+162
+00:07:30,504 --> 00:07:33,269
+따라서 Fine-Grained Tool Calling을 활성화하면
+
+163
+00:07:33,329 --> 00:07:35,872
+API는 Claude가 몇 개의 청크를 생성할 때까지 기다립니다.
+
+164
+00:07:36,192 --> 00:07:38,735
+이것들을 함께 연결한 다음
+
+165
+00:07:38,776 --> 00:07:41,358
+이 큰 청크를 서버로 보냅니다.
+
+166
+00:07:41,458 --> 00:07:44,180
+이 기능을 사용하면
+
+167
+00:07:44,221 --> 00:07:46,822
+툴 입력을 생성할 때
+
+168
+00:07:46,862 --> 00:07:49,946
+더 전통적인 스트리밍 출력을 보게 됩니다.
+
+169
+00:07:49,985 --> 00:07:52,749
+Fine-Grained Tool Calling과 함께
+
+170
+00:07:52,949 --> 00:07:55,471
+API의 JSON 유효성 검사가 비활성화된다는 점을
+
+171
+00:07:56,091 --> 00:07:59,014
+다시 말씀드립니다.
+
+172
+00:07:59,055 --> 00:08:01,898
+따라서 현재 서버에서 실행되는 코드는
+
+173
+00:08:01,937 --> 00:08:05,492
+유효하지 않은 JSON을 받을 수 있다고 가정하고
+
+174
+00:08:05,552 --> 00:08:08,055
+적절한 오류 처리를 구현해야 합니다.
+
+175
+00:08:08,076 --> 00:08:10,579
+우리가 작업하던 노트북은
+
+176
+00:08:10,699 --> 00:08:13,401
+Fine-Grained Tool Calling을 위해 설정되어 있습니다.
+
+177
+00:08:13,521 --> 00:08:16,043
+따라서 이것을 켰을 때 응답에 무슨 일이 일어나는지
+
+178
+00:08:16,103 --> 00:08:18,646
+살펴봅시다.
+
+179
+00:08:19,168 --> 00:08:21,810
+여기에 있는 run conversation 호출로 가서
+
+180
+00:08:21,911 --> 00:08:24,572
+Fine-Grained Tool Calling을 추가하겠습니다.
+
+181
+00:08:24,593 --> 00:08:27,096
+그래서 이것을 실행합니다.
+
+182
+00:08:27,136 --> 00:08:29,778
+그리고 이제 툴 호출로 내려갔을 때
+
+183
+00:08:29,939 --> 00:08:32,523
+더 고전적인 스트리밍 경험을
+
+184
+00:08:32,743 --> 00:08:35,628
+보게 될 것입니다. 텍스트 조각을
+
+185
+00:08:35,687 --> 00:08:38,332
+조금씩 받게 되죠.
+
+186
+00:08:38,374 --> 00:08:40,918
+다시 말하면, 이것은 툴 호출의 일부를
+
+187
+00:08:40,998 --> 00:08:44,024
+훨씬 더 빠르게 처리할 수 있게 해줍니다.
+
+188
+00:08:44,063 --> 00:08:46,649
+예를 들어, 단어 수 값이
+
+189
+00:08:46,749 --> 00:08:49,254
+우리에게 정말 중요했다고 가정해 봅시다.
+
+190
+00:08:49,815 --> 00:08:52,700
+Fine-Grained Tool Calling 없이는
+
+191
+00:08:52,860 --> 00:08:56,232
+이 모든 텍스트가 생성될 때까지
+
+192
+00:08:56,253 --> 00:08:59,261
+단어 수에 접근할 수 없었습니다.
+
+193
+00:08:59,481 --> 00:09:02,169
+하지만 Fine-Grained Tool Calling로 다시 실행하면
+
+194
+00:09:02,210 --> 00:09:04,977
+단어 수를 훨씬 더 빨리
+
+195
+00:09:05,025 --> 00:09:07,710
+받을 수 있다는 것을 볼 수 있습니다.
+
+196
+00:09:07,730 --> 00:09:10,674
+이 추가 텍스트가 모두 생성될 때까지
+
+197
+00:09:10,735 --> 00:09:13,919
+기다릴 필요가 없습니다.
+
+198
+00:09:13,960 --> 00:09:16,684
+이제, 아마도 생성된
+
+199
+00:09:16,705 --> 00:09:19,349
+유효하지 않은 JSON이
+
+200
+00:09:19,369 --> 00:09:21,893
+정확히 무엇인지 궁금할 수 있습니다.
+
+201
+00:09:21,972 --> 00:09:24,616
+그래서 유효하지 않은 JSON이
+
+202
+00:09:24,657 --> 00:09:27,160
+생성될 가능성이 거의 없는 프롬프트를
+
+203
+00:09:27,181 --> 00:09:30,746
+준비했습니다. 빠르게 복사하여 붙여넣겠습니다.
+
+204
+00:09:30,726 --> 00:09:33,551
+그리고 run conversation 함수에
+
+205
+00:09:33,750 --> 00:09:36,294
+추가 인수를 추가할 것입니다.
+
+206
+00:09:36,355 --> 00:09:39,198
+유효하지 않은 JSON이 실제로
+
+207
+00:09:39,318 --> 00:09:42,062
+생성되도록 확실히 합시다.
+
+208
+00:09:42,102 --> 00:09:44,667
+여기에 추가한 추가 인수는
+
+209
+00:09:44,706 --> 00:09:47,711
+강제 툴 호출입니다.
+
+210
+00:09:47,731 --> 00:09:50,456
+모델이 우리가 준비한 save article 모델을
+
+211
+00:09:50,475 --> 00:09:53,077
+항상 호출하도록 강제하고 있습니다.
+
+212
+00:09:53,097 --> 00:09:55,701
+그래서 이것을 실행합니다.
+
+213
+00:09:55,782 --> 00:09:58,426
+그러면 처음에는 모든 것이 잘 진행되다가
+
+214
+00:09:58,785 --> 00:10:01,909
+아주 빠르게 오류가 발생할 것입니다.
+
+215
+00:10:01,950 --> 00:10:04,854
+따라서 오류가 발생하는 이유는
+
+216
+00:10:04,874 --> 00:10:07,518
+이 프롬프트가 실제로 하는 일은
+
+217
+00:10:07,557 --> 00:10:10,261
+단어 수 값을 방금 보았다는 것입니다.
+
+218
+00:10:10,442 --> 00:10:12,985
+단어 수는 숫자여야 합니다.
+
+219
+00:00:00,976 --> 00:00:03,924
+In this video, we're going to take a look at combining together tool
+
+220
+00:00:03,944 --> 00:00:06,451
+use with streaming. You'll recall that we discussed
+
+221
+00:00:06,472 --> 00:00:09,240
+streaming from the API earlier. Streaming allows
+
+222
+00:00:09,320 --> 00:00:12,369
+us to give users a better idea of what's going on in our app.
+
+223
+00:00:12,551 --> 00:00:15,217
+So whenever we have streaming enabled and we make a request off
+
+224
+00:00:15,237 --> 00:00:17,742
+to Claude, we're going to get back some initial response,
+
+225
+00:00:18,003 --> 00:00:20,748
+and then we'll receive a series of different events. And each event
+
+226
+00:00:20,827 --> 00:00:23,474
+will have some additional piece of text that we might want
+
+227
+00:00:23,513 --> 00:00:26,018
+to display to the user. You might recall that there
+
+228
+00:00:26,039 --> 00:00:28,664
+are many different types of events that we might need to handle inside
+
+229
+00:00:28,684 --> 00:00:31,410
+of our application, and a very common one that we need to be
+
+230
+00:00:31,449 --> 00:00:34,155
+on the lookout for is Content Block Delta.
+
+231
+00:00:34,134 --> 00:00:36,718
+To make use of tools with streaming, we're
+
+232
+00:00:36,758 --> 00:00:39,320
+going to add in an additional type of event that we
+
+233
+00:00:39,359 --> 00:00:41,862
+need to handle. And it's called the input JSON
+
+234
+00:00:41,942 --> 00:00:44,524
+event. So now, if we turn on streaming and
+
+235
+00:00:44,564 --> 00:00:47,228
+try to make use of tools, Claude might send back a
+
+236
+00:00:47,268 --> 00:00:49,890
+new type of event to us called the input JSON
+
+237
+00:00:49,970 --> 00:00:52,552
+event. This object is going to have two
+
+238
+00:00:52,692 --> 00:00:55,216
+important properties on it. First, there's going to be
+
+239
+00:00:55,235 --> 00:00:57,777
+a partial JSON, which is going to be a piece
+
+240
+00:00:57,878 --> 00:01:00,561
+of JSON that represents a part of an argument
+
+241
+00:01:00,942 --> 00:01:03,484
+that Claude wants to send into our tool.
+
+242
+00:01:03,463 --> 00:01:06,046
+We're also going to get something called a snapshot, which is
+
+243
+00:01:06,066 --> 00:01:08,650
+a cumulative sum of all the different partial
+
+244
+00:01:08,709 --> 00:01:11,453
+JSON pieces that we have received so far. To
+
+245
+00:01:11,492 --> 00:01:14,137
+give you a better idea of how this works, I put together a new
+
+246
+00:01:14,177 --> 00:01:16,819
+notebook called 003 tool streaming. It's
+
+247
+00:01:16,859 --> 00:01:19,483
+attached to this lecture. This notebook contains a modified
+
+248
+00:01:19,522 --> 00:01:22,186
+run conversation function. It's going to use a new
+
+249
+00:01:22,225 --> 00:01:25,069
+function called chat stream to open up a response
+
+250
+00:01:25,088 --> 00:01:27,653
+stream from the Anthropic API. Then for
+
+251
+00:01:27,733 --> 00:01:30,399
+every chunk in that stream, we're going to process each
+
+252
+00:01:30,680 --> 00:01:33,325
+one depending upon the type of chunk it is. In the case
+
+253
+00:01:33,406 --> 00:01:36,251
+of receiving an input JSON chunk, all
+
+254
+00:01:36,272 --> 00:01:38,858
+we're going to do right now is print it out. So I'm going
+
+255
+00:01:38,878 --> 00:01:41,804
+to go down to the bottom where I've already put together a prompt along
+
+256
+00:01:41,864 --> 00:01:44,811
+with a new tool called save article schema.
+
+257
+00:01:44,790 --> 00:01:47,415
+I'm going to run this notebook and let's just see what happens.
+
+258
+00:01:47,715 --> 00:01:50,459
+Pretty quickly, we'll see each chunk of the response come in, including
+
+259
+00:01:50,498 --> 00:01:53,343
+the arguments for the tool call. You'll notice that this notebook
+
+260
+00:01:53,522 --> 00:01:56,046
+is also generating a scholarly article, just with
+
+261
+00:01:56,167 --> 00:01:59,350
+a few different properties compared to what we had previously. Now,
+
+262
+00:01:59,510 --> 00:02:02,155
+to be honest, there isn't really a lot more to tool streaming
+
+263
+00:02:02,194 --> 00:02:04,757
+beyond this. We really just need to make sure that we handle that
+
+264
+00:02:04,879 --> 00:02:07,423
+additional type of event. Having said that,
+
+265
+00:02:07,462 --> 00:02:09,967
+there is one other aspect of tool streaming that I
+
+266
+00:02:09,987 --> 00:02:12,513
+would like to tell you about, but it's around a very,
+
+267
+00:02:12,834 --> 00:02:15,580
+very particular feature that you might not ever need
+
+268
+00:02:15,599 --> 00:02:18,445
+to make use of. So let me give you a very quick overview,
+
+269
+00:02:18,626 --> 00:02:21,252
+and then you can decide if you want to hear about this very specialized
+
+270
+00:02:21,292 --> 00:02:24,057
+feature or not. If I rerun this notebook,
+
+271
+00:02:24,318 --> 00:02:27,025
+you might notice that it appears that we are getting streaming
+
+272
+00:02:27,064 --> 00:02:29,570
+behavior. Text is appearing chunk by chunk.
+
+273
+00:02:30,173 --> 00:02:33,060
+But for our tool call arguments in particular, you'll
+
+274
+00:02:33,080 --> 00:02:35,645
+notice that we have to sit around and wait for a few seconds.
+
+275
+00:02:35,967 --> 00:02:39,435
+And then all of a sudden, a giant chunk of text appears.
+
+276
+00:02:39,414 --> 00:02:42,019
+The fact that there's this really big delay and then we get a giant
+
+277
+00:02:42,079 --> 00:02:44,801
+chunk of text might not be a big deal to you at
+
+278
+00:02:44,861 --> 00:02:47,566
+all. However, you might be working on an application
+
+279
+00:02:47,605 --> 00:02:50,189
+where it's really important to show very precise
+
+280
+00:02:50,349 --> 00:02:52,993
+content updates to your users as soon as possible.
+
+281
+00:02:53,634 --> 00:02:56,157
+Or perhaps you want to receive portions of a tool call
+
+282
+00:02:56,298 --> 00:02:59,021
+as quickly as possible so you can start doing some processing work
+
+283
+00:02:59,222 --> 00:03:01,806
+as fast as you possibly can. So in the
+
+284
+00:03:01,847 --> 00:03:04,455
+remainder of this video, I'm going to help you understand why
+
+285
+00:03:04,495 --> 00:03:07,223
+there is that big delay and then a giant chunk of text
+
+286
+00:03:07,243 --> 00:03:10,032
+appears. And I'm going to show you a feature in the Anthropic
+
+287
+00:03:10,133 --> 00:03:12,700
+API to get rid of that delay. So let's get
+
+288
+00:03:12,741 --> 00:03:15,407
+to it. The first thing I would like to do is
+
+289
+00:03:15,508 --> 00:03:18,009
+clarify the tool that I have added into this notebook.
+
+290
+00:03:18,450 --> 00:03:21,092
+So I've slightly adjusted the tool that we had previously
+
+291
+00:03:21,112 --> 00:03:24,115
+that was generating a scholarly article. We're still generating
+
+292
+00:03:24,156 --> 00:03:26,937
+an article, but now it has a slightly different input structure
+
+293
+00:03:26,957 --> 00:03:29,599
+to it. I've got an example of the expected input
+
+294
+00:03:29,699 --> 00:03:32,302
+on the bottom left hand side. So we expect to receive a key
+
+295
+00:03:32,342 --> 00:03:35,044
+of abstract that's kind of like a summary of a scholarly
+
+296
+00:03:35,085 --> 00:03:37,727
+paper and a meta object. And the meta object
+
+297
+00:03:37,747 --> 00:03:40,509
+is going to have a word count and a review. And the review in
+
+298
+00:03:40,689 --> 00:03:43,451
+the theories can be some long review of the particular paper
+
+299
+00:03:43,491 --> 00:03:46,036
+that's been generated. Now, out of
+
+300
+00:03:46,056 --> 00:03:48,680
+this example input right here, there's something that I really just
+
+301
+00:03:48,740 --> 00:03:51,364
+want to examine really quickly or just kind of point out.
+
+302
+00:03:52,044 --> 00:03:54,969
+In this big object that we get, we're going to have two top
+
+303
+00:03:55,030 --> 00:03:57,814
+level keys. In other words, the top level keys inside
+
+304
+00:03:57,854 --> 00:04:00,598
+the entire big object. There's abstract
+
+305
+00:04:00,800 --> 00:04:04,164
+and there's meta. So we would refer to those as top level keys.
+
+306
+00:04:04,145 --> 00:04:06,868
+Meta is going to point to an object that has some additional
+
+307
+00:04:06,929 --> 00:04:09,472
+key value pairs inside of it, but again, the top level
+
+308
+00:04:09,512 --> 00:04:12,034
+keys are abstract and meta. So just keep then
+
+309
+00:04:12,094 --> 00:04:14,618
+your head for a little bit. So now I want to help you
+
+310
+00:04:14,658 --> 00:04:17,382
+understand what goes on behind the scenes inside the Anthropic
+
+311
+00:04:17,442 --> 00:04:20,485
+API whenever we generate some arguments for
+
+312
+00:04:20,505 --> 00:04:23,129
+a tool call in streaming mode. So it
+
+313
+00:04:23,149 --> 00:04:26,016
+doesn't quite behave as you might expect. In
+
+314
+00:04:26,036 --> 00:04:28,641
+this diagram on the top left-hand side, I've got our call being
+
+315
+00:04:28,680 --> 00:04:31,223
+sent off to the Anthropic API. Once it receives
+
+316
+00:04:31,264 --> 00:04:33,848
+our request, Claude will start to generate some JSON, which will
+
+317
+00:04:33,887 --> 00:04:36,531
+be the input to our tool call. The JSON isn't
+
+318
+00:04:36,630 --> 00:04:39,175
+generated all at once. Instead, it is created chunk
+
+319
+00:04:39,214 --> 00:04:42,057
+by chunk. Now, something kind of surprising
+
+320
+00:04:42,158 --> 00:04:44,961
+happens at this point. The Anthropic API
+
+321
+00:04:45,161 --> 00:04:47,745
+doesn't immediately take these chunks and send them right
+
+322
+00:04:47,805 --> 00:04:50,348
+back to our server immediately. Instead, it's
+
+323
+00:04:50,369 --> 00:04:53,153
+going to hang on to them for a little bit of time.
+
+324
+00:04:53,132 --> 00:04:56,137
+The reason for hanging onto these chunks is that Claude can sometimes
+
+325
+00:04:56,237 --> 00:04:58,742
+generate invalid JSON. So rather
+
+326
+00:04:58,781 --> 00:05:01,565
+than immediately sending each chunk to us, the API
+
+327
+00:05:01,586 --> 00:05:04,129
+is going to attempt to do a validation step, where
+
+328
+00:05:04,149 --> 00:05:06,714
+it makes sure that it is sending us valid JSON.
+
+329
+00:05:07,375 --> 00:05:10,180
+Let me show you how the validation step works. First,
+
+330
+00:05:10,319 --> 00:05:12,884
+as a reminder, we have two top-level keys for
+
+331
+00:05:12,903 --> 00:05:15,855
+our tool call, abstract and meta. So
+
+332
+00:05:15,894 --> 00:05:18,579
+the API isn't going to wait for the entire object to
+
+333
+00:05:18,619 --> 00:05:21,202
+be generated to do the validation. Instead, it
+
+334
+00:05:21,242 --> 00:05:23,766
+will wait for a single top-level key
+
+335
+00:05:23,786 --> 00:05:26,310
+value pair to be generated. So in the case of the
+
+336
+00:05:26,511 --> 00:05:29,014
+abstract key, the Anthropic API will
+
+337
+00:05:29,093 --> 00:05:32,158
+wait until it sees a closing quote for the abstract
+
+338
+00:05:32,278 --> 00:05:34,862
+value string. As soon as it sees that closing
+
+339
+00:05:34,923 --> 00:05:37,927
+quote on the very far right-hand side on chunk number four, then
+
+340
+00:05:37,947 --> 00:05:40,670
+the API knows that it has at least one key
+
+341
+00:05:40,711 --> 00:05:43,355
+value pair generated. In this case, the abstract
+
+342
+00:05:43,574 --> 00:05:46,079
+key value pair. The API will then attempt
+
+343
+00:05:46,119 --> 00:05:48,884
+to validate just that key value pair in isolation.
+
+344
+00:05:49,404 --> 00:05:52,009
+It's going to compare it against the JSON schema that we provided and make
+
+345
+00:05:52,050 --> 00:05:54,954
+sure that valid JSON has been produced. If
+
+346
+00:05:55,014 --> 00:05:57,598
+it is valid, then each of the original chunks that
+
+347
+00:05:57,639 --> 00:06:00,483
+were produced will be sent back down to our server.
+
+348
+00:06:00,463 --> 00:06:02,968
+Note that we do get each individual chunk, not
+
+349
+00:06:03,009 --> 00:06:05,774
+the entire key value pair as one single chunk. If
+
+350
+00:06:05,814 --> 00:06:08,399
+you're to log out all the different chunks that we receive inside
+
+351
+00:06:08,420 --> 00:06:11,245
+of our notebook, you will see that we do in fact receive a ton
+
+352
+00:06:11,326 --> 00:06:14,130
+of different individual chunks. They just all happen to arrive
+
+353
+00:06:14,151 --> 00:06:16,817
+at our server at just about the same time, because
+
+354
+00:06:16,857 --> 00:06:19,622
+the chunks have been buffered on the API
+
+355
+00:06:19,802 --> 00:06:22,879
+so that it can go through this validation step. Then
+
+356
+00:06:22,899 --> 00:06:25,622
+this generation process is going to continue with the meta
+
+357
+00:06:25,742 --> 00:06:28,305
+top level key. So once again, the API will wait
+
+358
+00:06:28,444 --> 00:06:30,968
+until the entire meta top level key value pair is
+
+359
+00:06:31,048 --> 00:06:33,630
+generated. It's then going to validate it and then
+
+360
+00:06:33,711 --> 00:06:36,254
+send us each of the individual chunks back down to
+
+361
+00:06:36,293 --> 00:06:38,956
+our server. So this is why, even with streaming
+
+362
+00:06:38,997 --> 00:06:41,680
+enabled, we end up getting these really big pauses
+
+363
+00:06:42,100 --> 00:06:44,783
+as the chunks are buffered on the API. And then all of a sudden,
+
+364
+00:06:44,882 --> 00:06:47,425
+we see a big group of chunks appear or
+
+365
+00:06:47,446 --> 00:06:50,028
+big chunk of text appear all at once, all of a sudden.
+
+366
+00:06:50,278 --> 00:06:52,802
+Now, again, this behavior might be okay for
+
+367
+00:06:52,862 --> 00:06:55,867
+you. You might not mind this buffering and validation step.
+
+368
+00:06:55,887 --> 00:06:58,630
+But if you are building a UI where you want to show users updates
+
+369
+00:06:58,771 --> 00:07:01,396
+as soon as possible, or if you want to do some tool
+
+370
+00:07:01,435 --> 00:07:04,120
+processing as soon as possible, then this big pause
+
+371
+00:07:04,360 --> 00:07:06,863
+might be a little irritating. Now, if that's the case,
+
+372
+00:07:07,144 --> 00:07:09,668
+I do have good news. There is a feature in the
+
+373
+00:07:09,747 --> 00:07:12,252
+API called Fine-Grained Tool Calling.
+
+374
+00:07:12,913 --> 00:07:15,596
+At its core, Fine-Grained Tool Calling does really just
+
+375
+00:07:15,716 --> 00:07:18,281
+one thing. It disables the JSON validation
+
+376
+00:07:18,321 --> 00:07:21,226
+step. So if you enable fine-grained tool calling, the
+
+377
+00:07:21,326 --> 00:07:24,172
+API will wait for Claude to generate a couple of chunk chunks.
+
+378
+00:07:24,752 --> 00:07:27,418
+It's going to join them together and then send that
+
+379
+00:07:27,538 --> 00:07:30,182
+big chunk down to your server. So this feature,
+
+380
+00:07:30,504 --> 00:07:33,269
+you will see a more traditional streaming output when
+
+381
+00:07:33,329 --> 00:07:35,872
+generating tool inputs. I do want to repeat
+
+382
+00:07:36,192 --> 00:07:38,735
+with fine-grained tool calling JSON validation on the
+
+383
+00:07:38,776 --> 00:07:41,358
+API is disabled. So your code running
+
+384
+00:07:41,458 --> 00:07:44,180
+on your server now really should assume
+
+385
+00:07:44,221 --> 00:07:46,822
+that you might be given invalid JSON and you should
+
+386
+00:07:46,862 --> 00:07:49,946
+implement some appropriate error handling. The
+
+387
+00:07:49,985 --> 00:07:52,749
+notebook that we were working on is set up for fine-grained tool calling.
+
+388
+00:07:52,949 --> 00:07:55,471
+So let's see what happens to our response when we turn it on.
+
+389
+00:07:56,091 --> 00:07:59,014
+I'm going to go down to the run conversation call right here and
+
+390
+00:07:59,055 --> 00:08:01,898
+I'm going to add in a fine-grained tool like
+
+391
+00:08:01,937 --> 00:08:05,492
+so. I'm going to run this. And
+
+392
+00:08:05,552 --> 00:08:08,055
+now we're going to see that when we eventually get down to the tool call, we're
+
+393
+00:08:08,076 --> 00:08:10,579
+going to get a lot more kind of classic streaming
+
+394
+00:08:10,699 --> 00:08:13,401
+experience here, where we get chunked by chunk just a little bit of text
+
+395
+00:08:13,521 --> 00:08:16,043
+at a time. So again, this would allow
+
+396
+00:08:16,103 --> 00:08:18,646
+us to process some part of the tool call much more quickly.
+
+397
+00:08:19,168 --> 00:08:21,810
+Let's say, for example, that the word count value right here
+
+398
+00:08:21,911 --> 00:08:24,572
+was really important to us. Without fine-grained
+
+399
+00:08:24,593 --> 00:08:27,096
+tool calling, we would have to wait for all this text
+
+400
+00:08:27,136 --> 00:08:29,778
+right here to be generated before we ever got
+
+401
+00:08:29,939 --> 00:08:32,523
+access to the word count. But if I run this again
+
+402
+00:08:32,743 --> 00:08:35,628
+with fine-grained tool calling, we'll see that now we can get that word
+
+403
+00:08:35,687 --> 00:08:38,332
+count value much more quickly. We don't have to wait for all
+
+404
+00:08:38,374 --> 00:08:40,918
+this additional text to be generated. Now,
+
+405
+00:08:40,998 --> 00:08:44,024
+you might be kind of curious what does happen exactly when
+
+406
+00:08:44,063 --> 00:08:46,649
+we get some invalid JSON generated. Well,
+
+407
+00:08:46,749 --> 00:08:49,254
+I put together a prompt that's going to
+
+408
+00:08:49,815 --> 00:08:52,700
+just about guarantee that we will get some invalid JSON
+
+409
+00:08:52,860 --> 00:08:56,232
+generated. I'm going to copy paste it in here really quickly. And
+
+410
+00:08:56,253 --> 00:08:59,261
+then I'm also going to add in an additional argument to the run conversation
+
+411
+00:08:59,481 --> 00:09:02,169
+function. Just make sure that we
+
+412
+00:09:02,210 --> 00:09:04,977
+do, in fact, get that invalid JSON generated.
+
+413
+00:09:05,025 --> 00:09:07,710
+So the extra argument I added on here is just a force tool
+
+414
+00:09:07,730 --> 00:09:10,674
+call. I'm forcing the model to always call the save article
+
+415
+00:09:10,735 --> 00:09:13,919
+model that we've put together. So I'm going to run this. And
+
+416
+00:09:13,960 --> 00:09:16,684
+we'll see that initially everything is going to go fine, but
+
+417
+00:09:16,705 --> 00:09:19,349
+then very quickly we're going to end up getting an error. So
+
+418
+00:09:19,369 --> 00:09:21,893
+the reason we're getting an error and what this prompt right here really
+
+419
+00:09:21,972 --> 00:09:24,616
+does, we just saw that word count value. So
+
+420
+00:09:24,657 --> 00:09:27,160
+word count is supposed to be a number. This prompt is
+
+421
+00:09:27,181 --> 00:09:30,746
+going to force a word count value of undefined.
+
+422
+00:09:30,726 --> 00:09:33,551
+And just so you know, undefined is not a valid value
+
+423
+00:09:33,750 --> 00:09:36,294
+in JSON. The equivalent JSON value would be
+
+424
+00:09:36,355 --> 00:09:39,198
+null. So if we ever get a value in JSON of undefined,
+
+425
+00:09:39,318 --> 00:09:42,062
+that would be invalid JSON. And we'd cause a parsing
+
+426
+00:09:42,102 --> 00:09:44,667
+error. And so that's exactly what we see down here. If
+
+427
+00:09:44,706 --> 00:09:47,711
+I scroll down a little bit more, I'll see an error something around. Yeah,
+
+428
+00:09:47,731 --> 00:09:50,456
+we've got some invalid JSON. And specifically is because
+
+429
+00:09:50,475 --> 00:09:53,077
+we got a word count of undefined. And
+
+430
+00:09:53,097 --> 00:09:55,701
+it might be kind of curious what would happen here if we were not
+
+431
+00:09:55,782 --> 00:09:58,426
+using fine-grained tool calling. You just might be a little bit curious.
+
+432
+00:09:58,785 --> 00:10:01,909
+So if I comment that out and I run this again. So
+
+433
+00:10:01,950 --> 00:10:04,854
+now the validation step is going to occur. So let's see how
+
+434
+00:10:04,874 --> 00:10:07,518
+this gets treated. So what the API
+
+435
+00:10:07,557 --> 00:10:10,261
+ends up doing here is it's still going to put in that
+
+436
+00:10:10,442 --> 00:10:12,985
+meta object. But instead of actually being an object,
+
+437
+00:10:13,145 --> 00:10:16,029
+it's going to wrap the entire thing in a string. So
+
+438
+00:10:16,070 --> 00:10:18,714
+now technically, we're really not following the JSON
+
+439
+00:10:18,754 --> 00:10:21,476
+spec in the response here. Our JSON schema,
+
+440
+00:10:21,496 --> 00:10:24,220
+the one we provided, said meta must be an object that
+
+441
+00:10:24,259 --> 00:10:26,984
+had a word count that's a number and a review that's a string. So
+
+442
+00:10:27,024 --> 00:10:29,947
+now meta is a string instead of an object. All
+
+443
+00:10:29,966 --> 00:10:32,629
+right, so let's wrap things up. Once again, tool streaming
+
+444
+00:10:32,669 --> 00:10:35,472
+by itself, not too crazy. We can easily add
+
+445
+00:10:35,493 --> 00:10:38,056
+it into any kind of streaming pipeline you might have already
+
+446
+00:10:38,096 --> 00:10:40,698
+put together. With default tool streaming, if you're
+
+447
+00:10:40,739 --> 00:10:43,542
+generating a large top-level key-value pair, there
+
+448
+00:10:43,621 --> 00:10:46,405
+will be a delay in that generation because the API
+
+449
+00:10:46,446 --> 00:10:49,014
+does some validation step. And if that's a big deal to you,
+
+450
+00:10:49,135 --> 00:10:51,812
+you can always turn on fine-grained tool streaming, which
+
+451
+00:10:51,874 --> 00:10:54,429
+is going to give you a little bit more classic streaming experience,
+
+452
+00:10:54,832 --> 00:10:56,725
+but at the cost of that validation step.

@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Agents and workflows",
+  "section_index": 11,
+  "lesson_number": 78,
+  "lesson_index_in_section": 3,
+  "title": "Routing workflows",
+  "lesson_type": "video",
+  "lesson_id": "287801",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287801",
+  "saved_at": "2026-03-19T18:15:57.624Z",
+  "media_id": "YygsngXd",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Routing workflows solve a common problem in AI applications: different types of user requests need different handling approaches. Instead of using a one-size-fits-all prompt, you can categorize incoming requests and route them to specialized processing pipelines. The Problem with Generic Prompts Consider a social media marketing tool that generates video scripts from user topics. A user might enter \"programming\" or \"surfing\" as their topic, but these should produce very different types of conten",
+  "video": {
+    "duration": 197,
+    "poster": "https://cdn.jwplayer.com/v2/media/YygsngXd/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/5FMfLpRy.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/JuwSpzQ4.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/T353Nwac.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/UruPVSoS.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/F0pax5Z5.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/MUx0ftnU.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/4rdjWNH4.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/YygsngXd-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/YygsngXd.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YygsngXd-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 3460913
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YygsngXd-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 3928023
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YygsngXd-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 4763937
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YygsngXd-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 6729316
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YygsngXd-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 2798703
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YygsngXd-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 9198352
+      }
+    ]
+  }
+}

@@ -1,0 +1,375 @@
+1
+00:00:00,031 --> 00:00:02,694
+Dans ce module, nous allons nous concentrer sur les workflows et
+
+2
+00:00:02,714 --> 00:00:05,216
+les agents. Plongeons immédiatement pour comprendre
+
+3
+00:00:05,237 --> 00:00:07,799
+ce que sont ces choses. Les workflows et les agents
+
+4
+00:00:07,839 --> 00:00:10,563
+sont des stratégies que nous utilisons pour gérer les tâches utilisateur qui
+
+5
+00:00:10,622 --> 00:00:13,766
+ne peuvent pas être accomplies par Claude en une seule requête. Croyez-le
+
+6
+00:00:13,805 --> 00:00:16,349
+ou non, vous avez déjà créé des workflows et
+
+7
+00:00:16,489 --> 00:00:19,132
+des agents tout au long de ce cours. Par exemple, lorsque nous apprenions
+
+8
+00:00:19,172 --> 00:00:21,914
+à utiliser des outils, nous avons soumis des tâches à Claude et
+
+9
+00:00:21,954 --> 00:00:24,538
+nous nous sommes fiés à Claude pour qu'il trouve comment les accomplir en utilisant
+
+10
+00:00:24,617 --> 00:00:27,961
+certains outils fournis. C'était un exemple d'agent.
+
+11
+00:00:27,942 --> 00:00:30,466
+Voici maintenant la règle générale que nous utilisons chaque fois que nous essayons
+
+12
+00:00:30,506 --> 00:00:33,329
+de décider s'il faut créer un workflow ou un agent.
+
+13
+00:00:33,951 --> 00:00:36,475
+Si nous avons une idée très précise de la tâche que nous devons
+
+14
+00:00:36,515 --> 00:00:39,058
+accomplir et que nous connaissons la séquence exacte des étapes pour
+
+15
+00:00:39,118 --> 00:00:42,103
+l'accomplir, nous utiliserons un workflow. Sinon,
+
+16
+00:00:42,124 --> 00:00:44,868
+si nous ne sommes pas vraiment sûrs des détails d'une tâche que Claude
+
+17
+00:00:44,908 --> 00:00:47,531
+doit résoudre, nous utiliserons un agent. Dans cette vidéo
+
+18
+00:00:47,652 --> 00:00:50,176
+et les deux suivantes, nous serons concentrés à 100 % sur
+
+19
+00:00:50,216 --> 00:00:52,740
+les workflows. Je vais vous montrer plusieurs exemples de
+
+20
+00:00:52,780 --> 00:00:55,384
+workflows, alors regardons notre premier exemple tout de suite.
+
+21
+00:00:55,424 --> 00:00:58,469
+Imaginons que nous construisons une petite application web.
+
+22
+00:00:58,850 --> 00:01:01,673
+L'objectif de cette application est de permettre à un utilisateur de faire glisser et déposer une image
+
+23
+00:01:01,795 --> 00:01:04,438
+d'une pièce métallique sur l'écran. Nous allons
+
+24
+00:01:04,459 --> 00:01:07,423
+ensuite prendre cette image et ensuite construire d'une manière ou d'une autre un modèle 3D
+
+25
+00:01:07,563 --> 00:01:10,227
+à partir de celle-ci. Nous allons ensuite renvoyer à l'utilisateur quelque chose
+
+26
+00:01:10,268 --> 00:01:12,911
+qu'on appelle un fichier STEP. Maintenant, si vous n'êtes pas familier avec un fichier STEP,
+
+27
+00:01:12,932 --> 00:01:15,594
+ce n'est pas grave, un fichier STEP est juste une méthode
+
+28
+00:01:15,614 --> 00:01:18,378
+standard de l'industrie pour communiquer ou partager des modèles 3D.
+
+29
+00:01:18,858 --> 00:01:21,501
+Donc, essentiellement, nous créons un modèle 3D à partir d'une image.
+
+30
+00:01:22,082 --> 00:01:24,787
+Maintenant, même si vous n'êtes pas très familier avec la modélisation 3D, avec un peu
+
+31
+00:01:24,807 --> 00:01:27,370
+d'aide et un peu de temps, je parie que vous pourriez trouver
+
+32
+00:01:27,390 --> 00:01:30,173
+un moyen de mettre en œuvre cette application. Voici
+
+33
+00:01:30,192 --> 00:01:32,736
+comment nous pourrions le faire. Nous pourrions prendre l'image que l'utilisateur
+
+34
+00:01:32,796 --> 00:01:35,299
+a téléchargée et la donner à Claude en lui demandant de
+
+35
+00:01:35,359 --> 00:01:37,944
+décrire cet objet en détail. Ensuite,
+
+36
+00:01:37,963 --> 00:01:40,609
+nous pourrions prendre cette description, la redonner à Claude
+
+37
+00:01:40,670 --> 00:01:43,537
+séparément, et demander à Claude d'utiliser une bibliothèque Python
+
+38
+00:01:43,596 --> 00:01:46,424
+appelée CAD Query pour modéliser l'objet. CAD
+
+39
+00:01:46,444 --> 00:01:49,090
+Query est une bibliothèque Python qui permet de faire de la modélisation
+
+40
+00:01:49,251 --> 00:01:51,778
+de solides 3D, et vous pouvez générer un fichier STEP
+
+41
+00:01:51,817 --> 00:01:54,382
+à partir de ce processus. Maintenant, il est tout à fait possible
+
+42
+00:01:54,462 --> 00:01:57,248
+que Claude ne parvienne pas à réaliser ce modèle parfaitement
+
+43
+00:01:57,388 --> 00:01:59,974
+dès la première fois. Donc, une fois que nous aurons créé ce
+
+44
+00:02:00,093 --> 00:02:02,698
+modèle initial, nous pourrions décider d'ajouter une petite étape de vérification des erreurs,
+
+45
+00:02:02,759 --> 00:02:05,364
+où nous pourrions créer un rendu
+
+46
+00:02:05,384 --> 00:02:08,028
+sous forme d'image simple, puis redonner cette image
+
+47
+00:02:08,189 --> 00:02:11,034
+à Claude et lui demander à quel point
+
+48
+00:02:11,134 --> 00:02:14,241
+cette image représente bien l'image originale que l'utilisateur a téléchargée.
+
+49
+00:02:14,355 --> 00:02:17,181
+Et si Claude décide qu'il y a des problèmes majeurs dans notre rendu,
+
+50
+00:02:17,641 --> 00:02:20,325
+nous pouvons alors revenir à la deuxième étape et demander à Claude de tenter
+
+51
+00:02:20,366 --> 00:02:22,871
+de rendre la pièce à nouveau. Nous pouvons alors répéter ce
+
+52
+00:02:22,911 --> 00:02:25,495
+processus encore et encore jusqu'à ce qu'espérons-nous obtenions finalement
+
+53
+00:02:25,555 --> 00:02:28,360
+un modèle précis de la pièce d'origine.
+
+54
+00:02:28,800 --> 00:02:31,305
+Ce qu'il est important de comprendre ici, c'est qu'il s'agit d'un
+
+55
+00:02:31,485 --> 00:02:34,050
+flux complet d'étapes que nous pouvons imaginer
+
+56
+00:02:34,090 --> 00:02:36,633
+à l'avance. Nous pouvons nous asseoir et concevoir ce
+
+57
+00:02:36,673 --> 00:02:39,395
+processus entier. Nous pourrions facilement écrire du code pour le mettre en œuvre.
+
+58
+00:02:39,455 --> 00:02:42,138
+En fait, j'ai déjà mis en œuvre
+
+59
+00:02:42,198 --> 00:02:45,341
+quelque chose d'exactement similaire. Parce que nous pouvons explicitement
+
+60
+00:02:45,381 --> 00:02:48,264
+lister et détailler toutes ces étapes à l'avance, nous
+
+61
+00:02:48,283 --> 00:02:50,885
+appellerions cela un workflow. Rappelez-vous, nous
+
+62
+00:02:50,925 --> 00:02:53,588
+définissons un workflow comme une série d'appels
+
+63
+00:02:53,609 --> 00:02:56,170
+à Claude visant à résoudre un problème très spécifique,
+
+64
+00:02:56,290 --> 00:02:58,793
+où nous savons exactement quelles sont censées être ces étapes
+
+65
+00:02:58,832 --> 00:03:01,716
+à l'avance. Ce workflow de modélisation que j'ai décrit
+
+66
+00:03:01,735 --> 00:03:04,318
+est un exemple de ce que nous appelons un optimiseur-évaluateur.
+
+67
+00:03:04,538 --> 00:03:07,141
+L'idée derrière ce workflow est que nous
+
+68
+00:03:07,201 --> 00:03:10,085
+envoyons une entrée à quelque chose appelé un producteur. Dans
+
+69
+00:03:10,224 --> 00:03:12,908
+notre cas, le producteur est Claude utilisant la bibliothèque CAD
+
+70
+00:03:12,989 --> 00:03:15,651
+Query pour modéliser une pièce et ensuite en créer
+
+71
+00:03:15,671 --> 00:03:18,294
+un rendu. Cette sortie, le
+
+72
+00:03:18,335 --> 00:03:21,318
+rendu, est envoyée à quelque chose appelé un notateur. Le
+
+73
+00:03:21,359 --> 00:03:24,383
+notateur examinera la sortie et décidera si elle répond à certains critères.
+
+74
+00:03:24,923 --> 00:03:27,425
+Si c'est le cas, le workflow se termine. Sinon,
+
+75
+00:03:27,486 --> 00:03:30,008
+si la sortie ne répond pas à certains critères, un retour
+
+76
+00:03:30,088 --> 00:03:33,112
+d'information est donné au producteur, qui a l'opportunité
+
+77
+00:03:33,193 --> 00:03:35,756
+d'améliorer la sortie d'une manière ou d'une autre. Ce cycle
+
+78
+00:03:35,795 --> 00:03:38,479
+va alors continuer à se répéter jusqu'à ce qu'enfin le notateur
+
+79
+00:03:38,498 --> 00:03:41,081
+accepte la sortie. Maintenant, à ce stade, vous avez
+
+80
+00:03:41,102 --> 00:03:43,985
+probablement une idée assez raisonnable de ce qu'est cet optimiseur-évaluateur.
+
+81
+00:03:44,025 --> 00:03:46,848
+Mais vous vous demandez probablement, ok,
+
+82
+00:03:47,288 --> 00:03:50,051
+qu'est-ce qui se passe exactement avec ces workflows? Donc, il y a
+
+83
+00:03:50,072 --> 00:03:52,854
+juste quelque chose que je veux clarifier très rapidement. Identifier
+
+84
+00:03:52,895 --> 00:03:55,437
+les workflows ne fait pas intrinsèquement grand-chose
+
+85
+00:03:55,497 --> 00:03:58,239
+pour nous. Nous devons toujours écrire et détailler le code réel
+
+86
+00:03:58,278 --> 00:04:00,820
+pour les mettre en œuvre. La seule raison pour laquelle nous discutons
+
+87
+00:04:00,841 --> 00:04:03,423
+des workflows et la raison pour laquelle vous verrez les workflows comme
+
+88
+00:04:03,503 --> 00:04:06,105
+un sujet de discussion populaire est que de nombreux autres
+
+89
+00:04:06,205 --> 00:04:09,027
+ingénieurs ont mis en œuvre des workflows en utilisant ces mêmes
+
+90
+00:04:09,048 --> 00:04:11,871
+modèles exacts et ont trouvé beaucoup de succès. Donc,
+
+91
+00:04:11,890 --> 00:04:14,492
+la raison pour laquelle je vous montre ces différents workflows est pour que vous puissiez
+
+92
+00:04:14,693 --> 00:04:17,595
+utiliser ces mêmes modèles sur vos propres projets et
+
+93
+00:04:17,656 --> 00:04:20,317
+espérer trouver du succès avec eux, car ils ont bien fonctionné
+
+94
+00:04:20,358 --> 00:04:21,798
+pour d'autres ingénieurs.

@@ -1,0 +1,927 @@
+1
+00:00:00,976 --> 00:00:03,924
+Neste vídeo, vamos analisar a combinação de uso de ferramentas
+
+2
+00:00:03,944 --> 00:00:06,451
+com streaming. Você deve se lembrar que discutimos
+
+3
+00:00:06,472 --> 00:00:09,240
+o streaming da API anteriormente. O streaming permite
+
+4
+00:00:09,320 --> 00:00:12,369
+que forneçamos aos usuários uma melhor ideia do que está acontecendo em nosso aplicativo.
+
+5
+00:00:12,551 --> 00:00:15,217
+Portanto, sempre que tivermos o streaming ativado e fizermos uma solicitação
+
+6
+00:00:15,237 --> 00:00:17,742
+para o Claude, receberemos uma resposta inicial,
+
+7
+00:00:18,003 --> 00:00:20,748
+e então receberemos uma série de eventos diferentes. E cada evento
+
+8
+00:00:20,827 --> 00:00:23,474
+terá um pedaço adicional de texto que podemos querer
+
+9
+00:00:23,513 --> 00:00:26,018
+exibir ao usuário. Você deve se lembrar que existem
+
+10
+00:00:26,039 --> 00:00:28,664
+muitos tipos diferentes de eventos que podemos precisar lidar dentro
+
+11
+00:00:28,684 --> 00:00:31,410
+do nosso aplicativo, e um muito comum que precisamos ficar
+
+12
+00:00:31,449 --> 00:00:34,155
+atentos é o Content Block Delta.
+
+13
+00:00:34,134 --> 00:00:36,718
+Para usar ferramentas com streaming, vamos
+
+14
+00:00:36,758 --> 00:00:39,320
+adicionar um tipo adicional de evento que
+
+15
+00:00:39,359 --> 00:00:41,862
+precisamos lidar. E ele é chamado de evento Input JSON
+
+16
+00:00:41,942 --> 00:00:44,524
+. Então, agora, se ativarmos o streaming e
+
+17
+00:00:44,564 --> 00:00:47,228
+tentarmos usar ferramentas, o Claude pode nos enviar um
+
+18
+00:00:47,268 --> 00:00:49,890
+novo tipo de evento chamado evento Input JSON
+
+19
+00:00:49,970 --> 00:00:52,552
+. Este objeto terá duas
+
+20
+00:00:52,692 --> 00:00:55,216
+propriedades importantes. Primeiro, haverá
+
+21
+00:00:55,235 --> 00:00:57,777
+um JSON parcial (partial JSON), que será um pedaço
+
+22
+00:00:57,878 --> 00:01:00,561
+de JSON que representa uma parte de um argumento
+
+23
+00:01:00,942 --> 00:01:03,484
+que o Claude deseja enviar para nossa ferramenta.
+
+24
+00:01:03,463 --> 00:01:06,046
+Também receberemos algo chamado snapshot, que é
+
+25
+00:01:06,066 --> 00:01:08,650
+uma soma cumulativa de todos os diferentes pedaços
+
+26
+00:01:08,709 --> 00:01:11,453
+de JSON parciais que recebemos até agora. Para
+
+27
+00:01:11,492 --> 00:01:14,137
+lhe dar uma ideia melhor de como isso funciona, preparei um novo
+
+28
+00:01:14,177 --> 00:01:16,819
+notebook chamado 003 tool streaming. Ele está
+
+29
+00:01:16,859 --> 00:01:19,483
+anexado a esta aula. Este notebook contém uma função de conversação
+
+30
+00:01:19,522 --> 00:01:22,186
+modificada. Ele usará uma nova
+
+31
+00:01:22,225 --> 00:01:25,069
+função chamada chat stream para abrir um stream de resposta
+
+32
+00:01:25,088 --> 00:01:27,653
+da API da Anthropic. Então, para
+
+33
+00:01:27,733 --> 00:01:30,399
+cada chunk desse stream, processaremos cada
+
+34
+00:01:30,680 --> 00:01:33,325
+um dependendo do tipo de chunk. No caso
+
+35
+00:01:33,406 --> 00:01:36,251
+de receber um chunk de Input JSON, tudo
+
+36
+00:01:36,272 --> 00:01:38,858
+o que faremos agora é imprimi-lo. Então, vou
+
+37
+00:01:38,878 --> 00:01:41,804
+descer até o final, onde já preparei um prompt junto
+
+38
+00:01:41,864 --> 00:01:44,811
+com uma nova ferramenta chamada save article schema.
+
+39
+00:01:44,790 --> 00:01:47,415
+Vou executar este notebook e vamos ver o que acontece.
+
+40
+00:01:47,715 --> 00:01:50,459
+Bem rápido, veremos cada chunk da resposta chegar, incluindo
+
+41
+00:01:50,498 --> 00:01:53,343
+os argumentos para a chamada da ferramenta. Você notará que este notebook
+
+42
+00:01:53,522 --> 00:01:56,046
+também está gerando um artigo acadêmico, apenas com
+
+43
+00:01:56,167 --> 00:01:59,350
+algumas propriedades diferentes em comparação com o que tínhamos anteriormente. Agora,
+
+44
+00:01:59,510 --> 00:02:02,155
+para ser honesto, não há muito mais a respeito de tool streaming
+
+45
+00:02:02,194 --> 00:02:04,757
+além disso. Precisamos apenas ter certeza de que lidamos com esse
+
+46
+00:02:04,879 --> 00:02:07,423
+tipo adicional de evento. Dito isso,
+
+47
+00:02:07,462 --> 00:02:09,967
+há um outro aspecto do tool streaming sobre o qual eu
+
+48
+00:02:09,987 --> 00:02:12,513
+gostaria de falar, mas é sobre uma funcionalidade muito,
+
+49
+00:02:12,834 --> 00:02:15,580
+muito específica que você talvez nunca precise
+
+50
+00:02:15,599 --> 00:02:18,445
+utilizar. Então, deixe-me dar uma visão geral bem rápida,
+
+51
+00:02:18,626 --> 00:02:21,252
+e então você pode decidir se quer saber sobre essa funcionalidade muito especializada
+
+52
+00:02:21,292 --> 00:02:24,057
+ou não. Se eu executar este notebook novamente,
+
+53
+00:02:24,318 --> 00:02:27,025
+você pode notar que parece que estamos obtendo comportamento de
+
+54
+00:02:27,064 --> 00:02:29,570
+streaming. O texto aparece pedaço por pedaço.
+
+55
+00:02:30,173 --> 00:02:33,060
+Mas para os argumentos de chamada de ferramenta, em particular, você
+
+56
+00:02:33,080 --> 00:02:35,645
+notará que temos que esperar alguns segundos.
+
+57
+00:02:35,967 --> 00:02:39,435
+E então, de repente, um grande pedaço de texto aparece.
+
+58
+00:02:39,414 --> 00:02:42,019
+O fato de haver esse grande atraso e então um grande
+
+59
+00:02:42,079 --> 00:02:44,801
+pedaço de texto pode não ser um grande problema para você,
+
+60
+00:02:44,861 --> 00:02:47,566
+mas você pode estar trabalhando em um aplicativo
+
+61
+00:02:47,605 --> 00:02:50,189
+onde é realmente importante mostrar atualizações de conteúdo muito precisas
+
+62
+00:02:50,349 --> 00:02:52,993
+aos seus usuários o mais rápido possível.
+
+63
+00:02:53,634 --> 00:02:56,157
+Ou talvez você queira receber porções de uma chamada de ferramenta
+
+64
+00:02:56,298 --> 00:02:59,021
+o mais rápido possível para que possa começar a fazer algum trabalho de processamento
+
+65
+00:02:59,222 --> 00:03:01,806
+o mais rápido possível. Então, no
+
+66
+00:03:01,847 --> 00:03:04,455
+resto deste vídeo, vou ajudá-lo a entender por que
+
+67
+00:03:04,495 --> 00:03:07,223
+existe esse grande atraso e então aparece um grande pedaço de texto.
+
+68
+00:03:07,243 --> 00:03:10,032
+E vou mostrar uma funcionalidade na API da Anthropic
+
+69
+00:03:10,133 --> 00:03:12,700
+para eliminar esse atraso. Então, vamos lá.
+
+70
+00:03:12,741 --> 00:03:15,407
+A primeira coisa que gostaria de fazer é
+
+71
+00:03:15,508 --> 00:03:18,009
+esclarecer a ferramenta que adicionei neste notebook.
+
+72
+00:03:18,450 --> 00:03:21,092
+Então, ajustei ligeiramente a ferramenta que tínhamos anteriormente
+
+73
+00:03:21,112 --> 00:03:24,115
+que gerava um artigo acadêmico. Ainda estamos gerando
+
+74
+00:03:24,156 --> 00:03:26,937
+um artigo, mas agora ele tem uma estrutura de entrada ligeiramente diferente.
+
+75
+00:03:26,957 --> 00:03:29,599
+Tenho um exemplo da entrada esperada
+
+76
+00:03:29,699 --> 00:03:32,302
+no lado inferior esquerdo. Então, esperamos receber uma chave
+
+77
+00:03:32,342 --> 00:03:35,044
+chamada abstract, que é tipo um resumo de um artigo acadêmico,
+
+78
+00:03:35,085 --> 00:03:37,727
+e um objeto meta. E o objeto meta
+
+79
+00:03:37,747 --> 00:03:40,509
+terá uma contagem de palavras (word count) e uma avaliação (review). E a avaliação nas
+
+80
+00:03:40,689 --> 00:03:43,451
+teorias pode ser uma longa avaliação do artigo em particular
+
+81
+00:03:43,491 --> 00:03:46,036
+que foi gerado. Agora, a partir
+
+82
+00:03:46,056 --> 00:03:48,680
+deste exemplo de entrada, há algo que eu realmente quero examinar rapidamente ou apenas apontar.
+
+83
+00:03:48,740 --> 00:03:51,364
+Neste grande objeto que recebemos, teremos duas chaves
+
+84
+00:03:51,384 --> 00:03:54,969
+de nível superior. Em outras palavras, as chaves de nível superior dentro
+
+85
+00:03:55,030 --> 00:03:57,814
+do objeto completo. Há abstract
+
+86
+00:03:57,800 --> 00:04:00,598
+e há meta. Então, nos referiremos a elas como chaves de nível superior.
+
+87
+00:04:00,618 --> 00:04:04,164
+Meta apontará para um objeto que tem pares adicionais de chave
+
+88
+00:04:04,145 --> 00:04:06,868
+e valor dentro dele, mas novamente, as chaves de nível superior
+
+89
+00:04:06,929 --> 00:04:09,472
+são abstract e meta. Então, apenas guarde isso
+
+90
+00:04:09,512 --> 00:04:12,034
+em mente por um momento. Então, agora quero ajudá-lo
+
+91
+00:04:12,094 --> 00:04:14,618
+a entender o que acontece nos bastidores dentro da Anthropic
+
+92
+00:04:14,658 --> 00:04:17,382
+API quando geramos alguns argumentos para
+
+93
+00:04:17,442 --> 00:04:20,485
+uma chamada de ferramenta em modo de streaming. Então, não
+
+94
+00:04:20,505 --> 00:04:23,129
+se comporta exatamente como você esperaria. Nesta
+
+95
+00:04:23,149 --> 00:04:26,016
+diagrama no canto superior esquerdo, temos nossa chamada sendo
+
+96
+00:04:26,036 --> 00:04:28,641
+enviada para a API da Anthropic. Assim que ela recebe
+
+97
+00:04:28,680 --> 00:04:31,223
+nossa solicitação, o Claude começará a gerar um JSON, que será
+
+98
+00:04:31,264 --> 00:04:33,848
+a entrada para nossa chamada de ferramenta. O JSON não é
+
+99
+00:04:33,887 --> 00:04:36,531
+gerado de uma vez só. Em vez disso, ele é criado pedaço
+
+100
+00:04:36,630 --> 00:04:39,175
+por pedaço. Agora, algo surpreendente
+
+101
+00:04:39,214 --> 00:04:42,057
+acontece neste ponto. A API da Anthropic
+
+102
+00:04:42,158 --> 00:04:44,961
+não pega imediatamente esses pedaços e os envia de volta
+
+103
+00:04:45,161 --> 00:04:47,745
+para nosso servidor imediatamente. Em vez disso, ela
+
+104
+00:04:47,805 --> 00:04:50,348
+irá retê-los por um tempinho.
+
+105
+00:04:50,369 --> 00:04:53,153
+O motivo de reter esses pedaços é que o Claude às vezes
+
+106
+00:04:53,132 --> 00:04:56,137
+pode gerar JSON inválido. Portanto, em vez de
+
+107
+00:04:56,237 --> 00:04:58,742
+enviar imediatamente cada pedaço para nós, a API
+
+108
+00:04:58,781 --> 00:05:01,565
+tentará fazer uma etapa de validação, onde
+
+109
+00:05:01,586 --> 00:05:04,129
+ela garante que está enviando JSON válido.
+
+110
+00:05:04,149 --> 00:05:06,714
+Deixe-me mostrar como funciona a etapa de validação. Primeiro,
+
+111
+00:05:07,375 --> 00:05:10,180
+como um lembrete, temos duas chaves de nível superior para
+
+112
+00:05:10,319 --> 00:05:12,884
+nossa chamada de ferramenta, abstract e meta. Portanto,
+
+113
+00:05:12,903 --> 00:05:15,855
+a API não esperará que o objeto inteiro seja
+
+114
+00:05:18,619 --> 00:05:21,202
+gerado para fazer a validação. Em vez disso, ela
+
+115
+00:05:21,242 --> 00:05:23,766
+esperará por um único par de chave
+
+116
+00:05:23,786 --> 00:05:26,310
+de nível superior ser gerado. Então, no caso do
+
+117
+00:05:26,511 --> 00:05:29,014
+chave abstract, a API da Anthropic esperará
+
+118
+00:05:29,093 --> 00:05:32,158
+até ver uma aspa de fechamento para o valor da string do abstract.
+
+119
+00:05:32,278 --> 00:05:34,862
+Assim que ela vê essa aspa de fechamento
+
+120
+00:05:34,923 --> 00:05:37,927
+no extremo direito, no chunk número quatro, então
+
+121
+00:05:37,947 --> 00:05:40,670
+a API sabe que tem pelo menos um par de chave
+
+122
+00:05:40,711 --> 00:05:43,355
+valor gerado. Neste caso, o par de chave
+
+123
+00:05:43,574 --> 00:05:46,079
+valor do abstract. A API então tentará
+
+124
+00:05:46,119 --> 00:05:48,884
+validar apenas esse par de chave e valor isoladamente.
+
+125
+00:05:49,404 --> 00:05:52,009
+Ela o comparará com o esquema JSON que fornecemos e verificará
+
+126
+00:05:52,050 --> 00:05:54,954
+se foi produzido JSON válido. Se
+
+127
+00:05:55,014 --> 00:05:57,598
+for válido, então cada um dos chunks originais que
+
+128
+00:05:57,639 --> 00:06:00,483
+foram produzidos será enviado de volta para nosso servidor.
+
+129
+00:06:00,463 --> 00:06:02,968
+Note que recebemos cada chunk individual, não
+
+130
+00:06:03,009 --> 00:06:05,774
+o par de chave e valor completo como um único chunk. Se
+
+131
+00:06:05,814 --> 00:06:08,399
+você registrar todos os diferentes chunks que recebemos dentro
+
+132
+00:06:08,420 --> 00:06:11,245
+do nosso notebook, verá que de fato recebemos muitos
+
+133
+00:06:11,326 --> 00:06:14,130
+chunks individuais diferentes. Eles apenas chegam
+
+134
+00:06:14,151 --> 00:06:16,817
+ao nosso servidor quase ao mesmo tempo, porque
+
+135
+00:06:16,857 --> 00:06:19,622
+os chunks foram armazenados em buffer na API
+
+136
+00:06:19,802 --> 00:06:22,879
+para que ela possa passar por essa etapa de validação. Então,
+
+137
+00:06:22,899 --> 00:06:25,622
+esse processo de geração continuará com a chave
+
+138
+00:06:25,742 --> 00:06:28,305
+de nível superior meta. Então, mais uma vez, a API esperará
+
+139
+00:06:28,444 --> 00:06:30,968
+até que o par de chave e valor de nível superior meta completo seja
+
+140
+00:06:31,048 --> 00:06:33,630
+gerado. Em seguida, ela o validará e enviará
+
+141
+00:06:33,711 --> 00:06:36,254
+cada um dos chunks individuais de volta para
+
+142
+00:06:36,293 --> 00:06:38,956
+nosso servidor. É por isso que, mesmo com streaming
+
+143
+00:06:38,997 --> 00:06:41,680
+ativado, acabamos recebendo essas grandes pausas
+
+144
+00:06:42,100 --> 00:06:44,783
+enquanto os chunks são armazenados em buffer na API. E então, de repente,
+
+145
+00:06:44,882 --> 00:06:47,425
+vemos um grande grupo de chunks aparecer ou
+
+146
+00:06:47,446 --> 00:06:50,028
+um grande pedaço de texto aparecer de uma vez só, de repente.
+
+147
+00:06:50,278 --> 00:06:52,802
+Novamente, esse comportamento pode ser aceitável para você.
+
+148
+00:06:52,862 --> 00:06:55,867
+Você pode não se importar com essa etapa de buffering e validação.
+
+149
+00:06:55,887 --> 00:06:58,630
+Mas se você estiver construindo uma interface de usuário onde deseja mostrar atualizações aos usuários
+
+150
+00:06:58,771 --> 00:07:01,396
+o mais rápido possível, ou se quiser fazer algum processamento de ferramenta
+
+151
+00:07:01,435 --> 00:07:04,120
+o mais rápido possível, então essa grande pausa
+
+152
+00:07:04,360 --> 00:07:06,863
+pode ser um pouco irritante. Agora, se for o caso,
+
+153
+00:07:07,144 --> 00:07:09,668
+tenho boas notícias. Existe uma funcionalidade na
+
+154
+00:07:09,747 --> 00:07:12,252
+API chamada Fine-Grained Tool Calling (Chamada de Ferramenta Granular).
+
+155
+00:07:12,913 --> 00:07:15,596
+Em sua essência, o Fine-Grained Tool Calling faz realmente apenas
+
+156
+00:07:15,716 --> 00:07:18,281
+uma coisa. Ele desativa a etapa de validação de JSON.
+
+157
+00:07:18,321 --> 00:07:21,226
+Portanto, se você habilitar o fine-grained tool calling, a
+
+158
+00:07:21,326 --> 00:07:24,172
+API esperará que o Claude gere alguns pedaços.
+
+159
+00:07:24,752 --> 00:07:27,418
+Ela os juntará e então enviará esse
+
+160
+00:07:27,538 --> 00:07:30,182
+grande chunk para o seu servidor. Portanto, essa funcionalidade,
+
+161
+00:07:30,504 --> 00:07:33,269
+você verá uma saída de streaming mais tradicional ao
+
+162
+00:07:33,329 --> 00:07:35,872
+gerar entradas de ferramenta. Quero repetir
+
+163
+00:07:36,192 --> 00:07:38,735
+que com o fine-grained tool calling a validação de JSON
+
+164
+00:07:38,776 --> 00:07:41,358
+na API é desativada. Portanto, o código que executa
+
+165
+00:07:41,458 --> 00:07:44,180
+em seu servidor agora deve realmente assumir
+
+166
+00:07:44,221 --> 00:07:46,822
+que você pode receber JSON inválido e você deve
+
+167
+00:07:46,862 --> 00:07:49,946
+implementar um tratamento de erro apropriado. O
+
+168
+00:07:49,985 --> 00:07:52,749
+notebook que estávamos trabalhando está configurado para fine-grained tool calling.
+
+169
+00:07:52,949 --> 00:07:55,471
+Então, vamos ver o que acontece com nossa resposta quando a ativarmos.
+
+170
+00:07:56,091 --> 00:07:59,014
+Vou descer até a chamada run conversation aqui e
+
+171
+00:07:59,055 --> 00:08:01,898
+adicionar um fine-grained tool like
+
+172
+00:08:01,937 --> 00:08:05,492
+o. Vou executar isso. E
+
+173
+00:08:05,552 --> 00:08:08,055
+agora veremos que quando eventualmente chegarmos à chamada da ferramenta, nós
+
+174
+00:08:08,076 --> 00:08:10,579
+teremos uma experiência de streaming muito mais clássica aqui,
+
+175
+00:08:10,699 --> 00:08:13,401
+onde recebemos pedaço por pedaço apenas um pouco de texto
+
+176
+00:08:13,521 --> 00:08:16,043
+por vez. Então, novamente, isso nos permitiria
+
+177
+00:08:16,103 --> 00:08:18,646
+processar parte da chamada da ferramenta muito mais rapidamente.
+
+178
+00:08:19,168 --> 00:08:21,810
+Vamos dizer, por exemplo, que o valor da contagem de palavras (word count) aqui
+
+179
+00:08:21,911 --> 00:08:24,572
+era muito importante para nós. Sem o fine-grained
+
+180
+00:08:24,593 --> 00:08:27,096
+tool calling, teríamos que esperar por todo esse texto
+
+181
+00:08:27,136 --> 00:08:29,778
+aqui ser gerado antes de termos acesso
+
+182
+00:08:29,939 --> 00:08:32,523
+à contagem de palavras. Mas se eu executar isso novamente
+
+183
+00:08:32,743 --> 00:08:35,628
+com fine-grained tool calling, veremos que agora podemos obter esse valor de contagem de palavras
+
+184
+00:08:35,687 --> 00:08:38,332
+muito mais rapidamente. Não precisamos esperar por todo
+
+185
+00:08:38,374 --> 00:08:40,918
+esse texto adicional ser gerado. Agora,
+
+186
+00:08:40,998 --> 00:08:44,024
+você pode estar curioso sobre o que exatamente acontece quando
+
+187
+00:08:44,063 --> 00:08:46,649
+recebemos um JSON inválido. Bem,
+
+188
+00:08:46,749 --> 00:08:49,254
+preparei um prompt que irá
+
+189
+00:08:49,815 --> 00:08:52,700
+quase garantir que receberemos um JSON inválido.
+
+190
+00:08:52,860 --> 00:08:56,232
+Vou copiar e colar aqui rapidamente. E
+
+191
+00:08:56,253 --> 00:08:59,261
+então também adicionarei um argumento adicional à função run conversation
+
+192
+00:08:59,481 --> 00:09:02,169
+para garantir que
+
+193
+00:09:02,210 --> 00:09:04,977
+realmente obtenhamos esse JSON inválido.
+
+194
+00:09:05,025 --> 00:09:07,710
+O argumento extra que adicionei é apenas um force tool call.
+
+195
+00:09:07,730 --> 00:09:10,674
+Estou forçando o modelo a sempre chamar o modelo save article
+
+196
+00:09:10,735 --> 00:09:13,919
+que preparamos. Então, vou executar isso. E
+
+197
+00:09:13,960 --> 00:09:16,684
+veremos que inicialmente tudo correrá bem, mas
+
+198
+00:09:16,705 --> 00:09:19,349
+logo em seguida, acabaremos recebendo um erro. Então,
+
+199
+00:09:19,369 --> 00:09:21,893
+a razão pela qual estamos recebendo um erro e o que este prompt realmente
+
+200
+00:09:21,972 --> 00:09:24,616
+faz, acabamos de ver o valor da contagem de palavras. Então,
+
+201
+00:09:24,657 --> 00:09:27,160
+a contagem de palavras deveria ser um número. Este prompt
+
+202
+00:09:27,181 --> 00:09:30,746
+irá forçar um valor de contagem de palavras como undefined.
+
+203
+00:09:30,726 --> 00:09:33,551
+E só para você saber, undefined não é um valor válido
+
+204
+00:09:33,750 --> 00:09:36,294
+em JSON. O valor JSON equivalente seria
+
+205
+00:09:36,355 --> 00:09:39,198
+null. Então, se alguma vez recebermos um valor em JSON como undefined,
+
+206
+00:09:39,318 --> 00:09:42,062
+isso seria JSON inválido e causaríamos um erro de análise
+
+207
+00:09:42,102 --> 00:09:44,667
+(parsing error). E é exatamente isso que vemos aqui embaixo. Se
+
+208
+00:09:44,706 --> 00:09:47,711
+eu rolar um pouco mais para baixo, verei um erro algo como. Sim,
+
+209
+00:09:47,731 --> 00:09:50,456
+temos um JSON inválido. E especificamente é porque
+
+210
+00:09:50,475 --> 00:09:53,077
+recebemos uma contagem de palavras de undefined. E
+
+211
+00:09:53,097 --> 00:09:55,701
+talvez você esteja curioso sobre o que aconteceria aqui se não estivéssemos
+
+212
+00:09:55,782 --> 00:09:58,426
+usando o fine-grained tool calling. Você pode estar um pouco curioso.
+
+213
+00:09:58,785 --> 00:10:01,909
+Então, se eu comentar isso e executar novamente. Então,
+
+214
+00:10:01,950 --> 00:10:04,854
+agora a etapa de validação ocorrerá. Então, vamos ver como
+
+215
+00:10:04,874 --> 00:10:07,518
+isso é tratado. O que a API faz
+
+216
+00:10:07,557 --> 00:10:10,261
+aqui é que ela ainda colocará o objeto meta, mas em vez de ser um objeto,
+
+217
+00:10:10,442 --> 00:10:12,985
+ela irá envolver a coisa toda em uma string. Então,
+
+218
+00:10:13,145 --> 00:10:16,029
+tecnicamente, não estamos seguindo a especificação JSON
+
+219
+00:10:16,070 --> 00:10:18,714
+na resposta aqui. Nosso esquema JSON,
+
+220
+00:10:18,754 --> 00:10:21,476
+aquele que fornecemos, disse que meta deve ser um objeto que
+
+221
+00:10:21,496 --> 00:10:24,220
+tinha uma contagem de palavras que é um número e uma avaliação que é uma string. Então,
+
+222
+00:10:24,259 --> 00:10:26,984
+agora meta é uma string em vez de um objeto. Tudo
+
+223
+00:10:27,024 --> 00:10:29,947
+bem, vamos concluir. Novamente, tool streaming
+
+224
+00:10:29,966 --> 00:10:32,629
+por si só, não é muito complicado. Podemos facilmente adicioná-lo
+
+225
+00:10:32,669 --> 00:10:35,472
+a qualquer pipeline de streaming que você já possa ter
+
+226
+00:10:35,493 --> 00:10:38,056
+montado. Com o tool streaming padrão, se você estiver
+
+227
+00:10:38,096 --> 00:10:40,698
+gerando um par de chave-valor de nível superior grande, haverá
+
+228
+00:10:40,739 --> 00:10:43,542
+um atraso nessa geração porque a API
+
+229
+00:10:43,621 --> 00:10:46,405
+faz uma etapa de validação. E se isso for um grande problema para você,
+
+230
+00:10:46,446 --> 00:10:49,014
+você sempre pode ativar o fine-grained tool streaming, que
+
+231
+00:10:49,135 --> 00:10:51,812
+lhe dará uma experiência de streaming um pouco mais clássica,
+
+232
+00:10:51,874 --> 00:10:54,429
+mas ao custo dessa etapa de validação.

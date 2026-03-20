@@ -1,0 +1,643 @@
+1
+00:00:00,031 --> 00:00:02,595
+El último gran enfoque que tendremos dentro de nuestro servidor MCP
+
+2
+00:00:02,615 --> 00:00:05,198
+será en los prompts. Una vez más, al igual que
+
+3
+00:00:05,240 --> 00:00:08,103
+lo hicimos con los recursos, implementaremos una pequeña función
+
+4
+00:00:08,144 --> 00:00:10,667
+dentro de nuestro proyecto. Y usaremos esta función para
+
+5
+00:00:10,829 --> 00:00:13,393
+entender de qué tratan los prompts, al igual que hicimos con
+
+6
+00:00:13,432 --> 00:00:16,056
+los recursos hace un momento. Permítanme contarles sobre la función que
+
+7
+00:00:16,077 --> 00:00:18,742
+vamos a agregar a nuestro programa. Vamos a agregar
+
+8
+00:00:18,782 --> 00:00:21,506
+soporte para comandos de barra inclinada. Así que,
+
+9
+00:00:21,606 --> 00:00:24,710
+por ejemplo, quiero tener un comando de formato. Tengo
+
+10
+00:00:24,731 --> 00:00:27,295
+algunas capturas de pantalla aquí de cómo funcionará.
+
+11
+00:00:27,315 --> 00:00:30,000
+Cada vez que un usuario escribe una barra inclinada, mostraremos un número
+
+12
+00:00:30,059 --> 00:00:33,024
+de comandos que son compatibles con nuestra aplicación. Por
+
+13
+00:00:33,045 --> 00:00:35,909
+ahora, tendremos solo un comando llamado formato. Así que
+
+14
+00:00:35,929 --> 00:00:38,914
+si escribo solo una barra inclinada, debería ver un pequeño autocompletado
+
+15
+00:00:38,954 --> 00:00:42,340
+aquí, y la única opción de autocompletado debería ser formato.
+
+16
+00:00:42,320 --> 00:00:45,012
+Si luego selecciono Formato, se me pedirá
+
+17
+00:00:45,052 --> 00:00:47,706
+que agregue un ID de documento después. Así,
+
+18
+00:00:47,887 --> 00:00:50,418
+uno de nuestros diferentes nombres de documentos como report.pdf o
+
+19
+00:00:50,579 --> 00:00:53,325
+cualquier otra cosa. Luego, cuando el usuario ejecute
+
+20
+00:00:53,386 --> 00:00:56,170
+este comando, el objetivo es que Claude
+
+21
+00:00:56,210 --> 00:00:59,115
+reforme este documento usando sintaxis de
+
+22
+00:00:59,155 --> 00:01:01,901
+Markdown. Es decir, tomar la cadena
+
+23
+00:01:01,960 --> 00:01:04,525
+plana que tenemos sin ningún formato especial asociado
+
+24
+00:01:04,585 --> 00:01:07,490
+a ella dentro de cada uno de nuestros documentos ahora. Recuerden,
+
+25
+00:01:08,031 --> 00:01:10,716
+dentro de nuestro servidor MCP, el contenido actual del documento
+
+26
+00:01:10,757 --> 00:01:13,302
+es solo texto plano. Queremos alimentar
+
+27
+00:01:13,341 --> 00:01:16,087
+esto a Claude y de alguna manera hacer que Claude lo reescriba
+
+28
+00:01:16,147 --> 00:01:18,692
+usando sintaxis de Markdown. Así que esperaría ver
+
+29
+00:01:18,733 --> 00:01:21,317
+una salida como esta, algo que diga, te
+
+30
+00:01:21,337 --> 00:01:23,903
+ayudaré a reformatear el documento. Claude utilizará
+
+31
+00:01:23,942 --> 00:01:26,507
+una herramienta para leer el contenido del documento. Y
+
+32
+00:01:26,528 --> 00:01:29,334
+luego, finalmente, dentro de la respuesta final, quiero ver el contenido
+
+33
+00:01:29,453 --> 00:01:32,159
+de ese documento reescrito aquí en sintaxis
+
+34
+00:01:32,198 --> 00:01:34,942
+de Markdown. Ahora, hay algo interesante sobre
+
+35
+00:01:34,962 --> 00:01:37,606
+esta función que quiero señalar. El verdadero núcleo
+
+36
+00:01:37,667 --> 00:01:40,531
+de esta función, como el objetivo real aquí, es permitir
+
+37
+00:01:40,570 --> 00:01:43,213
+que un usuario reformatee un documento en
+
+38
+00:01:43,254 --> 00:01:45,858
+sintaxis de Markdown. Y esa es una operación
+
+39
+00:01:45,897 --> 00:01:48,421
+que en realidad no requiere que tú y yo,
+
+40
+00:01:48,460 --> 00:01:51,064
+los desarrolladores, escribamos código para implementarla.
+
+41
+00:01:51,805 --> 00:01:54,308
+¿A qué me refiero con eso? Bueno, un usuario ya puede
+
+42
+00:01:54,509 --> 00:01:57,733
+lanzar nuestra CLI y decir algo como reformatear
+
+43
+00:01:57,772 --> 00:02:00,879
+el archivo report.pedia en
+
+44
+00:02:00,918 --> 00:02:04,064
+sintaxis de Markdown.
+
+45
+00:02:04,084 --> 00:02:06,730
+Un usuario ya puede hacer esto. Sin ningún problema.
+
+46
+00:02:06,829 --> 00:02:09,514
+Y Claude hará un trabajo razonable. Tomará
+
+47
+00:02:09,556 --> 00:02:12,281
+el contenido de nuestro documento y lo reformateará en Markdown.
+
+48
+00:02:12,861 --> 00:02:15,507
+Y como pueden ver aquí, funcionó perfectamente.
+
+49
+00:02:15,486 --> 00:02:18,069
+Entonces, ¿qué estamos haciendo realmente con esta función? Bueno,
+
+50
+00:02:18,191 --> 00:02:20,693
+el proceso de pensamiento aquí es que si dejáramos esto a
+
+51
+00:02:20,813 --> 00:02:23,358
+los usuarios y les permitiéramos escribir manualmente algo
+
+52
+00:02:23,397 --> 00:02:26,622
+como convierte esto a Markdown, podrían obtener un resultado OK,
+
+53
+00:02:26,681 --> 00:02:29,205
+pero podrían obtener un resultado mucho mejor
+
+54
+00:02:29,485 --> 00:02:32,028
+si tuvieran un prompt muy sólido que esté personalizado
+
+55
+00:02:32,068 --> 00:02:34,592
+para este escenario particular de convertir un
+
+56
+00:02:34,652 --> 00:02:37,336
+documento en Markdown. Por lo tanto, un usuario podría estar mucho
+
+57
+00:02:37,396 --> 00:02:39,942
+más feliz si tú y yo nos sentamos como
+
+58
+00:02:39,981 --> 00:02:42,786
+los autores del servidor MCP y escribimos y
+
+59
+00:02:42,847 --> 00:02:45,711
+probamos y evaluamos y pasamos por todo el proceso de evaluación
+
+60
+00:02:45,731 --> 00:02:48,496
+de nuestros prompts realmente exhaustivos y fantásticos
+
+61
+00:02:48,556 --> 00:02:51,461
+como el que ven en el lado derecho. Así que, de nuevo, solo para
+
+62
+00:02:51,521 --> 00:02:54,387
+repetir, sí, un usuario puede ejecutar todo este flujo de trabajo
+
+63
+00:02:54,486 --> 00:02:57,050
+por sí mismo, pero si usan este prompt sofisticado aquí
+
+64
+00:02:57,110 --> 00:03:00,377
+en su lugar, bueno, creo que estarían mucho mejor.
+
+65
+00:03:00,356 --> 00:03:03,062
+Este es el objetivo real de la función de prompts dentro
+
+66
+00:03:03,082 --> 00:03:05,608
+de los servidores MCP. La idea aquí es que
+
+67
+00:03:05,747 --> 00:03:08,593
+con anticipación, podemos definir un conjunto de prompts dentro
+
+68
+00:03:08,614 --> 00:03:11,199
+de nuestro servidor que están personalizados para lo que
+
+69
+00:03:11,300 --> 00:03:14,044
+sea que nuestro servidor esté realmente especializado para hacer. En nuestro caso,
+
+70
+00:03:14,286 --> 00:03:16,991
+nuestro servidor se trata de gestionar documentos, leer
+
+71
+00:03:17,032 --> 00:03:19,637
+documentos, editar documentos, y así sucesivamente. Así que podríamos
+
+72
+00:03:19,676 --> 00:03:22,562
+decidir agregar un conjunto de prompts que sean de muy
+
+73
+00:03:22,622 --> 00:03:25,187
+alta calidad que hayan sido evaluados y probados, y
+
+74
+00:03:25,227 --> 00:03:28,132
+sabemos que funcionan en una amplia variedad de escenarios diferentes. Luego
+
+75
+00:03:28,171 --> 00:03:30,877
+podemos exponer estos prompts para su uso dentro
+
+76
+00:03:30,917 --> 00:03:33,520
+de cualquier aplicación cliente, como la aplicación CLI que
+
+77
+00:03:33,540 --> 00:03:36,045
+estamos creando ahora. Ahora, una cosa que quiero señalar
+
+78
+00:03:36,086 --> 00:03:38,670
+aquí es que podríamos desarrollar este prompt y simplemente
+
+79
+00:03:38,691 --> 00:03:41,215
+ponerlo directamente en nuestra base de código CLI.
+
+80
+00:03:41,465 --> 00:03:44,112
+Eso es totalmente posible. Podríamos hacer eso, obviamente. Pero
+
+81
+00:03:44,313 --> 00:03:47,081
+nuevamente, la idea aquí es que su servidor MCP que
+
+82
+00:03:47,141 --> 00:03:49,770
+podría especializarse en alguna tarea en particular podría
+
+83
+00:03:49,810 --> 00:03:52,578
+exponer un número de prompts que las personas puedan simplemente venir y usar
+
+84
+00:03:52,838 --> 00:03:55,828
+sin tener que preocuparse por desarrollarlos de antemano.
+
+85
+00:03:55,960 --> 00:03:58,503
+Para definir un prompt dentro de nuestro servidor MCP, vamos a escribir
+
+86
+00:03:58,544 --> 00:04:01,068
+un poco de sintaxis muy similar a las herramientas y
+
+87
+00:04:01,108 --> 00:04:03,812
+recursos que ya hemos preparado. Usaremos el decorador
+
+88
+00:04:03,853 --> 00:04:06,637
+de prompt. Le agregaremos un nombre al prompt y
+
+89
+00:04:06,657 --> 00:04:09,322
+opcionalmente una descripción también. Luego, cuando
+
+90
+00:04:09,361 --> 00:04:12,086
+el cliente solicite este prompt, enviaremos una lista
+
+91
+00:04:12,126 --> 00:04:14,850
+de mensajes. Estos son mensajes reales de usuario y asistente.
+
+92
+00:04:14,890 --> 00:04:17,535
+Así que podemos tomar los mensajes y enviárselos
+
+93
+00:04:17,555 --> 00:04:20,086
+directamente a Claude. Muy bien, así que vamos a ir
+
+94
+00:04:20,125 --> 00:04:22,968
+a nuestro servidor, y vamos a intentar crear nuestro propio prompt.
+
+95
+00:04:23,389 --> 00:04:25,891
+Y tal como ven aquí, se tratará de tomar el contenido de
+
+96
+00:04:25,930 --> 00:04:28,733
+un documento y de alguna manera reescribirlo en formato
+
+97
+00:04:28,774 --> 00:04:31,576
+Markdown. Vale, volvamos a mi editor,
+
+98
+00:04:32,956 --> 00:04:35,480
+encontraré mi archivo del servidor MCP. Iré
+
+99
+00:04:35,519 --> 00:04:38,882
+un poco más abajo hasta el comentario sobre la reescritura
+
+100
+00:04:38,903 --> 00:04:41,464
+de un documento en formato Markdown. Borraré
+
+101
+00:04:41,504 --> 00:04:44,088
+ese "to do" y luego agregaré
+
+102
+00:04:44,127 --> 00:04:46,649
+un prompt MCP, el
+
+103
+00:04:46,689 --> 00:04:49,533
+nombre de formato, y
+
+104
+00:04:49,572 --> 00:04:53,317
+una descripción de reescribe el contenido
+
+105
+00:04:53,396 --> 00:04:56,139
+del documento en formato Markdown.
+
+106
+00:04:59,624 --> 00:05:02,305
+Luego agregaré una implementación real. Así que,
+
+107
+00:05:02,386 --> 00:05:04,928
+formato de documento, puedo recibir
+
+108
+00:05:04,968 --> 00:05:07,471
+como argumento un doc ID, y
+
+109
+00:05:07,512 --> 00:05:10,053
+luego opcionalmente podemos agregar una descripción de campo aquí
+
+110
+00:05:10,173 --> 00:05:12,677
+también, tal como hicimos con nuestra herramienta anteriormente
+
+111
+00:05:12,836 --> 00:05:15,759
+. Así que puedo agregar opcionalmente un campo con
+
+112
+00:05:15,819 --> 00:05:18,583
+una descripción del ID del
+
+113
+00:05:19,846 --> 00:05:22,348
+documento a formatear. Y también agregaré
+
+114
+00:05:22,389 --> 00:05:24,892
+una anotación de tipo string. Solo para asegurarme de que
+
+115
+00:05:24,932 --> 00:05:27,735
+esté realmente clara también. Desde esta función, devolveremos
+
+116
+00:05:27,956 --> 00:05:30,819
+una lista de mensajes.
+
+117
+00:05:32,543 --> 00:05:35,206
+Me aseguraré de agregar una importación para esta base al
+
+118
+00:05:35,225 --> 00:05:37,829
+principio de inmediato. Así que justo debajo de
+
+119
+00:05:37,850 --> 00:05:40,954
+la importación existente del servidor MCP, agregaré desde
+
+120
+00:05:41,093 --> 00:05:43,617
+MCP server fast MCP
+
+121
+00:05:44,038 --> 00:05:47,555
+prompts import base. Luego,
+
+122
+00:05:47,615 --> 00:05:50,439
+de nuevo en la parte inferior. Dentro de aquí, definiremos
+
+123
+00:05:50,459 --> 00:05:53,302
+nuestro prompt muy bien probado y evaluado.
+
+124
+00:05:53,963 --> 00:05:56,726
+Escribí un prompt con antelación. Lo pegaré así.
+
+125
+00:05:56,766 --> 00:05:59,529
+Así que este prompt solo le pide a Claude
+
+126
+00:05:59,550 --> 00:06:02,553
+que tome un ID de documento. Implícitamente,
+
+127
+00:06:02,593 --> 00:06:05,177
+le estamos pidiendo a Claude que obtenga el contenido del ID del documento
+
+128
+00:06:05,216 --> 00:06:07,920
+usando la herramienta "readocument". Y luego, después
+
+129
+00:06:07,961 --> 00:06:10,603
+de obtener ese documento, simplemente reescríbelo con sintaxis de Markdown.
+
+130
+00:06:11,024 --> 00:06:13,627
+Y finalmente, después de reescribirlo, edita el documento
+
+131
+00:06:13,708 --> 00:06:16,430
+también para guardar esas actualizaciones dentro de nuestro servidor.
+
+132
+00:06:18,706 --> 00:06:21,312
+Ahora, después de definir este prompt, devolveremos
+
+133
+00:06:21,353 --> 00:06:23,980
+una lista de mensajes. Así que aquí abajo,
+
+134
+00:06:24,040 --> 00:06:26,887
+devolveré una lista con base
+
+135
+00:06:27,309 --> 00:06:29,956
+un mensaje de usuario, y le pasaré
+
+136
+00:06:29,995 --> 00:06:32,783
+nuestro prompt que acabamos de escribir, así.
+
+137
+00:06:33,555 --> 00:06:36,079
+Ahora guardaré este archivo y luego iniciemos
+
+138
+00:06:36,139 --> 00:06:38,863
+nuestro inspector de desarrollo MCP y probemos
+
+139
+00:06:38,983 --> 00:06:41,487
+este prompt desde esa interfaz. Así que en mi
+
+140
+00:06:41,528 --> 00:06:44,132
+terminal, ejecutaré el mismo comando de nuevo, y luego
+
+141
+00:06:44,172 --> 00:06:47,076
+navegaré a esa dirección en mi navegador.
+
+142
+00:06:47,115 --> 00:06:49,639
+Me aseguraré de conectarme a mi servidor. Luego encontraré la
+
+143
+00:06:49,680 --> 00:06:52,204
+sección de prompts. Listaré todos los diferentes
+
+144
+00:06:52,244 --> 00:06:55,127
+prompts que están disponibles para nosotros. Y en este momento, tenemos un
+
+145
+00:06:55,187 --> 00:06:57,752
+prompt, solo formato. Así que hago clic en
+
+146
+00:06:57,791 --> 00:07:00,896
+formato, y luego tengo que ingresar un ID de documento aquí.
+
+147
+00:07:01,298 --> 00:07:03,961
+Vamos a poner, esta vez, tal vez pondremos un
+
+148
+00:07:04,002 --> 00:07:08,168
+ID de documento como outlook.pdf.
+
+149
+00:07:09,370 --> 00:07:12,233
+Así que lo pondré y luego obtendré
+
+150
+00:07:12,274 --> 00:07:15,038
+el prompt. Y aquí está nuestra lista de mensajes.
+
+151
+00:07:15,418 --> 00:07:17,922
+Así que estos se han preparado con antelación. Tengo una
+
+152
+00:07:17,983 --> 00:07:20,706
+parte de mensaje aquí. Así que una parte de texto con
+
+153
+00:07:20,947 --> 00:07:23,651
+nuestro prompt completo justo ahí. Podemos ver que
+
+154
+00:07:23,690 --> 00:07:26,634
+el ID del documento se interpoló en él. Ahora
+
+155
+00:07:26,654 --> 00:07:29,178
+que tenemos estos mensajes, podemos enviárselos a Claude,
+
+156
+00:07:29,327 --> 00:07:31,872
+y esperamos obtener una respuesta apropiada.
+
+157
+00:07:32,754 --> 00:07:35,380
+Así que, una vez más, toda la idea aquí detrás de estos
+
+158
+00:07:35,500 --> 00:07:38,307
+prompts, que podríamos implementar dentro de nuestro servidor MCP, es
+
+159
+00:07:38,346 --> 00:07:40,851
+que los prompts que definimos serán bien probados,
+
+160
+00:07:41,052 --> 00:07:43,697
+bien evaluados, realmente especializados para un caso de uso
+
+161
+00:07:43,737 --> 00:07:44,620
+particular.

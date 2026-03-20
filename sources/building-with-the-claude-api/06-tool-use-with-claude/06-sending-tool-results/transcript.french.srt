@@ -1,0 +1,795 @@
+1
+00:00:00,031 --> 00:00:02,573
+Passons à l'étape quatre, où nous exécutons la fonction tool que Claude
+
+2
+00:00:02,615 --> 00:00:05,118
+nous a demandé d'exécuter. Rappelez-vous, à l'étape précédente, nous avons reçu
+
+3
+00:00:05,158 --> 00:00:07,862
+une réponse de Claude, qui incluait un bloc tool
+
+4
+00:00:07,961 --> 00:00:10,464
+use. Imprimons cela rapidement dans notre notebook.
+
+5
+00:00:10,505 --> 00:00:13,490
+Alors, ici, rappelez-vous que nous avons cette variable
+
+6
+00:00:13,509 --> 00:00:16,373
+response. Je vais descendre, créer une nouvelle cellule, et
+
+7
+00:00:16,434 --> 00:00:19,077
+imprimer response. Maintenant, à l'intérieur, nous recevons
+
+8
+00:00:19,137 --> 00:00:21,861
+un message qui a une propriété content, et le deuxième
+
+9
+00:00:22,021 --> 00:00:24,644
+bloc de cette liste est un bloc tool use.
+
+10
+00:00:25,146 --> 00:00:28,550
+Pour accéder à cela, je ferais response content
+
+11
+00:00:28,811 --> 00:00:31,329
+at one. Puis à l'intérieur,
+
+12
+00:00:31,469 --> 00:00:34,116
+on nous donne un champ input. C'est l'input
+
+13
+00:00:34,176 --> 00:00:36,765
+ou les arguments que Claude demande que nous passions à la
+
+14
+00:00:36,884 --> 00:00:39,732
+fonction get current date time. Pour obtenir ce dictionnaire
+
+15
+00:00:39,773 --> 00:00:42,441
+ici, nous ajouterions un .input.
+
+16
+00:00:43,179 --> 00:00:45,802
+Maintenant, en ajoutant le .input, vous pourriez rencontrer une
+
+17
+00:00:45,884 --> 00:00:48,506
+erreur de type ici. Nous allons ignorer les erreurs de type
+
+18
+00:00:48,807 --> 00:00:51,371
+juste dans cette vidéo, nous allons revenir très, très rapidement et
+
+19
+00:00:51,470 --> 00:00:54,014
+corriger toutes les erreurs de type. Mais juste pour que vous sachiez, si vous voyez des erreurs de type
+
+20
+00:00:54,073 --> 00:00:57,359
+dans cette vidéo, c'est tout à fait normal. Ignorez-les pour l'instant. Alors
+
+21
+00:00:57,399 --> 00:00:59,942
+maintenant, notre objectif est de prendre ce dictionnaire ici
+
+22
+00:00:59,981 --> 00:01:02,686
+et de le fournir à notre fonction get current date time.
+
+23
+00:01:03,267 --> 00:01:05,969
+Juste une chose à noter ici. Rappelez-vous que notre fonction get get
+
+24
+00:01:06,129 --> 00:01:08,989
+current date time. définie
+
+25
+00:01:09,049 --> 00:01:11,572
+plus haut ne prend pas de dictionnaire. Elle prend un
+
+26
+00:01:11,712 --> 00:01:14,256
+argument de mot-clé de date format. Alors
+
+27
+00:01:14,316 --> 00:01:16,819
+pour convertir ce dictionnaire en une liste d'arguments par mot-clé
+
+28
+00:01:16,900 --> 00:01:19,724
+et les appliquer à la fonction, voici ce que nous ferions. J'appelle
+
+29
+00:01:19,743 --> 00:01:22,888
+ça get current date time star
+
+30
+00:01:23,088 --> 00:01:25,793
+star et le contenu de la réponse un input.
+
+31
+00:01:25,772 --> 00:01:28,417
+Et maintenant, si j'exécute ça, j'obtiendrai la date et l'heure actuelles
+
+32
+00:01:28,456 --> 00:01:31,320
+dans le monde réel. Pour moi, c'est 241 ou 1441.
+
+33
+00:01:32,322 --> 00:01:34,966
+Outre l'erreur de type que nous devons corriger, cela s'est avéré
+
+34
+00:01:35,027 --> 00:01:38,070
+assez facile. Passons donc maintenant à l'étape cinq.
+
+35
+00:01:38,212 --> 00:01:41,016
+À l'étape cinq, nous allons maintenant envoyer une requête de suivi
+
+36
+00:01:41,156 --> 00:01:43,920
+à Claude. Cette requête inclura notre historique de conversation complet.
+
+37
+00:01:44,000 --> 00:01:46,543
+Nous aurons donc notre message utilisateur
+
+38
+00:01:46,644 --> 00:01:49,268
+original. Le message de l'assistant que nous venons de
+
+39
+00:01:49,328 --> 00:01:51,852
+traiter avec un bloc tool use. Et maintenant
+
+40
+00:01:51,891 --> 00:01:54,396
+nous allons ajouter à la toute fin un autre message utilisateur,
+
+41
+00:01:54,436 --> 00:01:57,039
+un message utilisateur qui aura un nouveau type
+
+42
+00:01:57,078 --> 00:01:59,942
+de bloc que nous n'avons pas encore vu, appelé le bloc tool result.
+
+43
+00:02:00,063 --> 00:02:03,287
+Laissez-moi vous expliquer comment fonctionne ce bloc. Le
+
+44
+00:02:03,347 --> 00:02:05,930
+bloc tool result sera placé dans un message utilisateur.
+
+45
+00:02:05,950 --> 00:02:08,955
+Le tool result contiendra le résultat
+
+46
+00:02:09,155 --> 00:02:11,818
+de l'exécution d'un outil. Nous alimentons donc essentiellement ce que nous avons reçu
+
+47
+00:02:11,878 --> 00:02:14,662
+de la fonction tool que nous venons d'appeler et nous le renvoyons
+
+48
+00:02:14,722 --> 00:02:17,265
+à Claude. Le bloc tool result aura
+
+49
+00:02:17,306 --> 00:02:19,868
+quelques clés différentes à l'intérieur. Et il est
+
+50
+00:02:20,008 --> 00:02:22,812
+important que vous compreniez exactement ce que font ces clés.
+
+51
+00:02:22,793 --> 00:02:25,637
+La première est probablement la plus délicate à comprendre, l'ID du tool use.
+
+52
+00:02:25,817 --> 00:02:28,439
+Laissez-moi vous expliquer très rapidement ce qu'est l'ID du tool use. Imaginez un instant
+
+53
+00:02:28,479 --> 00:02:31,104
+que nous créons un nouvel outil appelé calculatrice. Et cet
+
+54
+00:02:31,144 --> 00:02:33,787
+outil est destiné à évaluer une expression mathématique. Et
+
+55
+00:02:33,926 --> 00:02:36,670
+puis peut-être qu'un utilisateur envoie un message du type, c'est quoi
+
+56
+00:02:36,691 --> 00:02:39,554
+10 plus 10 ? Et aussi, c'est quoi 30 plus 30 ? Dans
+
+57
+00:02:39,574 --> 00:02:43,019
+ce cas, Claude pourrait vouloir faire deux appels séparés à l'outil
+
+58
+00:02:43,038 --> 00:02:45,562
+calculatrice. Un appel pour résoudre 10 plus 10
+
+59
+00:02:45,622 --> 00:02:48,284
+et un second pour résoudre 30 plus 30. Pour
+
+60
+00:02:48,425 --> 00:02:51,212
+ce faire, Claude répondra avec un message assistant qui a
+
+61
+00:02:51,252 --> 00:02:53,876
+plusieurs blocs tool use à l'intérieur. Donc
+
+62
+00:02:53,997 --> 00:02:56,719
+nous pourrions avoir le bloc tool use un ici, où
+
+63
+00:02:56,740 --> 00:02:59,582
+l'expression que nous devons évaluer est 10 plus 10. Et
+
+64
+00:02:59,603 --> 00:03:02,526
+puis dans le second, nous pourrions avoir une expression de 30 plus 30.
+
+65
+00:03:02,546 --> 00:03:05,310
+Nous exécuterions alors notre outil calculatrice
+
+66
+00:03:05,330 --> 00:03:07,913
+deux fois, une fois pour cette expression et une fois pour cette
+
+67
+00:03:07,953 --> 00:03:10,456
+expression. Et ensuite, nous enverrions une requête de suivi
+
+68
+00:03:10,537 --> 00:03:13,280
+à Claude. Dans notre requête de suivi, nous ajouterions
+
+69
+00:03:13,319 --> 00:03:15,924
+un message utilisateur qui a deux blocs tool result séparés.
+
+70
+00:03:16,063 --> 00:03:18,848
+Donc nous aurions le résultat un et le résultat deux.
+
+71
+00:03:18,968 --> 00:03:21,674
+Maintenant, quand nous renvoyons ces éléments à Claude,
+
+72
+00:03:24,579 --> 00:03:27,383
+Claude doit pouvoir déterminer quel résultat correspond à quelle
+
+73
+00:03:27,424 --> 00:03:30,008
+requête. Donc nous avons la requête un et la requête deux,
+
+74
+00:03:30,049 --> 00:03:32,872
+puis le résultat un et le résultat deux. Claude
+
+75
+00:03:32,893 --> 00:03:35,437
+ne veut pas simplement se fier à l'ordre de ces éléments.
+
+76
+00:03:35,478 --> 00:03:37,981
+Au lieu de cela, il utilisera les
+
+77
+00:03:38,021 --> 00:03:41,048
+IDs. Donc dans le tool use original,
+
+78
+00:03:41,068 --> 00:03:43,873
+nous avons un ID ici de AB3. Et
+
+79
+00:03:43,894 --> 00:03:46,538
+puis dans un second, nous avons l'ID de PO9.
+
+80
+00:03:47,181 --> 00:03:49,686
+Dans notre requête de suivi, que nous renvoyons à Claude, nous devons
+
+81
+00:03:49,705 --> 00:03:52,330
+nous assurer que l'ID, que nous mettons ici, correspond
+
+82
+00:03:52,371 --> 00:03:55,777
+à la sortie. Donc en d'autres termes, PO9
+
+83
+00:03:55,758 --> 00:03:58,302
+étant lié à 30 plus 30, alors nous voudrions nous assurer
+
+84
+00:03:58,342 --> 00:04:00,987
+que PO9 est lié à 60 ici. Et
+
+85
+00:04:01,027 --> 00:04:03,633
+de même, AB3 avec 10 plus 10, nous voudrions
+
+86
+00:04:03,652 --> 00:04:06,699
+l'associer à AB3 avec une sortie de 20. Donc
+
+87
+00:04:06,739 --> 00:04:09,243
+c'est à cela que sert l'ID du tool use. Il nous aide à
+
+88
+00:04:09,283 --> 00:04:11,788
+relier les requêtes de tool use aux sorties
+
+89
+00:04:11,889 --> 00:04:14,508
+de tool result. Les autres propriétés
+
+90
+00:04:14,588 --> 00:04:17,392
+ici dont vous devez être conscient sont le contenu, donc demandez-moi quelle que soit la
+
+91
+00:04:17,473 --> 00:04:20,016
+sortie que vous obtenez de votre fonction tool. Même si
+
+92
+00:04:20,036 --> 00:04:22,538
+votre fonction tool renvoie quelque chose comme un nombre ou
+
+93
+00:04:22,559 --> 00:04:25,182
+un dictionnaire ou une liste, vous allez simplement le convertir
+
+94
+00:04:25,202 --> 00:04:27,886
+en une chaîne de caractères, généralement en convertissant en JSON simple.
+
+95
+00:04:27,925 --> 00:04:30,428
+Et enfin, facultativement, nous pouvons
+
+96
+00:04:30,529 --> 00:04:33,033
+également inclure un champ is_error. Si
+
+97
+00:04:33,153 --> 00:04:35,716
+quelque chose se passe mal lors de l'exécution de votre fonction tool, vous définirez cela sur
+
+98
+00:04:35,755 --> 00:04:38,639
+true. Par défaut, il est toujours false.
+
+99
+00:04:38,721 --> 00:04:41,345
+Maintenant que nous avons une meilleure idée de ce qu'est ce bloc tool result,
+
+100
+00:04:41,384 --> 00:04:43,927
+je veux vous rappeler rapidement ce que nous devons
+
+101
+00:04:43,968 --> 00:04:46,471
+faire ensuite. Nous venons de recevoir un
+
+102
+00:04:46,531 --> 00:04:49,134
+message assistant de Claude qui nous a demandé d'exécuter un outil.
+
+103
+00:04:49,673 --> 00:04:52,297
+Nous savons que c'était pour exécuter un outil car il y avait un bloc tool use
+
+104
+00:04:52,357 --> 00:04:55,079
+à l'intérieur. Nous avons ensuite exécuté notre outil
+
+105
+00:04:55,180 --> 00:04:58,002
+avec les arguments fournis. Donc maintenant que nous avons le résultat
+
+106
+00:04:58,142 --> 00:05:00,665
+de la fonction tool, nous devons faire une requête de suivi
+
+107
+00:05:00,706 --> 00:05:03,310
+à Claude. Dans cette requête,
+
+108
+00:05:03,329 --> 00:05:05,874
+nous allons inclure notre historique de messages complet. Donc
+
+109
+00:05:05,913 --> 00:05:08,819
+ce sera notre message utilisateur original, le message de l'assistant
+
+110
+00:05:08,858 --> 00:05:11,362
+avec un bloc tool use à l'intérieur. Et maintenant
+
+111
+00:05:11,403 --> 00:05:14,108
+nous allons ajouter un message supplémentaire, un
+
+112
+00:05:14,228 --> 00:05:16,831
+message utilisateur qui a un bloc tool-result.
+
+113
+00:05:16,992 --> 00:05:20,338
+C'est ce dont nous venons de parler. Donc c'est ce truc ici.
+
+114
+00:05:20,622 --> 00:05:23,146
+À l'intérieur de ce bloc tool result, il y aura le résultat de l'
+
+115
+00:05:23,286 --> 00:05:26,009
+appel de fonction réel. Revenons donc à notre notebook
+
+116
+00:05:26,170 --> 00:05:28,814
+et nous allons obtenir notre liste de messages et ajouter ce nouveau
+
+117
+00:05:28,975 --> 00:05:31,478
+message utilisateur avec le bloc tool result
+
+118
+00:05:31,499 --> 00:05:34,182
+dedans. D'accord, retournons dans mon notebook. Je vais
+
+119
+00:05:34,202 --> 00:05:36,706
+prendre ma liste de messages. Je vais
+
+120
+00:05:36,807 --> 00:05:39,329
+ajouter un nouveau message avec le rôle
+
+121
+00:05:39,630 --> 00:05:42,649
+de user. Et ensuite un contenu
+
+122
+00:05:42,689 --> 00:05:45,437
+liste qui contiendra un seul bloc, il
+
+123
+00:05:45,458 --> 00:05:47,985
+conviendra un bloc tool result. Nous lui donnerons
+
+124
+00:05:48,004 --> 00:05:50,673
+un type de tool underscore
+
+125
+00:05:50,713 --> 00:05:53,302
+result. Un tool use
+
+126
+00:05:53,502 --> 00:05:56,148
+ID qui correspond à l'ID de ce
+
+127
+00:05:56,288 --> 00:05:59,053
+bloc tool use ici. Pour accéder
+
+128
+00:05:59,093 --> 00:06:01,860
+à cet ID ici, nous ferons référence à
+
+129
+00:06:03,021 --> 00:06:05,706
+response content 1.ID.
+
+130
+00:06:06,288 --> 00:06:08,872
+Et quand je mettrai ça, je recevrai à nouveau une erreur de type.
+
+131
+00:06:09,314 --> 00:06:11,858
+Rappelez-vous, nous allons ignorer les erreurs de type pour l'instant. Nous
+
+132
+00:06:11,879 --> 00:06:15,083
+allons l'ignorer et nous la corrigerons très bientôt. J'ajouterai
+
+133
+00:06:15,103 --> 00:06:17,786
+alors du contenu. Donc ce sera le
+
+134
+00:06:17,826 --> 00:06:20,728
+résultat de l'appel de ma fonction ici. Donc
+
+135
+00:06:20,788 --> 00:06:23,411
+je vais assigner le résultat de l'appel de get current
+
+136
+00:06:23,451 --> 00:06:25,954
+date time à, disons, result.
+
+137
+00:06:26,975 --> 00:06:29,478
+Je vais relancer ça. Et puis je
+
+138
+00:06:29,579 --> 00:06:33,283
+ferai référence à content result. Et
+
+139
+00:06:33,302 --> 00:06:36,225
+enfin, lorsque nous avons exécuté cette fonction, il n'y a pas eu d'erreur. Donc
+
+140
+00:06:36,266 --> 00:06:39,108
+je mettrai is error false,
+
+141
+00:06:39,129 --> 00:06:41,932
+ce n'est pas strictement nécessaire, car c'est la valeur par défaut, mais je
+
+142
+00:06:41,971 --> 00:06:44,627
+le mettrai quand même. Ok,
+
+143
+00:06:44,648 --> 00:06:47,512
+maintenant que nous avons mis à jour notre liste de messages, je
+
+144
+00:06:47,531 --> 00:06:50,240
+vais imprimer la liste. juste
+
+145
+00:06:50,259 --> 00:06:52,863
+pour m'assurer que nous faisons tout correctement. Donc maintenant nous
+
+146
+00:06:52,923 --> 00:06:55,447
+avons tout notre historique de conversation ici. Nous avons la
+
+147
+00:06:55,507 --> 00:06:58,151
+requête utilisateur originale. Nous avons la requête de Claude
+
+148
+00:06:58,211 --> 00:07:00,894
+pour que nous utilisions un outil. Et maintenant nous avons ajouté
+
+149
+00:07:00,913 --> 00:07:03,737
+un nouveau message utilisateur qui a un bloc
+
+150
+00:07:03,858 --> 00:07:06,360
+tool result. Donc maintenant la dernière
+
+151
+00:07:06,401 --> 00:07:08,925
+chose que vous devez faire est de prendre cette liste de messages et de l'envoyer
+
+152
+00:07:08,964 --> 00:07:11,627
+à Claude. Je vais ajouter une autre cellule de code
+
+153
+00:07:11,687 --> 00:07:14,432
+ici en bas. Et encore une fois, appeler Claude
+
+154
+00:07:15,033 --> 00:07:17,755
+messages create avec mon modèle
+
+155
+00:07:19,077 --> 00:07:21,975
+max_tokens. la
+
+156
+00:07:22,014 --> 00:07:24,619
+liste de messages. Et puis chaque fois que nous faisons une requête de suivi
+
+157
+00:07:24,639 --> 00:07:27,463
+qui inclut une utilisation d'outil, nous devons également
+
+158
+00:07:27,502 --> 00:07:30,007
+inclure le schéma d'outil original. Même si nous
+
+159
+00:07:30,047 --> 00:07:32,610
+n'utiliserons probablement aucun outil ici, nous devons quand même dire
+
+160
+00:07:32,670 --> 00:07:35,355
+à Claude l'existence de cet outil parce que nous
+
+161
+00:07:35,375 --> 00:07:37,978
+y faisons référence dans le bloc tool use ici
+
+162
+00:07:38,019 --> 00:07:41,184
+et dans le bloc tool result ici aussi. Donc
+
+163
+00:07:41,223 --> 00:07:43,927
+nous devons nous assurer que nous incluons toujours notre liste d'outils, qui
+
+164
+00:07:43,947 --> 00:07:47,132
+serait une liste de schémas get current date
+
+165
+00:07:47,153 --> 00:07:49,737
+time. Et
+
+166
+00:07:49,757 --> 00:07:52,541
+c'est tout. Exécutons donc cela. Et
+
+167
+00:07:52,562 --> 00:07:55,144
+nous devrions voir une réponse finale de Claude. Et
+
+168
+00:07:55,185 --> 00:07:57,708
+la voilà. Voici notre réponse finale. Nous avons
+
+169
+00:07:57,728 --> 00:08:00,411
+un bloc texte qui dit que l'heure actuelle est 15h04.
+
+170
+00:08:01,572 --> 00:08:04,096
+Eh bien, c'est un appel d'outil réussi. Donc nous avons
+
+171
+00:08:04,115 --> 00:08:06,759
+parcouru tout le processus. Faisons une révision très rapide.
+
+172
+00:08:06,798 --> 00:08:09,362
+Tout a commencé par nous qui avons écrit une fonction d'outil
+
+173
+00:08:09,422 --> 00:08:11,925
+et ensuite écrit un schéma d'outil pour la décrire.
+
+174
+00:08:12,386 --> 00:08:15,048
+Le but du schéma d'outil était d'aider Claude à comprendre les différents
+
+175
+00:08:15,088 --> 00:08:18,353
+outils disponibles pour lui et comment appeler ces différents outils.
+
+176
+00:08:18,333 --> 00:08:20,915
+Nous devons inclure ce schéma d'outil avec chaque requête que
+
+177
+00:08:20,935 --> 00:08:23,778
+nous faisons à partir de maintenant. C'est pourquoi je le montre ici et
+
+178
+00:08:23,819 --> 00:08:26,360
+ici aussi. Lorsque Claude nous a répondu, il
+
+179
+00:08:26,401 --> 00:08:29,064
+a renvoyé un message assistant qui avait deux blocs séparés
+
+180
+00:08:29,103 --> 00:08:31,826
+à l'intérieur. Donc un bloc texte ici et
+
+181
+00:08:31,867 --> 00:08:34,629
+un bloc tool use ici. Le bloc texte est destiné
+
+182
+00:08:34,669 --> 00:08:37,231
+à être affiché à un utilisateur, afin que l'utilisateur comprenne ce qui se passe.
+
+183
+00:08:37,351 --> 00:08:39,875
+Et le bloc tool use inclut
+
+184
+00:08:39,894 --> 00:08:42,677
+des informations sur un outil que Claude veut appeler. Donc
+
+185
+00:08:42,697 --> 00:08:45,200
+il inclut le nom de l'outil qu'il veut appeler ainsi que certains
+
+186
+00:08:45,340 --> 00:08:47,883
+arguments d'entrée. Ensuite, sur notre serveur,
+
+187
+00:08:48,003 --> 00:08:50,567
+nous avons exécuté la fonction tool, et ensuite
+
+188
+00:08:50,586 --> 00:08:53,110
+nous avons envoyé une requête de suivi à Claude. La
+
+189
+00:08:53,149 --> 00:08:55,972
+requête de suivi comprenait tout l'historique de la conversation, ainsi
+
+190
+00:08:56,013 --> 00:08:58,616
+que la liste des schémas d'outils. Le dernier
+
+191
+00:08:58,657 --> 00:09:01,399
+message dans notre requête était un message utilisateur,
+
+192
+00:09:01,659 --> 00:09:04,384
+qui incluait ensuite un bloc tool result. Le tool
+
+193
+00:09:04,423 --> 00:09:07,006
+result block est utilisé pour informer Claude du résultat
+
+194
+00:09:07,106 --> 00:09:09,870
+de l'exécution d'une fonction tool. Donc à l'intérieur de ce bloc,
+
+195
+00:09:09,910 --> 00:09:12,553
+nous avons mis l'heure actuelle, qui est ce que Claude demandait vraiment
+
+196
+00:09:12,614 --> 00:09:15,510
+pour. Claude nous a ensuite envoyé un dernier résultat
+
+197
+00:09:15,812 --> 00:09:18,653
+qui était juste un message assistant avec seulement un bloc texte.
+
+198
+00:09:18,673 --> 00:09:21,251
+Et il a utilisé l'entrée que nous lui avons fournie via
+
+199
+00:09:21,292 --> 00:09:22,360
+ce bloc tool result.

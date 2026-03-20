@@ -1,0 +1,130 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Features of Claude",
+  "section_index": 8,
+  "lesson_number": 53,
+  "lesson_index_in_section": 3,
+  "title": "PDF support",
+  "lesson_type": "video",
+  "lesson_id": "287768",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287768",
+  "saved_at": "2026-03-19T18:15:57.556Z",
+  "media_id": "RY83XMZb",
+  "downloads": [
+    "earth.pdf"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Claude can read and analyze PDF files directly, making it a powerful tool for document processing. This capability works similarly to image processing, but with a few key differences in how you structure your code. Setting Up PDF Processing To process a PDF file with Claude, you'll use nearly identical code to what you'd use for images. The main differences are in the file type specifications and variable names for clarity. Here's how to modify your existing image processing code for PDFs: with ",
+  "video": {
+    "duration": 89,
+    "poster": "https://cdn.jwplayer.com/v2/media/RY83XMZb/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/PHgMuzvM.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/yS6MOxof.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/kpOXwWeR.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/7xLDSJsL.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/CfLj2cSv.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/nXHzleXp.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/7lM1c4PP.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/RY83XMZb-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/RY83XMZb.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/RY83XMZb-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 1626570
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/RY83XMZb-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 1872462
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/RY83XMZb-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 2262401
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/RY83XMZb-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 3329672
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/RY83XMZb-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 1270179
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/RY83XMZb-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 4715826
+      }
+    ]
+  }
+}

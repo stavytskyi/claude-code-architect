@@ -1,0 +1,323 @@
+1
+00:00:00,031 --> 00:00:02,576
+Nós colocamos alguma funcionalidade dentro do nosso MCP
+
+2
+00:00:02,596 --> 00:00:05,261
+server, mas não temos ideia se funciona, então seria muito
+
+3
+00:00:05,301 --> 00:00:07,985
+bom se pudéssemos testar isso de alguma forma. Acontece que
+
+4
+00:00:08,147 --> 00:00:11,032
+usando este Python SDK, nós automaticamente
+
+5
+00:00:11,071 --> 00:00:13,577
+temos acesso a um depurador no navegador, então
+
+6
+00:00:13,617 --> 00:00:16,722
+podemos garantir que este servidor está funcionando como esperado.
+
+7
+00:00:16,702 --> 00:00:19,446
+Deixe-me mostrar rapidamente como usá-lo. De volta ao
+
+8
+00:00:19,507 --> 00:00:22,571
+meu terminal, eu me certifiquei de que meu ambiente Python
+
+9
+00:00:22,672 --> 00:00:25,577
+está ativado. Lembrem-se, o documento ReadMe
+
+10
+00:00:25,617 --> 00:00:28,181
+detalha o comando exato para executar
+
+11
+00:00:28,221 --> 00:00:31,486
+para garantir que você ativou esse ambiente. Uma vez que
+
+12
+00:00:31,527 --> 00:00:34,771
+você tenha certeza de que está ativado, executaremos MCP,
+
+13
+00:00:35,232 --> 00:00:37,877
+Dev, e então o nome do arquivo que contém
+
+14
+00:00:37,896 --> 00:00:41,783
+nosso servidor. Neste caso, é MCPServer.py.
+
+15
+00:00:42,909 --> 00:00:45,695
+Depois que eu executar isso, serei informado de que tenho um servidor escutando
+
+16
+00:00:45,795 --> 00:00:48,381
+na porta 6277, e receberei um endereço
+
+17
+00:00:48,643 --> 00:00:51,188
+direto para acessá-lo.
+
+18
+00:00:51,207 --> 00:00:54,094
+Vou abrir esse endereço no meu navegador. E
+
+19
+00:00:54,155 --> 00:00:56,941
+uma vez que você vá até lá, verá algo como isto. Este
+
+20
+00:00:57,000 --> 00:00:59,707
+é o MCP Inspector. Agora, de imediato, há
+
+21
+00:00:59,726 --> 00:01:02,676
+algo importante que eu quero que você entenda aqui. Este inspetor
+
+22
+00:01:02,695 --> 00:01:05,444
+está em desenvolvimento ativo. Então, quando você
+
+23
+00:01:05,563 --> 00:01:08,292
+estiver assistindo a este vídeo, o que você vê na tela agora pode
+
+24
+00:01:08,331 --> 00:01:11,460
+ser muito, muito diferente do que estou mostrando. No entanto,
+
+25
+00:01:11,621 --> 00:01:14,149
+provavelmente ainda terá alguma funcionalidade muito semelhante.
+
+26
+00:01:15,108 --> 00:01:18,031
+No lado esquerdo, você verá um botão Conectar. Isso
+
+27
+00:01:18,072 --> 00:01:20,775
+iniciará seu servidor MCP, aquele arquivo
+
+28
+00:01:20,814 --> 00:01:23,337
+que acabamos de editar. Vou clicar em
+
+29
+00:01:23,399 --> 00:01:26,001
+Conectar, e então imediatamente veremos algumas coisas diferentes
+
+30
+00:01:26,022 --> 00:01:28,745
+aparecerem na tela. Primeiro, quero que você note
+
+31
+00:01:28,784 --> 00:01:31,409
+a barra de menu superior aqui. Ela lista recursos,
+
+32
+00:01:31,569 --> 00:01:34,231
+prompts, ferramentas e outras coisas. Novamente,
+
+33
+00:01:34,251 --> 00:01:36,796
+a UI pode mudar até você assistir a este vídeo,
+
+34
+00:01:37,115 --> 00:01:39,698
+então se você não vir essa barra de menu aqui, tudo o que realmente
+
+35
+00:01:39,739 --> 00:01:42,582
+estamos procurando aqui é alguma seção de Ferramentas.
+
+36
+00:01:43,542 --> 00:01:46,406
+Depois de clicar em Ferramentas, clicarei em Listar Ferramentas,
+
+37
+00:01:46,965 --> 00:01:49,528
+e verei o nome das ferramentas que acabamos de montar.
+
+38
+00:01:50,269 --> 00:01:52,772
+Se eu clicar em uma, o painel direito mudará.
+
+39
+00:01:52,832 --> 00:01:55,335
+E posso usar este painel aqui para
+
+40
+00:01:55,456 --> 00:01:58,060
+invocar manualmente uma de minhas ferramentas para garantir que
+
+41
+00:01:58,120 --> 00:02:00,763
+ela está funcionando como esperado. Então isto
+
+42
+00:02:00,822 --> 00:02:03,465
+é como podemos fazer desenvolvimento em tempo real em nosso servidor MCP
+
+43
+00:02:03,486 --> 00:02:06,030
+sem realmente precisar integrá-lo a uma aplicação real.
+
+44
+00:02:06,150 --> 00:02:08,793
+Para usar
+
+45
+00:02:08,832 --> 00:02:11,336
+a ferramenta Read.Contents, tudo o que precisamos fazer é colocar
+
+46
+00:02:11,376 --> 00:02:13,905
+um ID de documento. Se eu voltar
+
+47
+00:02:13,965 --> 00:02:16,649
+para o meu editor e
+
+48
+00:02:16,710 --> 00:02:19,454
+subir até o dicionário de docs aqui, posso
+
+49
+00:02:19,493 --> 00:02:21,997
+copiar um desses IDs de documento para que eu
+
+50
+00:02:22,038 --> 00:02:26,063
+pegue deposition.md. Eu
+
+51
+00:02:26,084 --> 00:02:28,747
+o colocarei como o doc ID e então clicarei
+
+52
+00:02:28,807 --> 00:02:31,412
+em executar ferramenta. Eu deveria então ver executar
+
+53
+00:02:31,431 --> 00:02:33,975
+ferramenta com sucesso com o conteúdo do documento.
+
+54
+00:02:34,257 --> 00:02:36,820
+E é isso aí. Posso verificar. Então, a mesma
+
+55
+00:02:36,860 --> 00:02:39,669
+string exata é o que vejo ali. Nós
+
+56
+00:02:39,710 --> 00:02:42,235
+podemos usar essa mesma técnica exata para testar a outra
+
+57
+00:02:42,276 --> 00:02:44,800
+ferramenta também. Então, vou mudar para
+
+58
+00:02:44,841 --> 00:02:47,445
+a ferramenta edit document. Agora colocarei
+
+59
+00:02:47,485 --> 00:02:50,091
+meu ID de documento. Minha
+
+60
+00:02:50,231 --> 00:02:52,757
+string antiga que quero substituir, que tal substituir a palavra
+
+61
+00:02:52,796 --> 00:02:55,421
+deposição? Na verdade, tenho uma palavra mais fácil de digitar.
+
+62
+00:02:55,663 --> 00:02:58,228
+Que tal apenas isto? Isso será um pouco mais fácil.
+
+63
+00:02:58,427 --> 00:03:01,419
+Então minha string antiga é esta. Lembre-se,
+
+64
+00:03:01,460 --> 00:03:04,163
+isso será sensível a maiúsculas e minúsculas, e vou substituí-la
+
+65
+00:03:04,223 --> 00:03:07,246
+por um relatório. E
+
+66
+00:03:07,286 --> 00:03:11,350
+se eu executar a ferramenta, receberei um sucesso. Lembre-se,
+
+67
+00:03:11,390 --> 00:03:14,092
+essa ferramenta não retorna o conteúdo do documento,
+
+68
+00:03:14,153 --> 00:03:16,675
+ela apenas edita o documento. Então
+
+69
+00:03:16,716 --> 00:03:19,278
+agora para verificar se a edição foi feita corretamente, eu
+
+70
+00:03:19,318 --> 00:03:22,062
+posso voltar para a ferramenta Read.Contents,
+
+71
+00:03:22,102 --> 00:03:24,623
+executá-la novamente com o mesmo ID de documento
+
+72
+00:03:24,663 --> 00:03:27,206
+e eu devo ver um relatório
+
+73
+00:03:27,347 --> 00:03:30,219
+deposição, e então bla bla bla. Tudo
+
+74
+00:03:30,240 --> 00:03:32,763
+bem, como você pode ver, este inspetor MCP permite
+
+75
+00:03:32,823 --> 00:03:35,706
+que depuremos muito facilmente um servidor MCP
+
+76
+00:03:35,727 --> 00:03:38,469
+que estamos implementando sem realmente precisar integrar
+
+77
+00:03:38,509 --> 00:03:41,413
+o servidor a uma aplicação real. Ao
+
+78
+00:03:41,453 --> 00:03:43,955
+começar a construir seus próprios servidores MCP, eu espero que você
+
+79
+00:03:43,975 --> 00:03:46,479
+use esta ferramenta inspetor bastante. E nós
+
+80
+00:03:46,519 --> 00:03:49,383
+provavelmente a usaremos um pouco mais dentro deste módulo, apenas
+
+81
+00:03:49,402 --> 00:03:52,385
+para garantir que o desenvolvimento do nosso servidor esteja progredindo bem.

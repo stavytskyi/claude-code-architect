@@ -1,0 +1,351 @@
+1
+00:00:00,031 --> 00:00:02,552
+Wir sind mit unserem Projekt fertig, aber bevor wir weitermachen, möchte ich
+
+2
+00:00:02,573 --> 00:00:05,176
+einen kurzen Rückblick auf die drei Server-Primitive geben,
+
+3
+00:00:05,195 --> 00:00:07,937
+die wir gelernt haben. Also Tools, Ressourcen und Prompts.
+
+4
+00:00:08,579 --> 00:00:11,141
+Insbesondere möchte ich bei jedem dieser Punkte etwas Interessantes hervorheben.
+
+5
+00:00:11,180 --> 00:00:14,064
+Nämlich, welcher Teil einer App wirklich
+
+6
+00:00:14,144 --> 00:00:16,666
+für die Ausführung jedes einzelnen verantwortlich ist. Anders ausgedrückt, in
+
+7
+00:00:16,725 --> 00:00:19,228
+einer typischen Anwendung, wer führt wirklich jeden
+
+8
+00:00:19,248 --> 00:00:21,850
+dieser Dinge aus und wer profitiert davon? Nun,
+
+9
+00:00:22,010 --> 00:00:25,114
+wir würden sagen, dass Tools modellgesteuert sind. Das
+
+10
+00:00:25,173 --> 00:00:27,716
+bedeutet, dass Claude allein dafür verantwortlich ist,
+
+11
+00:00:27,775 --> 00:00:30,939
+zu entscheiden, wann ein bestimmtes Tool ausgeführt werden soll. Ressourcen
+
+12
+00:00:30,978 --> 00:00:33,642
+sind appgesteuert. Anders ausgedrückt, Code, der
+
+13
+00:00:33,661 --> 00:00:36,326
+innerhalb Ihrer App läuft, entscheidet,
+
+14
+00:00:36,345 --> 00:00:38,969
+dass er Daten benötigt, die von einer Ressource bereitgestellt werden. Es wird
+
+15
+00:00:38,988 --> 00:00:41,893
+der Code Ihrer App sein, der entscheidet, eine Ressource auszuführen
+
+16
+00:00:42,472 --> 00:00:45,076
+und die zurückgegebenen Daten auf irgendeine Weise zu verwenden, vielleicht
+
+17
+00:00:45,197 --> 00:00:48,140
+indem diese Daten in der Benutzeroberfläche oder ähnlichem verwendet werden. In
+
+18
+00:00:48,179 --> 00:00:50,682
+unserem Fall rufen wir eine Ressource ab und verwenden
+
+19
+00:00:50,723 --> 00:00:53,406
+dann diese Daten in der Benutzeroberfläche, um eine Liste von Autovervollständigungs-
+
+20
+00:00:53,506 --> 00:00:56,216
+Optionen bereitzustellen. Wir rufen auch eine Ressource ab,
+
+21
+00:00:56,517 --> 00:01:00,091
+um einen Prompt zu erweitern. Beides waren tatsächlich anwendungsbezogene
+
+22
+00:01:00,213 --> 00:01:02,722
+Codes, die von Ihnen und mir verfasst wurden, um
+
+23
+00:01:02,783 --> 00:01:05,540
+sie zusammenzustellen. Und schließlich sind Prompts
+
+24
+00:01:05,659 --> 00:01:08,403
+wirklich benutzergesteuert. Also entscheidet ein Benutzer,
+
+25
+00:01:08,424 --> 00:01:11,168
+wann ein Prompt ausgeführt wird. Ein Benutzer kann
+
+26
+00:01:11,289 --> 00:01:13,914
+die Auslösung eines Prompts durch Klicken auf ein Benutzeroberflächen-
+
+27
+00:01:13,993 --> 00:01:16,518
+Element, wie eine Schaltfläche oder eine Menüoption, starten,
+
+28
+00:01:16,959 --> 00:01:19,483
+oder er kann einen Slash-Befehl verwenden, was wir
+
+29
+00:01:19,522 --> 00:01:22,027
+getan haben. Der Grund, warum ich hervorhebe, was jeden
+
+30
+00:01:22,046 --> 00:01:24,932
+davon steuert, ist, Ihnen eine Vorstellung von ihrem Zweck zu geben.
+
+31
+00:01:24,912 --> 00:01:27,474
+Wenn Sie also jemals Claude neue Fähigkeiten hinzufügen müssen,
+
+32
+00:01:27,575 --> 00:01:30,299
+dann werden Sie wahrscheinlich einige Tools in Ihrem MCP-Server implementieren wollen oder
+
+33
+00:01:30,478 --> 00:01:33,343
+die Tools eines Servers über
+
+34
+00:01:33,483 --> 00:01:36,025
+Ihren MCP-Client konsumieren. Wenn Sie jemals
+
+35
+00:01:36,066 --> 00:01:38,688
+Daten in Ihre App bekommen möchten, um Inhalte
+
+36
+00:01:38,748 --> 00:01:41,352
+in der Benutzeroberfläche oder Ähnliches anzuzeigen, dann
+
+37
+00:01:41,412 --> 00:01:43,956
+möchten Sie wahrscheinlich eine Ressource verwenden. Und wenn Sie jemals
+
+38
+00:01:43,995 --> 00:01:46,679
+eine Art vordefinierten Workflow implementieren möchten, dann
+
+39
+00:01:46,879 --> 00:01:49,563
+suchen Sie wahrscheinlich nach Prompts. Nun,
+
+40
+00:01:49,623 --> 00:01:52,272
+Sie können Beispiele für all diese Ideen in
+
+41
+00:01:52,293 --> 00:01:55,102
+der offiziellen Claude-Oberfläche unter
+
+42
+00:01:55,182 --> 00:01:57,689
+Claude.ai sehen. Hier ist, wie es gerade aussieht
+
+43
+00:01:57,790 --> 00:02:00,299
+für mich. Sie werden bemerken, dass unter der
+
+44
+00:02:00,338 --> 00:02:02,841
+Haupt-Chat-Eingabe einige Schaltflächen sind. Wenn
+
+45
+00:02:03,001 --> 00:02:05,745
+ich auf eine klicke und dann auf eines dieser
+
+46
+00:02:05,864 --> 00:02:08,487
+Beispiele klicke, werden Sie sehen, dass ich sofort
+
+47
+00:02:08,527 --> 00:02:11,131
+in einen Chat eingetaucht bin. Das war also eine benutzergesteuerte
+
+48
+00:02:11,151 --> 00:02:14,174
+Aktion. Ich, als Benutzer, habe beschlossen, diesen
+
+49
+00:02:14,213 --> 00:02:16,917
+speziellen Workflow zu starten, und ich verwende einen Prompt, der
+
+50
+00:02:16,977 --> 00:02:19,479
+wahrscheinlich bereits im Voraus geschrieben wurde
+
+51
+00:02:22,362 --> 00:02:24,985
+und möglicherweise auf irgendeine Weise optimiert wurde. Also
+
+52
+00:02:25,006 --> 00:02:27,568
+um diese Liste von Schaltflächen dort zu implementieren, würden wir wahrscheinlich eine
+
+53
+00:02:27,588 --> 00:02:30,512
+Reihe verschiedener Prompts innerhalb eines MCP-Servers
+
+54
+00:02:30,551 --> 00:02:33,637
+zusammenstellen. Wenn ich ebenso zurückgehe und
+
+55
+00:02:33,697 --> 00:02:36,562
+vielleicht auf diesen kleinen Reiter hier klicke, auf den Plus-Button,
+
+56
+00:02:36,582 --> 00:02:39,087
+sehen Sie, dass ich eine Schaltfläche "Aus Google Drive hinzufügen" habe.
+
+57
+00:02:39,508 --> 00:02:42,054
+Ich werde nicht darauf klicken, da dies einige meiner internen
+
+58
+00:02:42,093 --> 00:02:44,800
+Dokumente anzeigen würde. Aber wenn ich auf diese Schaltfläche klicke, werde ich einige
+
+59
+00:02:44,860 --> 00:02:48,447
+Dokumente sehen, die ich diesem Chat als Kontext hinzufügen kann.
+
+60
+00:02:48,628 --> 00:02:51,174
+Zu wissen, welche Dokumente tatsächlich in dieser Liste gerendert werden sollen,
+
+61
+00:02:51,435 --> 00:02:53,960
+und dann wann immer ich auf eines klicke, automatisch dessen Inhalt
+
+62
+00:02:54,241 --> 00:02:56,825
+in den Kontext dieses Chats eingefügt wird, das ist alles
+
+63
+00:02:56,866 --> 00:02:59,551
+anwendungsbezogener Code. Also ist es ausschließlich
+
+64
+00:02:59,592 --> 00:03:02,236
+die Anwendung, die die Liste der hier zu rendernden Dokumente kennen muss.
+
+65
+00:03:02,277 --> 00:03:04,842
+Und das sind wiederum spezifisch
+
+66
+00:03:04,883 --> 00:03:07,508
+UI-bezogene Elemente. Also zur Implementierung
+
+67
+00:03:07,548 --> 00:03:10,173
+dieser Liste von Dokumenten aus Google Drive, würde ich wahrscheinlich
+
+68
+00:03:10,193 --> 00:03:12,818
+danach suchen, eine Ressource in einem MCP-Server zu implementieren. Und dann, schließlich, wenn ich
+
+69
+00:03:15,483 --> 00:03:18,087
+eine Nachricht an diesen Chat eingebe, wie zum Beispiel:
+
+70
+00:03:18,587 --> 00:03:21,133
+"Was ist 3 hoch 2? Verwenden Sie JavaScript, um den Wert zu berechnen
+
+71
+00:03:21,353 --> 00:03:24,158
+und senden Sie ihn ab", dann erwarte ich klar, dass Claude
+
+72
+00:03:24,199 --> 00:03:26,723
+irgendwie JavaScript-Code ausführt, was
+
+73
+00:03:26,984 --> 00:03:29,639
+wahrscheinlich über ein Tool geschehen würde. In
+
+74
+00:03:29,680 --> 00:03:32,949
+diesem Fall war die Entscheidung, ein Tool zu verwenden, zu 100 % modell-
+
+75
+00:03:32,989 --> 00:03:35,575
+gesteuert. Es ist das Modell, das sich entschieden hat, eine
+
+76
+00:03:35,616 --> 00:03:38,403
+JavaScript-Tool-Ausführung zu nutzen. Um so etwas
+
+77
+00:03:38,424 --> 00:03:41,312
+in einem MCP-Server zu implementieren, würden wir wahrscheinlich
+
+78
+00:03:41,372 --> 00:03:43,998
+wollen, Sie haben es erraten, ein Tool bereitstellen.
+
+79
+00:03:45,058 --> 00:03:47,622
+Das sind also insgesamt unsere drei verschiedenen Server-
+
+80
+00:03:47,662 --> 00:03:50,165
+Primitive. Und jeder ist wirklich dazu gedacht,
+
+81
+00:03:50,186 --> 00:03:53,129
+von einem anderen Teil Ihrer gesamten Anwendung verwendet zu werden.
+
+82
+00:03:53,590 --> 00:03:56,213
+Also haben wir Tools, die generell Ihr Modell bedienen werden,
+
+83
+00:03:56,754 --> 00:03:59,437
+Ressourcen, die generell Ihre App bedienen werden,
+
+84
+00:03:59,457 --> 00:04:02,602
+und Prompts, die Ihre Benutzer bedienen werden. Und
+
+85
+00:04:02,622 --> 00:04:05,286
+noch einmal, dies sind allgemeine Richtlinien. Und der einzige Grund,
+
+86
+00:04:05,346 --> 00:04:07,889
+warum ich sie erwähnt habe, ist, Ihnen ein Gefühl dafür zu geben, wann
+
+87
+00:04:07,930 --> 00:04:10,652
+Sie jede dieser Primitive verwenden sollten, je nachdem, was
+
+88
+00:04:10,712 --> 00:04:11,995
+Sie erstellen möchten.

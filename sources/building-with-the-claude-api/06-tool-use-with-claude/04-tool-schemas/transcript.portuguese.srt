@@ -1,0 +1,339 @@
+1
+00:00:00,031 --> 00:00:02,596
+Agora que temos nossa função de ferramenta montada, vamos
+
+2
+00:00:02,636 --> 00:00:05,182
+avançar para a etapa dois, que é onde vamos escrever
+
+3
+00:00:05,222 --> 00:00:07,968
+um esquema JSON. Vamos eventualmente enviar
+
+4
+00:00:08,007 --> 00:00:10,612
+toda essa configuração para o Claude. O Claude vai usar
+
+5
+00:00:10,653 --> 00:00:13,239
+isso para entender as diferentes funções de ferramenta que estão disponíveis e os
+
+6
+00:00:13,259 --> 00:00:15,984
+diferentes argumentos que devem ser fornecidos a essas funções de ferramenta
+
+7
+00:00:16,024 --> 00:00:18,708
+também. A primeira coisa que quero que você entenda aqui
+
+8
+00:00:18,748 --> 00:00:21,853
+é exatamente do que se trata o esquema JSON. Então
+
+9
+00:00:21,893 --> 00:00:24,437
+todo este objeto que você vê no lado direito, isso não é
+
+10
+00:00:24,516 --> 00:00:27,902
+tecnicamente um esquema JSON em si. Em vez disso,
+
+11
+00:00:28,001 --> 00:00:30,524
+no topo, há um nome e uma descrição. Vou dizer a você
+
+12
+00:00:30,545 --> 00:00:33,048
+o que são essas coisas em um momento. Abaixo disso,
+
+13
+00:00:33,128 --> 00:00:35,753
+há uma chave chamada `input_schema`. E então
+
+14
+00:00:35,832 --> 00:00:38,817
+atribuído a isso está aquele dicionário ali. O que
+
+15
+00:00:38,857 --> 00:00:41,442
+eu acabei de destacar, isso é tecnicamente o que é um
+
+16
+00:00:41,481 --> 00:00:44,027
+esquema JSON. Então, novamente, deixe-me dar um pouco
+
+17
+00:00:44,046 --> 00:00:46,832
+mais de contexto. A ideia do esquema JSON
+
+18
+00:00:46,972 --> 00:00:49,595
+não está especificamente ligada a modelos de linguagem ou chamadas
+
+19
+00:00:49,615 --> 00:00:52,159
+de ferramentas ou algo assim. O esquema JSON
+
+20
+00:00:52,219 --> 00:00:54,764
+é uma especificação de validação de dados. Então
+
+21
+00:00:54,804 --> 00:00:57,448
+é um conjunto de regras que podem ser usadas para validar qualquer tipo
+
+22
+00:00:57,548 --> 00:01:00,152
+de dados JSON. Então, novamente, não está especificamente
+
+23
+00:01:00,231 --> 00:01:02,774
+ligado a modelos de linguagem ou ferramentas ou algo assim.
+
+24
+00:01:03,155 --> 00:01:05,759
+A comunidade de modelos de linguagem decidiu em algum momento que
+
+25
+00:01:05,920 --> 00:01:08,483
+o esquema JSON é apenas uma forma realmente conveniente de
+
+26
+00:01:08,522 --> 00:01:11,186
+conectar e lidar com chamadas de ferramentas. Esta é uma
+
+27
+00:01:11,346 --> 00:01:14,290
+tecnologia amplamente compreendida que existe há muitos,
+
+28
+00:01:14,331 --> 00:01:16,856
+muitos anos. Agora, neste ponto, eu ainda não
+
+29
+00:01:16,876 --> 00:01:19,864
+expliquei realmente do que se trata o esquema JSON. Então,
+
+30
+00:01:19,944 --> 00:01:22,533
+no total, esta coisa é usada para informar ao Claude
+
+31
+00:01:22,692 --> 00:01:25,219
+sobre as diferentes ferramentas que estão disponíveis para ele. Nós vamos
+
+32
+00:01:25,239 --> 00:01:28,087
+fornecer um nome para a ferramenta, então neste caso pode ser GetWeather,
+
+33
+00:01:28,509 --> 00:01:31,156
+e então uma descrição para a ferramenta. Esta descrição
+
+34
+00:01:31,195 --> 00:01:33,762
+serve para dizer ao Claude o que a ferramenta faz, quando
+
+35
+00:01:33,802 --> 00:01:36,867
+usá-la e que tipo de dados ela vai retornar. A melhor
+
+36
+00:01:36,888 --> 00:01:39,534
+prática é garantir que você tenha uma descrição de cerca de três a
+
+37
+00:01:39,593 --> 00:01:42,239
+quatro frases de comprimento. Então, mesmo que aqui eu esteja mostrando
+
+38
+00:01:42,338 --> 00:01:44,965
+apenas "retrieved current weather", na realidade, eu definitivamente
+
+39
+00:01:45,045 --> 00:01:48,067
+gostaria de ter uma descrição muito mais longa do que esta. Então,
+
+40
+00:01:48,569 --> 00:01:51,114
+sob esta chave `input_schema` estará o esquema JSON
+
+41
+00:01:51,194 --> 00:01:53,780
+real. Isso vai descrever os
+
+42
+00:01:53,819 --> 00:01:56,926
+diferentes argumentos que devem ser passados para a nossa função. Então
+
+43
+00:01:57,025 --> 00:01:59,870
+neste exemplo, voltando aqui, se eu tivesse uma função `get_weather`
+
+44
+00:02:00,012 --> 00:02:02,516
+que recebesse apenas uma localização, eu colocaria
+
+45
+00:02:02,536 --> 00:02:05,402
+aqui no `input_schema` um argumento de localização,
+
+46
+00:02:05,421 --> 00:02:08,206
+que precisa ser uma string, e aqui está uma descrição do propósito
+
+47
+00:02:08,348 --> 00:02:11,231
+desse argumento. Novamente, gostaríamos que essa descrição
+
+48
+00:02:11,372 --> 00:02:14,094
+do argumento também tivesse cerca de três a quatro frases
+
+49
+00:02:14,155 --> 00:02:16,737
+de comprimento, e ajudasse o Claude a entender exatamente o que
+
+50
+00:02:16,777 --> 00:02:19,580
+este argumento controla e como ele afeta a chamada geral da função.
+
+51
+00:02:19,621 --> 00:02:22,384
+Agora, como eu mencionei, pode ser um pouco intimidador
+
+52
+00:02:22,465 --> 00:02:25,448
+pensar que você tem que escrever toda essa configuração sozinho. Felizmente,
+
+53
+00:02:25,568 --> 00:02:28,431
+eu tenho um truque que vai te ajudar a escrever um esquema JSON quase perfeito
+
+54
+00:02:28,471 --> 00:02:31,014
+para cada ferramenta que você montar. Então, deixe-me mostrar o truque. Primeiro,
+
+55
+00:02:31,054 --> 00:02:33,737
+vou voltar para o meu editor e encontrar a nossa
+
+56
+00:02:33,818 --> 00:02:36,521
+função de ferramenta. Para nós, é a função `get_current_date_time`.
+
+57
+00:02:36,622 --> 00:02:39,125
+Então eu vou levar isso para uma janela do Claude. Então estou no Claude.ai
+
+58
+00:02:39,145 --> 00:02:42,389
+aqui. Vou escrever um prompt muito simples. Vou
+
+59
+00:02:42,490 --> 00:02:45,996
+pedir ao Claude para escrever um esquema JSON válido
+
+60
+00:02:46,036 --> 00:02:48,800
+para fins de chamada de ferramenta para esta função.
+
+61
+00:02:48,819 --> 00:02:51,484
+E então também vou pedir ao Claude para Seguir
+
+62
+00:02:51,644 --> 00:02:54,328
+as melhores práticas listadas na
+
+63
+00:02:54,367 --> 00:02:57,573
+documentação anexa. Então
+
+64
+00:02:57,557 --> 00:03:02,211
+vou copiar todo o texto aqui, voltar para a minha janela do Claude, colar
+
+65
+00:03:02,231 --> 00:03:04,754
+como um anexo e executar isso. O Claude
+
+66
+00:03:04,895 --> 00:03:07,538
+vai então responder com provavelmente um esquema JSON muito forte. Então vou copiar
+
+67
+00:03:07,557 --> 00:03:10,080
+isso, levar de volta para o meu editor, e
+
+68
+00:03:10,120 --> 00:03:12,643
+vou colar isso bem embaixo da minha função `get_current_date_time` existente.
+
+69
+00:03:12,682 --> 00:03:15,665
+Então eu vou dizer `get_current_date_time_schema`,
+
+70
+00:03:15,686 --> 00:03:18,348
+assim. Agora, um padrão de nomenclatura que gosto de usar aqui,
+
+71
+00:03:18,408 --> 00:03:21,131
+vou dar à minha função de ferramenta o nome que eu quiser, e então o esquema para corresponder
+
+72
+00:03:21,151 --> 00:03:23,713
+será `_schema`. Então o mesmo nome, `_schema`.
+
+73
+00:03:23,774 --> 00:03:26,917
+E isso torna muito mais fácil acompanhar meus
+
+74
+00:03:26,997 --> 00:03:29,680
+diferentes esquemas. Há uma última coisa que vou fazer.
+
+75
+00:03:29,740 --> 00:03:32,288
+No topo da célula, vou adicionar um import de
+
+76
+00:03:32,348 --> 00:03:35,253
+`anthropic.types`. Vou importar
+
+77
+00:03:35,294 --> 00:03:38,098
+`tool_param`. Vou pegar
+
+78
+00:03:38,259 --> 00:03:40,865
+este `tool_param` e envolvê-lo em torno deste dicionário inteiro.
+
+79
+00:03:40,884 --> 00:03:43,569
+Então, vou colocar aqui `tool_param`, parênteses
+
+80
+00:03:43,590 --> 00:03:46,093
+de abertura, e então um parêntese de fechamento aqui embaixo.
+
+81
+00:03:46,414 --> 00:03:49,460
+Adicionar este `tool_param`
+
+82
+00:03:49,741 --> 00:03:52,346
+não é estritamente necessário. Em outras palavras, nosso código
+
+83
+00:03:52,365 --> 00:03:56,694
+ainda vai funcionar sem ele, mas vai prevenir um erro de tipo
+
+84
+00:03:56,735 --> 00:03:59,520
+mais tarde, quando eventualmente pegarmos este esquema e fizermos
+
+85
+00:03:59,680 --> 00:04:02,224
+uso dele.

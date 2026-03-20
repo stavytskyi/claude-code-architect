@@ -1,0 +1,251 @@
+1
+00:00:00,031 --> 00:00:02,593
+Notre dernière tâche majeure consiste à implémenter une fonctionnalité
+
+2
+00:00:02,673 --> 00:00:05,296
+à l'intérieur de notre client MCP et à nous permettre de lister
+
+3
+00:00:05,355 --> 00:00:07,918
+tous les différents prompts définis dans le MCP
+
+4
+00:00:07,937 --> 00:00:10,461
+serveur et également d'obtenir un prompt particulier
+
+5
+00:00:10,820 --> 00:00:13,663
+avec des variables interpolées. Donc
+
+6
+00:00:13,704 --> 00:00:16,245
+implémentons d'abord la liste des prompts. Je vais supprimer le
+
+7
+00:00:16,385 --> 00:00:19,009
+commentaire et le remplacer par un résultat est
+
+8
+00:00:19,088 --> 00:00:21,631
+attente, self, session,
+
+9
+00:00:22,411 --> 00:00:24,974
+lister les prompts, et ensuite je retournerai
+
+10
+00:00:25,254 --> 00:00:28,097
+résultat dot prompts. Et c'est à peu près tout.
+
+11
+00:00:28,481 --> 00:00:31,027
+Et puis, obtenir un prompt. Pour être clair, quand nous obtenons un
+
+12
+00:00:31,068 --> 00:00:34,094
+prompt individuel, nous recevrons un certain nombre d'arguments.
+
+13
+00:00:34,636 --> 00:00:37,201
+Ces arguments apparaîtront éventuellement
+
+14
+00:00:37,341 --> 00:00:40,069
+dans notre fonction de prompt. Par exemple, dans
+
+15
+00:00:40,109 --> 00:00:43,095
+un formatage de document ici, nous nous attendons à recevoir un document
+
+16
+00:00:43,256 --> 00:00:45,831
+ID. Dans ces args
+
+17
+00:00:45,972 --> 00:00:48,594
+dictionnaire, il est attendu qu'il y ait une clé document
+
+18
+00:00:48,695 --> 00:00:51,258
+ID. Et cela sera transmis à
+
+19
+00:00:51,298 --> 00:00:53,881
+la fonction appropriée ici. Et ensuite, nous obtiendrons cette
+
+20
+00:00:53,941 --> 00:00:56,543
+valeur interpolée dans le prompt lui-même. Donc
+
+21
+00:00:56,603 --> 00:00:59,347
+dans la fonction get prompt, j'obtiendrai un résultat
+
+22
+00:01:00,307 --> 00:01:03,692
+de self session, get
+
+23
+00:01:03,951 --> 00:01:06,515
+prompt. Je passerai le nom du prompt. C'est le
+
+24
+00:01:06,575 --> 00:01:09,097
+nom du prompt que je veux récupérer. Et ensuite, je passerai les
+
+25
+00:01:09,218 --> 00:01:12,123
+arguments. Et ensuite, je retournerai result
+
+26
+00:01:12,164 --> 00:01:14,769
+dot messages. Ce sont donc les messages de retour
+
+27
+00:01:14,829 --> 00:01:17,396
+qui forment une sorte de conversation que nous voulons
+
+28
+00:01:17,475 --> 00:01:20,102
+fournir directement à Claude. Et c'est
+
+29
+00:01:20,183 --> 00:01:22,789
+tout. C'est tout ce que nous avons à faire pour notre client. Donc
+
+30
+00:01:22,828 --> 00:01:26,156
+maintenant, nous pouvons tester cela dans la CLI elle-même. Je
+
+31
+00:01:26,197 --> 00:01:30,733
+reviens en arrière, relance le projet et
+
+32
+00:01:30,772 --> 00:01:33,337
+maintenant, si je tape une barre oblique ici, je verrai que je
+
+33
+00:01:33,358 --> 00:01:36,143
+peux accéder à cette commande de formatage. Maintenant, le formatage
+
+34
+00:01:36,162 --> 00:01:39,087
+est juste le nom du prompt que nous allons appeler.
+
+35
+00:01:39,608 --> 00:01:42,253
+Donc si je le sélectionne et que je tape sur espace, je
+
+36
+00:01:42,272 --> 00:01:44,938
+serai invité à sélectionner l'un des différents documents et
+
+37
+00:01:44,977 --> 00:01:47,983
+je prendrai plan.md. J'appuie sur Entrée.
+
+38
+00:01:48,688 --> 00:01:51,191
+Et puis nous prenons tout ce prompt, vraiment juste
+
+39
+00:01:51,251 --> 00:01:53,834
+ce seul message utilisateur, et nous le fournissons directement
+
+40
+00:01:53,956 --> 00:01:56,938
+à Claude. Donc Claude a maintenant les instructions
+
+41
+00:01:57,200 --> 00:02:00,082
+pour reformater un document en syntaxe Markdown.
+
+42
+00:02:00,504 --> 00:02:03,046
+Et il a également reçu l'ID du document que
+
+43
+00:02:03,087 --> 00:02:05,650
+nous voulons reformater. Donc la première chose qu'il doit faire ici
+
+44
+00:02:05,670 --> 00:02:08,193
+est de récupérer le contenu de ce document. Et il
+
+45
+00:02:08,213 --> 00:02:10,917
+le fera en utilisant l'outil get document.
+
+46
+00:02:10,896 --> 00:02:13,861
+Et enfin, Claude répondra avec la version markdown
+
+47
+00:02:13,901 --> 00:02:16,787
+de ce document. Voici donc le document
+
+48
+00:02:16,847 --> 00:02:20,293
+avec beaucoup de syntaxe markdown à l'intérieur. Très bien,
+
+49
+00:02:20,312 --> 00:02:22,856
+puisque cela a fonctionné, faisons un
+
+50
+00:02:22,917 --> 00:02:25,442
+récapitulatif rapide sur les prompts pour nous assurer que nous comprenons ce qu'ils sont.
+
+51
+00:02:25,481 --> 00:02:28,106
+Nous commençons par écrire un
+
+52
+00:02:28,247 --> 00:02:30,812
+prompt évaluatif ayant une certaine pertinence
+
+53
+00:02:30,894 --> 00:02:33,560
+pour le but de notre serveur MCP. Dans notre cas,
+
+54
+00:02:33,620 --> 00:02:36,486
+nous construisions un serveur de documents. Donc avoir une fonctionnalité
+
+55
+00:02:36,608 --> 00:02:39,153
+ou quelque chose pour réécrire un document dans un style différent,
+
+56
+00:02:39,174 --> 00:02:41,680
+je pense que c'est assez logique.
+
+57
+00:02:41,659 --> 00:02:44,266
+Une fois que nous avons créé notre prompt, nous définissons un prompt
+
+58
+00:02:44,348 --> 00:02:46,995
+dans le serveur MCP. Et ensuite notre client peut
+
+59
+00:02:47,195 --> 00:02:50,144
+demander ce prompt à tout moment. Quand
+
+60
+00:02:50,183 --> 00:02:53,231
+nous demandons le prompt, nous fournirons un certain nombre d'arguments
+
+61
+00:02:53,573 --> 00:02:56,221
+qui seront fournis à cette fonction de prompting
+
+62
+00:02:56,241 --> 00:02:59,049
+ici sous forme d'arguments par mots-clés. Et ensuite notre fonction
+
+63
+00:02:59,188 --> 00:03:01,997
+peut utiliser ces arguments par mots-clés à l'intérieur du prompt lui-même.

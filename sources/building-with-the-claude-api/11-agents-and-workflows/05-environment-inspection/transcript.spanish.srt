@@ -1,0 +1,271 @@
+1
+00:00:00,031 --> 00:00:02,633
+La siguiente idea sobre agentes que vamos a discutir es
+
+2
+00:00:02,653 --> 00:00:05,197
+la inspección del entorno. Cuando estuvimos
+
+3
+00:00:05,216 --> 00:00:08,259
+echando un vistazo al uso de la computadora anteriormente, quizás recuerdes algo interesante.
+
+4
+00:00:08,539 --> 00:00:11,042
+Después de cada acción que vimos registrada en el lado
+
+5
+00:00:11,063 --> 00:00:13,805
+izquierdo, como escribir o mover el ratón, siempre
+
+6
+00:00:13,865 --> 00:00:16,509
+parecía que veíamos una captura de pantalla inmediatamente después, y
+
+7
+00:00:16,528 --> 00:00:19,071
+eso es lo que te estoy mostrando en este diagrama. Claude,
+
+8
+00:00:19,111 --> 00:00:21,754
+intentó escribir texto, y vemos eso registrado
+
+9
+00:00:21,774 --> 00:00:24,718
+en el primer panel de aquí arriba, y justo después, vimos una captura de pantalla
+
+10
+00:00:24,798 --> 00:00:27,341
+aparecer inmediatamente. Me gustaría que vieras
+
+11
+00:00:27,402 --> 00:00:29,946
+el uso de la computadora desde la perspectiva de Claude. Claude
+
+12
+00:00:29,986 --> 00:00:32,792
+intenta escribir o hacer clic en algún lugar y, presumiblemente,
+
+13
+00:00:32,832 --> 00:00:35,597
+la página cambiará, pero Claude no entiende realmente
+
+14
+00:00:35,677 --> 00:00:38,302
+cómo. Hacer clic en un botón podría navegar a una nueva
+
+15
+00:00:38,323 --> 00:00:41,188
+página o podría abrir un menú. Para comprender
+
+16
+00:00:41,207 --> 00:00:43,813
+el resultado de cualquier acción que realizara, Claude necesitaba
+
+17
+00:00:43,853 --> 00:00:46,478
+una captura de pantalla para comprender el nuevo estado o el
+
+18
+00:00:46,618 --> 00:00:49,182
+entorno en el que se encontraba. Esta misma
+
+19
+00:00:49,323 --> 00:00:52,267
+idea se aplica a cualquier agente que ensamblemos. Después
+
+20
+00:00:52,326 --> 00:00:55,110
+de realizar una acción, y a veces antes de realizar una acción,
+
+21
+00:00:55,530 --> 00:00:58,075
+Claude realmente necesita una forma de evaluar el resultado de la
+
+22
+00:00:58,174 --> 00:01:00,899
+acción, a menudo más allá de lo que devuelve una herramienta.
+
+23
+00:01:01,479 --> 00:01:04,162
+Al ayudar a Claude a comprender su entorno, puede
+
+24
+00:01:04,203 --> 00:01:06,906
+evaluar mejor su progreso hacia la finalización de una tarea, y
+
+25
+00:01:06,947 --> 00:01:09,710
+también manejar mejor los resultados o errores inesperados.
+
+26
+00:01:10,171 --> 00:01:12,715
+Vemos una idea muy similar cuando utilizamos código de Claude.
+
+27
+00:01:12,775 --> 00:01:15,399
+Así que en esta captura de pantalla, en la parte superior, le he
+
+28
+00:01:15,438 --> 00:01:18,503
+pedido a Claude que actualice el archivo main.py.
+
+29
+00:01:18,483 --> 00:01:20,986
+Ahora, la tarea que le he dado a Claude aquí de añadir una
+
+30
+00:01:21,027 --> 00:01:23,551
+ruta adicional es realmente simple. Pero antes de poder
+
+31
+00:01:23,590 --> 00:01:26,135
+modificar ese archivo de alguna manera, esto parecerá
+
+32
+00:01:26,155 --> 00:01:28,939
+muy obvio. Bueno, Claude necesita entender qué
+
+33
+00:01:28,959 --> 00:01:31,623
+código hay dentro del archivo primero. Así que
+
+34
+00:01:31,664 --> 00:01:34,347
+Claude necesita alguna forma de leer el contenido de un archivo.
+
+35
+00:01:34,588 --> 00:01:37,132
+De nuevo, sé que parece muy obvio, pero te
+
+36
+00:01:37,173 --> 00:01:39,736
+animo a que pienses en esta idea de leer
+
+37
+00:01:39,777 --> 00:01:42,561
+un archivo antes de escribir en él siempre que estés creando un agente
+
+38
+00:01:42,680 --> 00:01:45,364
+propio. Esta idea es incluso aplicable a
+
+39
+00:01:45,406 --> 00:01:48,088
+nuestro agente de video para redes sociales. Así que siempre que
+
+40
+00:01:48,129 --> 00:01:50,852
+hacemos una solicitud a Claude, podríamos darle una tarea como crear
+
+41
+00:01:50,873 --> 00:01:53,778
+un video sobre Python y publicarlo en mi cuenta de redes sociales, junto
+
+42
+00:01:53,798 --> 00:01:56,361
+con nuestra lista de herramientas. Luego podríamos proporcionar algunas
+
+43
+00:01:56,421 --> 00:01:59,025
+instrucciones especiales dentro de un prompt del sistema, ayudando
+
+44
+00:01:59,084 --> 00:02:02,049
+a Claude a entender cómo puede inspeccionar su entorno después de
+
+45
+00:02:02,109 --> 00:02:04,673
+generar un video. Personalmente, si
+
+46
+00:02:04,712 --> 00:02:07,234
+dependiera de Claude para usar FFimPig para
+
+47
+00:02:07,275 --> 00:02:09,776
+generar un video, esperaría que quizás
+
+48
+00:02:09,817 --> 00:02:12,659
+a veces cometiera errores en la colocación del diálogo.
+
+49
+00:02:12,800 --> 00:02:15,322
+Específicamente, cuando los clips de audio se reprodujeran, que
+
+50
+00:02:15,361 --> 00:02:18,284
+generó utilizando alguna funcionalidad de texto a voz. Para
+
+51
+00:02:18,324 --> 00:02:21,127
+ayudar a Claude a comprender mejor su progreso para completar
+
+52
+00:02:21,146 --> 00:02:23,669
+una tarea al hacer uno de estos videos, podría
+
+53
+00:02:23,688 --> 00:02:26,431
+darle instrucciones para usar la herramienta BASH
+
+54
+00:02:26,472 --> 00:02:29,354
+específicamente para ejecutar un programa llamado, específicamente Whisper
+
+55
+00:02:29,394 --> 00:02:31,997
+CPP. Este es un programa que podemos usar para generar subtítulos
+
+56
+00:02:32,016 --> 00:02:34,579
+automáticamente a partir de un video. Y esos subtítulos
+
+57
+00:02:34,599 --> 00:02:37,104
+tienen marcas de tiempo, por lo que Claude podría
+
+58
+00:02:37,204 --> 00:02:39,728
+usar este programa para asegurarse de que el diálogo se colocara
+
+59
+00:02:39,788 --> 00:02:42,331
+correctamente. También podríamos aconsejar a Claude que
+
+60
+00:02:42,432 --> 00:02:45,076
+use la herramienta bash para ejecutar ffimpeg, que tiene
+
+61
+00:02:45,097 --> 00:02:47,621
+la capacidad de extraer capturas de pantalla de un video.
+
+62
+00:02:48,081 --> 00:02:50,665
+Podríamos decirle a Claude que extraiga una captura de pantalla cada
+
+63
+00:02:50,746 --> 00:02:53,251
+segundo o cada 10 segundos, y que mire las capturas de pantalla
+
+64
+00:02:53,270 --> 00:02:55,914
+solo para asegurarse de que el video se vea como
+
+65
+00:02:55,995 --> 00:02:58,824
+espera que se vea. Esto le permite a Claude
+
+66
+00:02:58,866 --> 00:03:01,563
+inspeccionar los resultados de sus acciones, el video real
+
+67
+00:03:01,604 --> 00:03:04,424
+que creé, y asegurarse de que está completando la tarea
+
+68
+00:03:04,725 --> 00:03:05,592
+como debería.

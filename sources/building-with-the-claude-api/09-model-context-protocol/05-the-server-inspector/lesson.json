@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Model Context Protocol",
+  "section_index": 9,
+  "lesson_number": 64,
+  "lesson_index_in_section": 5,
+  "title": "The server inspector",
+  "lesson_type": "video",
+  "lesson_id": "287781",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287781",
+  "saved_at": "2026-03-19T18:15:57.587Z",
+  "media_id": "gU5FjxTI",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "When building MCP servers, you need a way to test your functionality without connecting to a full application. The Python MCP SDK includes a built-in browser-based inspector that lets you debug and test your server in real-time. Starting the Inspector First, make sure your Python environment is activated (check your project's README for the exact command). Then run the inspector with: mcp dev mcp_server.py This starts a development server on port 6277 and gives you a local URL to open in your br",
+  "video": {
+    "duration": 232,
+    "poster": "https://cdn.jwplayer.com/v2/media/gU5FjxTI/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/6sUtQchA.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/YGn2cLSC.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/05wcoyzC.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/8pRFRfhP.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/PUnfuxWB.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/rtE2nLyt.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/oKtOSKdp.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/gU5FjxTI-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/gU5FjxTI.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gU5FjxTI-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 4053858
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gU5FjxTI-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 4465611
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gU5FjxTI-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 5167934
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gU5FjxTI-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 6989297
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gU5FjxTI-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 3301499
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gU5FjxTI-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 9478397
+      }
+    ]
+  }
+}

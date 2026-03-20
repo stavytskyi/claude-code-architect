@@ -1,0 +1,603 @@
+1
+00:00:00,031 --> 00:00:02,794
+Il est temps de mettre la main à la pâte avec le cache de prompts. J'ai
+
+2
+00:00:02,835 --> 00:00:05,339
+créé un nouveau notebook appelé 003 caching.
+
+3
+00:00:05,660 --> 00:00:08,423
+Vous le trouverez bien sûr joint à cette conférence. À l'intérieur
+
+4
+00:00:08,484 --> 00:00:11,148
+d'ici, vous trouverez une section appelée prompt with 6K
+
+5
+00:00:11,169 --> 00:00:14,032
+tokens. Ceci est donc censé servir de prompt système.
+
+6
+00:00:14,374 --> 00:00:16,937
+Nous allons l'utiliser dans un instant. De plus, il y a une
+
+7
+00:00:17,057 --> 00:00:19,621
+section tool schema. Elle contient plusieurs schémas d'outils différents
+
+8
+00:00:19,641 --> 00:00:22,166
+à trouver à l'intérieur. Tous ces différents schémas d'outils réunis
+
+9
+00:00:22,185 --> 00:00:25,431
+représentent environ 1,7K tokens.
+
+10
+00:00:25,411 --> 00:00:28,015
+Nous allons travailler à la mise à jour de notre fonction de chat,
+
+11
+00:00:28,414 --> 00:00:31,079
+qui se trouve dans la cellule ci-dessus appelée helper functions. Nous allons
+
+12
+00:00:31,099 --> 00:00:33,942
+nous assurer que notre fonction de chat active toujours le cache de prompts
+
+13
+00:00:33,982 --> 00:00:36,726
+pour nos schémas d'outils et notre prompt système
+
+14
+00:00:36,767 --> 00:00:39,290
+par défaut. Laissez-moi donc vous montrer comment faire.
+
+15
+00:00:39,310 --> 00:00:42,134
+Dans la cellule helper function, je vais
+
+16
+00:00:42,174 --> 00:00:44,719
+descendre jusqu'à notre fonction de chat. La voici. Je
+
+17
+00:00:44,738 --> 00:00:47,362
+vais descendre un peu plus loin et vous remarquerez
+
+18
+00:00:47,482 --> 00:00:50,106
+que j'ai ajouté deux éléments à faire. Premièrement,
+
+19
+00:00:50,447 --> 00:00:53,290
+si une liste d'outils est fournie, je veux toujours mettre en cache
+
+20
+00:00:53,331 --> 00:00:56,195
+la liste d'outils. Deuxièmement, si nous fournissons un prompt système,
+
+21
+00:00:56,255 --> 00:00:59,200
+je veux aussi mettre cela en cache. Rappelez-vous
+
+22
+00:00:59,240 --> 00:01:01,823
+que nous pouvons avoir plusieurs points d'interruption de cache différents à l'intérieur
+
+23
+00:01:01,902 --> 00:01:04,466
+d'une seule requête. Donc, si nous passons les deux,
+
+24
+00:01:04,566 --> 00:01:07,150
+un prompt système et une liste d'outils, nous allons définir deux
+
+25
+00:01:07,271 --> 00:01:09,915
+points d'interruption de cache différents. Occupons-nous d'abord
+
+26
+00:01:09,935 --> 00:01:12,570
+de la mise en cache de notre liste d'outils. Maintenant,
+
+27
+00:01:12,611 --> 00:01:15,234
+pour ce faire, rappelez-vous, nous devons modifier le tout
+
+28
+00:01:15,355 --> 00:01:17,878
+dernier schéma d'outils que nous passons à Claude.
+
+29
+00:01:18,257 --> 00:01:21,022
+Nous devons, en particulier, ajouter le champ de contrôle de cache
+
+30
+00:01:21,061 --> 00:01:23,584
+dessus. Mais nous pourrions faire quelque chose comme
+
+31
+00:01:23,605 --> 00:01:26,447
+ça. Nous pourrions simplement dire tools, moins
+
+32
+00:01:26,588 --> 00:01:29,412
+1, et ensuite définir un champ de contrôle de cache
+
+33
+00:01:29,632 --> 00:01:33,436
+de type éphémère.
+
+34
+00:01:33,417 --> 00:01:35,998
+Comme ça. Cela fonctionnera, mais ce n'est pas
+
+35
+00:01:36,058 --> 00:01:38,701
+la meilleure technique de codage. Vous voyez, cela va
+
+36
+00:01:38,781 --> 00:01:41,625
+modifier notre schéma d'outils en y ajoutant le champ de contrôle de cache.
+
+37
+00:01:41,665 --> 00:01:44,266
+Il pourrait y avoir des scénarios dans
+
+38
+00:01:44,346 --> 00:01:46,969
+notre application où nous décidons plus tard de changer
+
+39
+00:01:47,030 --> 00:01:49,572
+l'ordre de nos schémas d'outils que nous passons. Et si
+
+40
+00:01:49,611 --> 00:01:52,135
+nous le faisions, nous nous retrouverions alors avec plusieurs points d'interruption de cache
+
+41
+00:01:52,234 --> 00:01:54,757
+différents définis dans notre schéma d'outils, ce qui
+
+42
+00:01:54,856 --> 00:01:57,439
+n'est peut-être pas exactement ce que nous souhaitons. Donc, une manière
+
+43
+00:01:57,459 --> 00:02:00,061
+légèrement meilleure de faire cela serait de
+
+44
+00:02:00,102 --> 00:02:03,204
+d'abord créer une copie de notre liste d'outils.
+
+45
+00:02:03,185 --> 00:02:05,688
+Ensuite, nous allons cloner le dernier schéma d'outils à l'intérieur
+
+46
+00:02:05,707 --> 00:02:08,311
+et y ajouter le champ de contrôle de cache. Donc
+
+47
+00:02:08,431 --> 00:02:11,193
+laissez-moi vous montrer comment faire. Je vais créer une nouvelle variable
+
+48
+00:02:11,253 --> 00:02:14,457
+appelée tools clone, qui proviendra de l'appel de tools.copy.
+
+49
+00:02:14,798 --> 00:02:17,381
+Cela fera une copie complète de la liste. Ensuite,
+
+50
+00:02:17,520 --> 00:02:23,407
+je vais copier le tout dernier outil à l'intérieur. Je
+
+51
+00:02:23,427 --> 00:02:26,031
+vais ensuite ajouter le champ de contrôle de cache à
+
+52
+00:02:26,091 --> 00:02:30,710
+ce dernier schéma d'outils. Donc
+
+53
+00:02:30,729 --> 00:02:33,556
+ce sera de type éphémère.
+
+54
+00:02:35,341 --> 00:02:38,247
+Ensuite, je vais écraser le dernier élément dans
+
+55
+00:02:38,287 --> 00:02:40,913
+tools clone avec la copie du schéma d'outils que
+
+56
+00:02:40,932 --> 00:02:44,163
+je viens de faire. Tools.clone
+
+57
+00:02:44,483 --> 00:02:47,449
+à l'index moins un sera le dernier outil. Et
+
+58
+00:02:47,468 --> 00:02:50,473
+je vais attribuer ma copie d'outils
+
+59
+00:02:50,514 --> 00:02:53,038
+au programme tools. Maintenant, juste pour répéter rapidement,
+
+60
+00:02:53,057 --> 00:02:55,703
+toute cette logique de copie que j'ai ici
+
+60
+00:02:55,742 --> 00:02:58,527
+n'est pas strictement nécessaire. C'est juste une bonne pratique, encore une fois,
+
+61
+00:02:58,568 --> 00:03:01,151
+au cas où nous déciderions un jour de changer notre liste d'outils
+
+62
+00:03:01,312 --> 00:03:04,116
+à un moment donné. Ensuite, nous nous occuperons du deuxième
+
+63
+00:03:04,157 --> 00:03:06,900
+point à faire. Donc, si nous passons un prompt système, je
+
+64
+00:03:06,919 --> 00:03:10,002
+veux m'assurer que nous définissons toujours un point d'interruption de cache dessus. Pour
+
+65
+00:03:10,043 --> 00:03:12,545
+ce faire, je vais supprimer le commentaire. Je
+
+66
+00:03:12,586 --> 00:03:15,169
+vais remplacer "system" par une liste. Nous allons mettre
+
+67
+00:03:15,229 --> 00:03:17,812
+à l'intérieur un bloc de texte. Donc, nous aurons
+
+68
+00:03:17,831 --> 00:03:20,414
+un dictionnaire avec un type de texte,
+
+69
+00:03:21,836 --> 00:03:24,560
+le texte du système, et ensuite enfin
+
+70
+00:03:24,599 --> 00:03:28,204
+un type de contrôle de cache
+
+71
+00:03:29,872 --> 00:03:33,848
+éphémère. Et c'est tout. Très bien,
+
+72
+00:03:33,867 --> 00:03:36,498
+exécutons donc la cellule. Nous allons descendre tout en bas
+
+73
+00:03:36,881 --> 00:03:39,816
+pour tester ce cache que nous avons mis en place. Donc,
+
+74
+00:03:39,855 --> 00:03:42,961
+ici en bas, j'ai déjà défini une liste d'outils. Ce sont
+
+75
+00:03:43,043 --> 00:03:46,408
+des schémas d'outils qui sont définis dans la cellule juste au-dessus. Nous avons
+
+76
+00:03:46,429 --> 00:03:49,054
+également ce prompt système très large ici
+
+77
+00:03:49,354 --> 00:03:52,139
+de code prompt. Essayons d'abord de passer
+
+78
+00:03:52,341 --> 00:03:55,006
+simplement rien du tout. Donc, aucune liste d'outils, aucun prompt
+
+79
+00:03:55,045 --> 00:03:57,550
+du tout. Nous allons simplement voir le nombre de tokens utilisés
+
+80
+00:03:57,670 --> 00:04:00,316
+pour traiter le message "quel est un plus un" et
+
+81
+00:04:00,355 --> 00:04:03,100
+générer une réponse. Donc, si j'exécute ceci, j'obtiendrai
+
+82
+00:04:03,121 --> 00:04:05,686
+une sortie et nous pouvons remarquer qu'il y a un champ d'utilisation
+
+83
+00:04:05,725 --> 00:04:08,951
+à l'intérieur. Il semble que nous ayons envoyé 14 tokens
+
+84
+00:04:09,051 --> 00:04:11,736
+et obtenu 11 en sortie. Essayons maintenant d'ajouter
+
+85
+00:04:11,896 --> 00:04:15,022
+notre liste d'outils. Donc,
+
+86
+00:04:15,043 --> 00:04:17,588
+quand je l'ajoute et que j'exécute ceci, nous allons maintenant
+
+87
+00:04:17,608 --> 00:04:20,507
+voir un champ d'utilisation très différent. Maintenant,
+
+88
+00:04:20,547 --> 00:04:23,290
+notre utilisation a une création de cache, des tokens d'entrée
+
+89
+00:04:23,470 --> 00:04:26,052
+de 1700. Cela signifie que Claude a
+
+90
+00:04:26,091 --> 00:04:28,694
+vu que nous voulons mettre en cache nos schémas. Donc,
+
+91
+00:04:28,713 --> 00:04:31,476
+il a écrit dans le cache un total d'environ 1700
+
+92
+00:04:31,617 --> 00:04:34,338
+tokens. Donc, si nous faisons une requête de suivi
+
+93
+00:04:34,439 --> 00:04:37,442
+immédiatement, sans rien changer, nous
+
+94
+00:04:37,461 --> 00:04:40,163
+verrons que nous allons maintenant lire un certain nombre de tokens
+
+95
+00:04:40,264 --> 00:04:42,786
+depuis notre cache. Donc, nous avons maintenant une lecture de cache
+
+96
+00:04:42,826 --> 00:04:45,509
+de 1700. Cela signifie que nous avons stocké avec succès
+
+97
+00:04:45,608 --> 00:04:48,391
+nos schémas dans le cache, puis les avons récupérés
+
+98
+00:04:48,411 --> 00:04:50,973
+à un moment donné dans le futur. Maintenant, si
+
+99
+00:04:51,014 --> 00:04:53,557
+nous modifions notre message utilisateur ici de quelque manière que ce soit,
+
+100
+00:04:53,716 --> 00:04:56,240
+peut-être en supprimant le point d'interrogation à la fin,
+
+101
+00:04:56,680 --> 00:04:59,244
+et que nous réexécutons ceci, nous allons toujours lire
+
+102
+00:04:59,283 --> 00:05:01,947
+depuis le cache car rappelez-vous, l'ordre de mise en cache est la liste
+
+103
+00:05:01,987 --> 00:05:04,571
+d'outils, puis notre prompt système, et ensuite nos différents
+
+104
+00:05:04,610 --> 00:05:07,113
+messages. Donc, nous continuerons à lire depuis le cache comme
+
+105
+00:05:07,153 --> 00:05:09,937
+ça. Cependant, si nous modifions l'un
+
+106
+00:05:10,057 --> 00:05:12,581
+de nos outils d'une manière ou d'une autre, nous
+
+107
+00:05:12,600 --> 00:05:15,144
+allons invalider le cache. Donc, si je vais dans ma
+
+108
+00:05:15,204 --> 00:05:17,862
+liste d'outils, je vais modifier la
+
+109
+00:05:17,944 --> 00:05:20,492
+description du tout premier outil. Je vais supprimer le
+
+110
+00:05:20,834 --> 00:05:23,846
+S du mot "ads". Donc, ajoutons maintenant une durée spécifiée.
+
+111
+00:05:23,886 --> 00:05:26,540
+Maintenant, si je réexécute la cellule,
+
+112
+00:05:27,000 --> 00:05:29,584
+j'ai modifié mon schéma d'outils. Et cela signifie que
+
+113
+00:05:29,624 --> 00:05:32,288
+le point d'interruption de cache que nous avons appliqué à tous nos différents outils
+
+114
+00:05:32,627 --> 00:05:35,351
+ne s'appliquera plus. Si je réexécute la cellule tout en bas
+
+115
+00:05:35,391 --> 00:05:37,935
+à nouveau, nous verrons une valeur mise à jour
+
+116
+00:05:38,074 --> 00:05:40,598
+de l'utilisation. Nous aurons donc à nouveau une création
+
+117
+00:05:40,838 --> 00:05:43,401
+de cache. Donc, nous ne lisons plus, nous sommes de retour à l'écriture
+
+118
+00:05:43,422 --> 00:05:46,026
+car nous avons envoyé une liste d'outils qui,
+
+119
+00:05:46,065 --> 00:05:49,110
+selon Claude, est complètement différente.
+
+120
+00:05:49,596 --> 00:05:52,302
+Bien, essayons maintenant d'ajouter notre prompt système. Je
+
+121
+00:05:52,322 --> 00:05:55,148
+vais aller à notre fonction de chat et j'ajouterai le prompt système
+
+122
+00:05:55,809 --> 00:05:58,434
+code. Donc, maintenant, quand nous faisons
+
+123
+00:05:58,473 --> 00:06:01,139
+cette requête, rappelez-vous l'ordre de mise en cache, c'est les outils,
+
+124
+00:06:01,480 --> 00:06:04,685
+puis le prompt système, et ensuite notre liste de messages.
+
+125
+00:06:04,665 --> 00:06:07,529
+Comme nous laissons notre liste d'outils complètement identique,
+
+126
+00:06:07,870 --> 00:06:10,494
+mais que nous modifions le prompt système, je m'attendrais à voir
+
+127
+00:06:10,533 --> 00:06:13,117
+une lecture de cache partielle puis une écriture
+
+128
+00:06:13,237 --> 00:06:15,781
+de cache en même temps. La lecture de cache que nous allons
+
+129
+00:06:15,800 --> 00:06:18,725
+voir est parce que nous utilisons la même liste d'outils. Et
+
+130
+00:06:18,745 --> 00:06:21,428
+l'écriture de cache est parce que nous envoyons un nouveau
+
+131
+00:06:21,509 --> 00:06:24,392
+point d'interruption de cache en envoyant ce nouveau prompt.
+
+132
+00:06:24,932 --> 00:06:27,466
+Alors je vais exécuter ceci. Et maintenant nous devrions voir un,
+
+133
+00:06:28,245 --> 00:06:31,329
+voilà, une lecture de cache de 1700 et une
+
+134
+00:06:31,569 --> 00:06:34,851
+écriture de cache de 6.3. Maintenant,
+
+135
+00:06:35,012 --> 00:06:37,634
+tout comme notre liste d'outils, si nous remontons à notre prompt système
+
+136
+00:06:37,673 --> 00:06:40,617
+et que nous modifions ce prompt de quelque manière que ce soit, peut-être
+
+137
+00:06:40,677 --> 00:06:43,278
+en supprimant simplement le mot "builder" à la fin
+
+138
+00:06:43,439 --> 00:06:46,261
+et en réexécutant cette cellule. Maintenant, encore une fois, comme
+
+139
+00:06:46,341 --> 00:06:49,103
+c'est le cas pour Claude, si nous envoyons une autre requête,
+
+140
+00:06:49,223 --> 00:06:51,985
+ce sera un prompt système complètement différent.
+
+141
+00:06:52,005 --> 00:06:54,588
+Nous allons donc perdre toutes les données de cache que nous avions
+
+142
+00:06:54,648 --> 00:06:57,180
+précédemment concernant le prompt système. Alors j'envoie
+
+143
+00:06:57,220 --> 00:07:00,648
+ceci à nouveau, et nous verrons une nouvelle fois une lecture de cache
+
+144
+00:07:00,668 --> 00:07:03,233
+d'environ 1.7. Voilà,
+
+145
+00:07:03,495 --> 00:07:06,081
+et puis nous écrivons à nouveau ce nouveau prompt système, donc c'est encore 6.3.
+
+146
+00:07:06,100 --> 00:07:09,548
+Alors, mes amis, c'est ça le prompt caching. Encore une fois, vous allez
+
+147
+00:07:09,610 --> 00:07:12,175
+très souvent utiliser le prompt caching chaque fois que vous envoyez
+
+148
+00:07:12,196 --> 00:07:14,721
+du contenu identique, que ce soit sous la forme des mêmes
+
+149
+00:07:14,802 --> 00:07:17,408
+listes de messages, des mêmes schémas d'outils, ou du même
+
+150
+00:07:17,427 --> 00:07:20,254
+prompt système.

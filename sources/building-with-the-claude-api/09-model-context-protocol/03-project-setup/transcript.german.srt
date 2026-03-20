@@ -1,0 +1,247 @@
+1
+00:00:00,031 --> 00:00:02,536
+Um einige Aspekte von MCP besser zu verstehen,
+
+2
+00:00:02,817 --> 00:00:05,442
+werden wir mit der Implementierung unseres eigenen CLI-basierten
+
+3
+00:00:05,583 --> 00:00:08,087
+Chatbots beginnen. Das wird uns einen besseren Einblick geben,
+
+4
+00:00:08,167 --> 00:00:11,093
+wie Claude und Server tatsächlich zusammenarbeiten. In
+
+5
+00:00:11,134 --> 00:00:13,679
+diesem Video möchte ich ein wenig Projekt-Setup machen und dir einfach helfen,
+
+6
+00:00:13,718 --> 00:00:16,304
+zu verstehen, was genau wir erstellen werden. Ich habe
+
+7
+00:00:16,324 --> 00:00:18,890
+hier eine detaillierte Projektbeschreibung, was wir aufbauen werden.
+
+8
+00:00:18,911 --> 00:00:21,457
+Wir werden das alles im Laufe der Zeit durchgehen. Im Moment möchte ich nur,
+
+9
+00:00:21,477 --> 00:00:24,064
+dass du ein übergeordnetes Verständnis bekommst. Also, wie ich bereits erwähnt habe,
+
+10
+00:00:24,123 --> 00:00:26,829
+wird es ein CLI-basierter Chatbot sein.
+
+11
+00:00:27,292 --> 00:00:30,338
+Wir werden es den Benutzern ermöglichen, mit einer Sammlung von Dokumenten zu arbeiten.
+
+12
+00:00:30,820 --> 00:00:34,088
+Dies werden fiktive Dokumente sein, die einfach im Speicher gespeichert werden.
+
+13
+00:00:34,067 --> 00:00:36,792
+Wir werden einen kleinen MCP-Client erstellen,
+
+14
+00:00:36,953 --> 00:00:39,478
+der sich mit unserem eigenen benutzerdefinierten MCP-Server
+
+15
+00:00:39,637 --> 00:00:42,143
+verbindet. Vorerst werden im Server zwei
+
+16
+00:00:42,243 --> 00:00:44,847
+Werkzeuge implementiert sein. Ein Werkzeug, um
+
+17
+00:00:44,887 --> 00:00:47,552
+den Inhalt eines Dokuments zu lesen, und ein Werkzeug, um
+
+18
+00:00:47,793 --> 00:00:50,518
+den Inhalt eines Dokuments zu aktualisieren. Nochmals, diese
+
+19
+00:00:50,579 --> 00:00:53,264
+Dokumente befinden sich hier auf der rechten Seite. Sie sind alle fiktiv, also
+
+20
+00:00:53,323 --> 00:00:56,429
+werden sie nur im Speicher gespeichert. Das war's.
+
+21
+00:00:56,409 --> 00:00:58,953
+Bevor wir weitermachen, gibt es eine sehr
+
+22
+00:00:59,052 --> 00:01:01,576
+wichtige Anmerkung, etwas, das ich wirklich möchte, dass du verstehst
+
+23
+00:01:01,615 --> 00:01:04,259
+im gesamten Prozess. Und das ist, dass
+
+24
+00:01:04,418 --> 00:01:06,941
+bei einem normalen Projekt normalerweise wir
+
+25
+00:01:07,102 --> 00:01:09,945
+entweder einen Client oder einen MCP-Server implementieren würden.
+
+26
+00:01:09,965 --> 00:01:12,728
+Also, bei einem echten Projekt
+
+27
+00:01:12,989 --> 00:01:15,512
+könnten wir nur einen MCP-Server erstellen,
+
+28
+00:01:15,552 --> 00:01:18,295
+um ihn an die Welt zu verteilen und Entwicklern den Zugriff auf einen Dienst zu ermöglichen,
+
+29
+00:01:18,355 --> 00:01:21,078
+den wir erstellt haben. Alternativ könnten wir ein Projekt erstellen, bei dem wir nur einen MCP-Client erstellen.
+
+30
+00:01:21,099 --> 00:01:23,962
+Und die Absicht wäre, dass wir uns mit
+
+31
+00:01:24,182 --> 00:01:27,126
+anderen externen MCP-Servern verbinden würden, die bereits von anderen Ingenieuren implementiert wurden.
+
+32
+00:01:27,147 --> 00:01:29,753
+Also
+
+33
+00:01:29,793 --> 00:01:32,659
+in diesem Projekt erstellen wir sowohl einen Client als auch einen Server.
+
+34
+00:01:32,679 --> 00:01:35,224
+Und wir machen das nur in einem Projekt, damit
+
+35
+00:01:35,243 --> 00:01:37,748
+du besser verstehst, wie diese Dinge tatsächlich zusammenarbeiten.
+
+36
+00:01:37,789 --> 00:01:40,555
+Alles klar, nachdem wir diesen Haftungsausschluss hinter uns haben, lassen Sie uns mit dem Setup beginnen.
+
+37
+00:01:40,614 --> 00:01:43,200
+An dieses Video angehängt sollten Sie eine Datei namens
+
+38
+00:01:43,281 --> 00:01:46,248
+CLIproject.zip finden. Darin befinden sich
+
+39
+00:01:46,268 --> 00:01:48,813
+einige Startdateien für unser Projekt. Stellen Sie sicher, dass Sie
+
+40
+00:01:49,013 --> 00:01:51,579
+diese Zip-Datei herunterladen, sie extrahieren und dann Ihren
+
+41
+00:01:51,620 --> 00:01:54,245
+Code-Editor innerhalb dieses Projektverzeichnisses öffnen.
+
+42
+00:01:54,266 --> 00:01:56,871
+Um ein wenig Zeit zu sparen, habe ich das bereits getan. Also
+
+43
+00:01:56,953 --> 00:01:59,778
+habe ich meinen Code-Editor bereits in diesem kleinen Projekt geöffnet.
+
+44
+00:01:59,759 --> 00:02:02,602
+Innerhalb dieses Projekts ermutige ich Sie,
+
+45
+00:02:02,641 --> 00:02:05,364
+sich die Datei readme.md anzusehen. Hierin
+
+46
+00:02:05,405 --> 00:02:07,927
+habe ich einige Einrichtungsanweisungen hinterlegt. Es wird Sie also durch
+
+47
+00:02:07,968 --> 00:02:11,072
+den Prozess führen, um sicherzustellen, dass Sie Ihren API-Schlüssel
+
+48
+00:02:11,111 --> 00:02:13,655
+in die .env-Datei innerhalb dieses Projekts einfügen.
+
+49
+00:02:13,675 --> 00:02:16,237
+Und es wird Sie auch durch den Prozess der Installation von Abhängigkeiten führen, entweder
+
+50
+00:02:16,277 --> 00:02:18,781
+mit uv oder ohne uv. Sobald Sie
+
+51
+00:02:19,260 --> 00:02:22,425
+diese gesamte Einrichtung durchlaufen haben, können Sie das Starterprojekt sofort ausführen.
+
+52
+00:02:22,465 --> 00:02:24,987
+Um dies zu tun, stellen Sie sicher, dass Sie sich in Ihrem Terminal
+
+53
+00:02:25,008 --> 00:02:27,830
+innerhalb Ihres Projektverzeichnisses befinden. Ich habe mein Projekt MCP genannt.
+
+54
+00:02:27,890 --> 00:02:30,433
+Und darin habe ich all meine verschiedenen Projektdateien und Ordner. Um
+
+55
+00:02:31,415 --> 00:02:34,060
+das Projekt auszuführen, werden wir uv run main.py ausführen,
+
+56
+00:02:34,180 --> 00:02:36,683
+wenn Sie uv verwenden. Wenn Sie
+
+57
+00:02:36,743 --> 00:02:39,669
+uv nicht verwenden, dann wird es einfach python main.py sein.
+
+58
+00:02:39,729 --> 00:02:43,213
+Ich verwende uv, also werde ich uv run main.py ausführen.
+
+59
+00:02:43,234 --> 00:02:45,798
+Und wenn ich das ausführe, sollte ich eine Chat-Eingabeaufforderung sehen.
+
+60
+00:02:45,837 --> 00:02:48,842
+Und wenn ich frage: Was ist eins plus eins,
+
+61
+00:02:49,123 --> 00:02:51,828
+sollte ich ziemlich schnell eine Antwort erhalten.
+
+62
+00:02:51,867 --> 00:02:55,212
+Das war's für unser Setup. Jetzt können wir damit beginnen, neue Funktionen zu dieser Anwendung hinzuzufügen.

@@ -1,0 +1,123 @@
+1
+00:00:00,031 --> 00:00:02,537
+Vamos fazer um exercício rápido sobre prompts de sistema.
+
+2
+00:00:02,577 --> 00:00:05,144
+Atualizei meu notebook e agora estou pedindo
+
+3
+00:00:05,205 --> 00:00:07,812
+ao Claude para escrever uma função Python que verifique uma string
+
+4
+00:00:07,852 --> 00:00:10,439
+quanto a caracteres duplicados. Se eu executar isso
+
+5
+00:00:10,660 --> 00:00:13,246
+e imprimir a resposta, verei uma quantidade tremenda
+
+6
+00:00:13,346 --> 00:00:15,933
+de código gerado aqui. Então, parte
+
+7
+00:00:15,974 --> 00:00:19,042
+dele será um pouco de código, mas também haverá muita explicação
+
+8
+00:00:19,141 --> 00:00:21,748
+e muitos comentários também. Então eu gostaria
+
+9
+00:00:21,789 --> 00:00:24,777
+de fazer um exercício aqui onde tentamos reduzir
+
+10
+00:00:24,817 --> 00:00:27,422
+a quantidade de código que está sendo gerado. Eu quero chegar
+
+11
+00:00:27,483 --> 00:00:30,050
+a uma implementação o mais concisa possível desta função.
+
+12
+00:00:30,210 --> 00:00:32,734
+Para fazer isso, gostaria que você escrevesse
+
+13
+00:00:32,835 --> 00:00:35,820
+um prompt de sistema e o passasse para a chamada da função de chat. Seu
+
+14
+00:00:35,901 --> 00:00:38,585
+prompt de sistema deve atribuir uma função ao Claude e encorajá-lo
+
+15
+00:00:38,645 --> 00:00:41,429
+a responder o mais concisamente possível. Então,
+
+16
+00:00:41,469 --> 00:00:44,194
+novamente, vá em frente e pause o vídeo aqui, tente fazer,
+
+17
+00:00:44,573 --> 00:00:47,418
+e nós vamos rever a solução agora.
+
+18
+00:00:47,399 --> 00:00:49,923
+Para resolver isso, vou passar um prompt de sistema para
+
+19
+00:00:49,963 --> 00:00:52,848
+a chamada da função de chat. E dentro disso, vou atribuir
+
+20
+00:00:52,868 --> 00:00:55,634
+uma função ao Claude que o incentivará a escrever código muito conciso.
+
+21
+00:00:56,054 --> 00:00:59,159
+Direi: você é um engenheiro Python que
+
+22
+00:00:59,320 --> 00:01:02,185
+escreve código muito conciso. Então,
+
+23
+00:01:02,204 --> 00:01:04,769
+vamos executar a célula agora e ver que tipo de resposta obtemos.
+
+24
+00:01:04,829 --> 00:01:07,456
+Agora. Tudo bem, isso está definitivamente muito mais
+
+25
+00:01:07,495 --> 00:01:10,280
+alinhado com o que eu estava procurando. Você verá que o código real
+
+26
+00:01:10,340 --> 00:01:12,983
+que tivemos que escrever para implementar essa verificação de unicidade
+
+27
+00:01:13,043 --> 00:01:15,746
+é muito, muito curto, muito mais curto
+
+28
+00:01:15,787 --> 00:01:18,471
+do que o código que vimos há um momento. Espero que você tenha tido algum
+
+29
+00:01:18,510 --> 00:01:21,293
+sucesso com este exercício. E se não teve, tudo bem.
+
+30
+00:01:21,575 --> 00:01:24,078
+Haverá muitos outros exercícios ao longo do curso onde
+
+31
+00:01:24,097 --> 00:01:25,540
+você pode testar suas habilidades.

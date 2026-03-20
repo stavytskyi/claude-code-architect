@@ -1,0 +1,130 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Tool use with Claude",
+  "section_index": 6,
+  "lesson_number": 33,
+  "lesson_index_in_section": 3,
+  "title": "Tool functions",
+  "lesson_type": "video",
+  "lesson_id": "287756",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287756",
+  "saved_at": "2026-03-19T18:15:57.501Z",
+  "media_id": "CmUEtvCu",
+  "downloads": [
+    "001_tools.ipynb"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "When building AI applications with Claude, you'll often need to give it access to real-time information or the ability to perform actions. This is where tool functions come in - they're Python functions that Claude can call when it needs additional data to help users. The image above shows three essential tools we'll be implementing: getting the current date/time, adding duration to dates, and setting reminders. Let's start with the first one. What Are Tool Functions? A tool function is a plain ",
+  "video": {
+    "duration": 322,
+    "poster": "https://cdn.jwplayer.com/v2/media/CmUEtvCu/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/IsbbD5VY.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ZeOdLkAc.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/LknDqQA2.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/9DKaYRPC.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/fqnkCVZ2.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/jbpHPfIO.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/LJR2BdPt.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/CmUEtvCu-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/CmUEtvCu.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/CmUEtvCu-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 5732096
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/CmUEtvCu-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 6441894
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/CmUEtvCu-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 7592172
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/CmUEtvCu-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 10702238
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/CmUEtvCu-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 4571171
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/CmUEtvCu-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 14795312
+      }
+    ]
+  }
+}

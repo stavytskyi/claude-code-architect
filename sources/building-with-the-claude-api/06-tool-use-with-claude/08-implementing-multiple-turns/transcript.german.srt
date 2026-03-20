@@ -1,0 +1,1127 @@
+1
+00:00:00,419 --> 00:00:02,942
+Nun, da wir diesen Refactor abgeschlossen haben, werden wir beginnen,
+
+2
+00:00:03,041 --> 00:00:05,905
+eine Funktion wie diese Run Conversation-Funktion zu implementieren. Und
+
+3
+00:00:05,985 --> 00:00:08,810
+in Wirklichkeit wird unsere tatsächliche Implementierung fast identisch aussehen
+
+4
+00:00:08,849 --> 00:00:11,474
+mit dem, was Sie hier auf der rechten Seite sehen. Denken Sie daran, das
+
+5
+00:00:11,534 --> 00:00:14,377
+gesamte Ziel dieser Funktion ist es, Claude immer wieder aufzurufen,
+
+6
+00:00:14,416 --> 00:00:17,381
+bis es nicht mehr darum bittet, ein Tool zu verwenden. Wenn
+
+7
+00:00:17,420 --> 00:00:19,945
+es nicht mehr darum bittet, ein Tool zu verwenden, ist das ein Zeichen dafür,
+
+8
+00:00:19,984 --> 00:00:22,568
+dass Claude eine endgültige Antwort hat, die wir
+
+9
+00:00:22,608 --> 00:00:25,692
+an unsere Benutzer zurücksenden können. Und das Erste, was wir hier wirklich verstehen
+
+10
+00:00:25,751 --> 00:00:28,335
+müssen, ist, wie wir wissen, ob Claude
+
+11
+00:00:28,396 --> 00:00:30,920
+ein Tool verwenden möchte oder nicht. Wir könnten uns einfach die
+
+12
+00:00:30,960 --> 00:00:33,804
+Antwortnachricht ansehen und prüfen, ob ein Tool-Nutzungsblock
+
+13
+00:00:33,884 --> 00:00:36,506
+darin enthalten ist. Aber es gibt eine etwas bequemere Möglichkeit,
+
+14
+00:00:36,588 --> 00:00:39,091
+dies zu tun. Zurück in meinem Notebook werde ich
+
+15
+00:00:39,131 --> 00:00:41,774
+dieses kleine Beispiel noch einmal ausführen, bei dem ich
+
+16
+00:00:41,895 --> 00:00:44,499
+Client-Nachrichten direkt verwende, nicht unsere Chat-Funktion. Ich
+
+17
+00:00:44,539 --> 00:00:47,103
+kann das ausführen, und hier ist meine
+
+18
+00:00:47,325 --> 00:00:49,832
+Antwortnachricht. Beachten Sie nun sehr genau, dass es ein Feld namens
+
+19
+00:00:49,851 --> 00:00:52,639
+Stop Reason gibt und dass dieses Feld
+
+20
+00:00:52,679 --> 00:00:55,807
+auf einen String von tool_use gesetzt ist.
+
+21
+00:00:55,828 --> 00:00:58,729
+Lassen Sie mich Ihnen etwas über dieses Feld erzählen. Dieses
+
+22
+00:00:58,770 --> 00:01:01,273
+Feld teilt uns mit, warum Claude beschlossen hat, die
+
+23
+00:01:01,332 --> 00:01:03,935
+Generierung von mehr Text zu stoppen. Unser aktueller Wert von
+
+24
+00:01:03,975 --> 00:01:06,518
+tool_use ist ein Zeichen dafür, dass Claude entschieden hat,
+
+25
+00:01:06,537 --> 00:01:09,501
+dass es ein Tool aufrufen muss. Wenn unsere Antwortnachricht,
+
+26
+00:01:09,561 --> 00:01:12,102
+die wir von Claude zurückerhalten, einen
+
+27
+00:01:12,162 --> 00:01:14,665
+Stop Reason von tool_use hat, ist das ein sehr klares und
+
+28
+00:01:14,706 --> 00:01:17,748
+sofortiges Zeichen dafür, dass Claude ein Tool verwenden möchte. Es
+
+29
+00:01:17,808 --> 00:01:20,331
+gibt einige andere mögliche Werte für Stop Reason. Und
+
+30
+00:01:20,370 --> 00:01:23,013
+wir könnten diese definitiv prüfen, aber dasjenige, das Sie am häufigsten prüfen werden,
+
+31
+00:01:23,054 --> 00:01:25,897
+ist wahrscheinlich tool_use.
+
+32
+00:01:25,917 --> 00:01:28,459
+Das ist also, wie wir diese kleine if-Anweisung dort implementieren werden.
+
+33
+00:01:29,587 --> 00:01:32,102
+Alles klar, gehen wir also zurück zu unserem Notebook. Wir werden beginnen,
+
+34
+00:01:32,162 --> 00:01:35,260
+diese Run Conversation-Funktion zu implementieren. Also
+
+35
+00:01:35,281 --> 00:01:37,980
+hier drüben werde ich diese Zelle leeren. Sie
+
+36
+00:01:38,000 --> 00:01:40,644
+war nur zu Demostrationszwecken da. Ich werde
+
+37
+00:01:40,664 --> 00:01:43,468
+meine Run Conversation-Funktion definieren.
+
+38
+00:01:43,507 --> 00:01:46,010
+Sie wird eine Liste von Nachrichten entgegennehmen,
+
+39
+00:01:46,352 --> 00:01:48,974
+und dann werden wir unsere Schleife einrichten. Hier drin werden wir
+
+40
+00:01:48,995 --> 00:01:51,918
+eine Antwort von einem Aufruf von Claude über unsere neu
+
+41
+00:01:52,019 --> 00:01:54,802
+aktualisierte Chat-Funktion erhalten, die jetzt Tools unterstützt. Also
+
+42
+00:01:54,843 --> 00:01:57,367
+werde ich meine Liste von Nachrichten zusammen mit einigen Tools, die
+
+43
+00:01:57,406 --> 00:01:59,989
+Claude aufrufen kann, übergeben. In diesem Fall haben wir derzeit nur ein
+
+44
+00:02:00,030 --> 00:02:02,554
+Tool. Also füge ich es hier ein. Es ist unser get_current_
+
+45
+00:02:03,155 --> 00:02:06,935
+date_time-Schema. Dann
+
+46
+00:02:06,974 --> 00:02:09,960
+werde ich diese Antwort, die ich zurückbekomme, nehmen und sie in meine Nachrichten
+
+47
+00:02:10,120 --> 00:02:12,883
+Konversationshistorie einfügen, indem ich die neu aktualisierte
+
+48
+00:02:13,344 --> 00:02:16,729
+add_assistant_message-Funktion verwende. Ich
+
+49
+00:02:16,770 --> 00:02:19,554
+werde dann diese Antwort mit der text_from_message-Funktion,
+
+50
+00:02:19,593 --> 00:02:22,237
+die wir gerade zusammengestellt haben, ausgeben. Ich gebe sie aus,
+
+51
+00:02:22,337 --> 00:02:25,002
+damit wir eine Vorstellung davon bekommen, was Claude gerade tut. Also
+
+52
+00:02:25,021 --> 00:02:27,725
+gebe ich text_from_message
+
+53
+00:02:28,486 --> 00:02:31,348
+mit response aus. Okay,
+
+54
+00:02:31,407 --> 00:02:33,951
+nun kommt der Teil, wo wir den Stop Reason verwenden werden.
+
+55
+00:02:34,472 --> 00:02:37,156
+Wir müssen uns die Nachricht ansehen, die wir gerade von Claude erhalten haben
+
+56
+00:02:37,436 --> 00:02:40,419
+und verstehen, ob Claude ein Tool verwenden möchte oder nicht. Wenn
+
+57
+00:02:40,500 --> 00:02:43,002
+es kein Tool verwenden möchte, dann wollen wir sofort abbrechen
+
+58
+00:02:43,143 --> 00:02:46,486
+aus dieser While-Schleife. Also sagen wir if response
+
+59
+00:02:47,268 --> 00:02:50,151
+dot stop_reason ist
+
+60
+00:02:50,192 --> 00:02:52,935
+nicht gleich tool_use, dann
+
+61
+00:02:52,955 --> 00:02:55,538
+ist das ein Zeichen dafür, dass Claude fertig ist und keine weiteren
+
+62
+00:02:55,617 --> 00:02:58,622
+Tools mehr verwenden muss. Also werden wir sofort abbrechen.
+
+63
+00:02:58,602 --> 00:03:01,146
+Wenn wir diese if-Anweisung überspringen, dann wissen wir, dass Claude ein
+
+64
+00:03:01,187 --> 00:03:03,853
+Tool aufrufen möchte. Also werden wir gleich eine neue
+
+65
+00:03:04,073 --> 00:03:06,677
+Funktion zusammenstellen. Wir werden sie Run Tools nennen.
+
+66
+00:03:07,098 --> 00:03:10,064
+Wir werden die Nachricht, die wir gerade von Claude erhalten haben, übergeben. Das
+
+67
+00:03:10,104 --> 00:03:12,890
+Ziel von Run Tools ist es, sich alle Tool-Nutzungsblöcke
+
+68
+00:03:13,091 --> 00:03:15,937
+in dieser Nachricht anzusehen und für jeden den entsprechenden
+
+69
+00:03:15,956 --> 00:03:18,623
+Tool auszuführen. Ich werde die Run Tools-Funktion
+
+70
+00:03:18,663 --> 00:03:21,332
+in einer neuen Zelle direkt über Run Conversation definieren.
+
+71
+00:03:22,034 --> 00:03:25,205
+Also hier oben werde ich eine neue Funktion namens Run
+
+72
+00:03:25,667 --> 00:03:28,215
+Tools zusammenstellen, und diese wird eine einzelne
+
+73
+00:03:28,375 --> 00:03:30,932
+Nachricht entgegennehmen. Nun wird diese Funktion
+
+74
+00:03:30,953 --> 00:03:33,457
+ein wenig knifflig zu erstellen sein, da wir sie so schreiben müssen,
+
+75
+00:03:33,497 --> 00:03:36,024
+dass sie davon ausgeht, dass möglicherweise mehrere Tool-Aufrufe darin enthalten sind.
+
+76
+00:03:36,044 --> 00:03:38,689
+Ich zeige Ihnen also ein Diagramm, um sicherzustellen, dass wirklich klar ist,
+
+77
+00:03:38,750 --> 00:03:41,556
+was innerhalb von Run Tools passieren muss. Als
+
+78
+00:03:41,616 --> 00:03:44,481
+kurze Erinnerung: Wenn Claude uns eine Assistenten-Nachricht zurückgibt,
+
+79
+00:03:44,842 --> 00:03:47,588
+kann diese mehr als einen Tool-Nutzungsblock enthalten.
+
+80
+00:03:47,669 --> 00:03:50,233
+Das haben wir uns schon einmal angesehen. Wenn wir
+
+81
+00:03:50,372 --> 00:03:52,975
+Claude bitten, zunächst 10 plus 10 zu addieren
+
+82
+00:03:53,437 --> 00:03:56,058
+und 30 plus 30, kann es uns zwei
+
+83
+00:03:56,120 --> 00:03:58,983
+separate Tool-Nutzungsblöcke zurücksenden. Einer könnte uns bitten, ein
+
+84
+00:03:59,002 --> 00:04:01,586
+Taschenrechner-Tool auszuführen, um 10 plus 10 zu berechnen. Und
+
+85
+00:04:01,626 --> 00:04:04,147
+der zweite Tool-Nutzungsblock könnte uns bitten,
+
+86
+00:04:04,168 --> 00:04:06,850
+30 plus 30 zu berechnen. Wir müssen also diese
+
+87
+00:04:07,051 --> 00:04:09,754
+Run Tools-Funktion so einrichten, dass sie davon ausgeht, dass wir möglicherweise mehr
+
+88
+00:04:09,814 --> 00:04:12,397
+als einen Tool-Nutzungsblock haben. So funktioniert diese
+
+89
+00:04:12,418 --> 00:04:14,987
+Funktion. Wir werden uns die Nachricht, die wir gerade erhalten haben, ansehen,
+
+90
+00:04:15,008 --> 00:04:17,793
+insbesondere die Eigenschaft content darin. Denken Sie daran, dass die Eigenschaft content eine
+
+91
+00:04:17,833 --> 00:04:20,377
+Liste von Blöcken ist. Darin könnte sich ein Textblock
+
+92
+00:04:20,416 --> 00:04:22,942
+befinden, der uns mitteilt, was Claude gerade denkt
+
+93
+00:04:22,961 --> 00:04:25,485
+oder was es gerade tut. Wir interessieren uns nicht wirklich sehr für diesen Textblock,
+
+94
+00:04:25,526 --> 00:04:28,130
+daher werde ich ihn aus diesem Diagramm löschen. Und
+
+95
+00:04:28,151 --> 00:04:31,036
+dann bleiben uns nur noch die zwei separaten oder möglicherweise mehr
+
+96
+00:04:31,055 --> 00:04:33,701
+Tool-Nutzungsblöcke. Also
+
+97
+00:04:33,740 --> 00:04:36,769
+werden wir innerhalb dieser Run Tools-Funktion über alle verschiedenen Tool-Nutzungsblöcke iterieren,
+
+98
+00:04:36,829 --> 00:04:39,651
+die wir erhalten haben. Und
+
+99
+00:04:39,732 --> 00:04:42,774
+für jeden werden wir das angegebene Tool mit den gegebenen
+
+100
+00:04:42,814 --> 00:04:45,357
+Eingaben ausführen. Wir werden uns also das Feld name hier ansehen,
+
+101
+00:04:45,396 --> 00:04:47,978
+wir werden die entsprechende Tool-Funktion
+
+102
+00:04:47,999 --> 00:04:50,620
+zum Ausführen finden und sie mit der gegebenen Eingabe ausführen.
+
+103
+00:04:50,661 --> 00:04:54,163
+Dann werden wir alle Ausgaben von jeder dieser verschiedenen Tool-Ausführungen nehmen
+
+104
+00:04:54,184 --> 00:04:56,786
+und sie in separate Tool-Ergebnisblöcke zusammenfügen. Denken Sie daran, ein Tool-Ergebnis-
+
+105
+00:04:56,807 --> 00:04:59,428
+block ist, wie wir das Ergebnis der Ausführung
+
+106
+00:04:59,668 --> 00:05:02,310
+eines Tools zurück an Claude kommunizieren. Sobald wir
+
+107
+00:05:02,331 --> 00:05:04,934
+all diese verschiedenen Tool-Ergebnisblöcke zusammengestellt haben, werden wir sie
+
+108
+00:05:04,954 --> 00:05:07,630
+in eine Liste packen und von der Run Tools-Funktion zurückgeben. Okay,
+
+109
+00:05:07,651 --> 00:05:10,564
+also lassen Sie uns versuchen, dies zu implementieren. Ich weiß, es ist verwirrend. Ich weiß, es gibt
+
+110
+00:05:10,605 --> 00:05:13,197
+viel, das hier passiert, aber der Code selbst ist eigentlich
+
+111
+00:05:13,298 --> 00:05:16,038
+nicht so schlimm, wie es anfangs erscheinen mag. Also zurück
+
+112
+00:05:16,059 --> 00:05:18,562
+hier, innerhalb von Run Tools, das Erste, was ich tun werde, ist, mir die content-Eigenschaft
+
+113
+00:05:18,552 --> 00:05:21,225
+dieser Nachricht anzusehen. Das ist die Liste der Blöcke.
+
+114
+00:05:21,286 --> 00:05:23,928
+Und ich werde nur die Tool-Nutzungsblöcke extrahieren.
+
+115
+00:05:26,552 --> 00:05:29,375
+Ich werde also sagen: tool_request
+
+116
+00:05:29,415 --> 00:05:32,019
+is block for block in message.content
+
+117
+00:05:32,660 --> 00:05:35,502
+if block.type is equal to tool
+
+118
+00:05:35,963 --> 00:05:39,187
+use. Also wieder ein bisschen eine Filteroperation hier.
+
+119
+00:05:40,670 --> 00:05:44,214
+Wir extrahieren nur die Tool-Nutzungsblöcke, weil das die einzigen sind, die uns interessieren.
+
+120
+00:05:44,976 --> 00:05:47,841
+Und ich nenne das speziell tool_request, weil ich denke, dass es etwas mehr Sinn ergibt als
+
+121
+00:05:48,120 --> 00:05:50,704
+tool_use. Dies sind Anfragen von Claude, dass wir
+
+122
+00:05:50,744 --> 00:05:53,629
+ein Tool verwenden. Dann werde ich eine leere Liste namens tool_result_blocks erstellen.
+
+123
+00:05:53,769 --> 00:05:56,774
+Diese wird schließlich alle verschiedenen Tool-Ergebnisse enthalten, die wir erstellen. Dann werde ich
+
+124
+00:05:56,795 --> 00:05:59,418
+über all diese verschiedenen Tool-Anfragen iterieren.
+
+125
+00:05:59,459 --> 00:06:02,103
+Also für tool_request
+
+126
+00:06:02,122 --> 00:06:04,807
+in tool_request. Also jetzt iterieren wir
+
+127
+00:06:04,846 --> 00:06:08,112
+über jede einzelne Tool-Anfrage. Also hier müssen wir jetzt ein bestimmtes Tool mit den gegebenen
+
+128
+00:06:08,259 --> 00:06:10,762
+Eingaben ausführen. Und wir wissen, welches Tool wir ausführen wollen, basierend auf
+
+129
+00:06:10,802 --> 00:06:13,346
+dieser Namenseigenschaft. Also werden wir sagen: Wenn
+
+130
+00:06:13,365 --> 00:06:16,230
+tool_request.name gleich
+
+131
+00:06:16,250 --> 00:06:18,812
+dem einzigen Tool, das wir haben, nämlich get_current_
+
+132
+00:06:19,213 --> 00:06:22,055
+date_time, ist, dann möchte ich
+
+133
+00:06:22,096 --> 00:06:24,980
+die get_current_date_time-Funktion
+
+134
+00:06:25,040 --> 00:06:27,723
+mit den Sternchen-Eingaben aus der Tool-Anfrage ausführen.
+
+135
+00:06:27,862 --> 00:06:30,386
+Also tool_request.input.
+
+136
+00:06:30,446 --> 00:06:34,250
+Das wird mir eine Tool-Ausgabe geben. Und ich werde diese Tool-Ausgabe nun nehmen, um einen brandneuen
+
+137
+00:06:34,230 --> 00:06:36,754
+Tool-Ergebnisblock zu erstellen.
+
+138
+00:06:36,774 --> 00:06:39,600
+Es ist schon eine Weile her, seit wir einen Tool-Ergebnisblock verwendet haben, also lassen Sie mich Ihnen eine schnelle Erinnerung geben, was diese Dinge sind. Alles
+
+139
+00:06:39,779 --> 00:06:42,564
+klar, also auf der linken Seite ist ein Tool-Nutzungsblock. Das ist, was wir gerade bearbeiten. Das ist Claudes Anfrage, ein
+
+140
+00:06:42,605 --> 00:06:45,290
+Tool zu verwenden. Auf der rechten Seite ist ein
+
+141
+00:06:45,409 --> 00:06:48,535
+Tool-Ergebnisblock. Also ist dies die Antwort, die wir an Claudes Anfrage, ein
+
+142
+00:06:48,714 --> 00:06:53,483
+Tool auszuführen, formulieren. Denken Sie daran, dass ein Tool-Ergebnisblock ein paar verschiedene Eigenschaften hat, die wir ihm zuweisen müssen. Erstens
+
+143
+00:06:53,504 --> 00:06:56,187
+wird er eine tool_use_id haben. Diese muss exakt mit der ID
+
+144
+00:06:56,207 --> 00:06:58,810
+aus dem Tool-Nutzungsblock übereinstimmen, der uns veranlasst, ein bestimmtes Tool auszuführen. Beachten Sie hier, dass das
+
+145
+00:06:58,851 --> 00:07:00,117
+Feld ID hier auf der linken Seite, es heißt ID, und
+
+146
+00:07:00,156 --> 00:07:02,862
+dann auf dem Tool-Ergebnisblock ist es eine ganz andere Eigenschaft. Es ist eine tool_use_id, aber sie müssen exakt übereinstimmen. Dann
+
+147
+00:07:02,882 --> 00:07:05,447
+wird content die Ausgabe unserer Tool-Ausführung sein, also die eigentliche Tool-Funktion. Wir müssen sicherstellen, dass wir sie als String kodieren, kein Problem damit, das können wir dann auch optional mit dieser is_error-Eigenschaft hinzufügen, wenn bei der Ausführung des Tools ein Fehler aufgetreten ist. Und dann schließlich müssen wir auch noch den Typ tool_result hinzufügen. Alles klar, also zurück hier,
+
+148
+00:07:05,528 --> 00:07:08,434
+jetzt, da wir unsere Tool-Ausgabe haben, werden wir unseren
+
+149
+00:07:08,454 --> 00:07:11,120
+Tool-Ergebnisblock zusammenstellen. Und er wird all diese
+
+150
+00:07:11,160 --> 00:07:13,745
+Eigenschaften haben, die ich Ihnen gerade gezeigt habe. Er wird einen Typ
+
+151
+00:07:13,785 --> 00:07:16,350
+von tool_result, eine
+
+152
+00:07:16,449 --> 00:07:19,014
+tool_use_id von
+
+153
+00:07:19,053 --> 00:07:21,637
+der tool_request.id haben.
+
+154
+00:07:22,413 --> 00:07:24,918
+Er wird einen Inhalt haben, und ich werde
+
+155
+00:07:24,958 --> 00:07:27,401
+alles nehmen, was ich aus meinem Tool erhalte, und es
+
+156
+00:07:27,421 --> 00:07:30,064
+als JSON mit json.dumps kodieren.
+
+157
+00:07:30,084 --> 00:07:32,593
+Ich muss sicherstellen, dass ich JSON importiere, also mache ich das oben in dieser
+
+158
+00:07:32,634 --> 00:07:35,499
+Zelle. Dort
+
+159
+00:07:35,579 --> 00:07:38,149
+haben wir es. Und
+
+160
+00:07:38,230 --> 00:07:40,813
+dann schließlich, das is_error, das setze ich im Moment auf false, und wir werden gleich ein bisschen robustere Fehlerbehandlung hinzufügen. Also
+
+161
+00:07:40,854 --> 00:07:44,376
+jetzt, da wir unseren Tool-Ergebnisblock erstellt haben, werden wir ihn in unsere Liste von Tool-Ergebnisblöcken einfügen. Also
+
+162
+00:07:44,397 --> 00:07:47,019
+füge ich dann tool_result_blocks.append(tool_result_block) ein.
+
+163
+00:07:47,039 --> 00:07:49,663
+Und dann schließlich, außerhalb der For-Schleife, werde ich
+
+164
+00:07:49,682 --> 00:07:52,225
+tool_result_blocks zurückgeben. Okay,
+
+165
+00:07:52,265 --> 00:07:55,187
+das ist der Anfang unserer Run Tools-Funktion.
+
+166
+00:07:55,207 --> 00:07:57,830
+Also haben wir zumindest eine Vorstellung davon, was sie für uns tut. Wir werden alle verschiedenen Tool-Nutzungsblöcke filtern. Für jeden
+
+167
+00:07:57,910 --> 00:08:00,554
+werden wir eine gegebene Tool-Funktion ausführen und
+
+168
+00:08:00,594 --> 00:08:03,277
+dann das Ergebnis in einen Tool-Ergebnisblock einfügen, alle Ergebnisse zusammenstellen und diese Liste zurückgeben. Also werden wir nun zwei schnelle Verbesserungen an dieser Funktion vornehmen. Erstens,
+
+169
+00:08:03,417 --> 00:08:05,880
+wir werden eine etwas bessere Fehlerbehandlung hinzufügen. Wir
+
+170
+00:08:05,920 --> 00:08:08,603
+sagen also immer, dass kein Fehler vorliegt. Das
+
+171
+00:08:08,643 --> 00:08:11,286
+ist definitiv nicht korrekt. Es könnte eine Situation geben, in der wir einen Fehler machen, während wir unser Tool ausführen. Also
+
+172
+00:08:11,387 --> 00:08:14,210
+werde ich sofort eine kleine Verbesserung vornehmen, um jeden Fehler zu erfassen, der bei der Ausführung unseres Tools auftreten könnte. Um
+
+173
+00:08:14,250 --> 00:08:16,873
+dies zu tun, werde ich dies mit einer try-except
+
+174
+00:08:16,953 --> 00:08:21,497
+Anweisung umschließen. Ich werde meine Einrückung wie folgt korrigieren. Und
+
+175
+00:08:21,537 --> 00:08:24,040
+dann, wenn ich in die except-Anweisung hier unten gelange, möchte ich immer noch einen Tool-Ergebnisblock zusammenstellen und
+
+176
+00:08:24,140 --> 00:08:26,682
+ihn in diese Liste einfügen. Aber jetzt möchte ich ein
+
+177
+00:08:26,842 --> 00:08:29,385
+is_error von true haben. Und ich möchte wahrscheinlich die Fehlermeldung nehmen und sie hier in das content-Feld einfügen, damit
+
+178
+00:08:29,405 --> 00:08:32,170
+Claude ein besseres Verständnis dafür bekommt, welcher Fehler aufgetreten ist. Also
+
+179
+00:08:32,189 --> 00:08:35,073
+kopiere ich den tool_result_block hierher, füge ihn
+
+180
+00:08:35,113 --> 00:08:38,097
+hier unten in die except-Anweisung ein. Ich werde is_error in true ändern. Und
+
+181
+00:08:38,117 --> 00:08:41,143
+dann für content werde ich einen f-String einfügen, in den ich error with e einfüge.
+
+182
+00:08:41,223 --> 00:08:43,806
+Also wieder gebe ich Claude Informationen zurück, um ihm zu helfen, zu verstehen, warum ein Fehler aufgetreten ist. Und denken Sie daran, wenn
+
+183
+00:08:43,846 --> 00:08:46,609
+ein Fehler auftritt, könnte Claude versuchen, Ihr Tool erneut mit besseren Argumenten oder besser formulierten Argumenten auszuführen.
+
+184
+00:08:46,629 --> 00:08:49,211
+Okay, das ist also unsere erste Verbesserung. Nun die zweite
+
+185
+00:08:49,312 --> 00:08:52,174
+Verbesserung, die ich vornehmen möchte. Im Moment berücksichtigen wir nur einen einzigen Typ von Tool, das get_current_
+
+186
+00:08:52,214 --> 00:08:55,056
+date_time-Tool. Denken Sie daran, später könnten wir
+
+187
+00:08:55,136 --> 00:08:58,019
+mehrere verschiedene Tools haben. Also zusätzlich zu get_current_
+
+188
+00:08:58,100 --> 00:09:01,085
+date_time werden wir irgendwann Unterstützung für add_to_date_time und set_reminder hinzufügen. Und ehrlich gesagt, wir
+
+189
+00:09:01,105 --> 00:09:03,728
+werden danach noch einen weiteren hinzufügen. Also, mit diesem Muster hier, wo wir eine if-Anweisung haben, die nur auf get_current_date_time prüft, wird das nicht wirklich gut skalieren.
+
+190
+00:09:03,828 --> 00:09:06,633
+Um also herauszufinden, welches Tool ausgeführt werden soll und es tatsächlich auszuführen, werde ich eine weitere Hilfsfunktion
+
+191
+00:09:06,673 --> 00:09:09,679
+direkt über Run Tools erstellen. Und ich werde sie Run
+
+192
+00:09:09,719 --> 00:09:12,343
+Tool nennen. Diese wird einen Toolnamen und eine Eingabe
+
+193
+00:09:12,443 --> 00:09:15,266
+für dieses Tool entgegennehmen. Und dann werde ich hier drin eine Reihe von if-Anweisungen oder jede Art von Prüfung durchführen, um
+
+194
+00:09:15,306 --> 00:09:18,030
+herauszufinden, welche Tool-Funktion wir ausführen müssen und sie dann tatsächlich ausführen
+
+195
+00:09:18,070 --> 00:09:21,174
+und die Ergebnisse zurückgeben. Also, wenn tool_
+
+196
+00:09:21,274 --> 00:09:24,017
+name get_current_
+
+197
+00:09:24,117 --> 00:09:26,801
+date_time ist, dann werde ich
+
+198
+00:09:26,841 --> 00:09:29,484
+get_current_date_time mit
+
+199
+00:09:29,524 --> 00:09:32,308
+den Sternchen-Tool-Eingaben zurückgeben.
+
+200
+00:09:32,328 --> 00:09:35,031
+Also mit diesem Ansatz können wir, wenn wir jemals zusätzliche Tools hinzufügen,
+
+201
+00:09:35,132 --> 00:09:37,775
+einfach zusätzliche if-Prüfungen hier einfügen. Also
+
+202
+00:09:37,854 --> 00:09:40,577
+wenn tool_name irgendein anderes Tool ist, das wir haben,
+
+203
+00:09:40,697 --> 00:09:43,362
+können wir diese spezielle Tool-Funktion ausführen. Also werden wir sehr bald zu Run Tool zurückkehren und in Kürze zusätzliche Tools hinzufügen.
+
+204
+00:09:43,441 --> 00:09:45,984
+Alles klar, also um diese Funktion zu nutzen, gehe ich jetzt wieder hier runter.
+
+205
+00:09:46,063 --> 00:09:48,706
+Ich werde diesen Block dort
+
+206
+00:09:48,746 --> 00:09:51,530
+in den try, den except und die tool_results einrücken.
+
+207
+00:09:51,631 --> 00:09:54,354
+Ich werde die if-Anweisung entfernen und
+
+208
+00:09:54,374 --> 00:09:57,317
+dann get_current_date_time hier durch run
+
+209
+00:09:57,437 --> 00:10:00,180
+tool ersetzen. Und ich werde
+
+210
+00:10:00,259 --> 00:10:03,043
+unsere tool_request.name und tool_request.input hinein übergeben.
+
+211
+00:10:03,063 --> 00:10:05,646
+Da haben wir es. Okay, das war
+
+212
+00:10:05,666 --> 00:10:08,332
+ein etwas mühsamer Refactor, aber das
+
+213
+00:10:08,352 --> 00:10:10,975
+ist unsere Run Tools-Funktion. Keine weiteren Änderungen erforderlich.
+
+214
+00:10:11,015 --> 00:10:13,517
+Sie wird ziemlich gut funktionieren. Und wir haben auch unsere
+
+215
+00:10:13,558 --> 00:10:16,181
+Run Tool-Funktion erstellt, die ebenfalls ziemlich gut funktioniert. Also
+
+216
+00:10:16,221 --> 00:10:19,005
+werden wir nun als allerletztes zurück zu unserer Konversationsfunktion gehen und
+
+217
+00:10:19,044 --> 00:10:21,788
+Run Tools verwenden. Also
+
+218
+00:10:21,827 --> 00:10:25,031
+hier ist unser Aufruf von Run Tools. Also Run Tools
+
+219
+00:10:25,171 --> 00:10:28,255
+wird nun unsere Liste von Tool-Ergebnisblöcken zurückgeben.
+
+220
+00:10:28,275 --> 00:10:30,918
+Also, get_tool_results, ich werde
+
+221
+00:10:30,958 --> 00:10:33,741
+das in meine Konversationshistorie einfügen. Also add_user_
+
+222
+00:10:33,881 --> 00:10:36,464
+message mit messages und tool_
+
+223
+00:10:36,544 --> 00:10:39,127
+results. Dann außerhalb der
+
+224
+00:10:39,167 --> 00:10:42,110
+While-Schleife, also ich stelle sicher, dass sie außerhalb der While-Schleife sind, werde ich
+
+225
+00:10:42,149 --> 00:10:45,053
+die Liste der Nachrichten zurückgeben. Und
+
+226
+00:10:45,073 --> 00:10:47,915
+das ist alles. Okay, also jetzt diese Run Conversation-Funktion
+
+227
+00:10:47,975 --> 00:10:50,939
+erfasst diese gesamte Schleife, über die wir gesprochen haben. Also
+
+228
+00:10:51,018 --> 00:10:53,701
+wenn wir in Run Conversation gehen, rufen wir
+
+229
+00:10:53,721 --> 00:10:56,444
+Claude auf, wir erhalten eine Assistenten-Nachricht.
+
+230
+00:10:56,645 --> 00:10:59,207
+Wenn die Assistenten-Nachricht nach Tools fragt, dann fahren wir
+
+231
+00:10:59,227 --> 00:11:02,050
+mit der if-Anweisung fort. Wir führen
+
+232
+00:11:02,090 --> 00:11:04,754
+diese Tools aus, erhalten die Ergebnisse und fügen sie als
+
+233
+00:11:04,794 --> 00:11:07,458
+Benutzer-Nachricht zu unserer Nachrichtenliste hinzu. Dann
+
+234
+00:11:07,478 --> 00:11:10,101
+gehen wir wieder zum Anfang der While-Schleife und
+
+235
+00:11:10,141 --> 00:11:12,925
+rufen Claude ein weiteres Mal auf mit der Liste
+
+236
+00:11:12,964 --> 00:11:15,587
+der Tool-Ergebnisse in diesen Nachrichten. Und
+
+237
+00:11:15,607 --> 00:11:18,410
+wir wiederholen diesen Vorgang immer wieder, bis Claude
+
+238
+00:11:18,511 --> 00:11:21,175
+nicht mehr nach Tool-Nutzung fragt. Also
+
+239
+00:11:21,215 --> 00:11:23,717
+nun kommt der Punkt, an dem hoffentlich alles funktionieren wird. Wir machen hier unten einen kurzen Test. Also
+
+240
+00:11:23,737 --> 00:11:26,301
+werde ich eine Liste von Nachrichten erstellen. Ich füge
+
+241
+00:11:26,321 --> 00:11:28,985
+eine Benutzer-Nachricht hinzu.
+
+242
+00:11:29,125 --> 00:11:31,910
+Und ich werde Claude bitten, etwas zu tun, das wahrscheinlich zwei separate Tool-Aufrufe erfordert. Also werde ich Claude fragen, was die
+
+243
+00:11:31,950 --> 00:11:34,654
+aktuelle Zeit in unserem Stunden-Stunden-Minuten-Format ist,
+
+244
+00:11:34,934 --> 00:11:37,881
+und dann dasselbe für das Sekundenformat. Also theoretisch wird Claude
+
+245
+00:11:37,921 --> 00:11:40,504
+dies wahrscheinlich in zwei separate Tool-Aufrufe aufteilen.
+
+246
+00:11:40,524 --> 00:11:43,207
+Ich werde dann run_conversation
+
+247
+00:11:43,247 --> 00:11:45,850
+aufrufen und die Liste messages übergeben. Ich
+
+248
+00:11:45,890 --> 00:11:48,694
+werde alle Zellen in diesem Notebook erneut ausführen, da
+
+249
+00:11:48,734 --> 00:11:51,517
+wir jetzt eine enorme Menge geändert haben, also werden wir run
+
+250
+00:11:51,557 --> 00:11:54,180
+all machen, und dann werden wir uns die Antwort ansehen, die wir erhalten.
+
+251
+00:11:54,400 --> 00:11:57,043
+Also sieht es so aus, als wäre es definitiv die richtige Antwort hier, aber ich möchte
+
+252
+00:11:57,063 --> 00:11:59,847
+mir die Liste der Nachrichten ansehen, um wirklich zu verstehen, was passiert.
+
+253
+00:11:59,827 --> 00:12:02,370
+Also initial haben wir unsere Benutzer-Nachricht. Dann erhalten wir
+
+254
+00:12:02,390 --> 00:12:05,034
+die erste Antwort von Claude. Sie hat einen Textblock
+
+255
+00:12:05,314 --> 00:12:07,857
+und einen Tool-Nutzungsblock. Also wieder eine Nachricht
+
+256
+00:12:07,897 --> 00:12:10,562
+mit mehreren Blöcken darin. Und das ist der Grund, warum es jetzt so entscheidend ist,
+
+257
+00:12:10,602 --> 00:12:13,345
+sicherzustellen, dass all unser Code mehrere verschiedene
+
+258
+00:12:13,365 --> 00:12:16,090
+Blöcke korrekt handhabt. Innerhalb dieser ersten Nachricht haben wir einen Tool-Nutzungsblock, in dem Claude versucht, die aktuelle Zeit im
+
+259
+00:12:16,110 --> 00:12:18,774
+Minutenformat zu ermitteln. Wir
+
+260
+00:12:18,814 --> 00:12:21,718
+antworten dann mit einem Tool-Ergebnis. Und dann kommt der interessante
+
+261
+00:12:21,777 --> 00:12:24,442
+Teil. Claude entscheidet sich dann, einen zweiten Tool-Aufruf
+
+262
+00:12:24,502 --> 00:12:27,185
+an uns zu machen. Also im zweiten Tool-Aufruf haben wir
+
+263
+00:12:27,205 --> 00:12:29,969
+nicht mehr einen Textteil, was erneut die Bedeutung der korrekten Handhabung mehrerer verschiedener
+
+264
+00:12:30,008 --> 00:12:32,531
+Tool-Teile innerhalb einer einzelnen Nachricht hervorhebt. Innerhalb
+
+265
+00:12:32,611 --> 00:12:35,215
+dieser zweiten Nachricht haben wir jetzt einen Tool-Nutzungsblock. Claude wird nun versuchen, get_current_date_time
+
+266
+00:12:35,275 --> 00:12:37,919
+im Sekundenformat aufzurufen. Wir senden dann das
+
+267
+00:12:37,958 --> 00:12:40,461
+Ergebnis zurück an Claude, und dann erhalten wir eine endgültige Antwort
+
+268
+00:12:40,481 --> 00:12:43,184
+von Claude, die nur einen Textblock enthält, der besagt: Hier ist
+
+269
+00:12:43,224 --> 00:12:45,847
+die Antwort auf Ihre ursprüngliche Anfrage. Also ist dies
+
+270
+00:12:45,928 --> 00:12:48,511
+ein perfektes Ergebnis, das jeden Schritt, den wir gerade durchlaufen haben, definitiv hervorhebt. Der gesamte Prozess der
+
+271
+00:12:48,551 --> 00:12:51,557
+Ausführung unserer Konversation, bis wir eine Antwort haben,
+
+272
+00:12:51,637 --> 00:12:54,260
+die nicht nach Tool-Nutzung fragt. Und
+
+273
+00:12:54,280 --> 00:12:57,043
+innerhalb unserer Run Tools-Funktion
+
+274
+00:12:57,244 --> 00:12:59,787
+die Bedeutung der Betrachtung aller verschiedenen Blöcke, die wir erhalten, des Heraussuchens nur der Tool-Nutzungsblöcke, und des Ausführens
+
+275
+00:12:59,807 --> 00:13:02,673
+eines Tools für jeden dieser Blöcke, des Formulierens
+
+276
+00:13:02,693 --> 00:13:05,336
+der Antwort zu einem Tool-Ergebnis und des Zurücksendens aller
+
+277
+00:13:05,356 --> 00:13:08,099
+verschiedenen Tool-Ergebnisse an Claude. Dieses Video
+
+278
+00:13:08,138 --> 00:13:10,922
+war lang und wahrscheinlich eher verwirrend, aber wir haben jetzt ein
+
+279
+00:13:10,942 --> 00:13:13,525
+ausgezeichnetes Beispiel für Multi-Turn-Tool-Aufrufe. Also ist das Letzte, was wir in
+
+280
+00:13:13,545 --> 00:13:16,188
+diesem Projekt tun müssen, sicherzustellen, dass wir mehrere
+
+281
+00:13:16,208 --> 00:13:18,931
+verschiedene Tools unterstützen können. Wir müssen Unterstützung für das add_to_daytime-Tool
+
+282
+00:13:18,951 --> 00:13:21,735
+und das set_reminder-Tool hinzufügen.

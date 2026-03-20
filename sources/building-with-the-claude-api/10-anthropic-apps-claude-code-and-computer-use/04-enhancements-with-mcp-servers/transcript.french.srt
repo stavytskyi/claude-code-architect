@@ -1,0 +1,203 @@
+1
+00:00:00,031 --> 00:00:02,976
+Dans cette vidéo, je veux vous montrer l'un des aspects les plus intéressants
+
+2
+00:00:03,076 --> 00:00:05,740
+de Claude Code. Claude Code a un client MCP
+
+3
+00:00:05,860 --> 00:00:08,724
+intégré. Cela signifie que nous pouvons connecter
+
+4
+00:00:08,965 --> 00:00:11,669
+des serveurs MCP à Claude Code et étendre considérablement
+
+5
+00:00:11,689 --> 00:00:14,234
+ses fonctionnalités. Pour démontrer
+
+6
+00:00:14,253 --> 00:00:17,478
+cela, nous allons connecter Claude Code au serveur MCP
+
+7
+00:00:17,559 --> 00:00:20,324
+sur lequel nous avons travaillé. Nous venons de créer
+
+8
+00:00:20,344 --> 00:00:23,170
+un outil appelé Document Path to Markdown. Nous
+
+9
+00:00:23,210 --> 00:00:26,196
+pouvons maintenant exposer cet outil à Claude Code, lui permettant
+
+10
+00:00:26,236 --> 00:00:28,861
+de lire le contenu des documents PDF et Word.
+
+11
+00:00:29,282 --> 00:00:31,847
+Nous élargissons donc dynamiquement les capacités
+
+12
+00:00:32,347 --> 00:00:35,134
+de Claude Code. Laissez-moi vous montrer comment configurer cela.
+
+13
+00:00:35,923 --> 00:00:38,509
+De retour dans mon terminal, je vais terminer ma session en cours avec
+
+14
+00:00:38,628 --> 00:00:41,234
+un Control-C. Je vais ensuite ajouter
+
+15
+00:00:41,375 --> 00:00:44,039
+un serveur MCP à Claude Code en exécutant Claude,
+
+16
+00:00:44,680 --> 00:00:47,246
+MCP, add, puis nous allons mettre
+
+17
+00:00:47,286 --> 00:00:50,072
+le nom de notre serveur MCP. Le nom peut être n'importe quoi
+
+18
+00:00:50,131 --> 00:00:52,697
+que vous voulez. Dans notre cas, nous créons un serveur
+
+19
+00:00:52,756 --> 00:00:56,564
+lié aux documents, donc je vais appeler notre serveur documents.
+
+20
+00:00:56,545 --> 00:00:59,107
+Et enfin, nous allons mettre la commande que nous avons utilisée pour démarrer
+
+21
+00:00:59,247 --> 00:01:02,131
+notre serveur, qui pour nous est uvrun main.py.
+
+22
+00:01:02,392 --> 00:01:05,174
+Donc uvrun main.py. Et
+
+23
+00:01:05,215 --> 00:01:07,718
+c'est tout. Je vais exécuter cela, et je
+
+24
+00:01:07,737 --> 00:01:10,960
+redémarrerai Claude Code avec Claude. Et
+
+25
+00:01:11,022 --> 00:01:13,563
+maintenant nous pouvons utiliser cet outil que nous venons de créer pour
+
+26
+00:01:13,584 --> 00:01:16,507
+le tester dans notre répertoire de tests. Il y
+
+27
+00:01:16,528 --> 00:01:19,331
+a un dossier fixtures à l'intérieur, il y a deux fichiers de démonstration
+
+28
+00:01:19,891 --> 00:01:22,775
+donc un doc Word et un doc PDF. Les deux
+
+29
+00:01:22,814 --> 00:01:25,397
+contiennent juste un peu de documentation sur MCP
+
+30
+00:01:25,457 --> 00:01:28,246
+lui-même. Je vais donc maintenant demander à Claude de convertir
+
+31
+00:01:28,287 --> 00:01:30,998
+le contenu de l'un de ces fichiers en Markdown.
+
+32
+00:01:31,319 --> 00:01:33,829
+Et ma prévision est que Claude utilisera cet
+
+33
+00:01:33,909 --> 00:01:38,846
+outil que nous venons de créer il y a un instant. Et
+
+34
+00:01:38,888 --> 00:01:41,490
+si nous scrollons un peu vers le haut, effectivement, cela a fonctionné.
+
+35
+00:01:41,731 --> 00:01:44,555
+Ceci est donc en fait le contenu de ce fichier. Cette capacité
+
+36
+00:01:44,596 --> 00:01:47,239
+à consommer des serveurs MCP ajoute une quantité incroyable
+
+37
+00:01:47,299 --> 00:01:49,823
+de flexibilité à Claude Code, et ouvre vraiment la porte
+
+38
+00:01:49,864 --> 00:01:52,548
+à des opportunités de développement vraiment intéressantes.
+
+39
+00:01:53,108 --> 00:01:55,993
+Par exemple, vous pourriez décider d'ajouter une série de serveurs MCP
+
+40
+00:01:56,054 --> 00:01:58,918
+liés à votre flux de développement particulier.
+
+41
+00:01:58,897 --> 00:02:01,600
+Par exemple, si vous utilisez Sentry pour la surveillance de production, vous
+
+42
+00:02:01,641 --> 00:02:04,424
+pouvez ajouter un serveur MCP Sentry pour permettre à Claude
+
+43
+00:02:04,465 --> 00:02:07,248
+de récupérer les détails des erreurs qui se produisent en production.
+
+44
+00:02:07,789 --> 00:02:10,491
+Si vous utilisez JIRA, vous pouvez ajouter un serveur MCP
+
+45
+00:02:10,551 --> 00:02:13,675
+qui permettra à Claude de consulter le contenu de tickets spécifiques. Si
+
+46
+00:02:13,716 --> 00:02:16,278
+vous êtes un utilisateur de Slack, vous pouvez ajouter Slack pour vous envoyer un message chaque fois que
+
+47
+00:02:16,338 --> 00:02:19,021
+Claude aura terminé de travailler sur un problème particulier.
+
+48
+00:02:19,062 --> 00:02:21,568
+Ce ne sont qu'une petite fraction des
+
+49
+00:02:21,588 --> 00:02:24,276
+améliorations possibles que vous pouvez ajouter à Claude Code.
+
+50
+00:02:24,337 --> 00:02:26,846
+Il vaut donc vraiment la peine de réfléchir
+
+51
+00:02:26,885 --> 00:02:29,715
+à la manière dont vous pouvez améliorer votre flux de développement particulier.

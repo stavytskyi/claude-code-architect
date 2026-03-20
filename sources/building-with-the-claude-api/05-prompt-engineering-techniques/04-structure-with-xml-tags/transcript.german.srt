@@ -1,0 +1,303 @@
+1
+00:00:00,031 --> 00:00:02,694
+Das nächste Thema, das wir untersuchen werden, ist die Idee,
+
+2
+00:00:02,734 --> 00:00:05,658
+Ihren Prompt durch die Verwendung von XML-Tags zu strukturieren.
+
+3
+00:00:06,379 --> 00:00:09,464
+Lassen Sie mich Ihnen dazu einen kleinen Hintergrund geben. Sehr
+
+4
+00:00:09,564 --> 00:00:12,307
+oft werden wir, wenn wir einen Prompt schreiben, eine gewisse Menge
+
+5
+00:00:12,407 --> 00:00:15,471
+an Inhalt hinein interpolieren. Und das haben wir bereits getan. Innerhalb
+
+6
+00:00:15,492 --> 00:00:18,315
+unseres Beispiels interpolieren wir einige Größen, Gewichte, Ziele
+
+7
+00:00:18,376 --> 00:00:21,021
+und Einschränkungen. Nun, all diese Werte sind eher
+
+8
+00:00:21,060 --> 00:00:23,606
+klein, aber es ist durchaus möglich, dass wir
+
+9
+00:00:23,646 --> 00:00:26,150
+letztendlich einen Prompt schreiben, in den wir viel
+
+10
+00:00:26,251 --> 00:00:28,977
+Inhalt hineinpacken müssen. Zum Beispiel, betrachten Sie
+
+11
+00:00:28,996 --> 00:00:31,582
+den Prompt auf der rechten Seite. Wir könnten beschließen, 20 Seiten
+
+12
+00:00:31,702 --> 00:00:34,487
+Verkaufsberichte einzufügen und
+
+13
+00:00:34,548 --> 00:00:37,192
+zu versuchen, Claude dazu zu bringen, diese in irgendeiner Weise zu analysieren.
+
+14
+00:00:37,173 --> 00:00:39,896
+Wenn wir viel Inhalt in einen Prompt "dumpen", kann es
+
+15
+00:00:39,996 --> 00:00:42,841
+für Claude etwas schwierig sein herauszufinden, welcher
+
+16
+00:00:42,881 --> 00:00:45,404
+Text wirklich was bedeutet oder
+
+17
+00:00:45,463 --> 00:00:48,067
+wie Text tatsächlich gruppiert ist. Eine Möglichkeit,
+
+18
+00:00:48,088 --> 00:00:50,792
+die Struktur unseres Prompts etwas offensichtlicher zu gestalten, ist,
+
+19
+00:00:50,851 --> 00:00:53,896
+verschiedene Inhaltsbestandteile in XML-Tags
+
+20
+00:00:53,936 --> 00:00:56,700
+einzuschließen. So könnte ich zum Beispiel etwas
+
+21
+00:00:56,719 --> 00:00:59,564
+mehr Struktur in diesen Prompt auf der rechten Seite bringen, indem
+
+22
+00:00:59,603 --> 00:01:02,628
+ich die Verkaufsberichte hier mit einem XML-Tag
+
+23
+00:01:02,667 --> 00:01:06,754
+für Verkaufsberichte umschließe. So etwa. Nun, es gibt
+
+24
+00:01:06,793 --> 00:01:09,396
+keinen offiziellen XML-Tag namens Verkaufsberichte.
+
+25
+00:01:09,596 --> 00:01:12,319
+Dies ist der Name eines Tags, den ich mir gerade ausgedacht
+
+26
+00:01:12,400 --> 00:01:15,082
+habe, der Claude wahrscheinlich etwas Einblick
+
+27
+00:01:15,123 --> 00:01:18,085
+in die Art des Inhalts geben wird, der sich in diesen Tags befindet.
+
+28
+00:01:18,225 --> 00:01:20,769
+Ich hätte ihn genauso gut auch "Berichte" nennen können,
+
+29
+00:01:20,828 --> 00:01:24,192
+oder vielleicht sogar "Daten". Aber natürlich ist es hier definitiv
+
+30
+00:01:25,034 --> 00:01:27,677
+besser, ein wenig spezifischer zu sein. Ein Tag wie
+
+31
+00:01:27,697 --> 00:01:30,280
+"Verkaufsberichte" würde uns wahrscheinlich die besten Ergebnisse liefern.
+
+32
+00:01:30,319 --> 00:01:33,123
+Nun möchte ich sicherstellen, dass klar ist, warum XML-Tags wie
+
+33
+00:01:33,362 --> 00:01:35,965
+diese notwendig sind. Lassen Sie mich Ihnen ein leicht übertriebenes
+
+34
+00:01:35,986 --> 00:01:38,510
+Beispiel zeigen. Im Prompt auf der linken Seite habe ich
+
+35
+00:01:38,551 --> 00:01:41,495
+eine führende Zeile "Debuggen Sie meinen Code unten mit der bereitgestellten
+
+36
+00:01:41,536 --> 00:01:44,140
+Dokumentation". Das impliziert also zwei Dinge. Es impliziert,
+
+37
+00:01:44,280 --> 00:01:47,064
+dass unterhalb dieser Kopfzeile hier eine gewisse Menge Code,
+
+38
+00:01:47,105 --> 00:01:50,030
+den ich geschrieben habe und der fehlerhaft ist, sowie eine gewisse Menge
+
+39
+00:01:50,069 --> 00:01:52,614
+Dokumentation vorhanden ist. Und wenn man sich den hier aufgelisteten Code
+
+40
+00:01:52,814 --> 00:01:55,379
+nur ansieht, ist es absolut nicht sehr klar, welcher Inhalt der Code
+
+41
+00:01:55,399 --> 00:01:58,003
+ist und welcher Inhalt die eigentliche Dokumentation ist. Eine Möglichkeit,
+
+42
+00:01:58,043 --> 00:02:00,567
+wie wir das Claude verdeutlichen könnten, wäre, jeden
+
+43
+00:02:00,608 --> 00:02:03,371
+Code-Block mit entsprechenden XML-Tags zu umschließen. Zum
+
+44
+00:02:03,492 --> 00:02:06,236
+Beispiel könnte ich auf der rechten Seite meinen Code mit
+
+45
+00:02:06,275 --> 00:02:08,799
+XML-Tags umschließen, die einfach "Mein Code" sagen,
+
+46
+00:02:08,818 --> 00:02:11,643
+wobei ich sehr direkt und klar bin, und dann den Code,
+
+47
+00:02:11,723 --> 00:02:14,888
+der eine gewisse Menge Dokumentation darstellt, in einem Docstag,
+
+48
+00:02:14,948 --> 00:02:17,510
+wiederum sehr klar und offensichtlich. Jetzt ist es für Claude viel einfacher
+
+49
+00:02:17,550 --> 00:02:20,134
+zu verstehen, welchen Code
+
+50
+00:02:20,275 --> 00:02:23,019
+er zu debuggen versucht und welcher Code eine Quelle
+
+51
+00:02:23,058 --> 00:02:26,223
+für Dokumentation darstellt. Nehmen wir diese Idee,
+
+52
+00:02:26,484 --> 00:02:29,046
+Struktur über XML-Tags bereitzustellen, und versuchen, sie
+
+53
+00:02:29,187 --> 00:02:31,850
+zu verwenden, um unseren Prompt zu verbessern, an dem wir in unserem Notebook arbeiten.
+
+54
+00:02:31,890 --> 00:02:34,675
+Nun, leider haben wir in diesem speziellen Szenario keinen großen Inhaltblock,
+
+55
+00:02:34,735 --> 00:02:37,520
+den wir auf irgendeine Weise abgrenzen müssten.
+
+56
+00:02:37,659 --> 00:02:40,424
+All unser interpolierter Inhalt wie Größe, Gewicht, Ziel
+
+57
+00:02:40,443 --> 00:02:42,986
+und Einschränkungen sind ausreichend kurz, dass Claude sich
+
+58
+00:02:43,027 --> 00:02:45,812
+wahrscheinlich nicht daran stören wird. Trotzdem können wir
+
+59
+00:02:45,852 --> 00:02:48,414
+immer noch einige XML-Tags verwenden, um klarzustellen,
+
+60
+00:02:48,596 --> 00:02:51,719
+dass dies eine Art externer Input ist oder vielleicht Informationen über den Athleten,
+
+61
+00:02:51,699 --> 00:02:54,262
+die bei der Erstellung des Ernährungsplans berücksichtigt werden sollten.
+
+62
+00:02:54,282 --> 00:02:56,784
+Wir könnten also beschließen, diesen gesamten Block hier mit
+
+63
+00:02:56,824 --> 00:03:00,207
+XML-Tags zu umschließen, die einfach klarstellen, dass dies Informationen über den Athleten sind.
+
+64
+00:03:00,467 --> 00:03:03,090
+Ich könnte also Tags wie "Athleteninformationen" einfügen
+
+65
+00:03:03,110 --> 00:03:05,693
+und dann einen schließenden Tag auf der anderen Seite.
+
+66
+00:03:05,733 --> 00:03:08,354
+Versuchen wir nun zu messen und zu sehen, ob dies eine Auswirkung
+
+67
+00:03:08,395 --> 00:03:10,896
+auf die Qualität der Ausgabe hat. Ich werde die Zelle erneut ausführen,
+
+68
+00:03:10,917 --> 00:03:13,520
+dann gehe ich zu meiner Auswertungszelle und führe diese aus.
+
+69
+00:03:13,560 --> 00:03:16,122
+Und Sie erinnern sich vielleicht, dass ich vor dem Hinzufügen der XML-Tags
+
+70
+00:03:16,461 --> 00:03:19,044
+einen Score von 7,3 hatte.
+
+71
+00:03:19,724 --> 00:03:22,328
+Mal sehen, ob wir nach oben oder unten gehen. Und ich
+
+72
+00:03:22,348 --> 00:03:25,010
+gehe ziemlich stark nach oben. Nun, Sie
+
+73
+00:03:25,072 --> 00:03:27,794
+werden wahrscheinlich keine so große Verbesserung sehen. Zur Erinnerung, ich benutze
+
+74
+00:03:27,974 --> 00:03:30,538
+ein etwas einfacheres und grundlegenderes Modell, um übertriebene Ergebnisse
+
+75
+00:03:30,579 --> 00:03:33,902
+bei diesen Verbesserungen des Prompts zu erzielen. Wenn Sie also keinen so großen Sprung
+
+76
+00:03:33,983 --> 00:03:36,687
+in der Qualität sehen, ist das völlig in Ordnung.

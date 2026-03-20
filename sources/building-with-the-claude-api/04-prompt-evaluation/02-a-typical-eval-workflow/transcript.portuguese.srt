@@ -1,0 +1,387 @@
+1
+00:00:00,031 --> 00:00:02,794
+Neste vídeo, vamos percorrer todas estas etapas implementadas
+
+2
+00:00:02,855 --> 00:00:05,780
+por um fluxo de trabalho típico de avaliação de prompt. Antes
+
+3
+00:00:05,799 --> 00:00:08,364
+de passarmos por qualquer uma dessas etapas, porém, eu só quero que você entenda duas
+
+4
+00:00:08,484 --> 00:00:10,987
+coisas importantes. A primeira é que existem muitas maneiras diferentes
+
+5
+00:00:11,048 --> 00:00:14,092
+de montar um fluxo de trabalho. Não há uma
+
+6
+00:00:14,212 --> 00:00:16,917
+metodologia definida em pedra que seja padrão em
+
+7
+00:00:16,957 --> 00:00:19,481
+toda a indústria. A segunda coisa a entender é que
+
+8
+00:00:19,521 --> 00:00:22,184
+existem muitos pacotes open source diferentes e até opções pagas
+
+9
+00:00:22,204 --> 00:00:24,908
+online que o ajudarão a implementar seus próprios
+
+10
+00:00:25,070 --> 00:00:27,772
+fluxos de trabalho. Agora, neste vídeo
+
+11
+00:00:27,934 --> 00:00:30,757
+e neste módulo, começaremos a implementar nosso próprio customizado
+
+12
+00:00:30,797 --> 00:00:33,380
+fluxo de trabalho do zero dentro de um notebook Jupyter.
+
+13
+00:00:33,801 --> 00:00:36,304
+A razão pela qual estamos fazendo isso é, claro, apenas para ajudá-lo a entender
+
+14
+00:00:36,363 --> 00:00:39,027
+como esses fluxos de trabalho se comportam, mas também para ajudá-lo a entender
+
+15
+00:00:39,087 --> 00:00:41,990
+que você não precisa de uma solução de peso
+
+16
+00:00:42,310 --> 00:00:44,973
+para fazer avaliações de prompt. Você pode começar pequeno apenas
+
+17
+00:00:44,993 --> 00:00:47,597
+para começar e ter uma noção de como tudo funciona e
+
+18
+00:00:47,616 --> 00:00:50,173
+depois escalar a partir daí. Tudo bem, então vamos
+
+19
+00:00:50,192 --> 00:00:52,777
+ao trabalho. Etapa um de uma avaliação de prompt típica.
+
+20
+00:00:52,878 --> 00:00:55,823
+Etapa um, vamos escrever um rascunho inicial de prompt.
+
+21
+00:00:55,942 --> 00:00:58,627
+Então, você e eu sentaremos
+
+22
+00:00:58,707 --> 00:01:01,252
+e escreveremos algum tipo de prompt que queremos melhorar
+
+23
+00:01:01,411 --> 00:01:03,915
+de alguma forma. Para este exemplo, teremos
+
+24
+00:01:03,936 --> 00:01:06,441
+um prompt muito simples que diz apenas, por favor,
+
+25
+00:01:06,561 --> 00:01:09,344
+responda à pergunta do usuário. E então interpolaremos
+
+26
+00:01:09,525 --> 00:01:12,490
+alguma entrada do usuário. Então, alguma pergunta fornecida
+
+27
+00:01:12,531 --> 00:01:15,046
+por um usuário. Na etapa dois,
+
+28
+00:01:15,487 --> 00:01:18,534
+criaremos um conjunto de dados de avaliação. Este
+
+29
+00:01:18,573 --> 00:01:21,239
+conjunto de dados conterá um certo número de possíveis
+
+30
+00:01:21,361 --> 00:01:23,986
+entradas que poderíamos querer colocar em nosso prompt.
+
+31
+00:01:24,528 --> 00:01:27,433
+Então, para nós, nosso prompt tem apenas uma entrada, uma
+
+32
+00:01:27,474 --> 00:01:30,120
+pergunta fornecida pelo usuário. Portanto, para nosso
+
+33
+00:01:30,319 --> 00:01:33,165
+conjunto de dados de avaliação, teremos uma lista de diferentes possíveis
+
+34
+00:01:33,225 --> 00:01:36,471
+perguntas que poderíamos querer colocar em nosso prompt. Meu
+
+35
+00:01:36,712 --> 00:01:39,216
+conjunto de dados terá apenas três perguntas diferentes.
+
+36
+00:01:39,656 --> 00:01:42,662
+Mas em avaliações do mundo real, você pode ter dezenas, centenas,
+
+37
+00:01:42,783 --> 00:01:46,829
+até milhares de registros diferentes em seu conjunto de dados. Agora
+
+38
+00:01:46,870 --> 00:01:49,435
+você pode montar esses conjuntos de dados manualmente, ou
+
+39
+00:01:49,474 --> 00:01:52,140
+você pode, claro, usar o Claude para gerá-los para
+
+40
+00:01:52,180 --> 00:01:55,045
+você. Uma vez que tenhamos nosso conjunto de dados de avaliação,
+
+41
+00:01:55,525 --> 00:01:58,328
+nós alimentaremos cada uma dessas diferentes perguntas em
+
+42
+00:01:58,448 --> 00:02:01,173
+nosso prompt. Então, teremos um prompt totalmente elaborado
+
+43
+00:02:01,492 --> 00:02:04,115
+que podemos então alimentar no Claude. Então, podemos ter
+
+44
+00:02:04,156 --> 00:02:06,679
+prompt um aqui, onde temos, por favor, responda à
+
+45
+00:02:06,718 --> 00:02:09,682
+pergunta do usuário, e então uma pergunta de exemplo do nosso conjunto de dados,
+
+46
+00:02:09,862 --> 00:02:12,385
+como quanto é dois mais dois? E então
+
+47
+00:02:12,406 --> 00:02:15,250
+repetiremos para todos os outros registros em nosso conjunto de dados.
+
+48
+00:02:15,430 --> 00:02:18,347
+Então, os seus dois e três. Nós
+
+49
+00:02:18,366 --> 00:02:21,312
+então alimentaremos cada um deles no Claude e obteremos uma resposta real
+
+50
+00:02:21,372 --> 00:02:24,156
+do Claude. Então, para o primeiro, podemos obter uma resposta
+
+51
+00:02:24,216 --> 00:02:26,819
+como dois mais dois é quatro, e
+
+52
+00:02:26,860 --> 00:02:29,562
+então algo sobre como fazer mingau de aveia, e então algo sobre
+
+53
+00:02:29,584 --> 00:02:32,146
+a distância até a lua. Uma vez que
+
+54
+00:02:32,206 --> 00:02:35,050
+tenhamos essas respostas reais vindas do Claude, nós
+
+55
+00:02:35,091 --> 00:02:38,075
+as avaliaremos de alguma forma. Durante
+
+56
+00:02:38,116 --> 00:02:40,659
+esta etapa de avaliação, pegaremos cada uma das perguntas do
+
+57
+00:02:40,680 --> 00:02:43,302
+nosso conjunto de dados, e as respostas que obtivemos do Claude.
+
+58
+00:02:43,843 --> 00:02:46,807
+Nós as combinaremos todas, e as alimentaremos em um avaliador
+
+59
+00:02:46,828 --> 00:02:49,492
+uma por uma. Existem muitas maneiras diferentes de implementar
+
+60
+00:02:49,532 --> 00:02:52,197
+este avaliador. Veremos algumas das diferentes metodologias um pouco
+
+61
+00:02:52,217 --> 00:02:54,841
+mais tarde. O avaliador então nos dará uma pontuação,
+
+62
+00:02:55,020 --> 00:02:57,604
+talvez de 1 a 10, com base na
+
+63
+00:02:57,764 --> 00:03:00,389
+qualidade da resposta que foi produzida pelo Claude. Então
+
+64
+00:03:00,429 --> 00:03:03,074
+um 10 significaria que obtivemos uma resposta perfeita e não há realmente nenhuma
+
+65
+00:03:03,133 --> 00:03:05,677
+maneira possível de melhorá-la. E talvez algo como um 4
+
+66
+00:03:05,777 --> 00:03:08,562
+indique que há definitivamente espaço para melhoria.
+
+67
+00:03:08,542 --> 00:03:11,185
+Agora, como você pode imaginar, há uma certa quantidade de complexidade oculta
+
+68
+00:03:11,245 --> 00:03:13,788
+aqui com um avaliador, porque você provavelmente está curioso ou pensando,
+
+69
+00:03:14,188 --> 00:03:16,812
+bem, como obtemos essas pontuações? E
+
+70
+00:03:16,852 --> 00:03:19,596
+novamente, não se preocupe. Cobriremos essas coisas de avaliador em
+
+71
+00:03:19,635 --> 00:03:22,258
+muito mais detalhes em um momento. Após
+
+72
+00:03:22,318 --> 00:03:25,182
+obtermos essas pontuações, nós as médiaremos todas.
+
+73
+00:03:25,502 --> 00:03:28,225
+Então, neste caso, eu somaria as pontuações, dividiria
+
+74
+00:03:28,265 --> 00:03:31,811
+por três, e obteria uma pontuação média de 7,66. Então
+
+75
+00:03:31,850 --> 00:03:34,753
+agora eu tenho uma forma objetiva de
+
+76
+00:03:34,813 --> 00:03:37,737
+descrever o quão bem nosso prompt original se saiu.
+
+77
+00:03:39,018 --> 00:03:41,521
+Agora que temos essa pontuação, podemos alterar
+
+78
+00:03:41,562 --> 00:03:44,185
+nosso prompt de alguma forma e iterar ou repetir
+
+79
+00:03:44,224 --> 00:03:47,008
+todo este processo. Então, se eu quiser melhorar
+
+80
+00:03:47,049 --> 00:03:49,913
+minha pontuação, posso tentar adicionar um pouco mais de detalhe ao
+
+81
+00:03:49,954 --> 00:03:52,497
+prompt para guiar o Claude um pouco mais
+
+82
+00:03:52,818 --> 00:03:55,520
+e ajudar a entender que tipo de saída queremos. Então, talvez
+
+83
+00:03:55,602 --> 00:03:58,425
+eu adicionasse ao final do prompt, algo como responda
+
+84
+00:03:58,466 --> 00:04:01,149
+a pergunta com detalhes amplos. Uma vez
+
+85
+00:04:01,169 --> 00:04:03,693
+que eu tenha a segunda versão do meu prompt, eu
+
+86
+00:04:03,733 --> 00:04:06,477
+então a executaria por todo este pipeline novamente.
+
+87
+00:04:06,828 --> 00:04:09,370
+Eu então teria uma pontuação para a versão um do prompt
+
+88
+00:04:09,610 --> 00:04:12,212
+e para a versão dois do prompt. Eu poderia então comparar essas duas
+
+89
+00:04:12,252 --> 00:04:14,914
+pontuações e qual pontuação for maior.
+
+90
+00:04:14,955 --> 00:04:17,557
+É um sinal objetivo, melhor do que
+
+91
+00:04:17,617 --> 00:04:20,259
+nada, que me diz que o prompt V2, neste
+
+92
+00:04:20,319 --> 00:04:22,822
+caso, é talvez a melhor versão do nosso prompt.
+
+93
+00:04:23,541 --> 00:04:26,324
+Então, agora que temos uma visão geral deste
+
+94
+00:04:26,384 --> 00:04:29,326
+processo, como mencionei, vamos começar a implementar
+
+95
+00:04:29,406 --> 00:04:31,970
+nosso próprio framework de avaliação customizado dentro de
+
+96
+00:04:32,009 --> 00:04:34,711
+um notebook Jupyter. Então, vamos começar com uma implementação
+
+97
+00:04:34,752 --> 00:04:35,872
+no próximo vídeo.

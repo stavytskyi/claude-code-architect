@@ -1,0 +1,803 @@
+1
+00:00:00,031 --> 00:00:02,634
+私たちは今、単一のツールをClaudeに接続する例を見てきました。
+
+2
+00:00:02,674 --> 00:00:05,439
+しかし、おさらいとして、このプロジェクトの目標は、
+
+3
+00:00:05,559 --> 00:00:08,384
+複数の異なるツールをClaudeに接続することです。したがって、合計で3つ
+
+4
+00:00:08,444 --> 00:00:11,108
+の異なるツールを持たせることを目指します。3つの異なるツールを
+
+5
+00:00:11,188 --> 00:00:13,993
+Claudeに接続したときに、私たちのコード内で何が起こるかを考えてみましょう。
+
+6
+00:00:14,253 --> 00:00:16,817
+では、簡単な例を見てみましょう。想像してみてください。
+
+7
+00:00:16,836 --> 00:00:19,541
+Claudeにユーザーメッセージを送信して、今日から103日後は
+
+8
+00:00:19,580 --> 00:00:22,184
+何日目かを尋ねるとします。さて、
+
+9
+00:00:22,265 --> 00:00:25,010
+これを答えるために、Claudeは2つの別々のツールを使用する必要があります。まず、
+
+10
+00:00:25,089 --> 00:00:27,794
+現在の日時を取得して、現在の日付を確認する必要があり、
+
+11
+00:00:28,155 --> 00:00:30,699
+次に、現在の日時に103日を加えるために、[Add duration to date time]を使用する必要があります。
+
+12
+00:00:30,719 --> 00:00:33,302
+だから、舞台裏ではこのようなことが起こります。
+
+13
+00:00:33,343 --> 00:00:36,128
+最初に、Claudeはすぐに私達にツール使用ブロックを介して応答し、
+
+14
+00:00:36,207 --> 00:00:39,052
+[Get Current Date Time]を呼び出すように依頼してきます。
+
+15
+00:00:39,093 --> 00:00:41,616
+私たちはその関数を呼び出し、
+
+16
+00:00:41,637 --> 00:00:44,481
+Claudeに現在の年月日を伝えて応答します。その後、Claudeは
+
+17
+00:00:44,500 --> 00:00:47,125
+ユーザーの元の質問に答えるには情報が不十分であることに気づきます。
+
+18
+00:00:47,146 --> 00:00:50,170
+今度は、現在の日に103日を加える必要があります。
+
+19
+00:00:50,250 --> 00:00:52,896
+したがって、Claudeは別のツール使用ブロックで応答し、
+
+20
+00:00:52,936 --> 00:00:55,500
+[Add duration to date time]を呼び出すように依頼してきます。
+
+21
+00:00:56,201 --> 00:00:58,826
+私たちはそれを呼び出し、
+
+22
+00:00:58,886 --> 00:01:01,429
+その結果をClaudeに渡します。これでClaudeは
+
+23
+00:01:01,470 --> 00:01:03,975
+私たちの元のクエリに応答するのに十分な情報を持つことになります。
+
+24
+00:01:06,941 --> 00:01:09,686
+さて、私がこの例を特に示している理由はここにあります。
+
+25
+00:01:13,293 --> 00:01:15,920
+実際のユーザーから元のユーザーメッセージの入力を取得している場合、
+
+26
+00:01:15,959 --> 00:01:18,766
+ユーザーが何をClaudeに尋ねるかを正確に予測することはできません。
+
+27
+00:01:18,805 --> 00:01:21,531
+したがって、ユーザーは、
+
+28
+00:01:21,570 --> 00:01:24,117
+答えるために複数の異なるツール呼び出しを必要とするような、
+
+29
+00:01:24,197 --> 00:01:27,084
+奇妙なクエリを尋ねるかもしれません。
+
+30
+00:01:27,364 --> 00:01:30,091
+したがって、ツール呼び出しをアプリケーションに追加する際には、
+
+31
+00:01:30,111 --> 00:01:32,697
+この種の状況を許容する必要があります。
+
+32
+00:01:32,737 --> 00:01:35,564
+Claudeにクエリを送信する際には常に、
+
+33
+00:01:35,685 --> 00:01:38,290
+Claudeが連続して複数のツールを使用したい可能性があると想定する必要があります。
+
+34
+00:01:38,311 --> 00:01:40,816
+そして、Claudeが私たちに応答する際には、
+
+35
+00:01:40,956 --> 00:01:43,459
+応答を見て、Claudeがツールを使用するように要求しているかどうかを確認する必要があります。
+
+36
+00:01:43,540 --> 00:01:46,043
+そうでない場合は、ユーザーに最終的な応答を返せる
+
+37
+00:01:46,084 --> 00:01:48,808
+最終的な応答があることを知っています。
+
+38
+00:01:48,868 --> 00:01:51,453
+ここに擬似コードの例があります。
+
+39
+00:01:51,533 --> 00:01:54,117
+会話を実行する関数を作成し、初期メッセージのリストを渡します。
+
+40
+00:01:54,216 --> 00:01:56,820
+次に、whileループ内で、Claudeにアクセスして応答を取得します。
+
+41
+00:01:59,564 --> 00:02:02,447
+次に、その応答を確認します。Claudeが
+
+42
+00:02:02,468 --> 00:02:04,969
+ツール使用を要求していない場合、
+
+43
+00:02:05,109 --> 00:02:07,772
+ユーザーに送信する応答があることがわかります。それ以外の場合は、
+
+44
+00:02:07,893 --> 00:02:11,395
+Claudeがツールを使用したい場合は、ツールを実行し、
+
+45
+00:02:11,455 --> 00:02:14,239
+結果のツール結果ブロックを取得し、
+
+46
+00:02:14,258 --> 00:02:16,980
+それらをユーザーメッセージに追加し、
+
+47
+00:02:17,001 --> 00:02:19,723
+Claudeを再度実行します。
+
+48
+00:02:19,843 --> 00:02:22,407
+すべてwhileループ内で行います。
+
+49
+00:02:22,567 --> 00:02:25,408
+このビデオの残りの部分では、ノートブックをリファクタリングして、
+
+50
+00:02:25,489 --> 00:02:28,213
+まさにこのような関数を構築します。
+
+51
+00:02:28,253 --> 00:02:31,159
+したがって、[Run conversation]のような関数を構築し、
+
+52
+00:02:31,180 --> 00:02:33,884
+全く同じ一連の操作を実行します。
+
+53
+00:02:34,786 --> 00:02:37,390
+しかし、この関数をまとめるためには、少し作業が必要です。
+
+54
+00:02:37,411 --> 00:02:39,975
+[Add user message]および
+
+55
+00:02:39,996 --> 00:02:42,520
+[Add assistant message]ヘルパーをリファクタリングし、
+
+56
+00:02:42,820 --> 00:02:45,506
+チャット関数も同様に行う必要があります。
+
+57
+00:02:45,545 --> 00:02:48,151
+ノートブックで定義する準備として行うことのリストをまとめました。
+
+58
+00:02:48,170 --> 00:02:50,956
+ステップ1では、
+
+59
+00:02:50,997 --> 00:02:53,662
+[Add user message]および
+
+60
+00:02:53,681 --> 00:02:56,247
+[Add assistant message]ヘルパー関数をアップグレードして、
+
+61
+00:02:56,266 --> 00:02:58,852
+複数のメッセージブロックをより適切に処理できるようにします。
+
+62
+00:02:58,891 --> 00:03:01,456
+ツールを使い始めると、Claudeから
+
+63
+00:03:01,437 --> 00:03:04,020
+複数のブロックが含まれる応答が返ってくることを覚えておいてください。
+
+64
+00:03:04,061 --> 00:03:06,884
+そして現在、私たちの
+
+65
+00:03:06,905 --> 00:03:09,729
+[Add user message]および
+
+66
+00:03:10,110 --> 00:03:12,834
+[Add assistant message]ヘルパー関数は完全に設定されており、
+
+67
+00:03:12,913 --> 00:03:15,478
+常にプレーンテキストブロックのみを扱っていると仮定しています。
+
+68
+00:03:15,557 --> 00:03:18,263
+それ以外は何もありません。
+
+69
+00:03:18,282 --> 00:03:20,887
+したがって、それをノートブックで早速処理しましょう。
+
+70
+00:03:20,926 --> 00:03:23,430
+ここでは、引き続き同じノートブックを使用しています。
+
+71
+00:03:23,510 --> 00:03:26,054
+画面で何をしているかをよりよく見せるために、
+
+72
+00:03:26,115 --> 00:03:28,818
+末尾にあったいくつかのサンプルツール呼び出しセルを削除しました。
+
+73
+00:03:28,859 --> 00:03:31,411
+さて、ヘルパー関数セルを拡張します。
+
+74
+00:03:31,450 --> 00:03:33,975
+[Add user message]と
+
+75
+00:03:34,036 --> 00:03:36,861
+[Add assistant message]を見つけます。
+
+76
+00:03:36,921 --> 00:03:39,425
+つまり、現在、常に
+
+77
+00:03:39,787 --> 00:03:42,451
+テキストを取得して、それを直接コンテンツプロパティに割り当てていると仮定しています。
+
+78
+00:03:42,491 --> 00:03:45,497
+したがって、今度はここで少し柔軟性を持たせたいです。
+
+79
+00:03:45,538 --> 00:03:48,082
+そこで、このように行います。
+
+80
+00:03:48,062 --> 00:03:50,906
+セルの先頭に、Anthropic.typesから
+
+81
+00:03:50,925 --> 00:03:53,830
+Messageをインポートします。
+
+82
+00:03:55,091 --> 00:03:57,593
+次に、ここにある2番目の引数を変更します。
+
+83
+00:03:57,633 --> 00:04:00,858
+テキストではなく、messageと呼びます。
+
+84
+00:04:00,978 --> 00:04:03,961
+この辞書をこのように展開します。
+
+85
+00:04:04,021 --> 00:04:07,004
+そして、テキストを
+
+86
+00:04:07,645 --> 00:04:10,248
+message.contentに更新します。
+
+87
+00:04:11,229 --> 00:04:14,614
+もしmessageがMessage型なら、そうでなければmessage。
+
+88
+00:04:21,500 --> 00:04:24,024
+Assistant messageも同様です。ここで、
+
+89
+00:04:24,043 --> 00:04:26,627
+これをmessageに変更し、辞書を展開します。そして、時間を節約するために、
+
+90
+00:04:26,668 --> 00:04:29,451
+そのステートメントをここにコピーします。
+
+91
+00:04:29,612 --> 00:04:32,134
+さて、このセルを再度実行します。
+
+92
+00:03:48,062 --> 00:03:50,906
+At the top of the cell, I'm going to add an import from
+
+93
+00:03:50,925 --> 00:03:53,830
+Anthropic.types. I will import message.
+
+94
+00:03:55,091 --> 00:03:57,593
+Then I'm going to rename the second argument right here. Instead
+
+95
+00:03:57,633 --> 00:04:00,858
+of text, I'm going to call it message. I'm
+
+96
+00:04:00,978 --> 00:04:03,961
+going to expand this dictionary like
+
+97
+00:04:04,021 --> 00:04:07,004
+so. And I'm going to update text
+
+98
+00:04:07,645 --> 00:04:10,248
+to be message.content if
+
+99
+00:04:11,229 --> 00:04:14,614
+isinstance(message, Message) else message
+
+100
+00:04:21,500 --> 00:04:24,024
+assistant message as well. So down here,
+
+101
+00:04:24,043 --> 00:04:26,627
+I'm going to rename that to message. I will
+
+102
+00:04:26,668 --> 00:04:29,451
+expand the dictionary. And then to save time,
+
+103
+00:04:29,612 --> 00:04:32,134
+I will copy that statement right there to right
+
+104
+00:04:32,154 --> 00:04:34,879
+there. All right, so now I'm going to rerun the cell and
+
+105
+00:04:34,899 --> 00:04:38,064
+I'll show you what this refactor is going to do for us. So
+
+106
+00:04:38,163 --> 00:04:40,891
+back down here. I'm going to add in a quick
+
+107
+00:04:41,012 --> 00:04:43,595
+example call like so. So
+
+108
+00:04:43,636 --> 00:04:46,319
+I'm just asking Claude to print out the current time in our
+
+109
+00:04:46,459 --> 00:04:49,341
+minute second format. And I'm providing our get current daytime
+
+110
+00:04:49,541 --> 00:04:52,485
+tool. I'm then going to print out the message or response
+
+111
+00:04:52,526 --> 00:04:55,670
+we get back. So if I run this, we'll see that we get the usual
+
+112
+00:04:55,850 --> 00:04:58,392
+message like so. And inside there
+
+113
+00:04:58,593 --> 00:05:01,495
+is the content property that has both a text block and a tool
+
+114
+00:05:01,596 --> 00:05:04,319
+use block. So now to very easily add this in
+
+115
+00:05:04,379 --> 00:05:06,942
+to my message history as a assistant message,
+
+116
+00:05:07,463 --> 00:05:10,451
+I would call Add Assistant Message
+
+117
+00:05:11,132 --> 00:05:13,877
+with Messages, and then I can now put in that entire
+
+118
+00:05:13,958 --> 00:05:16,704
+response, the entire message that I just got back. So
+
+119
+00:05:16,744 --> 00:05:19,730
+I'll call that and then print out Messages
+
+120
+00:05:19,750 --> 00:05:22,314
+on the next cell down. And there we go.
+
+121
+00:05:22,334 --> 00:05:25,646
+I've got my entire message history being built up. Another
+
+122
+00:05:25,687 --> 00:05:30,314
+way that I could run this is to put in response.content,
+
+123
+00:05:30,494 --> 00:05:33,458
+like so. This will work just as well. So if I do that, and
+
+124
+00:05:33,478 --> 00:05:36,240
+then printout messages, I still get the correct thing. And
+
+125
+00:05:36,261 --> 00:05:39,084
+then, of course, if I want to, I could always put in a plain
+
+126
+00:05:39,125 --> 00:05:42,769
+string here as well. And
+
+127
+00:05:42,829 --> 00:05:45,384
+printout messages. And we'll see that yep,
+
+128
+00:05:45,403 --> 00:05:48,007
+still building up that response history. So now we have a much
+
+129
+00:05:48,067 --> 00:05:50,589
+more flexible helper function in add
+
+130
+00:05:50,709 --> 00:05:53,233
+user message and add assistant message. We could put in a
+
+131
+00:05:53,372 --> 00:05:55,956
+plain string or a list of blocks or an entire
+
+132
+00:05:55,995 --> 00:05:58,598
+message and it will deconstruct the thing for us. This is going
+
+133
+00:05:58,639 --> 00:06:01,461
+to make dealing with a message that has some tool use
+
+134
+00:06:01,622 --> 00:06:04,365
+blocks inside of it much easier down the line. Onto
+
+135
+00:06:04,406 --> 00:06:07,048
+step two of our refactor. We are going to update the chat
+
+136
+00:06:07,088 --> 00:06:09,591
+function to receive a list of tool schemas. And we'll
+
+137
+00:06:09,651 --> 00:06:12,375
+take that list of schemas and pass it through to the client
+
+138
+00:06:12,454 --> 00:06:14,978
+messages create function call. In addition,
+
+139
+00:06:15,317 --> 00:06:18,182
+from the chat function, we are no longer going to return plain
+
+140
+00:06:18,242 --> 00:06:20,805
+text out of the first block that comes inside
+
+141
+00:06:20,846 --> 00:06:23,649
+of the assistant message. Instead, we will return the entire
+
+142
+00:06:23,730 --> 00:06:26,434
+message that we got back from Claude. Once again, this
+
+143
+00:06:26,473 --> 00:06:29,257
+is because we are now anticipating getting back responses
+
+144
+00:06:29,278 --> 00:06:32,081
+from Claude that have multiple blocks inside them. And at present,
+
+145
+00:06:32,182 --> 00:06:34,846
+our chat function is always assuming that we are only
+
+146
+00:06:34,946 --> 00:06:37,649
+ever getting back one block, just a single text
+
+147
+00:06:37,689 --> 00:06:40,309
+block and nothing else. So back over here,
+
+148
+00:06:40,488 --> 00:06:44,112
+here's the chat function. I'm going to add in a tools.
+
+149
+00:06:45,014 --> 00:06:47,718
+They'll be defaulted to be none. And then we are going to wire
+
+150
+00:06:47,737 --> 00:06:50,240
+it up in the same way that we did system right here. So we'll say
+
+151
+00:06:50,461 --> 00:06:53,345
+if there are any tools that were passed in, we
+
+152
+00:06:53,365 --> 00:06:56,608
+will add that in as the tools parameter. Next
+
+153
+00:06:56,709 --> 00:06:59,411
+up, I'm going to go down to the return statement. So right
+
+154
+00:06:59,471 --> 00:07:02,254
+here. As I just mentioned a moment ago, our
+
+155
+00:07:02,295 --> 00:07:04,817
+chat function is currently set up assuming that we're always going to get
+
+156
+00:07:04,877 --> 00:07:07,600
+back a single block from Claude, and that the block
+
+157
+00:07:07,639 --> 00:07:10,201
+is always going to be a text block. That's why we have this code
+
+158
+00:07:10,221 --> 00:07:12,963
+right here. We are making a really big assumption that we're always
+
+159
+00:07:13,024 --> 00:07:15,747
+getting back that one single block and it's always going to contain
+
+160
+00:07:15,786 --> 00:07:18,389
+some text. Because we are now making use of tools,
+
+161
+00:07:18,449 --> 00:07:20,951
+that is no longer the case. We might
+
+162
+00:07:20,992 --> 00:07:23,613
+get back a message that has multiple blocks inside it, so
+
+163
+00:07:23,634 --> 00:07:26,375
+multiple entries inside this content list. One
+
+164
+00:07:26,396 --> 00:07:28,959
+of them might be a text block, but we don't necessarily
+
+165
+00:07:28,999 --> 00:07:31,742
+have a guarantee. So rather than always making
+
+166
+00:07:31,783 --> 00:07:34,408
+this assumption, I'm now going to return the entire
+
+167
+00:07:34,468 --> 00:07:37,113
+message. This is going to be a little bit less convenient
+
+168
+00:07:37,173 --> 00:07:39,779
+for us because now if we ever want to get access to the text,
+
+169
+00:07:40,060 --> 00:07:42,745
+we're going to have to do a little bit more work, but it's definitely a lot
+
+170
+00:07:42,786 --> 00:07:45,632
+safer because again, this really reflects reality.
+
+171
+00:07:45,612 --> 00:07:48,315
+Okay, that's that. So
+
+172
+00:07:48,336 --> 00:07:51,160
+now on that same kind of note, we're going to now
+
+173
+00:07:51,259 --> 00:07:54,285
+add in a little helper function. We're going to call it text
+
+174
+00:07:54,425 --> 00:07:57,048
+from message. And the goal here is to take a look
+
+175
+00:07:57,088 --> 00:07:59,612
+at a message, take a look at all the blocks, find all
+
+176
+00:07:59,653 --> 00:08:02,697
+the text blocks, and just extract the text from those. So
+
+177
+00:08:02,737 --> 00:08:05,300
+this is kind of replacing the functionality that we just removed.
+
+178
+00:08:05,701 --> 00:08:08,305
+It's going to make it a lot easier to extract all the text out
+
+179
+00:08:08,346 --> 00:08:10,916
+of a given message. So I'm going to add in that
+
+180
+00:08:10,956 --> 00:08:13,682
+helper function right underneath chat. I'll
+
+181
+00:08:13,721 --> 00:08:16,728
+call it text from message. It's
+
+182
+00:08:16,747 --> 00:08:19,291
+going to receive a message. And inside of here,
+
+183
+00:08:19,312 --> 00:08:22,057
+I'm going to return a new log new line that
+
+184
+00:08:22,117 --> 00:08:25,444
+is going to join together a comprehension with
+
+185
+00:08:25,504 --> 00:08:28,343
+block.text.for block in
+
+186
+00:08:28,884 --> 00:08:31,968
+message.content if block.type
+
+187
+00:08:32,469 --> 00:08:35,331
+is equal to text. So
+
+188
+00:08:35,371 --> 00:08:37,934
+this is going to take a look at all the different blocks inside
+
+189
+00:08:37,955 --> 00:08:40,738
+of a message. And if the block is a text block,
+
+190
+00:08:40,758 --> 00:08:43,461
+then we're going to just extract the blocks text and
+
+191
+00:08:43,480 --> 00:08:46,203
+then join all the block text together and return it. So
+
+192
+00:08:46,244 --> 00:08:48,746
+again, just a helper function to make it a little bit easier
+
+193
+00:08:48,807 --> 00:08:51,629
+to get all the text out of a particular message.
+
+194
+00:08:51,610 --> 00:08:54,157
+All right, so we've taken care of most of our refactor. So
+
+195
+00:08:54,177 --> 00:08:56,803
+now the last step, which we're going to take care of in just a moment, is
+
+196
+00:08:56,965 --> 00:08:59,471
+add in support for multiple tool calls inside of a
+
+197
+00:08:59,552 --> 00:09:02,379
+single conversation. So essentially, we need to implement
+
+198
+00:09:02,480 --> 00:09:05,047
+a function like this. We need to make a function that's
+
+199
+00:09:05,067 --> 00:09:07,573
+going to take in the list of messages, and then continue calling
+
+200
+00:09:07,634 --> 00:09:10,181
+Claude until we get back a sign that Claude doesn't
+
+201
+00:09:10,240 --> 00:09:11,745
+want to call a tool anymore.

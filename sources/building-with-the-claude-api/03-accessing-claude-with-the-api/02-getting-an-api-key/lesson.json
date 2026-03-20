@@ -1,0 +1,17 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Accessing Claude with the API",
+  "section_index": 3,
+  "lesson_number": 4,
+  "lesson_index_in_section": 2,
+  "title": "Getting an API key",
+  "lesson_type": "modular",
+  "lesson_id": "296766",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/296766",
+  "saved_at": "2026-03-19T18:15:57.424Z",
+  "media_id": null,
+  "downloads": [],
+  "transcripts": [],
+  "page_excerpt": "Getting an API key In the next video we will be making a request to the Anthropic API. To do so, you will need a secret API key. This guide will walk you through the process of creating an API key. Step One: Navigate to the Anthropic API Console In your browser, navigate to https://console.anthropic.com/ and log in to your Anthropic account. You'll then see a page like this: Step Two: Click the 'Get API Keys' button This button can be found towards the top right of the main dashboard page. Step ",
+  "video": null
+}

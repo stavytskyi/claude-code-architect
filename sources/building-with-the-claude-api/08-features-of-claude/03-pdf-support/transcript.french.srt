@@ -1,0 +1,127 @@
+1
+00:00:00,031 --> 00:00:02,615
+Outre les images, Claude peut également lire le contenu
+
+2
+00:00:02,654 --> 00:00:05,177
+directement à partir d'un fichier PDF. Je vais vous montrer comment
+
+3
+00:00:05,217 --> 00:00:07,862
+faire cela dans cette vidéo. Attaché à cette vidéo, vous trouverez
+
+4
+00:00:07,942 --> 00:00:10,826
+un document nommé earth.pdf.
+
+5
+00:00:10,846 --> 00:00:13,368
+Si vous l'ouvrez, vous verrez qu'il s'agit simplement de quelques pages de
+
+6
+00:00:13,388 --> 00:00:15,893
+l'article Wikipédia sur la Terre. Alors assurez-vous
+
+7
+00:00:15,913 --> 00:00:18,637
+de télécharger ce fichier PDF et de le placer dans le même
+
+8
+00:00:18,657 --> 00:00:21,341
+répertoire que votre notebook. Pour lire un fichier
+
+9
+00:00:21,382 --> 00:00:23,888
+PDF, nous utilisons quasiment le même code que celui que nous utilisons pour
+
+10
+00:00:23,928 --> 00:00:26,978
+lire une image et introduire l'image dans Claude. Donc
+
+11
+00:00:27,018 --> 00:00:29,585
+je vais trouver où nous ouvrons actuellement une image ici,
+
+12
+00:00:29,605 --> 00:00:33,396
+et je vais la changer en earth.pdf.
+
+13
+00:00:34,506 --> 00:00:37,030
+Je vais renommer cette variable de image bytes en
+
+14
+00:00:37,070 --> 00:00:39,875
+disons file bytes, car nous ne lisons plus
+
+15
+00:00:39,895 --> 00:00:42,478
+une image. Je vais m'assurer de mettre à jour la variable ici
+
+16
+00:00:42,518 --> 00:00:45,121
+également. Je vais changer le
+
+17
+00:00:45,262 --> 00:00:47,987
+type ici de image en document, et
+
+18
+00:00:48,006 --> 00:00:50,850
+le media type passera de image slash
+
+19
+00:00:50,970 --> 00:00:53,814
+png à application slash pdf.
+
+20
+00:00:54,892 --> 00:00:57,459
+Et enfin, la question que nous posons à Claude
+
+21
+00:00:57,579 --> 00:01:00,125
+concernant ce document, plutôt que d'introduire notre gros
+
+22
+00:01:00,225 --> 00:01:02,874
+prompt que nous avons dans la cellule précédente, je vais demander à Claude de
+
+23
+00:01:02,973 --> 00:01:05,981
+résumer le document en une
+
+24
+00:01:06,046 --> 00:01:08,891
+seule phrase. Et voyons ce que nous obtenons de Claude. Donc
+
+25
+00:01:08,912 --> 00:01:11,558
+je vais exécuter ceci. Et voici
+
+26
+00:01:11,597 --> 00:01:14,242
+le résumé. Il semble qu'il ait lu avec succès le contenu
+
+27
+00:01:14,284 --> 00:01:16,808
+de ce fichier PDF. Maintenant, Claude a la capacité
+
+28
+00:01:16,888 --> 00:01:19,515
+non seulement de lire du texte à partir d'un PDF, mais aussi de lire
+
+29
+00:01:19,534 --> 00:01:22,581
+des images ou des graphiques, des tableaux, etc. Donc
+
+30
+00:01:22,620 --> 00:01:25,167
+vous devriez vraiment considérer Claude comme un guichet unique
+
+31
+00:01:25,227 --> 00:01:28,072
+pour extraire presque tout type d'information d'un
+
+32
+00:01:28,212 --> 00:01:29,555
+document PDF.

@@ -1,0 +1,411 @@
+1
+00:00:00,031 --> 00:00:02,677
+Hagamos un ejercicio muy rápido solo para asegurarnos
+
+2
+00:00:02,717 --> 00:00:05,242
+de que la idea de las secuencias de parada y el pre-relleno de mensajes sean
+
+3
+00:00:05,302 --> 00:00:07,868
+super claras. Así que en este ejercicio, me gustaría que
+
+4
+00:00:07,908 --> 00:00:10,734
+escribieran el código exacto que tengo aquí en la pantalla. Todo
+
+5
+00:00:10,755 --> 00:00:13,701
+este código debería serles muy familiar. Si echan un vistazo al prompt,
+
+6
+00:00:13,981 --> 00:00:16,827
+dice que generen tres comandos de AWS CLI de muestra diferentes.
+
+7
+00:00:16,867 --> 00:00:19,452
+Ahora, cuando ejecuten este código, probablemente
+
+8
+00:00:19,472 --> 00:00:22,018
+obtendrán una salida que se parezca vagamente a esto
+
+9
+00:00:22,079 --> 00:00:24,963
+de aquí. Para que sea un poco más fácil de leer, lo he renderizado
+
+10
+00:00:25,024 --> 00:00:27,690
+como markdown aquí abajo. Así que aquí está
+
+11
+00:00:28,170 --> 00:00:30,716
+la salida inicial de muestra que obtengo. Notarán
+
+12
+00:00:30,736 --> 00:00:33,561
+que nos da tres comandos de muestra diferentes, pero
+
+13
+00:00:33,601 --> 00:00:36,347
+tiene muchos comentarios alrededor. Así que tengo un encabezado
+
+14
+00:00:36,487 --> 00:00:39,353
+y luego unos números que enumeran cada comando individual.
+
+15
+00:00:39,906 --> 00:00:42,710
+Para este ejercicio, me gustaría que tomaran
+
+16
+00:00:42,770 --> 00:00:45,353
+este código y usando solo el pre-relleno de mensajes
+
+17
+00:00:45,512 --> 00:00:48,036
+y las secuencias de parada, quiero que obtengan los tres
+
+18
+00:00:48,055 --> 00:00:51,020
+comandos diferentes en una sola respuesta, todos
+
+19
+00:00:51,079 --> 00:00:53,582
+juntos sin comentarios adicionales
+
+20
+00:00:53,802 --> 00:00:56,665
+o explicaciones o algo por el estilo. Y
+
+21
+00:00:56,706 --> 00:00:59,348
+me gustaría que hicieran esto usando solo el pre-relleno de mensajes
+
+22
+00:00:59,429 --> 00:01:02,152
+y las secuencias de parada, así que no modifiquen este prompt
+
+23
+00:01:02,351 --> 00:01:04,906
+en absoluto. Así que adelante y intenten esto. Yo
+
+24
+00:01:04,947 --> 00:01:07,893
+puse una pequeña pista aquí, solo como recordatorio, con el
+
+25
+00:01:07,933 --> 00:01:10,718
+pre-relleno de mensajes, no se limita solo a usar caracteres
+
+26
+00:01:10,778 --> 00:01:13,483
+como las comillas invertidas. Pueden poner cualquier
+
+27
+00:01:13,522 --> 00:01:16,308
+tipo de respuesta pre-rellenada que quieran. Les animo
+
+28
+00:01:16,349 --> 00:01:18,873
+a pausar este video ahora y a intentar este ejercicio.
+
+29
+00:01:19,054 --> 00:01:21,558
+De lo contrario, revisaré una solución
+
+30
+00:01:21,599 --> 00:01:24,164
+inmediatamente. Así que aquí vamos. Así es como vamos a resolver
+
+31
+00:01:24,203 --> 00:01:26,972
+esto. Para resolver esto, lo primero que recomiendo
+
+32
+00:01:26,992 --> 00:01:29,614
+que hagan es echar un vistazo a la salida sin ningún tipo
+
+33
+00:01:29,635 --> 00:01:32,156
+de pre-relleno o secuencias de parada o nada
+
+34
+00:01:32,237 --> 00:01:34,739
+por el estilo. Así que si echamos un vistazo a lo que tenemos aquí,
+
+35
+00:01:34,780 --> 00:01:37,522
+notaremos que cada uno de nuestros tres comandos están envueltos
+
+36
+00:01:37,563 --> 00:01:40,224
+en una serie de tres comillas invertidas. Así que un buen lugar
+
+37
+00:01:40,245 --> 00:01:42,787
+para empezar sería probablemente poner un mensaje
+
+38
+00:01:42,808 --> 00:01:45,469
+pre-rellenado de tres comillas invertidas para
+
+39
+00:01:45,510 --> 00:01:48,272
+indicarle a Claude que vaya directamente a escribir el comando
+
+40
+00:01:48,313 --> 00:01:51,695
+de inmediato y se salte cualquier comentario inicial.
+
+41
+00:01:51,676 --> 00:01:54,239
+Y luego también podríamos decidir poner una secuencia de parada de tres
+
+42
+00:01:54,301 --> 00:01:57,566
+comillas invertidas también. Veamos hasta dónde nos lleva eso. Así que
+
+43
+00:01:57,585 --> 00:02:00,391
+pondré un mensaje de asistente.
+
+44
+00:02:03,016 --> 00:02:06,001
+Y empezaré todo con tres comillas invertidas. Y
+
+45
+00:02:06,021 --> 00:02:09,507
+pondré una secuencia de parada de
+
+46
+00:02:09,887 --> 00:02:12,451
+tres comillas invertidas de cierre. Ejecutemos
+
+47
+00:02:12,491 --> 00:02:15,399
+esto y veamos hasta dónde nos lleva. Mi salida
+
+48
+00:02:15,479 --> 00:02:18,223
+inicial parece razonable, pero aún no es perfecta.
+
+49
+00:02:18,743 --> 00:02:21,308
+Obtengo tres comandos. Hay uno, dos y tres.
+
+50
+00:02:21,669 --> 00:02:24,252
+Pero notarán que también obtengo la palabra "bash" añadida
+
+51
+00:02:24,272 --> 00:02:26,856
+al principio. ¿De dónde viene esa palabra
+
+52
+00:02:26,897 --> 00:02:29,421
+exactamente? Bueno, déjenme mostrarles lo que Claude
+
+53
+00:02:29,502 --> 00:02:32,126
+realmente está tratando de hacer aquí. Proporcionamos
+
+54
+00:02:32,145 --> 00:02:34,870
+el mensaje de asistente inicial de esas tres
+
+55
+00:02:34,909 --> 00:02:37,604
+comillas invertidas. Cada vez que pones tres comillas invertidas,
+
+56
+00:02:37,784 --> 00:02:40,389
+es como indicar que estás escribiendo algo de markdown. Y
+
+57
+00:02:40,408 --> 00:02:42,972
+cuando estás escribiendo un bloque de código markdown con comillas invertidas,
+
+58
+00:02:43,293 --> 00:02:45,936
+puedes opcionalmente poner un identificador de idioma aquí.
+
+59
+00:02:46,616 --> 00:02:49,260
+Si eliges poner uno, entonces cuando renderices esto como
+
+60
+00:02:49,320 --> 00:02:51,905
+markdown, el contenido dentro de esas comillas invertidas,
+
+61
+00:02:52,365 --> 00:02:55,770
+lo renderizará usando el resaltado de sintaxis de ese idioma.
+
+62
+00:02:55,750 --> 00:02:58,393
+Así que en este caso, Claude decidió poner "bash" aquí
+
+63
+00:02:58,612 --> 00:03:01,496
+solo para decir, oye, deberíamos usar estilos de bash
+
+64
+00:03:01,515 --> 00:03:04,058
+para resaltar la sintaxis de estas cosas.
+
+65
+00:03:04,079 --> 00:03:06,580
+Ahora, para nosotros, no queremos eso en absoluto. Así que
+
+66
+00:03:06,901 --> 00:03:09,764
+una forma de abordar esto sería ajustar
+
+67
+00:03:09,985 --> 00:03:12,548
+nuestro mensaje pre-rellenado aquí e incluir
+
+68
+00:03:12,587 --> 00:03:15,090
+"bash" nosotros mismos. Así que eso ahora
+
+69
+00:03:15,110 --> 00:03:17,832
+hará muy claro para Claude que sí, estás
+
+70
+00:03:18,114 --> 00:03:21,257
+dentro de un bloque de código Markdown. Y dentro
+
+71
+00:03:21,296 --> 00:03:24,120
+de este bloque de código, deberías escribir comandos formateados en bash.
+
+72
+00:03:24,808 --> 00:03:28,854
+Así que déjenme intentar ejecutar esto de nuevo y ver cómo me va ahora. De acuerdo,
+
+73
+00:03:28,873 --> 00:03:31,477
+eso se ve mejor. Ahora les diré que a partir de este
+
+74
+00:03:31,556 --> 00:03:34,401
+punto, hay probablemente dos errores adicionales que quizás quieran corregir.
+
+75
+00:03:35,020 --> 00:03:37,925
+El primero es, a veces obtendrán un solo comando,
+
+76
+00:03:38,406 --> 00:03:40,929
+lo cual es una especie de indicación de que Claude podría querer escribir tres
+
+77
+00:03:41,088 --> 00:03:43,651
+bloques de código markdown separados. El otro problema que
+
+78
+00:03:43,671 --> 00:03:46,395
+podrían encontrar, debido a que ahora estamos usando un bloque
+
+78
+00:03:46,474 --> 00:03:48,997
+de código bash, Claude podría intentar insertar algunos
+
+79
+00:03:49,079 --> 00:03:51,581
+comentarios formateados en bash allí también. Así que podría
+
+80
+00:03:51,641 --> 00:03:54,644
+ser algo como, Este
+
+81
+00:03:54,704 --> 00:03:57,228
+comando hace XYZ, y podrías
+
+82
+00:03:57,268 --> 00:03:59,842
+ver eso repetido. Y así que definitivamente
+
+83
+00:03:59,861 --> 00:04:02,806
+no queremos esos comentarios realmente, solo porque ese fue uno de los requisitos
+
+84
+00:04:02,925 --> 00:04:05,550
+de este ejercicio. Así que para deshacernos
+
+85
+00:04:05,569 --> 00:04:08,152
+de esos comentarios y también para asegurarnos de que obtenemos
+
+86
+00:04:08,272 --> 00:04:10,896
+los tres comandos de manera más confiable, podemos usar esa
+
+87
+00:04:10,937 --> 00:04:13,661
+pista que les di. Recuerden que la pista era que el pre-relleno
+
+88
+00:04:13,700 --> 00:04:16,264
+de mensajes no se limita solo a designar
+
+89
+00:04:16,303 --> 00:04:18,987
+caracteres como comillas invertidas o algo así. Podemos
+
+90
+00:04:19,088 --> 00:04:21,690
+usar el pre-relleno de mensajes para guiar drásticamente
+
+91
+00:04:21,812 --> 00:04:24,574
+a Claude en cómo nos va a responder.
+
+92
+00:04:25,156 --> 00:04:28,060
+Así que en este caso, podríamos añadir algo como
+
+93
+00:04:28,225 --> 00:04:31,488
+Aquí están los tres comandos en
+
+94
+00:04:31,670 --> 00:04:34,333
+un solo bloque sin ningún
+
+95
+00:04:34,653 --> 00:04:37,156
+comentario. Y
+
+96
+00:04:37,177 --> 00:04:39,920
+luego pondré dos puntos ahí y luego una nueva línea,
+
+97
+00:04:39,980 --> 00:04:43,346
+solo para que comience todo el asunto de markdown en la siguiente línea. Así que
+
+98
+00:04:43,365 --> 00:04:45,869
+voy a intentar ejecutar esto y deberíamos obtener ahora una
+
+99
+00:04:45,908 --> 00:04:48,572
+salida mucho más fiable. De acuerdo,
+
+100
+00:04:48,632 --> 00:04:51,196
+eso se ve bien. Y por supuesto, puedo seguir ejecutándolo todo el
+
+101
+00:04:51,216 --> 00:04:54,100
+día y probablemente veremos exactamente el resultado
+
+102
+00:04:54,139 --> 00:04:56,764
+que queremos. De acuerdo, esto se ve bien.

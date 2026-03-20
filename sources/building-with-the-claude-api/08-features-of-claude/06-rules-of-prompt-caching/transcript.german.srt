@@ -1,0 +1,567 @@
+1
+00:00:00,031 --> 00:00:02,755
+Nachdem wir nun die Theorie verstanden haben, werden wir untersuchen, wie Prompt
+
+2
+00:00:02,775 --> 00:00:05,299
+Caching in Claude tatsächlich funktioniert. Die Kernidee von
+
+3
+00:00:05,339 --> 00:00:08,005
+Prompt Caching ist identisch mit dem, was wir im letzten
+
+4
+00:00:08,044 --> 00:00:10,728
+Video besprochen haben. Wir werden eine erste Anfrage an
+
+5
+00:00:10,750 --> 00:00:13,374
+Claude senden. Claude wird eine gewisse Verarbeitung
+
+6
+00:00:13,413 --> 00:00:15,917
+an dieser ersten Nachricht vornehmen, und dann wird Claude
+
+7
+00:00:15,958 --> 00:00:18,562
+die gesamte Arbeit in einem temporären Cache speichern.
+
+8
+00:00:19,657 --> 00:00:22,242
+Wenn wir dann zu einem späteren Zeitpunkt eine Folgeanfrage
+
+9
+00:00:22,283 --> 00:00:24,968
+stellen und dieselbe, exakt identische
+
+10
+00:00:25,088 --> 00:00:27,754
+Nachricht übermitteln, wird Claude diese Nachricht nicht
+
+11
+00:00:27,794 --> 00:00:30,620
+noch einmal verarbeiten, sondern stattdessen im Cache nachsehen,
+
+12
+00:00:31,001 --> 00:00:33,706
+die bereits gespeicherte Arbeit finden und sie laden.
+
+13
+00:00:33,726 --> 00:00:36,332
+Nur zur Klarstellung: Die Arbeit, die im Cache gespeichert wurde,
+
+14
+00:00:36,371 --> 00:00:39,018
+bleibt nicht für immer erhalten. Sie wird nur
+
+15
+00:00:39,037 --> 00:00:41,701
+eine Stunde lang gespeichert. Sie werden feststellen, dass Prompt Caching
+
+16
+00:00:41,741 --> 00:00:44,487
+am nützlichsten ist, wenn Sie wiederholt dieselben Inhalte
+
+17
+00:00:44,527 --> 00:00:47,210
+immer wieder an Claude senden,
+
+18
+00:00:47,610 --> 00:00:50,515
+da es sich wirklich um einen zweistufigen Prozess handelt. Wir
+
+19
+00:00:50,555 --> 00:00:53,079
+müssen diese erste Anfrage stellen, um einige Daten in den
+
+20
+00:00:53,100 --> 00:00:55,624
+Cache zu schreiben, und nur die Folgeanfragen werden
+
+21
+00:00:55,664 --> 00:00:58,287
+dann von der im Voraus geleisteten Arbeit profitieren können.
+
+22
+00:00:58,328 --> 00:01:00,851
+Dieses Caching-System ist bei Claude nicht standardmäßig
+
+23
+00:01:00,892 --> 00:01:03,415
+aktiviert. Stattdessen müssen wir zum Aktivieren
+
+24
+00:01:03,456 --> 00:01:06,099
+des Caching manuell einen Cache-Breakpunkt
+
+25
+00:01:06,079 --> 00:01:08,584
+zu einem Block innerhalb einer unserer verschiedenen Nachrichten hinzufügen. Und
+
+26
+00:01:08,623 --> 00:01:11,528
+ich habe ein Beispiel dafür auf der rechten Seite in dieser Beispiel-Benutzernachricht
+
+27
+00:01:11,629 --> 00:01:14,533
+gezeigt. Um das Caching zu aktivieren, müssen wir also nur diesen kleinen
+
+28
+00:01:14,552 --> 00:01:17,096
+Cache-Steuerfeld einfügen. Und
+
+29
+00:01:17,117 --> 00:01:19,921
+es gibt viele Regeln dafür, was dieses Cache-Steuerfeld tatsächlich
+
+30
+00:01:19,981 --> 00:01:22,605
+tut. Aber bevor wir uns mit diesen Regeln befassen und wirklich erklären,
+
+31
+00:01:22,646 --> 00:01:25,311
+was vor sich geht, möchte ich Ihnen hier einen kleinen Tipp geben,
+
+32
+00:01:25,350 --> 00:01:28,155
+etwas, das Ihr Leben ein wenig einfacher macht.
+
+33
+00:01:28,135 --> 00:01:31,021
+Im Laufe dieses Kurses haben wir häufig eine kleine Abkürzung
+
+34
+00:01:31,120 --> 00:01:33,745
+zum Schreiben von Textblöcken verwendet. Und ich zeige das
+
+35
+00:01:33,786 --> 00:01:36,471
+auf der linken Seite. Dies ist also eine Benutzernachricht,
+
+36
+00:01:36,772 --> 00:01:39,537
+die die Abkürzung für die Definition eines Textblocks verwendet.
+
+37
+00:01:40,218 --> 00:01:42,763
+Wenn wir eine Benutzernachricht haben, die nur ein wenig Text
+
+38
+00:01:42,783 --> 00:01:45,427
+zugeordnet hat, können wir diesem Inhaltsfeld direkt eine Zeichenkette
+
+39
+00:01:45,507 --> 00:01:48,167
+zuweisen. Es gibt noch eine andere Möglichkeit,
+
+40
+00:01:48,206 --> 00:01:51,093
+einen Textblock zu schreiben, und diese alternative Schreibweise
+
+41
+00:01:51,132 --> 00:01:53,879
+eines Textblocks zeige ich auf der rechten Seite. Also
+
+42
+00:01:53,918 --> 00:01:56,563
+die alternative Methode ist, ein Inhaltsfeld zu schreiben,
+
+43
+00:01:57,225 --> 00:01:59,850
+eine Liste zuzuweisen und dann darin ein Wörterbuch
+
+44
+00:01:59,870 --> 00:02:02,397
+einzufügen, das einen Typ von Text und dann ein Textfeld
+
+45
+00:02:02,417 --> 00:02:04,981
+enthält, das Ihren tatsächlichen Text enthält. Nun, wir haben diese
+
+46
+00:02:05,022 --> 00:02:07,625
+Langform nicht wirklich verwendet, aber
+
+47
+00:02:07,665 --> 00:02:10,549
+wenn Sie Cache-Steuerung verwenden möchten, wenn Sie diese Prompt-Caching-Funktion
+
+48
+00:02:10,588 --> 00:02:13,171
+aktivieren möchten, müssen Sie diese Textfelder
+
+49
+00:02:13,552 --> 00:02:16,235
+in Langform schreiben. Sie können also tatsächlich das
+
+50
+00:02:16,377 --> 00:02:19,060
+Cache-Steuerfeld hinzufügen. Mit anderen Worten, wir müssen
+
+51
+00:02:19,080 --> 00:02:21,703
+irgendwo Cache-Steuerung schreiben, und hier auf der rechten Seite
+
+52
+00:02:21,743 --> 00:02:24,407
+haben wir einen Platz dafür. Wenn wir die Kurzform verwenden, gibt es
+
+53
+00:02:24,486 --> 00:02:27,091
+keinen Platz für uns, um sie einzufügen. Wenn wir einen Breakpunkt
+
+54
+00:02:27,191 --> 00:02:29,836
+in einen Block einfügen, wird der gesamte Inhalt unserer gesamten Anfrage
+
+55
+00:02:29,955 --> 00:02:32,621
+bis einschließlich dieses Breakpunkts gecacht.
+
+56
+00:02:32,681 --> 00:02:35,466
+In diesem Szenario, wenn wir eine Anfrage wie diese senden, bei der der erste Block einen Breakpunkt hat, wird Claude
+
+57
+00:02:35,485 --> 00:02:38,412
+etwas Arbeit leisten, um diesen Text hier zu verarbeiten.
+
+58
+00:02:38,431 --> 00:02:40,996
+Claude wird etwas Arbeit leisten, um diesen Text hier zu verarbeiten.
+
+59
+00:02:41,015 --> 00:02:43,621
+Und es wird zu einem gewissen Arbeitsaufwand führen.
+
+60
+00:02:43,640 --> 00:02:46,406
+Da dieser Textblock einen Breakpunkt hat,
+
+61
+00:02:46,947 --> 00:02:49,711
+wird diese Arbeit im Cache gespeichert.
+
+62
+00:02:49,692 --> 00:02:52,396
+Aber diese spätere Arbeit liegt nach dem Breakpunkt,
+
+63
+00:02:52,556 --> 00:02:55,241
+daher wird sie nicht gecacht. Wenn wir dann später eine Folgeanfrage
+
+64
+00:02:55,262 --> 00:02:57,825
+senden, wird Claude in den
+
+65
+00:02:57,846 --> 00:03:00,471
+Cache schauen und feststellen, dass für die Verarbeitung dieses allerersten Blocks
+
+66
+00:03:00,531 --> 00:03:03,135
+bereits einige Arbeiten geleistet wurden. Also wird es
+
+67
+00:03:03,175 --> 00:03:05,980
+diese Arbeit abrufen und nutzen, um sich selbst ein wenig Mühe zu sparen.
+
+68
+00:03:06,341 --> 00:03:08,846
+Eine Sache, die man beachten sollte, ist, dass unsere Folgeanfrage den gesamten Inhalt bis zum Breakpunkt identisch enthalten muss.
+
+69
+00:03:08,906 --> 00:03:11,469
+Eine Sache, die man beachten sollte, ist, dass unsere Folgeanfrage den gesamten Inhalt bis zum Breakpunkt identisch enthalten muss.
+
+70
+00:03:11,509 --> 00:03:14,174
+Also, wenn wir zum Beispiel unseren ersten Textblock hier mit einem Breakpunkt hätten, wenn wir nur das Wort "bitte" hinzufügen würden,
+
+71
+00:03:14,234 --> 00:03:16,977
+Also, wenn wir zum Beispiel unseren ersten Textblock hier mit einem Breakpunkt hätten, wenn wir nur das Wort "bitte" hinzufügen würden,
+
+72
+00:03:17,016 --> 00:03:19,661
+wäre dieser Inhalt nicht mehr identisch, und daher wäre diese Arbeit
+
+73
+00:03:19,741 --> 00:03:22,283
+nicht aus dem Cache verwendet worden. Stattdessen würde Claude
+
+74
+00:03:22,343 --> 00:03:25,447
+diesen gesamten Block und alle Inhalte davor neu verarbeiten.
+
+75
+00:03:25,507 --> 00:03:28,411
+Cache-Breakpunkte können sich über mehrere verschiedene Nachrichten
+
+76
+00:03:28,431 --> 00:03:30,954
+und mehrere verschiedene Blöcke erstrecken. Wenn wir also zum Beispiel eine Benutzernachricht, dann eine Assistenten- und dann eine weitere Benutzernachricht senden, und die allerletzte Nachricht hier einen Block mit einem Breakpunkt hat, wird alles bis zu und einschließlich dieses Blocks hier gecacht.
+
+77
+00:03:31,153 --> 00:03:33,896
+Wenn wir also zum Beispiel eine Benutzernachricht, dann eine Assistenten- und dann eine weitere Benutzernachricht senden, und die allerletzte Nachricht hier einen Block mit einem Breakpunkt hat, wird alles bis zu und einschließlich dieses Blocks hier gecacht.
+
+78
+00:03:33,977 --> 00:03:36,760
+Wenn wir also zum Beispiel eine Benutzernachricht, dann eine Assistenten- und dann eine weitere Benutzernachricht senden, und die allerletzte Nachricht hier einen Block mit einem Breakpunkt hat, wird alles bis zu und einschließlich dieses Blocks hier gecacht.
+
+79
+00:03:39,503 --> 00:03:42,187
+Wir stellen uns also vor, dass die Arbeit, die geleistet wird, um all diese drei Nachrichten zu verarbeiten, im Cache gespeichert wird.
+
+80
+00:03:42,227 --> 00:03:44,871
+Wir stellen uns also vor, dass die Arbeit, die geleistet wird, um all diese drei Nachrichten zu verarbeiten, im Cache gespeichert wird.
+
+81
+00:03:44,890 --> 00:03:47,614
+Wenn wir dann unsere Folgeanfrage später stellen, solange alles bis zum Breakpunkt und einschließlich dieses Breakpunkts identisch ist, wird die Arbeit aus dem Cache abgerufen.
+
+82
+00:03:47,633 --> 00:03:50,858
+Wenn wir dann unsere Folgeanfrage später stellen, solange alles bis zum Breakpunkt und einschließlich dieses Breakpunkts identisch ist, wird die Arbeit aus dem Cache abgerufen.
+
+83
+00:03:50,877 --> 00:03:53,861
+Wenn wir dann unsere Folgeanfrage später stellen, solange alles bis zum Breakpunkt und einschließlich dieses Breakpunkts identisch ist, wird die Arbeit aus dem Cache abgerufen.
+
+84
+00:03:53,901 --> 00:03:56,745
+Wenn wir dann unsere Folgeanfrage später stellen, solange alles bis zum Breakpunkt und einschließlich dieses Breakpunkts identisch ist, wird die Arbeit aus dem Cache abgerufen.
+
+85
+00:03:56,805 --> 00:03:59,408
+Und wieder werden wir uns ein wenig Mühe sparen. Wir sind nicht darauf beschränkt, Cache-Punkte auf Textblöcke anzuwenden. Wir können sie auch auf fast jeden anderen Blocktyp anwenden, wie zum Beispiel einen Bildblock oder eine Tool-Nutzung oder ein Tool-Ergebnis.
+
+86
+00:03:59,429 --> 00:04:02,271
+Wir sind nicht darauf beschränkt, Cache-Punkte auf Textblöcke anzuwenden. Wir können sie auch auf fast jeden anderen Blocktyp anwenden, wie zum Beispiel einen Bildblock oder eine Tool-Nutzung oder ein Tool-Ergebnis.
+
+87
+00:04:02,331 --> 00:04:04,915
+Wir sind nicht darauf beschränkt, Cache-Punkte auf Textblöcke anzuwenden. Wir können sie auch auf fast jeden anderen Blocktyp anwenden, wie zum Beispiel einen Bildblock oder eine Tool-Nutzung oder ein Tool-Ergebnis.
+
+88
+00:04:04,996 --> 00:04:07,599
+Wir können sie auch auf Tool-Schemas und System-Prompts anwenden.
+
+89
+00:04:07,620 --> 00:04:10,645
+Wir können sie auch auf Tool-Schemas und System-Prompts anwenden.
+
+90
+00:04:10,664 --> 00:04:13,468
+Und ich habe Beispiele für beides auf der rechten Seite gezeigt. Sie werden sehr oft das Caching für Ihre Tools und auch für Ihren System-Prompt aktivieren.
+
+91
+00:04:13,609 --> 00:04:16,372
+Und ich habe Beispiele für beides auf der rechten Seite gezeigt. Sie werden sehr oft das Caching für Ihre Tools und auch für Ihren System-Prompt aktivieren.
+
+92
+00:04:16,473 --> 00:04:19,057
+Denn für die meisten Anwendungen, nicht alle, aber für viele, ändern sich Ihr System-Prompt und Ihre Tool-Liste nicht.
+
+93
+00:04:19,096 --> 00:04:21,600
+Denn für die meisten Anwendungen, nicht alle, aber für viele, ändern sich Ihr System-Prompt und Ihre Tool-Liste nicht.
+
+94
+00:04:21,620 --> 00:04:24,706
+Das sind also ausgezeichnete Stellen, um einen Cache-Breakpunkt zu setzen.
+
+95
+00:04:24,865 --> 00:04:27,410
+Insgesamt können wir einen Breakpunkt auf Tool-Schemas, System-Prompts und Nachrichtenblöcke anwenden.
+
+96
+00:04:27,550 --> 00:04:30,254
+Insgesamt können wir einen Breakpunkt auf Tool-Schemas, System-Prompts und Nachrichtenblöcke anwenden.
+
+97
+00:04:30,293 --> 00:04:33,017
+Das sind jedoch keine drei separaten Caching-Systeme.
+
+98
+00:04:33,379 --> 00:04:36,182
+Das sind jedoch keine drei separaten Caching-Systeme.
+
+99
+00:04:36,202 --> 00:04:38,807
+Und ich zeige Ihnen genau, was ich damit meine.
+
+100
+00:04:38,846 --> 00:04:41,471
+Immer wenn Sie Tools, einen System-Prompt und Nachrichten hinzufügen, werden diese hinter den Kulissen zusammengeführt, wenn sie
+
+101
+00:04:41,690 --> 00:04:44,615
+Immer wenn Sie Tools, einen System-Prompt und Nachrichten hinzufügen, werden diese hinter den Kulissen zusammengeführt, wenn sie
+
+102
+00:04:44,675 --> 00:04:47,540
+an Claude übergeben werden, und sie werden in dieser bestimmten Reihenfolge zusammengeführt.
+
+103
+00:04:47,579 --> 00:04:50,124
+Zuerst kommen die Tools, dann der System-Prompt und dann Ihre Nachrichtenliste.
+
+104
+00:04:50,184 --> 00:04:52,887
+Wenn Sie also einen Cache-Breakpunkt auf Ihrem allerletzten Tool setzen, wird alles bis zu und einschließlich dieses letzten Tools gecacht.
+
+105
+00:04:52,968 --> 00:04:55,752
+Wenn Sie also einen Cache-Breakpunkt auf Ihrem allerletzten Tool setzen, wird alles bis zu und einschließlich dieses letzten Tools gecacht.
+
+106
+00:04:55,992 --> 00:04:58,576
+Aber der System-Prompt und Ihre Nachrichtenliste werden nicht gecacht.
+
+107
+00:04:58,617 --> 00:05:01,322
+Wenn wir also eine Folgeanfrage stellen und diese Assistenten-Nachricht dort ändern, ist es in Ordnung. Wir werden uns immer noch ein wenig Arbeit sparen, da die Liste der Tools im Voraus gecacht wurde.
+
+108
+00:05:01,362 --> 00:05:04,108
+Aber der System-Prompt und Ihre Nachrichtenliste werden nicht gecacht. Wenn wir also eine Folgeanfrage stellen und diese Assistenten-Nachricht dort ändern, ist es in Ordnung. Wir werden uns immer noch ein wenig Arbeit sparen, da die Liste der Tools im Voraus gecacht wurde.
+
+109
+00:05:04,149 --> 00:05:06,694
+Aber der System-Prompt und Ihre Nachrichtenliste werden nicht gecacht. Wenn wir also eine Folgeanfrage stellen und diese Assistenten-Nachricht dort ändern, ist es in Ordnung. Wir werden uns immer noch ein wenig Arbeit sparen, da die Liste der Tools im Voraus gecacht wurde.
+
+110
+00:05:06,733 --> 00:05:09,279
+Aber der System-Prompt und Ihre Nachrichtenliste werden nicht gecacht. Wenn wir also eine Folgeanfrage stellen und diese Assistenten-Nachricht dort ändern, ist es in Ordnung. Wir werden uns immer noch ein wenig Arbeit sparen, da die Liste der Tools im Voraus gecacht wurde.
+
+111
+00:05:09,339 --> 00:05:12,105
+Aber der System-Prompt und Ihre Nachrichtenliste werden nicht gecacht. Wenn wir also eine Folgeanfrage stellen und diese Assistenten-Nachricht dort ändern, ist es in Ordnung. Wir werden uns immer noch ein wenig Arbeit sparen, da die Liste der Tools im Voraus gecacht wurde.
+
+112
+00:05:12,125 --> 00:05:14,803
+Aber der System-Prompt und Ihre Nachrichtenliste werden nicht gecacht. Wenn wir also eine Folgeanfrage stellen und diese Assistenten-Nachricht dort ändern, ist es in Ordnung. Wir werden uns immer noch ein wenig Arbeit sparen, da die Liste der Tools im Voraus gecacht wurde.
+
+113
+00:05:14,843 --> 00:05:17,548
+Aber der System-Prompt und Ihre Nachrichtenliste werden nicht gecacht. Wenn wir also eine Folgeanfrage stellen und diese Assistenten-Nachricht dort ändern, ist es in Ordnung. Wir werden uns immer noch ein wenig Arbeit sparen, da die Liste der Tools im Voraus gecacht wurde.
+
+114
+00:05:17,869 --> 00:05:20,634
+Aber der System-Prompt und Ihre Nachrichtenliste werden nicht gecacht. Wenn wir also eine Folgeanfrage stellen und diese Assistenten-Nachricht dort ändern, ist es in Ordnung. Wir werden uns immer noch ein wenig Arbeit sparen, da die Liste der Tools im Voraus gecacht wurde.
+
+115
+00:05:20,673 --> 00:05:23,218
+Das Letzte, was ich kurz erwähnen möchte, ist, dass wir mehrere verschiedene Cache-Breakpunkte hinzufügen können, bis zu vier insgesamt.
+
+116
+00:05:23,579 --> 00:05:26,204
+Das Letzte, was ich kurz erwähnen möchte, ist, dass wir mehrere verschiedene Cache-Breakpunkte hinzufügen können, bis zu vier insgesamt.
+
+117
+00:05:26,244 --> 00:05:28,827
+Ich könnte zum Beispiel einen Cache-Breakpunkt am letzten Tool-Schema setzen, das ich sende, und dann vielleicht einen Cache-Breakpunkt auf dieser Assistenten-Nachricht hier unten.
+
+118
+00:05:28,889 --> 00:05:31,673
+Ich könnte zum Beispiel einen Cache-Breakpunkt am letzten Tool-Schema setzen, das ich sende, und dann vielleicht einen Cache-Breakpunkt auf dieser Assistenten-Nachricht hier unten.
+
+119
+00:05:31,793 --> 00:05:34,298
+Wenn ich dann eine Folgeanfrage stelle und die Benutzernachricht hier unten ändere, kein Problem. Wir werden uns die Arbeit sparen, die gesamte Liste von Tools und den System-Prompt und die Benutzernachricht neu verarbeiten zu müssen.
+
+120
+00:05:34,358 --> 00:05:36,860
+Wenn ich dann eine Folgeanfrage stelle und die Benutzernachricht hier unten ändere, kein Problem. Wir werden uns die Arbeit sparen, die gesamte Liste von Tools und den System-Prompt und die Benutzernachricht neu verarbeiten zu müssen.
+
+121
+00:05:36,901 --> 00:05:39,725
+Ebenso, wenn wir die erste Benutzernachricht ändern, nun, dann werden wir den Cache für alles hier unten ungültig machen, aber wir werden die Cache-Arbeit für unsere Liste von Tools behalten.
+
+122
+00:05:39,745 --> 00:05:42,548
+Ebenso, wenn wir die erste Benutzernachricht ändern, nun, dann werden wir den Cache für alles hier unten ungültig machen, aber wir werden die Cache-Arbeit für unsere Liste von Tools behalten.
+
+123
+00:05:42,910 --> 00:05:45,694
+Wir werden also sehr oft mehrere verschiedene Cache-Breakpunkte hinzufügen, wenn es angebracht ist. Wir könnten entscheiden, unsere gesamte Liste von Tools und den System-Prompt und vielleicht einige Nachrichten zu cachen.
+
+124
+00:05:45,874 --> 00:05:48,377
+Wir werden also sehr oft mehrere verschiedene Cache-Breakpunkte hinzufügen, wenn es angebracht ist. Wir könnten entscheiden, unsere gesamte Liste von Tools und den System-Prompt und vielleicht einige Nachrichten zu cachen.
+
+125
+00:05:48,398 --> 00:05:50,920
+Wir werden also sehr oft mehrere verschiedene Cache-Breakpunkte hinzufügen, wenn es angebracht ist. Wir könnten entscheiden, unsere gesamte Liste von Tools und den System-Prompt und vielleicht einige Nachrichten zu cachen.
+
+126
+00:05:50,940 --> 00:05:53,785
+Wir werden also sehr oft mehrere verschiedene Cache-Breakpunkte hinzufügen, wenn es angebracht ist. Wir könnten entscheiden, unsere gesamte Liste von Tools und den System-Prompt und vielleicht einige Nachrichten zu cachen.
+
+127
+00:05:53,764 --> 00:05:56,408
+Wir werden also sehr oft mehrere verschiedene Cache-Breakpunkte hinzufügen, wenn es angebracht ist. Wir könnten entscheiden, unsere gesamte Liste von Tools und den System-Prompt und vielleicht einige Nachrichten zu cachen.
+
+128
+00:05:56,468 --> 00:05:59,033
+Wir werden also sehr oft mehrere verschiedene Cache-Breakpunkte hinzufügen, wenn es angebracht ist. Wir könnten entscheiden, unsere gesamte Liste von Tools und den System-Prompt und vielleicht einige Nachrichten zu cachen.
+
+129
+00:05:59,074 --> 00:06:01,718
+Genau, wo Sie diese verschiedenen Breakpunkte platzieren, hängt wirklich von Ihrer spezifischen Anwendung ab.
+
+130
+00:06:01,997 --> 00:06:05,002
+Das allerletzte, was ich Ihnen mitteilen möchte, ist, dass es eine Mindestlänge für den Inhalt gibt, um gecacht zu werden.
+
+131
+00:06:05,062 --> 00:06:07,607
+Genau, wo Sie diese verschiedenen Breakpunkte platzieren, hängt wirklich von Ihrer spezifischen Anwendung ab.
+
+132
+00:06:07,646 --> 00:06:10,290
+Genau, wo Sie diese verschiedenen Breakpunkte platzieren, hängt wirklich von Ihrer spezifischen Anwendung ab.
+
+133
+00:06:10,310 --> 00:06:13,175
+Um also einen gewissen Inhalt zu cachen, müssen wir mindestens 1.024 Token cachen.
+
+134
+00:06:13,675 --> 00:06:16,500
+Um also einen gewissen Inhalt zu cachen, müssen wir mindestens 1.024 Token cachen.
+
+135
+00:06:16,620 --> 00:06:19,163
+Um also einen gewissen Inhalt zu cachen, müssen wir mindestens 1.024 Token cachen.
+
+136
+00:06:19,204 --> 00:06:21,908
+Im Beispiel oben rechts habe ich einen Cache-Breakpunkt auf einer Nachricht mit dem Text "Hallo dort" gesetzt.
+
+137
+00:06:22,028 --> 00:06:24,672
+Im Beispiel oben rechts habe ich einen Cache-Breakpunkt auf einer Nachricht mit dem Text "Hallo dort" gesetzt.
+
+138
+00:06:24,733 --> 00:06:27,396
+Das sind definitiv keine 1.024 Token, also würde dieser Inhalt nicht in den Cache geschrieben werden.
+
+139
+00:06:27,435 --> 00:06:30,060
+Das sind definitiv keine 1.024 Token, also würde dieser Inhalt nicht in den Cache geschrieben werden.
+
+140
+00:06:30,100 --> 00:06:32,713
+Aber wenn ich diesen Textblock nehmen und 500 Mal duplizieren würde, dann habe ich wahrscheinlich mehr als 1.024 Token, so dass diese gesamte Liste von verschiedenen Blöcken gecacht würde.
+
+141
+00:06:32,733 --> 00:06:35,245
+Aber wenn ich diesen Textblock nehmen und 500 Mal duplizieren würde, dann habe ich wahrscheinlich mehr als 1.024 Token, so dass diese gesamte Liste von verschiedenen Blöcken gecacht würde.
+
+142
+00:06:35,346 --> 00:06:38,057
+Aber wenn ich diesen Textblock nehmen und 500 Mal duplizieren würde, dann habe ich wahrscheinlich mehr als 1.024 Token, so dass diese gesamte Liste von verschiedenen Blöcken gecacht würde.

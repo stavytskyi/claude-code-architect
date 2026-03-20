@@ -1,0 +1,130 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Prompt evaluation",
+  "section_index": 4,
+  "lesson_number": 21,
+  "lesson_index_in_section": 6,
+  "title": "Code based grading",
+  "lesson_type": "video",
+  "lesson_id": "287737",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287737",
+  "saved_at": "2026-03-19T18:15:57.470Z",
+  "media_id": "6i4D8v9S",
+  "downloads": [
+    "001_prompt_evals_fns.ipynb"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "When evaluating AI models that generate code, you need more than just checking if the response makes sense. You also need to verify that the generated code actually has valid syntax and follows the correct format. This is where code-based grading comes in. How Code Grading Works Code grading validates two key aspects of AI-generated responses: Format - The response should return only the requested code type (Python, JSON, or Regex) without explanations Valid Syntax - The generated code should ac",
+  "video": {
+    "duration": 446,
+    "poster": "https://cdn.jwplayer.com/v2/media/6i4D8v9S/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/FwT45FWS.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/yRg4q8mC.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/pArRpHGO.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/x0OHVoPp.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/KgXeEK1U.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/AjFrYtQ3.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/CKWje7H8.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/6i4D8v9S-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/6i4D8v9S.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/6i4D8v9S-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 8446708
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/6i4D8v9S-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 9932548
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/6i4D8v9S-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 11787467
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/6i4D8v9S-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 17248059
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/6i4D8v9S-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 6326733
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/6i4D8v9S-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 25596353
+      }
+    ]
+  }
+}

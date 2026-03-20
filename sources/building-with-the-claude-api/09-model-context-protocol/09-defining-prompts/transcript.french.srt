@@ -1,0 +1,643 @@
+1
+00:00:00,031 --> 00:00:02,595
+Le dernier grand axe sur lequel nous allons nous concentrer à l'intérieur de notre serveur MCP
+
+2
+00:00:02,615 --> 00:00:05,198
+sera sur les invites (prompts). Encore une fois, tout comme
+
+3
+00:00:05,240 --> 00:00:08,103
+ce que nous avons fait avec les ressources, nous allons implémenter une petite fonctionnalité
+
+4
+00:00:08,144 --> 00:00:10,667
+à l'intérieur de notre projet. Et nous allons utiliser cette fonctionnalité pour
+
+5
+00:00:10,829 --> 00:00:13,393
+comprendre à quoi servent les invites (prompts), tout comme nous l'avons fait avec
+
+6
+00:00:13,432 --> 00:00:16,056
+les ressources il y a un instant. Laissez-moi vous parler de la fonctionnalité que nous allons
+
+7
+00:00:16,077 --> 00:00:18,742
+ajouter à notre programme. Nous allons ajouter la
+
+8
+00:00:18,782 --> 00:00:21,506
+prise en charge des commandes slash. Donc,
+
+9
+00:00:21,606 --> 00:00:24,710
+par exemple, je veux avoir une commande de formatage. J'ai
+
+10
+00:00:24,731 --> 00:00:27,295
+quelques captures d'écran ici de la façon dont cela va fonctionner.
+
+11
+00:00:27,315 --> 00:00:30,000
+Chaque fois qu'un utilisateur tape sur slash, nous allons lister un certain nombre
+
+12
+00:00:30,059 --> 00:00:33,024
+de commandes prises en charge par notre application. Pour
+
+13
+00:00:33,045 --> 00:00:35,909
+l'instant, nous n'aurons qu'une seule commande appelée "format". Donc,
+
+14
+00:00:35,929 --> 00:00:38,914
+si je tape juste slash, je devrais voir une petite auto-complétion
+
+15
+00:00:38,954 --> 00:00:42,340
+ici, et la seule option d'auto-complétion devrait être "format".
+
+16
+00:00:42,320 --> 00:00:45,012
+Si je sélectionne ensuite "Format", je devrais être invité
+
+17
+00:00:45,052 --> 00:00:47,706
+à ajouter un identifiant de document après. Donc,
+
+18
+00:00:47,887 --> 00:00:50,418
+un de nos différents noms de documents comme report.pdf ou
+
+19
+00:00:50,579 --> 00:00:53,325
+autre chose. Ensuite, lorsque l'utilisateur exécute
+
+20
+00:00:53,386 --> 00:00:56,170
+cette commande, l'objectif est que Claude
+
+21
+00:00:56,210 --> 00:00:59,115
+reformatte ce document en utilisant la syntaxe Markdown.
+
+22
+00:00:59,155 --> 00:01:01,901
+En d'autres termes, prendre la chaîne de caractères simple
+
+23
+00:01:01,960 --> 00:01:04,525
+que nous avons sans aucun formatage spécial lié
+
+24
+00:01:04,585 --> 00:01:07,490
+à celle-ci à l'intérieur de chacun de nos documents actuellement. Rappelez-vous,
+
+25
+00:01:08,031 --> 00:01:10,716
+à l'intérieur de notre serveur MCP, le contenu actuel de notre document
+
+26
+00:01:10,757 --> 00:01:13,302
+est juste du texte brut. Nous voulons alimenter
+
+27
+00:01:13,341 --> 00:01:16,087
+cela dans Claude et obtenir d'une manière ou d'une autre que Claude le réécrive
+
+28
+00:01:16,147 --> 00:01:18,692
+en utilisant la syntaxe Markdown. Donc, je m'attendrais
+
+29
+00:01:18,733 --> 00:01:21,317
+à voir une sortie comme celle-ci, quelque chose qui dit, je vais
+
+30
+00:01:21,337 --> 00:01:23,903
+vous aider à reformater le document. Claude utilisera
+
+31
+00:01:23,942 --> 00:01:26,507
+alors un outil pour lire le contenu du document. Et
+
+32
+00:01:26,528 --> 00:01:29,334
+enfin, à l'intérieur de la réponse finale, je veux voir le contenu
+
+33
+00:01:29,453 --> 00:01:32,159
+de ce document réécrit ici en syntaxe Markdown.
+
+34
+00:01:32,198 --> 00:01:34,942
+Maintenant, il y a quelque chose d'intéressant à propos
+
+35
+00:01:34,962 --> 00:01:37,606
+de cette fonctionnalité que je veux souligner. Le véritable cœur
+
+36
+00:01:37,667 --> 00:01:40,531
+de cette fonctionnalité, comme le véritable objectif ici, est de permettre
+
+37
+00:01:40,570 --> 00:01:43,213
+à un utilisateur de reformater un document en
+
+38
+00:01:43,254 --> 00:01:45,858
+syntaxe Markdown. Et c'est une opération
+
+39
+00:01:45,897 --> 00:01:48,421
+qui ne nécessite pas réellement que vous et moi,
+
+40
+00:01:48,460 --> 00:01:51,064
+les développeurs, écrivions du code pour l'implémenter.
+
+41
+00:01:51,805 --> 00:01:54,308
+Qu'est-ce que je veux dire par là ? Eh bien, un utilisateur peut déjà
+
+42
+00:01:54,509 --> 00:01:57,733
+lancer notre CLI et dire quelque chose comme reformatez
+
+43
+00:01:57,772 --> 00:02:00,879
+le fichier report.pdf en
+
+44
+00:02:00,918 --> 00:02:04,064
+syntaxe Markdown.
+
+45
+00:02:04,084 --> 00:02:06,730
+Un utilisateur peut déjà faire cela. Aucun problème.
+
+46
+00:02:06,829 --> 00:02:09,514
+Et Claude fera un travail raisonnable. Il prendra
+
+47
+00:02:09,556 --> 00:02:12,281
+le contenu de notre document et le reformatera en markdown.
+
+48
+00:02:12,861 --> 00:02:15,507
+Et comme vous pouvez le voir ici, cela a parfaitement fonctionné.
+
+49
+00:02:15,486 --> 00:02:18,069
+Alors, que faisons-nous réellement avec cette fonctionnalité ? Eh bien,
+
+50
+00:02:18,191 --> 00:02:20,693
+l'idée ici est que si nous laissions cela aux
+
+51
+00:02:20,813 --> 00:02:23,358
+utilisateurs et leur permettions de taper manuellement quelque chose
+
+52
+00:02:23,397 --> 00:02:26,622
+comme convertir ceci en Markdown, ils pourraient obtenir un résultat
+
+53
+00:02:26,681 --> 00:02:29,205
+OK, mais ils pourraient obtenir un bien meilleur résultat
+
+54
+00:02:29,485 --> 00:02:32,028
+s'ils avaient une très bonne invite (prompt) personnalisée
+
+55
+00:02:32,068 --> 00:02:34,592
+pour ce scénario particulier de conversion d'un
+
+56
+00:02:34,652 --> 00:02:37,336
+document en Markdown. Donc, un utilisateur pourrait être beaucoup
+
+57
+00:02:37,396 --> 00:02:39,942
+plus satisfait si vous et moi nous asseillions
+
+58
+00:02:39,981 --> 00:02:42,786
+en tant qu'auteurs du serveur MCP et écrivions,
+
+59
+00:02:42,847 --> 00:02:45,711
+testions, évaluions et parcourions tout le processus d'évaluation
+
+60
+00:02:45,731 --> 00:02:48,496
+de nos excellentes et fantastiques invites (prompts)
+
+61
+00:02:48,556 --> 00:02:51,461
+comme celle que vous voyez sur le côté droit. Donc, encore une fois, juste
+
+62
+00:02:51,521 --> 00:02:54,387
+pour répéter, oui, un utilisateur peut exécuter tout ce flux de travail
+
+63
+00:02:54,486 --> 00:02:57,050
+par lui-même, mais s'il utilise cette invite sophistiquée ici
+
+64
+00:02:57,110 --> 00:03:00,377
+à la place, eh bien, je pense qu'il en serait d'autant plus satisfait.
+
+65
+00:03:00,356 --> 00:03:03,062
+C'est le véritable objectif de la fonctionnalité d'invites (prompts) à l'intérieur
+
+66
+00:03:03,082 --> 00:03:05,608
+des serveurs MCP. L'idée est que
+
+67
+00:03:05,747 --> 00:03:08,593
+à l'avance, nous pouvons définir un ensemble d'invites (prompts) à l'intérieur
+
+68
+00:03:08,614 --> 00:03:11,199
+de notre serveur qui sont personnalisées pour tout ce que
+
+69
+00:03:11,300 --> 00:03:14,044
+notre serveur est réellement spécialisé à faire. Dans notre cas,
+
+70
+00:03:14,286 --> 00:03:16,991
+notre serveur est axé sur la gestion des documents, la lecture
+
+71
+00:03:17,032 --> 00:03:19,637
+des documents, la modification des documents, etc. Donc, nous pourrions
+
+72
+00:03:19,676 --> 00:03:22,562
+décider d'ajouter un ensemble d'invites (prompts) qui sont de très
+
+73
+00:03:22,622 --> 00:03:25,187
+haute qualité, qui ont été évaluées et testées, et
+
+74
+00:03:25,227 --> 00:03:28,132
+nous savons qu'elles fonctionnent dans une grande variété de scénarios différents. Nous
+
+75
+00:03:28,171 --> 00:03:30,877
+pouvons ensuite exposer ces invites (prompts) pour une utilisation
+
+76
+00:03:30,917 --> 00:03:33,520
+dans n'importe quelle application cliente, comme l'application CLI que
+
+77
+00:03:33,540 --> 00:03:36,045
+nous mettons en place actuellement. Maintenant, une chose que je veux souligner
+
+78
+00:03:36,086 --> 00:03:38,670
+ici, c'est que nous pourrions développer cette invite (prompt) et simplement
+
+79
+00:03:38,691 --> 00:03:41,215
+l'intégrer directement dans notre base de code CLI.
+
+80
+00:03:41,465 --> 00:03:44,112
+C'est tout à fait possible. Nous pourrions le faire, évidemment. Mais
+
+81
+00:03:44,313 --> 00:03:47,081
+encore une fois, l'idée ici est que votre serveur MCP qui
+
+82
+00:03:47,141 --> 00:03:49,770
+pourrait se spécialiser dans une tâche particulière pourrait
+
+83
+00:03:49,810 --> 00:03:52,578
+exposer un certain nombre d'invites (prompts) que les gens peuvent simplement venir utiliser
+
+84
+00:03:52,838 --> 00:03:55,828
+sans avoir à se soucier de les développer à l'avance.
+
+85
+00:03:55,960 --> 00:03:58,503
+Pour définir une invite (prompt) à l'intérieur de notre serveur MCP, nous allons écrire
+
+86
+00:03:58,544 --> 00:04:01,068
+une petite syntaxe très similaire aux outils et
+
+87
+00:04:01,108 --> 00:04:03,812
+ressources que nous avons déjà mis en place. Nous utiliserons le décorateur
+
+88
+00:04:03,853 --> 00:04:06,637
+"prompt". Nous ajouterons un nom à l'invite (prompt) et
+
+89
+00:04:06,657 --> 00:04:09,322
+optionnellement une description également. Ensuite, lorsque
+
+90
+00:04:09,361 --> 00:04:12,086
+le client demandera cette invite (prompt), nous renverrons une liste
+
+91
+00:04:12,126 --> 00:04:14,850
+de messages. Ce sont de véritables messages utilisateur et assistant.
+
+92
+00:04:14,890 --> 00:04:17,535
+Nous pouvons donc prendre les messages et les envoyer
+
+93
+00:04:17,555 --> 00:04:20,086
+directement à Claude. Très bien, passons
+
+94
+00:04:20,125 --> 00:04:22,968
+donc à notre serveur, et nous allons essayer de créer notre propre invite (prompt).
+
+95
+00:04:23,389 --> 00:04:25,891
+Et tout comme vous voyez ici, il s'agira de prendre le contenu
+
+96
+00:04:25,930 --> 00:04:28,733
+d'un document et de le réécrire d'une manière ou d'une autre en format
+
+97
+00:04:28,774 --> 00:04:31,576
+Markdown. D'accord, retournons dans mon éditeur,
+
+98
+00:04:32,956 --> 00:04:35,480
+je vais trouver mon fichier de serveur MCP. Je vais descendre
+
+99
+00:04:35,519 --> 00:04:38,882
+un peu jusqu'au commentaire concernant la réécriture
+
+100
+00:04:38,903 --> 00:04:41,464
+d'un document en format Markdown. Je
+
+101
+00:04:41,504 --> 00:04:44,088
+vais supprimer ce "to do", puis j'ajouterai
+
+102
+00:04:44,127 --> 00:04:46,649
+une invite MCP,
+
+103
+00:04:46,689 --> 00:04:49,533
+le nom "format", et
+
+104
+00:04:49,572 --> 00:04:53,317
+une description : "réécrit le contenu
+
+105
+00:04:53,396 --> 00:04:56,139
+du document en format Markdown".
+
+106
+00:04:59,624 --> 00:05:02,305
+J'ajouterai ensuite une implémentation réelle. Donc,
+
+107
+00:05:02,386 --> 00:05:04,928
+"format_document", je peux recevoir
+
+108
+00:05:04,968 --> 00:05:07,471
+comme argument un doc ID, et
+
+109
+00:05:07,512 --> 00:05:10,053
+ensuite optionnellement, nous pouvons ajouter un champ description ici
+
+110
+00:05:10,173 --> 00:05:12,677
+également, tout comme nous l'avons fait avec notre outil plus tôt.
+
+111
+00:05:12,836 --> 00:05:15,759
+Je peux donc optionnellement ajouter un champ avec
+
+112
+00:05:15,819 --> 00:05:18,583
+une description de "ID du
+
+113
+00:05:19,846 --> 00:05:22,348
+document à formater". Et je vais également ajouter
+
+114
+00:05:22,389 --> 00:05:24,892
+une annotation de type "string". Assurons-nous que c'est
+
+115
+00:05:24,932 --> 00:05:27,735
+bien clair également. De cette fonction, nous allons retourner
+
+116
+00:05:27,956 --> 00:05:30,819
+une liste de messages.
+
+117
+00:05:32,543 --> 00:05:35,206
+Je vais m'assurer d'ajouter une importation pour cette base ici en
+
+118
+00:05:35,225 --> 00:05:37,829
+haut tout de suite. Donc, juste en dessous
+
+119
+00:05:37,850 --> 00:05:40,954
+de l'importation existante du serveur MCP, j'ajouterai "from
+
+120
+00:05:41,093 --> 00:05:43,617
+MCP_server.fast_MCP
+
+121
+00:05:44,038 --> 00:05:47,555
+import base". Ensuite,
+
+122
+00:05:47,615 --> 00:05:50,439
+de retour en bas, à l'intérieur, nous allons définir
+
+123
+00:05:50,459 --> 00:05:53,302
+notre invite (prompt) très bien testée et très bien évaluée.
+
+124
+00:05:53,963 --> 00:05:56,726
+J'ai écrit une invite (prompt) à l'avance. Je vais la coller ici.
+
+125
+00:05:56,766 --> 00:05:59,529
+Donc, cette invite (prompt) demande simplement à Claude
+
+126
+00:05:59,550 --> 00:06:02,553
+de prendre un identifiant de document. Implicitement,
+
+127
+00:06:02,593 --> 00:06:05,177
+nous demandons à Claude de récupérer le contenu de l'identifiant du document
+
+128
+00:06:05,216 --> 00:06:07,920
+en utilisant l'outil "read_document". Et ensuite, après
+
+129
+00:06:07,961 --> 00:06:10,603
+avoir obtenu ce document, de simplement le réécrire avec la syntaxe Markdown.
+
+130
+00:06:11,024 --> 00:06:13,627
+Et enfin, après l'avoir réécrit, modifier le document
+
+131
+00:06:13,708 --> 00:06:16,430
+également pour enregistrer ces mises à jour à l'intérieur de notre serveur.
+
+132
+00:06:18,706 --> 00:06:21,312
+Maintenant, après avoir défini cette invite (prompt), nous allons ensuite
+
+133
+00:06:21,353 --> 00:06:23,980
+retourner une liste de messages. Donc, ici en bas,
+
+134
+00:06:24,040 --> 00:06:26,887
+je vais retourner une liste avec "base"
+
+135
+00:06:27,309 --> 00:06:29,956
+"user_message", et je vais y passer
+
+136
+00:06:29,995 --> 00:06:32,783
+notre invite (prompt) que nous venons d'écrire, comme ceci.
+
+137
+00:06:33,555 --> 00:06:36,079
+Maintenant, je vais enregistrer ce fichier, puis commençons
+
+138
+00:06:36,139 --> 00:06:38,863
+par lancer notre inspecteur de développement MCP et tester
+
+139
+00:06:38,983 --> 00:06:41,487
+cette invite (prompt) depuis cette interface. Donc, dans mon
+
+140
+00:06:41,528 --> 00:06:44,132
+terminal, je lancerai la même commande à nouveau, puis
+
+141
+00:06:44,172 --> 00:06:47,076
+je naviguerai vers cette adresse dans mon navigateur. Je
+
+142
+00:06:47,115 --> 00:06:49,639
+m'assurerai de me connecter à mon serveur. Je trouverai ensuite la
+
+143
+00:06:49,680 --> 00:06:52,204
+section des invites (prompts). Je vais lister toutes les différentes
+
+144
+00:06:52,244 --> 00:06:55,127
+invites (prompts) qui nous sont disponibles. Et à ce stade, nous en avons une
+
+145
+00:06:55,187 --> 00:06:57,752
+invite (prompt), juste "format". Donc je clique sur
+
+146
+00:06:57,791 --> 00:07:00,896
+"format", et ensuite je dois entrer un identifiant de document ici.
+
+147
+00:07:01,298 --> 00:07:03,961
+Cette fois-ci, peut-être que nous allons mettre un
+
+148
+00:07:04,002 --> 00:07:08,168
+identifiant de document comme outlook.pdf.
+
+149
+00:07:09,370 --> 00:07:12,233
+Donc je le mets et ensuite je fais "get
+
+150
+00:07:12,274 --> 00:07:15,038
+prompt". Et ensuite, voici notre liste de messages.
+
+151
+00:07:15,418 --> 00:07:17,922
+Donc, ceux-ci ont été préparés à l'avance. J'ai une
+
+152
+00:07:17,983 --> 00:07:20,706
+partie message ici. Donc une partie texte avec
+
+153
+00:07:20,947 --> 00:07:23,651
+notre invite (prompt) complète ici. Nous pouvons voir que
+
+154
+00:07:23,690 --> 00:07:26,634
+l'identifiant du document a été interpolé. Maintenant
+
+155
+00:07:26,654 --> 00:07:29,178
+que nous avons ces messages, nous pouvons les envoyer à Claude
+
+156
+00:07:29,327 --> 00:07:31,872
+et espérons que nous recevrons une réponse appropriée.
+
+157
+00:07:32,754 --> 00:07:35,380
+Donc, encore une fois, toute l'idée ici derrière ces
+
+158
+00:07:35,500 --> 00:07:38,307
+invites (prompts), nous pourrions les implémenter dans notre serveur MCP, c'est que
+
+159
+00:07:38,346 --> 00:07:40,851
+les invites (prompts) que nous définissons seront bien testées,
+
+160
+00:07:41,052 --> 00:07:43,697
+bien évaluées, vraiment spécialisées pour un cas
+
+161
+00:07:43,737 --> 00:07:44,620
+d'utilisation particulier.

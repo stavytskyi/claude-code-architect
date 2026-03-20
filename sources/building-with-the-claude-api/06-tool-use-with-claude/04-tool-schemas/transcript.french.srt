@@ -1,0 +1,391 @@
+1
+00:00:00,031 --> 00:00:02,596
+Maintenant que nous avons assemblé notre fonction outil, nous allons
+
+2
+00:00:02,636 --> 00:00:05,182
+passer à l'étape deux, où nous allons écrire
+
+3
+00:00:05,222 --> 00:00:07,968
+un schéma JSON. Nous allons finalement envoyer
+
+4
+00:00:08,007 --> 00:00:10,612
+toute cette configuration à Claude. Claude va l'utiliser
+
+5
+00:00:10,653 --> 00:00:13,239
+pour comprendre les différentes fonctions outils disponibles et les
+
+6
+00:00:13,259 --> 00:00:15,984
+différents arguments qui doivent être fournis à ces fonctions outils
+
+7
+00:00:16,024 --> 00:00:18,708
+également. La première chose que je veux que vous compreniez ici
+
+8
+00:00:18,748 --> 00:00:21,853
+est exactement ce qu'est le schéma JSON. Donc
+
+9
+00:00:21,893 --> 00:00:24,437
+cet objet entier que vous voyez sur la droite, ce n'est pas
+
+10
+00:00:24,516 --> 00:00:27,902
+techniquement un schéma JSON en soi. Au lieu de cela,
+
+11
+00:00:28,001 --> 00:00:30,524
+tout en haut, il y a un nom et une description. Je vous dirai
+
+12
+00:00:30,545 --> 00:00:33,048
+ce qu'ils signifient un peu plus tard. En dessous,
+
+13
+00:00:33,128 --> 00:00:35,753
+il y a une clé appelée input schema. Et ensuite
+
+14
+00:00:35,832 --> 00:00:38,817
+lui est attribué ce dictionnaire là. Ce
+
+15
+00:00:38,857 --> 00:00:41,442
+que j'ai maintenant mis en surbrillance, c'est techniquement ce qu'est
+
+16
+00:00:41,481 --> 00:00:44,027
+un schéma JSON. Donc encore une fois, laissez-moi vous donner un peu
+
+17
+00:00:44,046 --> 00:00:46,832
+plus d'informations. L'idée du schéma JSON
+
+18
+00:00:46,972 --> 00:00:49,595
+n'est pas spécifiquement liée aux modèles de langage, aux appels
+
+19
+00:00:49,615 --> 00:00:52,159
+d'outils ou à quoi que ce soit de ce genre. Le schéma JSON
+
+20
+00:00:52,219 --> 00:00:54,764
+est une spécification de validation de données. Donc
+
+21
+00:00:54,804 --> 00:00:57,448
+c'est un ensemble de règles qui peuvent être utilisées pour valider n'importe quel type
+
+22
+00:00:57,548 --> 00:01:00,152
+de données JSON. Donc encore une fois, ce n'est pas spécifiquement
+
+23
+00:01:00,231 --> 00:01:02,774
+lié aux modèles de langage, aux outils ou à quoi que ce soit de ce genre.
+
+24
+00:01:03,155 --> 00:01:05,759
+La communauté des modèles de langage a décidé à un moment donné que
+
+25
+00:01:05,920 --> 00:01:08,483
+le schéma JSON est juste une manière très pratique de
+
+26
+00:01:08,522 --> 00:01:11,186
+configurer et de gérer les appels d'outils. C'est une
+
+27
+00:01:11,346 --> 00:01:14,290
+technologie largement comprise qui existe depuis de nombreuses,
+
+28
+00:01:14,331 --> 00:01:16,856
+de nombreuses années. Maintenant, à ce stade, je n'ai toujours pas
+
+29
+00:01:16,876 --> 00:01:19,864
+vraiment expliqué ce qu'est la spécification de schéma JSON. Donc,
+
+30
+00:01:19,944 --> 00:01:22,533
+au total, cette chose est utilisée pour informer Claude
+
+31
+00:01:22,692 --> 00:01:25,219
+sur les différents outils qui lui sont disponibles. Nous allons
+
+32
+00:01:25,239 --> 00:01:28,087
+fournir un nom pour l'outil, donc dans ce cas, ce pourrait être GetWeather,
+
+33
+00:01:28,509 --> 00:01:31,156
+puis une description pour l'outil. Cette description
+
+34
+00:01:31,195 --> 00:01:33,762
+est destinée à indiquer à Claude ce que fait l'outil, quand
+
+35
+00:01:33,802 --> 00:01:36,867
+l'utiliser, et quel type de données il va retourner. La meilleure
+
+36
+00:01:36,888 --> 00:01:39,534
+pratique est de s'assurer d'avoir une description d'environ trois à
+
+37
+00:01:39,593 --> 00:01:42,239
+quatre phrases. Donc, même si ici je montre
+
+38
+00:01:42,338 --> 00:01:44,965
+seulement la récupération de la météo actuelle, en réalité, j'aurais certainement
+
+39
+00:01:45,045 --> 00:01:48,067
+voulu une description beaucoup plus longue que ça. Ensuite,
+
+40
+00:01:48,569 --> 00:01:51,114
+sous cette clé input schema, se trouvera le schéma
+
+41
+00:01:51,194 --> 00:01:53,780
+JSON actuel. Ceci décrira les
+
+42
+00:01:53,819 --> 00:01:56,926
+différents arguments qui devraient être passés à notre fonction. Donc,
+
+43
+00:01:57,025 --> 00:01:59,870
+dans cet exemple, si j'avais une fonction GetWeather
+
+44
+00:02:00,012 --> 00:02:02,516
+qui ne recevait qu'une localisation, je mettrais
+
+45
+00:02:02,536 --> 00:02:05,402
+dans input schema la localisation ici, elle
+
+46
+00:02:05,421 --> 00:02:08,206
+doit être une chaîne de caractères, et voici une description de l'objectif
+
+47
+00:02:08,348 --> 00:02:11,231
+de cet argument. Encore une fois, nous voudrions que cette description
+
+48
+00:02:11,372 --> 00:02:14,094
+de l'argument soit également d'environ trois à quatre phrases
+
+49
+00:02:14,155 --> 00:02:16,737
+de long, et aide Claude à comprendre exactement ce que
+
+50
+00:02:16,777 --> 00:02:19,580
+cet argument contrôle et comment il affecte l'appel global de la fonction.
+
+51
+00:02:19,621 --> 00:02:22,384
+Maintenant, comme je l'ai mentionné, cela peut être un peu intimidant
+
+52
+00:02:22,465 --> 00:02:25,448
+de penser que vous devez écrire toute cette configuration vous-même. Heureusement,
+
+53
+00:02:25,568 --> 00:02:28,431
+j'ai une astuce qui va vous aider à écrire un schéma JSON presque parfait
+
+54
+00:02:28,471 --> 00:02:31,014
+pour chaque outil que vous créez. Laissez-moi donc vous montrer l'astuce. Tout d'abord,
+
+55
+00:02:31,054 --> 00:02:33,737
+je vais retourner à mon éditeur et je vais trouver notre
+
+56
+00:02:33,818 --> 00:02:36,521
+fonction outil. Pour nous, c'est la fonction get current date
+
+57
+00:02:36,622 --> 00:02:39,125
+time. Je vais ensuite l'emporter
+
+58
+00:02:39,145 --> 00:02:42,389
+dans une fenêtre Claude. Je suis sur Claude.ai
+
+59
+00:02:42,490 --> 00:02:45,996
+ici. Je vais écrire une invite très simple. Je vais
+
+60
+00:02:46,036 --> 00:02:48,800
+demander à Claude d'écrire un schéma
+
+61
+00:02:48,819 --> 00:02:51,484
+JSON valide dans le but
+
+62
+00:02:51,644 --> 00:02:54,328
+d'appeler des outils pour cette fonction.
+
+63
+00:02:54,367 --> 00:02:57,573
+Et je demanderai également à Claude de suivre
+
+64
+00:02:58,895 --> 00:03:02,211
+les meilleures pratiques listées dans la documentation
+
+65
+00:03:02,231 --> 00:03:04,754
+jointe. Ensuite,
+
+66
+00:03:04,895 --> 00:03:07,538
+je vais insérer ma fonction outil, comme
+
+67
+00:03:07,557 --> 00:03:10,080
+ça. Et voici la vraie astuce. Je vais
+
+68
+00:03:10,120 --> 00:03:12,643
+aller dans la documentation de l'API Anthropic. Dans
+
+69
+00:03:12,682 --> 00:03:15,665
+la section User Guide, il y a une page entière sur
+
+70
+00:03:15,686 --> 00:03:18,348
+l'utilisation des outils avec Claude. Cette page entière contient
+
+71
+00:03:18,408 --> 00:03:21,131
+beaucoup de différentes meilleures pratiques et d'exemples de bonnes
+
+72
+00:03:21,151 --> 00:03:23,713
+descriptions d'outils et de mauvaises descriptions d'outils. Donc
+
+73
+00:03:23,774 --> 00:03:26,917
+je vais juste copier tout le texte ici, retourner
+
+74
+00:03:26,997 --> 00:03:29,680
+dans ma fenêtre Claude, le coller en tant que
+
+75
+00:03:29,740 --> 00:03:32,288
+pièce jointe et exécuter ceci. Claude
+
+76
+00:03:32,348 --> 00:03:35,253
+va alors répondre avec probablement un schéma JSON très solide. Je vais
+
+77
+00:03:35,294 --> 00:03:38,098
+donc copier
+
+78
+00:03:38,259 --> 00:03:40,865
+ceci, le ramener dans mon éditeur, et
+
+79
+00:03:40,884 --> 00:03:43,569
+je vais le coller juste en dessous de ma fonction get current
+
+80
+00:03:43,590 --> 00:03:46,093
+date time existante. Je dirai donc get current
+
+81
+00:03:46,414 --> 00:03:49,460
+date time schema,
+
+82
+00:03:49,741 --> 00:03:52,346
+comme ceci. Maintenant, comme motif de nommage
+
+83
+00:03:53,889 --> 00:03:56,694
+que j'aime utiliser ici, je donne à ma fonction outil le nom
+
+84
+00:03:56,735 --> 00:03:59,520
+que je veux, et ensuite le schéma qui correspond
+
+85
+00:03:59,680 --> 00:04:02,224
+sera underscore schema. Donc le même nom underscore
+
+86
+00:04:02,264 --> 00:04:04,909
+schema. Et cela rend beaucoup plus facile de suivre mes
+
+87
+00:04:04,930 --> 00:04:07,474
+différents schémas. Il y a une dernière chose que je vais faire.
+
+88
+00:04:07,514 --> 00:04:10,020
+Au début de la cellule, je vais ajouter une importation de
+
+89
+00:04:10,240 --> 00:04:13,186
+anthropic.types. J'importerai
+
+90
+00:04:13,225 --> 00:04:16,151
+tool program. Je vais prendre
+
+91
+00:04:16,492 --> 00:04:19,197
+ce tool param et l'envelopper autour de ce dictionnaire entier.
+
+92
+00:04:19,237 --> 00:04:22,067
+Donc je vais mettre ici, tool param, parenthèse
+
+93
+00:04:22,468 --> 00:04:25,478
+d'ouverture, et puis une parenthèse de fermeture ici en
+
+94
+00:04:25,517 --> 00:04:28,086
+bas. L'ajout de ce tool param
+
+95
+00:04:28,107 --> 00:04:30,795
+n'est pas strictement nécessaire. En d'autres termes, notre code
+
+96
+00:04:30,814 --> 00:04:33,444
+fonctionnera toujours sans lui, mais cela évitera une erreur de type
+
+97
+00:04:33,463 --> 00:04:36,112
+plus tard lorsque nous utiliserons finalement ce schéma et que nous en
+
+98
+00:04:36,173 --> 00:04:38,800
+tiendrons compte.

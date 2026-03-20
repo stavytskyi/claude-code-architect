@@ -1,0 +1,571 @@
+1
+00:00:00,031 --> 00:00:02,755
+Agora que entendemos a teoria, vamos explorar como o prompt
+
+2
+00:00:02,775 --> 00:00:05,299
+caching do Claude realmente funciona. A ideia central do
+
+3
+00:00:05,339 --> 00:00:08,005
+prompt caching é idêntica ao que discutimos no último
+
+4
+00:00:08,044 --> 00:00:10,728
+vídeo. Faremos uma solicitação inicial para
+
+5
+00:00:10,750 --> 00:00:13,374
+o Claude. O Claude fará algum processamento
+
+6
+00:00:13,413 --> 00:00:15,917
+nessa mensagem inicial, e então o Claude vai
+
+7
+00:00:15,958 --> 00:00:18,562
+salvar todo esse trabalho em um cache temporário.
+
+8
+00:00:19,657 --> 00:00:22,242
+Então, se fizermos uma solicitação subsequente em algum momento futuro
+
+9
+00:00:22,283 --> 00:00:24,968
+e incluirmos a mesma mensagem idêntica
+
+10
+00:00:25,088 --> 00:00:27,754
+exatamente, em vez de processar essa mensagem
+
+11
+00:00:27,794 --> 00:00:30,620
+completamente de novo, o Claude vai, em vez disso, olhar no cache,
+
+12
+00:00:31,001 --> 00:00:33,706
+encontrar o trabalho que ele já salvou e carregá-lo.
+
+13
+00:00:33,726 --> 00:00:36,332
+Só para deixar claro, o trabalho que foi salvo no
+
+14
+00:00:36,371 --> 00:00:39,018
+cache não persiste para sempre. Ele é armazenado
+
+15
+00:00:39,037 --> 00:00:41,701
+apenas por uma hora. Você vai achar que o prompt caching é
+
+16
+00:00:41,741 --> 00:00:44,487
+mais útil em qualquer momento em que você estiver enviando repetidamente
+
+17
+00:00:44,527 --> 00:00:47,210
+o mesmo conteúdo para o Claude repetidamente,
+
+18
+00:00:47,610 --> 00:00:50,515
+porque é realmente este tipo de processo de duas fases. Nós
+
+19
+00:00:50,555 --> 00:00:53,079
+temos que fazer aquela solicitação inicial para escrever alguns dados no
+
+20
+00:00:53,100 --> 00:00:55,624
+cache, e então apenas as solicitações de acompanhamento serão
+
+21
+00:00:55,664 --> 00:00:58,287
+capazes de aproveitar aquele trabalho que foi feito antecipadamente.
+
+22
+00:00:58,328 --> 00:01:00,851
+Este sistema de cache não está habilitado por
+
+23
+00:01:00,892 --> 00:01:03,415
+padrão com o Claude. Em vez disso, para ativar o
+
+24
+00:01:03,456 --> 00:01:06,099
+caching, temos que adicionar manualmente um breakpoint de cache
+
+25
+00:01:06,079 --> 00:01:08,584
+a um bloco dentro de uma de nossas mensagens. E
+
+26
+00:01:08,623 --> 00:01:11,528
+eu mostrei um exemplo disso no lado direito neste exemplo
+
+27
+00:01:11,629 --> 00:01:14,533
+de mensagem do usuário. Então, tudo que temos que fazer para ativar o cache
+
+28
+00:01:14,552 --> 00:01:17,096
+é inserir aquele pequeno campo de controle de cache. E
+
+29
+00:01:17,117 --> 00:01:19,921
+há muitas regras sobre o que esse controle de cache realmente faz.
+
+30
+00:01:19,981 --> 00:01:22,605
+Mas antes de entrarmos nessas regras e realmente explicarmos
+
+31
+00:01:22,646 --> 00:01:25,311
+o que está acontecendo, quero dar uma pequena dica
+
+32
+00:01:25,350 --> 00:01:28,155
+aqui, algo que vai facilitar um pouco a sua vida.
+
+33
+00:01:28,135 --> 00:01:31,021
+Ao longo deste curso, temos usado um pequeno atalho
+
+34
+00:01:31,120 --> 00:01:33,745
+para escrever blocos de texto com muita frequência. E eu estou
+
+35
+00:01:33,786 --> 00:01:36,471
+mostrando isso no lado esquerdo. Esta é uma mensagem do usuário
+
+36
+00:01:36,772 --> 00:01:39,537
+que usa o atalho para definir um bloco de texto.
+
+37
+00:01:40,218 --> 00:01:42,763
+Se tivermos uma mensagem do usuário que contém apenas um pouco de
+
+38
+00:01:42,783 --> 00:01:45,427
+texto atribuído a ela, podemos atribuir uma string diretamente
+
+39
+00:01:45,507 --> 00:01:48,167
+ao campo de conteúdo. Existe outra forma
+
+40
+00:01:48,206 --> 00:01:51,093
+pela qual podemos escrever um bloco de texto, e estou mostrando essa forma alternativa
+
+41
+00:01:51,132 --> 00:01:53,879
+de escrever um bloco de texto no lado direito. Então,
+
+42
+00:01:53,918 --> 00:01:56,563
+o método alternativo é escrever um campo de conteúdo,
+
+43
+00:01:57,225 --> 00:01:59,850
+atribuir uma lista a ele, e então colocar lá dentro um dicionário
+
+44
+00:01:59,870 --> 00:02:02,397
+que tenha um tipo de texto e, em seguida, um campo de texto
+
+45
+00:02:02,417 --> 00:02:04,981
+que contenha o seu texto real. Agora, nós não
+
+46
+00:02:05,022 --> 00:02:07,625
+temos realmente utilizado essa forma longa, mas
+
+47
+00:02:07,665 --> 00:02:10,549
+se você quiser usar o controle de cache, você quer ativar este recurso
+
+48
+00:02:10,588 --> 00:02:13,171
+de prompt caching, você tem que escrever esses campos de texto
+
+49
+00:02:13,552 --> 00:02:16,235
+na forma longa. Então você pode realmente adicionar aquele
+
+50
+00:02:16,377 --> 00:02:19,060
+campo de controle de cache. Em outras palavras, temos
+
+51
+00:02:19,080 --> 00:02:21,703
+que escrever o controle de cache em algum lugar, e aqui no lado direito,
+
+52
+00:02:21,743 --> 00:02:24,407
+temos um lugar para colocá-lo. Se usarmos a forma curta, não há
+
+53
+00:02:24,486 --> 00:02:27,091
+lugar para colocarmos. Quando adicionamos um breakpoint
+
+54
+00:02:27,191 --> 00:02:29,836
+em um bloco, todo o conteúdo em nossa solicitação inteira
+
+55
+00:02:29,955 --> 00:02:32,621
+será armazenado em cache até e incluindo aquele
+
+56
+00:02:32,681 --> 00:02:35,466
+breakpoint. Então, neste cenário, se enviarmos uma solicitação
+
+57
+00:02:35,485 --> 00:02:38,412
+como esta, onde o primeiro bloco tem um breakpoint, o Claude
+
+58
+00:02:38,431 --> 00:02:40,996
+fará alguma quantidade de trabalho processando este texto aqui.
+
+59
+00:02:41,015 --> 00:02:43,621
+E isso resultará em alguma quantidade de trabalho
+
+60
+00:02:43,640 --> 00:02:46,406
+realizado. Como este bloco de texto tem um breakpoint,
+
+61
+00:02:46,947 --> 00:02:49,711
+esse trabalho será armazenado no cache.
+
+62
+00:02:49,692 --> 00:02:52,396
+Mas este trabalho posterior está após o breakpoint,
+
+63
+00:02:52,556 --> 00:02:55,241
+então ele não será cacheado. Se enviarmos uma solicitação de acompanhamento
+
+64
+00:02:55,262 --> 00:02:57,825
+mais tarde, o Claude vai olhar no
+
+65
+00:02:57,846 --> 00:03:00,471
+cache e encontrar que algum trabalho já foi feito para
+
+66
+00:03:00,531 --> 00:03:03,135
+processar este primeiro bloco. Então ele vai recuperar
+
+67
+00:03:03,175 --> 00:03:05,980
+esse trabalho e usá-lo para se poupar um pouco de esforço.
+
+68
+00:03:06,341 --> 00:03:08,846
+Uma coisa a ter em mente é que nossa solicitação de acompanhamento deve
+
+69
+00:03:08,906 --> 00:03:11,469
+ter conteúdo idêntico dentro dela até
+
+70
+00:03:11,509 --> 00:03:14,174
+aquele breakpoint. Então, por exemplo, se nosso texto
+
+71
+00:03:14,234 --> 00:03:16,977
+inicial aqui que tinha um breakpoint, se adicionássemos apenas
+
+72
+00:03:17,016 --> 00:03:19,661
+a palavra "por favor" a ele. Não mais este conteúdo é
+
+73
+00:03:19,741 --> 00:03:22,283
+idêntico, e então este trabalho não teria sido
+
+74
+00:03:22,343 --> 00:03:25,447
+utilizado do cache. Em vez disso, o Claude reprocessaria
+
+75
+00:03:25,507 --> 00:03:28,411
+este bloco inteiro e todo o conteúdo antes dele.
+
+76
+00:03:28,431 --> 00:03:30,954
+Breakpoints de cache podem abranger múltiplas mensagens diferentes
+
+77
+00:03:31,153 --> 00:03:33,896
+e múltiplos blocos diferentes. Então, por exemplo, se enviarmos
+
+78
+00:03:33,977 --> 00:03:36,760
+uma mensagem do usuário e depois um assistente e depois outro
+
+79
+00:03:36,860 --> 00:03:39,443
+usuário, e a última mensagem tiver um bloco com
+
+80
+00:03:39,503 --> 00:03:42,187
+um breakpoint, tudo será cacheado
+
+81
+00:03:42,227 --> 00:03:44,871
+até e incluindo este bloco aqui. Então,
+
+82
+00:03:44,890 --> 00:03:47,614
+imaginaremos que o trabalho que é feito para processar todas
+
+83
+00:03:47,633 --> 00:03:50,858
+as três mensagens será armazenado no cache. Então,
+
+84
+00:03:50,877 --> 00:03:53,861
+quando fizermos nossa solicitação de acompanhamento mais tarde, desde que tudo
+
+85
+00:03:53,901 --> 00:03:56,745
+até e incluindo aquele breakpoint seja idêntico, o
+
+86
+00:03:56,805 --> 00:03:59,408
+trabalho será recuperado do cache. E novamente, vamos
+
+87
+00:03:59,429 --> 00:04:02,271
+nos poupar um pouco de esforço. Não estamos restritos
+
+88
+00:04:02,331 --> 00:04:04,915
+a adicionar breakpoints de cache em blocos de texto. Podemos
+
+89
+00:04:04,996 --> 00:04:07,599
+também adicioná-los em quase qualquer outro tipo de bloco, como
+
+90
+00:04:07,620 --> 00:04:10,645
+um bloco de imagem ou uso de ferramenta ou resultado de ferramenta.
+
+91
+00:04:10,664 --> 00:04:13,468
+Também podemos adicioná-los em esquemas de ferramentas e
+
+92
+00:04:13,609 --> 00:04:16,372
+em prompts de sistema também. E eu mostrei um exemplo
+
+93
+00:04:16,473 --> 00:04:19,057
+de ambos no lado direito. Você vai habilitar o cache com muita frequência para suas ferramentas e para seu
+
+94
+00:04:19,096 --> 00:04:21,600
+prompt de sistema também. Porque acontece que para a maioria das aplicações,
+
+95
+00:04:21,620 --> 00:04:24,706
+não todas, mas para muitas aplicações, seu prompt de sistema
+
+96
+00:04:24,865 --> 00:04:27,410
+e sua lista de ferramentas não mudam. Então esses
+
+97
+00:04:27,550 --> 00:04:30,254
+são excelentes lugares para colocar um breakpoint de cache.
+
+98
+00:04:30,293 --> 00:04:33,017
+No total, podemos aplicar um breakpoint a esquemas de ferramentas, prompts
+
+99
+00:04:33,379 --> 00:04:36,182
+de sistema e blocos de mensagens. Agora, estes
+
+100
+00:04:36,202 --> 00:04:38,807
+não são três sistemas de cache separados. E
+
+101
+00:04:38,846 --> 00:04:41,471
+deixe-me mostrar exatamente o que quero dizer com isso. Sempre que
+
+102
+00:04:41,690 --> 00:04:44,615
+você adiciona ferramentas, um prompt de sistema e mensagens, nos bastidores,
+
+103
+00:04:44,675 --> 00:04:47,540
+todos eles são unidos quando são
+
+104
+00:04:47,579 --> 00:04:50,124
+alimentados no Claude, e são unidos naquela ordem específica.
+
+105
+00:04:50,184 --> 00:04:52,887
+São primeiro as ferramentas, depois o prompt de sistema,
+
+106
+00:04:52,968 --> 00:04:55,752
+e depois a sua lista de mensagens. Então, se você colocar um
+
+107
+00:04:55,992 --> 00:04:58,576
+breakpoint de cache em sua última ferramenta, tudo
+
+108
+00:04:58,617 --> 00:05:01,322
+até e incluindo essa última ferramenta será
+
+109
+00:05:01,362 --> 00:05:04,108
+armazenado em cache. Mas o prompt de sistema e sua lista
+
+110
+00:05:04,149 --> 00:05:06,694
+de mensagens não serão armazenados em cache. Então, se então
+
+111
+00:05:06,733 --> 00:05:09,279
+fizermos uma solicitação de acompanhamento e alterarmos aquela mensagem do assistente
+
+112
+00:05:09,339 --> 00:05:12,105
+ali, beleza. Ainda vamos
+
+113
+00:05:12,125 --> 00:05:14,803
+nos poupar um pouco de trabalho porque a lista de ferramentas
+
+114
+00:05:17,869 --> 00:05:20,634
+foi cacheada antecipadamente. Última coisa que quero mencionar muito rapidamente
+
+115
+00:05:20,673 --> 00:05:23,218
+é que podemos adicionar múltiplos breakpoints de cache diferentes,
+
+116
+00:05:23,579 --> 00:05:26,204
+até quatro no total. Então, eu posso decidir adicionar
+
+117
+00:05:26,244 --> 00:05:28,827
+um breakpoint de cache no último esquema de ferramenta que
+
+118
+00:05:28,889 --> 00:05:31,673
+eu passo, e então talvez eu adicione um breakpoint de cache
+
+119
+00:05:31,793 --> 00:05:34,298
+nesta mensagem de assistente aqui embaixo. Se eu então fizer
+
+120
+00:05:34,358 --> 00:05:36,860
+uma solicitação de acompanhamento e alterar a mensagem do usuário aqui
+
+121
+00:05:36,901 --> 00:05:39,725
+embaixo, sem problemas. Vamos nos poupar
+
+122
+00:05:39,745 --> 00:05:42,548
+o trabalho de ter que reprocessar toda a lista de ferramentas
+
+123
+00:05:42,910 --> 00:05:45,694
+e o prompt de sistema e a mensagem do usuário também. Da mesma forma,
+
+124
+00:05:45,874 --> 00:05:48,377
+se alterarmos a primeira mensagem do usuário, bem, então vamos
+
+125
+00:05:48,398 --> 00:05:50,920
+invalidar o cache para tudo aqui embaixo, mas
+
+126
+00:05:50,940 --> 00:05:53,785
+ainda teremos o trabalho cacheado para nossa lista de ferramentas.
+
+127
+00:05:53,764 --> 00:05:56,408
+Então, adicionamos múltiplos breakpoints de cache diferentes
+
+128
+00:05:56,468 --> 00:05:59,033
+se apropriado. Podemos decidir
+
+129
+00:05:59,074 --> 00:06:01,718
+armazenar em cache toda a nossa lista de ferramentas e o prompt de sistema
+
+130
+00:06:01,997 --> 00:06:05,002
+e talvez um número de mensagens também. Exatamente
+
+131
+00:06:05,062 --> 00:06:07,607
+onde você coloca esses diferentes breakpoints realmente se resume à
+
+132
+00:06:07,646 --> 00:06:10,290
+sua aplicação específica. A última coisa que quero compartilhar
+
+133
+00:06:10,310 --> 00:06:13,175
+com você é que existe um comprimento mínimo de conteúdo para caching.
+
+134
+00:06:13,675 --> 00:06:16,500
+Então, para armazenar em cache alguma quantidade de conteúdo, devemos armazenar em cache
+
+135
+00:06:16,620 --> 00:06:19,163
+pelo menos 1.024 tokens. Então,
+
+136
+00:06:19,204 --> 00:06:21,908
+no exemplo superior direito, tenho um breakpoint de cache
+
+137
+00:06:22,028 --> 00:06:24,672
+em uma mensagem que tem apenas o texto "olá". Isso
+
+138
+00:06:24,733 --> 00:06:27,396
+definitivamente não tem 1.024 tokens de comprimento, então
+
+139
+00:06:27,435 --> 00:06:30,060
+este conteúdo não seria escrito no cache. Mas
+
+140
+00:06:30,100 --> 00:06:32,713
+se eu pegasse aquele bloco de texto e o duplicasse
+
+141
+00:06:32,733 --> 00:06:35,245
+500 vezes, agora eu tenho
+
+142
+00:06:35,346 --> 00:06:38,057
+provavelmente mais de 1.024 tokens, então
+
+143
+00:06:38,098 --> 00:06:41,052
+esta lista inteira de blocos diferentes seria cacheada.

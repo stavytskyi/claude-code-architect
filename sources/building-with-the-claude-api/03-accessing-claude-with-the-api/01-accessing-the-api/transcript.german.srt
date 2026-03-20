@@ -1,0 +1,343 @@
+1
+00:00:00,031 --> 00:00:02,875
+In diesem Modul werden wir untersuchen, wie wir auf Claude zugreifen
+
+2
+00:00:03,015 --> 00:00:05,578
+und es zur Textgenerierung nutzen. Um Ihnen das Verständnis zu erleichtern,
+
+3
+00:00:05,618 --> 00:00:08,403
+werde ich Sie durch den vollständigen Lebenszyklus von Anfragen an die
+
+4
+00:00:08,423 --> 00:00:11,006
+Anthropic API führen. Wir werden uns auch kurz ansehen,
+
+5
+00:00:11,086 --> 00:00:13,710
+was hinter den Kulissen von Claude vor sich geht.
+
+6
+00:00:13,750 --> 00:00:16,274
+Um mit dieser Einführung zu beginnen, betrachten wir eine einfache,
+
+7
+00:00:16,314 --> 00:00:18,937
+standardmäßige Chatbot-Anwendung. Stellen Sie sich vor, Sie erstellen eine Web-App
+
+8
+00:00:19,077 --> 00:00:21,721
+und möchten einem Benutzer in seinem Webbrowser ein Chat-Fenster anzeigen.
+
+9
+00:00:21,780 --> 00:00:25,025
+Wenn der Benutzer eine Nachricht eingibt und auf Senden klickt, erwartet er,
+
+10
+00:00:25,006 --> 00:00:27,510
+dass eine Antwort wie von Zauberhand erscheint.
+
+11
+00:00:27,631 --> 00:00:30,315
+Wie bereits erwähnt, möchte ich untersuchen, was hier hinter den Kulissen
+
+12
+00:00:30,376 --> 00:00:33,140
+geschieht, um diesen Text zu generieren und auf dem Bildschirm anzuzeigen.
+
+13
+00:00:33,201 --> 00:00:35,746
+Wir werden dies in fünf separate Schritte unterteilen, die ich oben in diesem Diagramm
+
+14
+00:00:35,966 --> 00:00:38,530
+skizziert habe. Und wir werden jeden Schritt einzeln durchgehen.
+
+15
+00:00:38,570 --> 00:00:41,435
+Wenn ein Benutzer Text eingibt und auf Senden klickt, wird dieser Text
+
+16
+00:00:41,536 --> 00:00:44,098
+an einen Server gesendet, den Sie als Entwickler implementieren.
+
+17
+00:00:44,139 --> 00:00:46,862
+Ich habe diesen Schritt erwähnt, um eines klarzustellen. Sie
+
+18
+00:00:47,023 --> 00:00:49,545
+sollten nicht versuchen, direkt aus einer Web- oder Mobile-App auf die
+
+19
+00:00:49,566 --> 00:00:52,570
+Anthropic API zuzugreifen. Wenn Sie eine Anfrage an die API senden,
+
+20
+00:00:52,630 --> 00:00:55,353
+müssen Sie einen geheimen API-Schlüssel mit einschließen. Und der beste Weg,
+
+21
+00:00:55,393 --> 00:00:57,996
+um sicherzustellen, dass dieser Schlüssel geheim bleibt, besteht darin,
+
+22
+00:00:58,277 --> 00:01:00,981
+ihn niemals in Ihrer clientseitigen App zu verwenden und Anfragen an die
+
+23
+00:01:01,000 --> 00:01:03,685
+API nur über einen von Ihnen implementierten Server zu stellen.
+
+24
+00:01:03,704 --> 00:01:06,209
+Weiter zu Schritt zwei. Sobald Ihr Server eine Anfrage vom Client erhalten hat,
+
+25
+00:01:06,269 --> 00:01:08,813
+sendet der Server eine Anfrage direkt an die Anthropic API.
+
+26
+00:01:08,894 --> 00:01:11,597
+Normalerweise stellen Sie diese Anfrage über eines der SDKs, die Anthropic
+
+27
+00:01:11,659 --> 00:01:14,602
+veröffentlicht hat. Es gibt offizielle SDK-Implementierungen
+
+28
+00:01:15,385 --> 00:01:18,168
+für Python, TypeScript, JavaScript, Go und Ruby. Sie müssen kein
+
+29
+00:01:18,189 --> 00:01:20,813
+SDK verwenden, wenn Sie nicht möchten. Sie können auch eine
+
+30
+00:01:20,853 --> 00:01:23,498
+einfache HTTP-Anfrage stellen, wenn Sie möchten.
+
+31
+00:01:23,539 --> 00:01:26,405
+Wenn Sie diese Anfrage stellen, müssen Sie mehrere Datenstücke übergeben.
+
+32
+00:01:26,444 --> 00:01:29,150
+Insbesondere müssen Sie einen API-Schlüssel, den Namen des Modells, das Sie
+
+33
+00:01:29,212 --> 00:01:31,998
+ausführen möchten, eine Liste von Nachrichten, die den vom Benutzer eingereichten
+
+34
+00:01:32,138 --> 00:01:34,703
+Text enthalten wird, und einen max_tokens-Wert angeben, der die Länge des Textes
+
+35
+00:01:34,864 --> 00:01:37,390
+begrenzt, den Claude generieren wird. Als Nächstes kommt die Anthropic API,
+
+36
+00:01:37,489 --> 00:01:40,355
+wo unser Text tatsächlich generiert wird. Hier werden wir ein wenig ins Detail
+
+37
+00:01:40,335 --> 00:01:43,222
+gehen auf den Prozess der Textgenerierung im Sprachmodell.
+
+38
+00:01:43,263 --> 00:01:45,968
+Dieser Prozess ist komplex, daher gebe ich Ihnen einen vereinfachten
+
+39
+00:01:46,009 --> 00:01:48,575
+Überblick. Wir werden den Textgenerierungsprozess in vier separate Phasen unterteilen.
+
+40
+00:01:48,594 --> 00:01:51,120
+In der ersten Phase wird die Eingabe des Benutzers in kleinere Zeichenfolgen zerlegt.
+
+41
+00:01:51,200 --> 00:01:54,108
+Jede dieser Text-Chuncks wird als Token bezeichnet.
+
+42
+00:01:54,147 --> 00:01:56,853
+Diese Tokens können ganze Wörter sein, ein Teil eines Wortes oder sogar ein Leerzeichen
+
+43
+00:01:56,875 --> 00:01:59,780
+oder ein Symbol. Um die Dinge übersichtlich zu halten, gehen wir davon aus,
+
+44
+00:01:59,900 --> 00:02:02,584
+dass jedes Wort ein einzelnes Token bildet.
+
+45
+00:02:02,644 --> 00:02:05,408
+Jedes Token wird dann in eine Einbettung umgewandelt. Eine Einbettung
+
+46
+00:02:05,447 --> 00:02:08,312
+ist eine lange Liste von Zahlen, und Sie können sich diese Listen
+
+47
+00:02:08,352 --> 00:02:11,055
+wie eine zahlenbasierte Definition eines gegebenen Wortes vorstellen.
+
+48
+00:02:11,094 --> 00:02:13,618
+Nun hat ein einzelnes Wort viele mögliche Bedeutungen, und es ist nur die Position des
+
+49
+00:02:13,739 --> 00:02:16,483
+Wortes in einem Satz und die Anwesenheit anderer Wörter, die die Definition
+
+50
+00:02:17,084 --> 00:02:19,747
+auf eine bestimmte Bedeutung eingrenzen. Zum Beispiel ist "Quanten" ein Wort,
+
+51
+00:02:19,888 --> 00:02:22,491
+das viele verschiedene Definitionen hat, und wenn wir dieses Wort sehen,
+
+52
+00:02:22,611 --> 00:02:25,256
+wissen wir nicht wirklich, was es bedeutet, bis wir andere Wörter darum herum sehen.
+
+53
+00:02:25,295 --> 00:02:28,040
+Ebenso kann jede Einbettung als alle möglichen Bedeutungen jedes Wortes enthalten.
+
+54
+00:02:28,161 --> 00:02:30,925
+Um jede Einbettung auf eine einzige präzise Definition zu verfeinern,
+
+55
+00:02:30,966 --> 00:02:33,990
+wird ein Prozess namens Kontextualisierung verwendet.
+
+56
+00:02:34,070 --> 00:02:36,914
+Bei der Kontextualisierung wird jede Einbettung basierend auf anderen
+
+57
+00:02:36,935 --> 00:02:39,580
+Einbettungen in ihrer Umgebung angepasst. Dieser Prozess hilft, die
+
+58
+00:02:39,719 --> 00:02:42,463
+Bedeutung jeder Einbettung hervorzuheben, die angesichts ihrer Nachbarn am sinnvollsten ist.
+
+59
+00:02:42,524 --> 00:02:45,247
+Der letzte Schritt ist die Generierung, bei der der Text tatsächlich geschrieben wird.
+
+60
+00:02:45,407 --> 00:02:48,372
+Zu diesem Zeitpunkt haben die einzelnen Einbettungen eine enorme Menge an Informationen
+
+61
+00:02:48,391 --> 00:02:50,935
+von ihren Nachbarn absorbiert. Die endgültig verarbeiteten Einbettungen
+
+62
+00:02:50,995 --> 00:02:53,717
+werden dann an eine Ausgabeschicht übergeben, die Wahrscheinlichkeiten für jedes mögliche
+
+63
+00:02:53,758 --> 00:02:56,801
+nächste Wort erzeugt. Das Modell wählt nicht automatisch die höchste Wahrscheinlichkeit.
+
+64
+00:02:56,943 --> 00:02:59,485
+Stattdessen verwendet es eine Mischung aus Wahrscheinlichkeit und Zufälligkeit, um Wörter
+
+65
+00:02:59,526 --> 00:03:02,269
+auszuwählen, was zu natürlicheren und abwechslungsreicheren Antworten beiträgt.
+
+66
+00:03:02,288 --> 00:03:04,831
+Das ausgewählte Wort wird dann am Ende unserer Liste von Einbettungen hinzugefügt,
+
+67
+00:03:04,891 --> 00:03:07,735
+und der gesamte Prozess wiederholt sich wieder. Nach der Generierung jedes Ausgabetokens
+
+68
+00:03:07,776 --> 00:03:10,338
+hält das Modell inne und stellt sich mehrere Fragen, um zu entscheiden, ob es mit der
+
+69
+00:03:10,378 --> 00:03:13,103
+Textgenerierung fertig ist. Zuerst zählt es die Anzahl der generierten Tokens
+
+70
+00:03:13,263 --> 00:03:15,765
+und prüft, ob diese größer ist als der max_tokens-Parameter, der mit der Eingabeanfrage
+
+71
+00:03:15,786 --> 00:03:18,389
+mitgeliefert wurde. Dieser max_tokens-Parameter begrenzt die Gesamtzahl der Tokens,
+
+72
+00:03:18,430 --> 00:03:21,152
+die das Modell generieren wird. Es gibt auch ein spezielles End-of-Sequence-Token,
+
+73
+00:03:21,193 --> 00:03:23,695
+das das Modell generieren kann. Dies ist kein reguläres Wort. Es ist ein spezielles Signal,
+
+74
+00:03:23,735 --> 00:03:26,300
+das das Modell verwendet, um anzuzeigen, dass es ein natürliches Ende seiner Generierung erreicht hat
+
+75
+00:03:26,340 --> 00:03:28,883
+und aufhören sollte. Sobald die Generierung abgeschlossen ist, sendet die API eine Antwort
+
+76
+00:03:28,902 --> 00:03:31,646
+an Ihren Server. Die Antwort enthält eine Nachricht mit dem generierten Text,
+
+77
+00:03:31,667 --> 00:03:34,210
+sowie Informationen zur Nutzung und zum Abbruchgrund.
+
+78
+00:03:34,751 --> 00:03:37,495
+Die Nutzung ist eine Zählung der Anzahl der Tokens, die Sie in das Modell eingegeben haben,
+
+79
+00:03:37,836 --> 00:03:40,598
+und der Anzahl der generierten Tokens. Der Abbruchgrund gibt genau an, warum das
+
+80
+00:03:40,639 --> 00:03:43,143
+Modell aufgehört hat, Text zu generieren, ob es ein natürliches End-of-Sequence-Token erreicht hat,
+
+81
+00:03:43,223 --> 00:03:45,967
+oder ob es die zugewiesene Token-Anzahl überschritten hat.
+
+82
+00:03:45,986 --> 00:03:48,531
+Sobald Ihr Server diese Antwort erhalten hat, sendet er den generierten Text zurück
+
+83
+00:03:48,570 --> 00:03:52,116
+an Ihre Web- oder Mobile-App, wo Sie ihn auf dem Bildschirm anzeigen. Das ist also der gesamte Ablauf.
+
+84
+00:03:52,096 --> 00:03:54,699
+Wir haben in diesem Video viele Themen behandelt.
+
+85
+00:03:54,758 --> 00:03:57,423
+Ich erwarte nicht, dass Sie sich alles sofort merken. Das einzige Ziel ist es,
+
+86
+00:03:57,562 --> 00:04:00,225
+Sie mit einigen gängigen Begriffen für den Zugriff auf Claude über die API vertraut zu machen.

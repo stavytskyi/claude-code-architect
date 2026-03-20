@@ -1,0 +1,375 @@
+1
+00:00:00,031 --> 00:00:02,575
+Essayons un exercice pour améliorer notre flux
+
+2
+00:00:02,595 --> 00:00:05,158
+de travail d'évaluation de prompt. Voici donc la tâche
+
+3
+00:00:05,198 --> 00:00:07,804
+que je vais vous donner. Je veux améliorer notre modèle
+
+4
+00:00:07,944 --> 00:00:10,747
+en lui fournissant plus de contexte
+
+5
+00:00:10,929 --> 00:00:13,432
+sur ce à quoi devrait ressembler une bonne solution.
+
+6
+00:00:14,073 --> 00:00:16,638
+Cela peut sembler un peu difficile à première vue, mais il s'avère
+
+7
+00:00:16,718 --> 00:00:19,282
+que vous n'avez qu'à suivre deux étapes pour ajouter
+
+8
+00:00:19,301 --> 00:00:21,966
+ce contexte supplémentaire. Donc, à l'étape 1,
+
+9
+00:00:22,065 --> 00:00:24,987
+je vous encourage à revenir au prompt où nous générons
+
+10
+00:00:25,068 --> 00:00:27,890
+notre jeu de données. Et dans ce prompt, essayez de lui demander
+
+11
+00:00:27,931 --> 00:00:30,794
+des critères de solution à inclure
+
+12
+00:00:30,814 --> 00:00:33,316
+dans chaque cas de test. Donc, idéalement,
+
+13
+00:00:33,496 --> 00:00:36,018
+nos cas de test, ce que nous devrions obtenir en sortie, devraient maintenant avoir
+
+14
+00:00:36,078 --> 00:00:38,761
+une clé de critères de solution supplémentaire, qui
+
+15
+00:00:38,841 --> 00:00:41,622
+pourrait ressembler à ce que vous voyez ici. Donc, cela pourrait dire quelque chose
+
+16
+00:00:41,683 --> 00:00:44,625
+sur ce à quoi ressemblerait une bonne solution. Peut-être direz-vous, eh bien,
+
+17
+00:00:44,665 --> 00:00:47,709
+une bonne solution inclurait cette caractéristique et cette caractéristique
+
+18
+00:00:47,808 --> 00:00:50,674
+et cette caractéristique. Une fois que nous avons ces critères
+
+19
+00:00:50,735 --> 00:00:53,439
+de solution supplémentaires, nous pouvons les insérer dans
+
+20
+00:00:53,460 --> 00:00:56,543
+notre modèle d'évaluation. Donc,
+
+21
+00:00:56,603 --> 00:00:59,247
+vous trouverez peut-être la zone existante de ce prompt où
+
+22
+00:00:59,287 --> 00:01:01,851
+nous mettons notre solution à évaluer, et ensuite
+
+23
+00:01:01,911 --> 00:01:04,855
+juste après, vous pourriez ajouter ces critères de solution nouvellement générés.
+
+24
+00:01:04,896 --> 00:01:07,459
+Et c'est tout ce qu'il faudrait
+
+25
+00:01:07,500 --> 00:01:10,224
+pour donner à notre modèle une meilleure idée de
+
+26
+00:01:10,243 --> 00:01:12,927
+ce à quoi ressemblerait une bonne solution. Comme d'habitude,
+
+27
+00:01:12,968 --> 00:01:15,843
+je vous encourage à mettre la vidéo en pause maintenant
+
+28
+00:01:15,862 --> 00:01:18,427
+et à essayer cet exercice. Sinon,
+
+29
+00:01:19,269 --> 00:01:21,993
+nous allons passer à une solution maintenant. Donc, la solution
+
+30
+00:01:22,474 --> 00:01:25,140
+consistera vraiment en ces deux étapes distinctes.
+
+31
+00:01:25,280 --> 00:01:28,004
+Cela devrait être assez simple. Pour commencer, de retour
+
+32
+00:01:28,064 --> 00:01:30,769
+dans mon notebook, je vais trouver notre fonction de génération de jeu de données
+
+33
+00:01:30,829 --> 00:01:33,454
+et à l'intérieur, je trouverai le très grand prompt
+
+34
+00:01:33,495 --> 00:01:36,076
+que nous avons mis. Et ensuite, quand nous demandons pour chacun
+
+35
+00:01:36,096 --> 00:01:38,640
+de ces différents cas de test, je vais dire qu'en plus d'une
+
+36
+00:01:38,700 --> 00:01:41,284
+tâche et du format de sortie, je veux aussi obtenir
+
+37
+00:01:41,384 --> 00:01:44,067
+des critères de solution.
+
+38
+00:01:45,170 --> 00:01:47,753
+Et puis je mettrai une chaîne de caractères ici pour donner à notre modèle
+
+39
+00:01:47,793 --> 00:01:50,918
+une indication de ce que cette clé devrait être. Donc,
+
+40
+00:01:50,938 --> 00:01:54,802
+je vais demander des critères pour
+
+41
+00:01:54,843 --> 00:01:59,329
+l'évaluation de la solution. Et
+
+42
+00:01:59,370 --> 00:02:02,513
+c'est à peu près tout. Donc, je vais réexécuter
+
+43
+00:02:02,534 --> 00:02:05,269
+la cellule. Je vais aller à la cellule en dessous
+
+44
+00:02:05,310 --> 00:02:07,823
+et régénérer le jeu de données.
+
+45
+00:02:07,843 --> 00:02:11,807
+D'accord, cela ne prendra que quelques secondes. Et voilà. Donc,
+
+46
+00:02:11,828 --> 00:02:15,032
+maintenant, nous devrions avoir un fichier `dataset.json` mis à jour.
+
+47
+00:02:15,072 --> 00:02:17,615
+Je vais ouvrir ce fichier. Et je devrais maintenant voir
+
+48
+00:02:17,675 --> 00:02:20,359
+des tâches mises à jour ici, toujours avec le format, mais
+
+49
+00:02:20,399 --> 00:02:23,081
+maintenant j'ai aussi des critères de solution. Donc,
+
+50
+00:02:23,141 --> 00:02:25,944
+les critères de solution, nous pouvons les lire, bien sûr,
+
+51
+00:02:25,965 --> 00:02:28,508
+les vôtres seront différents des miens, mais ils donneront
+
+52
+00:02:28,549 --> 00:02:31,132
+une idée de ce à quoi devrait ressembler une bonne solution. Ensuite,
+
+53
+00:02:31,151 --> 00:02:33,754
+c'est l'étape numéro deux. Nous allons trouver notre fonction d'évaluation
+
+54
+00:02:33,794 --> 00:02:36,361
+par modèle et spécifiquement le prompt à l'intérieur.
+
+55
+00:02:36,521 --> 00:02:39,167
+Et nous allons inclure ces critères de solution nouvellement générés.
+
+56
+00:02:39,206 --> 00:02:41,711
+Encore une fois, juste pour dire au modèle d'évaluation
+
+57
+00:02:42,233 --> 00:02:44,877
+ce à quoi ressemble une bonne solution. Donc, pour cela, je
+
+58
+00:02:44,918 --> 00:02:47,622
+retournerai au notebook. Je vais faire défiler et
+
+59
+00:02:47,924 --> 00:02:50,468
+trouver cette fonction d'évaluation par modèle. Voici
+
+60
+00:02:50,508 --> 00:02:53,955
+ce qu'elle est. Je vais trouver le prompt. Nous
+
+61
+00:02:54,014 --> 00:02:56,520
+mettons déjà la tâche originale,
+
+62
+00:02:56,539 --> 00:02:59,508
+la sortie qui a été générée. Et puis juste après cela, je vais mettre
+
+63
+00:02:59,549 --> 00:03:02,151
+une note au modèle et dire simplement : voici
+
+64
+00:03:02,312 --> 00:03:04,814
+des critères que vous devriez utiliser pour évaluer la solution.
+
+65
+00:03:04,835 --> 00:03:07,657
+Donc, les critères que vous devriez utiliser pour évaluer
+
+66
+00:03:07,677 --> 00:03:10,381
+la solution.
+
+67
+00:03:11,322 --> 00:03:13,903
+Je vais mettre des balises. Et je
+
+68
+00:03:14,125 --> 00:03:17,649
+vous dirai pourquoi nous ajoutons ces balises très bientôt alors que
+
+69
+00:03:17,677 --> 00:03:20,260
+nous commençons à discuter de l'ingénierie de prompt.
+
+70
+00:03:20,457 --> 00:03:23,141
+Et ensuite, j'interpellerai à partir du cas de test,
+
+71
+00:03:23,890 --> 00:03:27,375
+nos critères de solution. Et
+
+72
+00:03:27,414 --> 00:03:30,258
+cette clé là-bas, rappelez-vous que notre cas de test est vraiment ces objets,
+
+73
+00:03:30,393 --> 00:03:32,978
+chacun de ces objets un par un. Donc, nous savons
+
+74
+00:03:33,017 --> 00:03:35,641
+parce que nous le voyons ici dans ce fichier, qu'il y a une clé dans
+
+75
+00:03:35,682 --> 00:03:38,170
+ce dictionnaire de critères de solution. Donc,
+
+76
+00:03:38,209 --> 00:03:40,706
+nous prenons cette phrase et nous la mettons
+
+77
+00:03:40,726 --> 00:03:43,229
+ici. Très bien, donc
+
+78
+00:03:43,249 --> 00:03:46,952
+il est temps d'exécuter la cellule. Et
+
+79
+00:03:47,093 --> 00:03:50,135
+nous allons réexécuter notre pipeline et voir comment tout
+
+80
+00:03:50,175 --> 00:03:54,008
+fonctionne. Donc, je vais descendre vers la fonction d'exécution
+
+81
+00:03:54,069 --> 00:03:57,535
+de l'évaluation. Et juste après, c'est là que nous exécutons
+
+82
+00:03:57,554 --> 00:04:00,317
+tout. Donc, je vais exécuter cela.
+
+83
+00:04:00,977 --> 00:04:03,541
+Et nous obtenons notre score mis à jour. Maintenant, je
+
+84
+00:04:03,560 --> 00:04:06,184
+veux afficher les résultats très rapidement, juste pour que nous puissions
+
+85
+00:04:06,244 --> 00:04:08,867
+voir comment cela va affecter la sortie réelle.
+
+86
+00:04:09,328 --> 00:04:11,951
+Nous allons donc faire un autre print de JSON.dumps,
+
+87
+00:04:12,271 --> 00:04:17,711
+résultats avec une indentation de deux. Donc,
+
+88
+00:04:17,750 --> 00:04:20,257
+maintenant, nous pouvons voir la sortie de notre modèle. Donc,
+
+89
+00:04:20,278 --> 00:04:22,862
+c'est la sortie produite réelle. Voici notre cas
+
+90
+00:04:22,881 --> 00:04:25,444
+de test, nous pouvons donc regarder la tâche et les critères de solution.
+
+91
+00:04:25,965 --> 00:04:28,728
+Voici le score, dans ce cas, c'était 9, et maintenant, j'espère,
+
+92
+00:04:28,808 --> 00:04:31,590
+notre section de raisonnement, qui est produite par le modèle d'évaluation,
+
+93
+00:04:31,869 --> 00:04:34,433
+sera un peu plus étoffée qu'elle ne l'était auparavant,
+
+94
+00:04:34,753 --> 00:04:37,040
+car nous incluons ces critères de solution.

@@ -1,0 +1,380 @@
+1
+00:00:00,031 --> 00:00:02,573
+Beginnen wir mit dem Erstellen unseres eigenen benutzerdefinierten
+
+2
+00:00:02,754 --> 00:00:05,378
+Prompt-Auswertungs-Workflows. Wir werden etwas
+
+3
+00:00:05,397 --> 00:00:08,061
+Code schreiben, um zu bewerten, wie gut
+
+4
+00:00:08,121 --> 00:00:10,766
+er funktioniert. Konzentrieren wir uns also zunächst darauf,
+
+5
+00:00:10,785 --> 00:00:13,288
+einen Prompt zu erstellen. Das Ziel unseres Prompts ist es,
+
+6
+00:00:13,329 --> 00:00:16,112
+Benutzer beim Schreiben von Code für spezifische
+
+7
+00:00:16,152 --> 00:00:18,716
+AWS-Anwendungsfälle zu unterstützen. Wir werden
+
+8
+00:00:18,736 --> 00:00:21,381
+es dem Benutzer ermöglichen, eine Aufgabe einzugeben, bei der er
+
+9
+00:00:21,420 --> 00:00:23,966
+Hilfe benötigt. Und dann werden wir mit
+
+10
+00:00:24,245 --> 00:00:26,751
+einer von drei Ausgabetypen antworten. Wir werden entweder
+
+11
+00:00:26,791 --> 00:00:29,696
+Python, JSON-Konfiguration
+
+12
+00:00:30,155 --> 00:00:32,960
+oder ein einfaches reguläres Ausdruckmuster ausgeben.
+
+13
+00:00:33,201 --> 00:00:35,826
+Das sind unsere drei möglichen Ausgaben.
+
+14
+00:00:35,805 --> 00:00:38,348
+Wir müssen also sicherstellen, dass wir, wann immer ein Benutzer uns bittet,
+
+15
+00:00:38,389 --> 00:00:40,972
+eine Aufgabe zu erledigen, ihm eine Ausgabe
+
+16
+00:00:41,112 --> 00:00:43,695
+in einem dieser drei Formate liefern, ohne
+
+17
+00:00:43,875 --> 00:00:46,658
+weitere Erklärungen, Kopfzeilen, Fußzeilen
+
+18
+00:00:46,819 --> 00:00:49,503
+oder ähnliches. Das ist also das Gesamtziel.
+
+19
+00:00:49,563 --> 00:00:52,165
+Der erste Schritt unseres Ziels ist es natürlich,
+
+20
+00:00:52,286 --> 00:00:54,908
+einen Entwurf für den Prompt zu schreiben. Ich habe das für uns auf der rechten Seite
+
+21
+00:00:54,948 --> 00:00:57,773
+bereits erstellt. Hier ist V1 unseres Prompts,
+
+22
+00:00:58,073 --> 00:01:00,816
+wo es einfach heißt: Bitte geben Sie eine Lösung für die folgende Aufgabe an,
+
+23
+00:01:01,057 --> 00:01:03,679
+und dort fügen wir die Aufgabe des Benutzers ein. Schritt zwei
+
+24
+00:01:03,719 --> 00:01:06,664
+ist das Zusammenstellen eines Datensatzes. Denken Sie daran,
+
+25
+00:01:06,823 --> 00:01:09,688
+dass ein Datensatz eine Reihe von Eingaben enthält,
+
+26
+00:01:09,727 --> 00:01:12,272
+die wir in unseren Prompt einspeisen werden, und dann werden wir
+
+27
+00:01:12,371 --> 00:01:15,236
+unseren Prompt für jede Kombination von Prompt und Eingabe ausführen.
+
+28
+00:01:16,197 --> 00:01:19,061
+In unserem speziellen Fall haben wir ein Array von JSON-Objekten,
+
+29
+00:01:19,221 --> 00:01:22,125
+wobei jedes Objekt eine Aufgaben-Eigenschaft besitzt.
+
+30
+00:01:22,786 --> 00:01:25,308
+Diese Aufgaben beschreiben etwas, das wir
+
+31
+00:01:25,370 --> 00:01:27,912
+von Claude erledigt haben möchten. Wir werden also jede dieser Aufgaben nehmen,
+
+32
+00:01:28,233 --> 00:01:31,597
+in unseren Prompt einfügen und das Ergebnis dann an Claude weitergeben.
+
+33
+00:01:31,831 --> 00:01:34,537
+Denken Sie daran, dass wir, wenn wir einen Datensatz erstellen, diesen
+
+34
+00:01:34,578 --> 00:01:37,266
+entweder manuell zusammenstellen oder automatisch mit
+
+35
+00:01:37,385 --> 00:01:40,174
+Claude generieren können. Nun, als Nebenbemerkung: Wenn Sie Claude
+
+36
+00:01:40,213 --> 00:01:42,921
+für so etwas verwenden, wäre dies eine sehr gute Gelegenheit,
+
+37
+00:01:43,040 --> 00:01:45,789
+ein schnelleres Modell wie Haiku zu verwenden. Und
+
+38
+00:01:45,808 --> 00:01:48,655
+genau das werden wir hier tun. Gehen wir zurück zu Jupyter,
+
+39
+00:01:48,814 --> 00:01:51,397
+wir öffnen unser Notebook und schreiben ein wenig Code, der einen Beispieldatensatz generiert,
+
+40
+00:01:51,418 --> 00:01:54,061
+wie den, den Sie auf der linken Seite sehen, mit Haiku.
+
+41
+00:01:54,081 --> 00:01:57,105
+Zurück hier habe ich ein neues Notebook erstellt, das einen Großteil desselben Codes
+
+42
+00:01:57,165 --> 00:01:59,750
+enthält, mit dem wir im Laufe des Kurses gearbeitet haben. Ich erstelle also einen Client
+
+43
+00:01:59,810 --> 00:02:02,634
+in der oberen Zelle und lade auch einige Umgebungsvariablen, und
+
+44
+00:02:02,713 --> 00:02:05,677
+ich erstelle dieselben drei Hilfsfunktionen, die wir entwickelt haben.
+
+45
+00:02:05,718 --> 00:02:08,942
+Dann habe ich etwas weiter unten eine Funktion namens generate
+
+46
+00:02:08,921 --> 00:02:11,627
+dataset definiert. Und darin habe ich einen ziemlich großen
+
+47
+00:02:11,668 --> 00:02:14,334
+Prompt zusammengestellt, um loszulegen.
+
+48
+00:02:14,433 --> 00:02:16,979
+Ich habe dieses Notebook mit dieser Vorlesung verknüpft.
+
+49
+00:02:17,020 --> 00:02:19,825
+Ich ermutige Sie daher, dieses Notebook herunterzuladen und
+
+50
+00:02:19,846 --> 00:02:22,431
+den Prompt hier zu kopieren oder dieses Notebook einfach direkt zu verwenden, um
+
+51
+00:02:22,532 --> 00:02:25,078
+sich eine Menge Tipparbeit zu ersparen. Dieser Prompt
+
+52
+00:02:25,098 --> 00:02:27,663
+wird Claude bitten, verschiedene Testfälle
+
+53
+00:02:27,703 --> 00:02:30,247
+für uns zu generieren. Unsere Testfälle werden
+
+54
+00:02:30,287 --> 00:02:32,811
+als Array von JSON-Objekten dargestellt, und
+
+55
+00:02:32,830 --> 00:02:35,735
+jedes Objekt hat eine Aufgabe-Eigenschaft, die die zu erledigende Aufgabe beschreibt.
+
+56
+00:02:35,816 --> 00:02:38,479
+Fürs Erste bitte ich Claude nur,
+
+57
+00:02:38,520 --> 00:02:41,125
+drei solche Objekte zu generieren. Das reicht definitiv,
+
+58
+00:02:41,164 --> 00:02:43,829
+um loszulegen und sicherzustellen, dass wir tatsächlich einen
+
+59
+00:02:43,848 --> 00:02:46,413
+Datensatz erstellen können. Fügen wir also nun etwas Code
+
+60
+00:02:46,453 --> 00:02:49,277
+zu dieser Funktion `generate dataset` hinzu, die wir gerade erstellt haben.
+
+61
+00:02:49,337 --> 00:02:51,861
+Sie wird diesen Prompt tatsächlich nehmen, ihn an Claude senden,
+
+62
+00:02:51,882 --> 00:02:54,665
+eine Liste von Aufgaben zurückbekommen und sie dann als
+
+63
+00:02:54,725 --> 00:02:57,389
+JSON parsen. Zum Parsen des JSONs
+
+64
+00:02:57,469 --> 00:03:00,033
+werden wir dieselbe Methode für Vorabfüllung und Stoppsequenzen
+
+65
+00:03:00,074 --> 00:03:02,998
+verwenden, über die wir vorhin gesprochen haben. Also
+
+66
+00:03:03,038 --> 00:03:05,582
+legen wir los. Hier unten in der Funktion,
+
+67
+00:03:05,663 --> 00:03:08,227
+also ich sorge dafür, dass ich einrücke,
+
+68
+00:03:08,287 --> 00:03:11,132
+ich werde eine Liste von Nachrichten deklarieren. Ich füge
+
+69
+00:03:11,151 --> 00:03:13,915
+eine Benutzernachricht mit
+
+70
+00:03:14,036 --> 00:03:17,854
+diesem Prompt hinzu. Dann füge ich eine Assistenten-Nachricht
+
+71
+00:03:17,894 --> 00:03:20,798
+hinzu, und zwar
+
+72
+00:03:20,877 --> 00:03:23,961
+in drei Backticks, JSON. Dann rufe ich
+
+73
+00:03:23,981 --> 00:03:26,544
+Chat mit unseren Nachrichten und einigen Stoppsequenzen auf.
+
+74
+00:03:26,784 --> 00:03:29,549
+In diesem Fall ist unsere einzige Stoppsequenz
+
+75
+00:03:29,589 --> 00:03:32,049
+```json
+, und dann gebe ich
+
+76
+00:03:35,115 --> 00:03:37,938
+JSON.loads(text) zurück. OK,
+
+77
+00:03:37,979 --> 00:03:40,526
+also führe ich die Zelle aus, um sicherzustellen, dass diese Funktion definiert ist,
+
+78
+00:03:40,826 --> 00:03:43,534
+und wir werden sie hier kurz testen. Und
+
+79
+00:03:43,555 --> 00:03:46,526
+dann lassen Sie uns den Datensatz ausgeben, nur um sicherzustellen,
+
+80
+00:03:46,567 --> 00:03:49,204
+dass wir realistische Daten zurückbekommen. Okay,
+
+81
+00:03:49,223 --> 00:03:52,048
+da haben wir's. Das sind unsere drei verschiedenen Testfälle. Wir
+
+82
+00:03:52,209 --> 00:03:55,173
+bekommen einen Fall, in dem wir eine Python-Funktion erhalten,
+
+83
+00:03:55,193 --> 00:03:57,798
+eine JSON-Konfiguration und dann ein reguläres
+
+84
+00:03:57,897 --> 00:04:01,282
+Ausdruckmuster. Betrachten wir das als einen guten Anfang. Als Nächstes
+
+85
+00:04:01,383 --> 00:04:07,282
+möchte ich diesen Datensatz nehmen und in eine Datei schreiben, damit wir ihn später, wenn wir mit der Auswertung unseres Prompts beginnen, sehr einfach laden können.
+
+86
+00:04:07,383 --> 00:04:10,008
+Dazu
+
+87
+00:04:10,027 --> 00:04:12,572
+öffnen wir eine Datei im Schreibmodus. Ich werde
+
+88
+00:04:12,592 --> 00:04:15,776
+die Datei `dataset.json` nennen. Und
+
+89
+00:04:15,818 --> 00:04:18,322
+dann `json.dump` mit
+
+90
+00:04:18,382 --> 00:04:23,249
+einem Einzug von zwei. Ich führe das also
+
+91
+00:04:23,288 --> 00:04:28,136
+erneut aus. Nachdem diese Zelle ausgeführt wurde, sollte sich im selben Verzeichnis wie mein Notebook eine Datei `dataset.json` befinden, und darin sollte unsere Liste von Aufgaben enthalten sein.
+
+92
+00:04:28,196 --> 00:04:30,819
+Okay, das ist ein guter Anfang. Wir haben unseren Auswertungsdatensatz
+
+93
+00:04:30,860 --> 00:04:33,423
+zusammengestellt.
+
+94
+00:04:33,442 --> 00:04:36,827
+Okay, das ist ein guter Anfang. Wir haben unseren Eval-Datensatz
+
+95
+00:04:36,867 --> 00:04:39,992
+zusammengestellt.

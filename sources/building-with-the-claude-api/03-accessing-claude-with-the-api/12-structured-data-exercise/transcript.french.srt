@@ -1,0 +1,407 @@
+1
+00:00:00,031 --> 00:00:02,677
+Faisons un exercice très rapide juste pour s'assurer
+
+2
+00:00:02,717 --> 00:00:05,242
+que l'idée des séquences d'arrêt et du pré-remplissage des messages est
+
+3
+00:00:05,302 --> 00:00:07,868
+super claire. Donc dans cet exercice, j'aimerais que vous
+
+4
+00:00:07,908 --> 00:00:10,734
+écriviez le code exact que j'ai ici à l'écran. Tout
+
+5
+00:00:10,755 --> 00:00:13,701
+ce code devrait vous être familier. Si vous regardez l'invite,
+
+6
+00:00:13,981 --> 00:00:16,827
+il est indiqué de générer trois exemples de commandes AWS CLI
+
+7
+00:00:16,867 --> 00:00:19,452
+différentes. Maintenant, lorsque vous exécuterez ce code, vous obtiendrez
+
+8
+00:00:19,472 --> 00:00:22,018
+probablement une sortie qui ressemblera vaguement à ceci
+
+9
+00:00:22,079 --> 00:00:24,963
+ici. Pour le rendre un peu plus facile à lire, je l'ai rendu
+
+10
+00:00:25,024 --> 00:00:27,690
+en markdown ici. Voici donc
+
+11
+00:00:28,170 --> 00:00:30,716
+la sortie de départ que j'obtiens. Vous
+
+12
+00:00:30,736 --> 00:00:33,561
+remarquerez qu'il donne bien trois exemples de commandes, mais
+
+13
+00:00:33,601 --> 00:00:36,347
+qu'il y a beaucoup de commentaires autour. J'ai donc un en-tête
+
+14
+00:00:36,487 --> 00:00:39,353
+puis des numéros listant chaque commande individuelle.
+
+15
+00:00:39,906 --> 00:00:42,710
+Pour cet exercice, j'aimerais que vous preniez
+
+16
+00:00:42,770 --> 00:00:45,353
+ce code et qu'en utilisant uniquement le pré-remplissage des messages
+
+17
+00:00:45,512 --> 00:00:48,036
+et les séquences d'arrêt, vous obteniez les trois
+
+18
+00:00:48,055 --> 00:00:51,020
+commandes différentes dans une seule réponse, toutes
+
+19
+00:00:51,079 --> 00:00:53,582
+les unes à côté des autres sans aucun commentaire supplémentaire
+
+20
+00:00:53,802 --> 00:00:56,665
+ou explication ou quoi que ce soit. Et
+
+21
+00:00:56,706 --> 00:00:59,348
+j'aimerais que vous fassiez cela en utilisant uniquement le pré-remplissage des messages
+
+22
+00:00:59,429 --> 00:01:02,152
+et les séquences d'arrêt, donc sans modifier cette invite
+
+23
+00:01:02,351 --> 00:01:04,906
+du tout. Alors, essayez. J'ai
+
+24
+00:01:04,947 --> 00:01:07,893
+mis un petit indice ici, juste pour rappel, avec le
+
+25
+00:01:07,933 --> 00:01:10,718
+pré-remplissage des messages, il ne s'agit pas seulement d'utiliser des caractères
+
+26
+00:01:10,778 --> 00:01:13,483
+comme les backticks. Vous pouvez mettre n'importe quel
+
+27
+00:01:13,522 --> 00:01:16,308
+type de réponse pré-remplie que vous voulez. Je vous encourage
+
+28
+00:01:16,349 --> 00:01:18,873
+à mettre cette vidéo en pause maintenant et à essayer cet exercice.
+
+29
+00:01:19,054 --> 00:01:21,558
+Sinon, je vais passer à une solution
+
+30
+00:01:21,599 --> 00:01:24,164
+immédiatement. Alors, c'est parti. Voici comment nous allons résoudre
+
+31
+00:01:24,203 --> 00:01:26,972
+ce problème. Pour résoudre cela, la première chose que je recommande
+
+32
+00:01:26,992 --> 00:01:29,614
+est de regarder la sortie sans aucun type
+
+33
+00:01:29,635 --> 00:01:32,156
+de pré-remplissage ou de séquences d'arrêt ou quoi que ce soit
+
+34
+00:01:32,237 --> 00:01:34,739
+d'autre. Donc si nous regardons ce que nous avons ici,
+
+35
+00:01:34,780 --> 00:01:37,522
+nous remarquerons que chacune de nos trois commandes est enveloppée
+
+36
+00:01:37,563 --> 00:01:40,224
+dans une série de trois backticks. Donc un bon point de départ
+
+37
+00:01:40,245 --> 00:01:42,787
+serait probablement de mettre un message pré-rempli
+
+38
+00:01:42,808 --> 00:01:45,469
+de trois backticks pour
+
+39
+00:01:45,510 --> 00:01:48,272
+dire à Claude, lance-toi directement dans l'écriture de commande
+
+40
+00:01:48,313 --> 00:01:51,695
+et saute tout commentaire initial.
+
+41
+00:01:51,676 --> 00:01:54,239
+Et ensuite, nous pourrions aussi décider de mettre une séquence d'arrêt de trois
+
+42
+00:01:54,301 --> 00:01:57,566
+backticks également. Voyons jusqu'où cela nous mène. Alors,
+
+43
+00:01:57,585 --> 00:02:00,391
+je vais mettre un message d'assistant.
+
+44
+00:02:03,016 --> 00:02:06,001
+Et je vais tout commencer par trois backticks. Et
+
+45
+00:02:06,021 --> 00:02:09,507
+je vais mettre une séquence d'arrêt de
+
+46
+00:02:09,887 --> 00:02:12,451
+trois backticks fermants. Exécutons
+
+47
+00:02:12,491 --> 00:02:15,399
+cela et voyons jusqu'où cela nous mène. Ma sortie initiale
+
+48
+00:02:15,479 --> 00:02:18,223
+semble raisonnable, mais elle n'est pas encore parfaite.
+
+49
+00:02:18,743 --> 00:02:21,308
+J'obtiens bien trois commandes. Il y en a une, deux et trois.
+
+50
+00:02:21,669 --> 00:02:24,252
+Mais vous remarquerez que j'obtiens aussi le mot "bash" ajouté
+
+51
+00:02:24,272 --> 00:02:26,856
+tout au début. D'où vient ce mot
+
+52
+00:02:26,897 --> 00:02:29,421
+exactement ? Eh bien, laissez-moi vous montrer ce que Claude
+
+53
+00:02:29,502 --> 00:02:32,126
+essaie vraiment de faire ici. Nous avons fourni
+
+54
+00:02:32,145 --> 00:02:34,870
+le message d'assistant initial de ces trois
+
+55
+00:02:34,909 --> 00:02:37,604
+backticks. Chaque fois que vous mettez trois backticks,
+
+56
+00:02:37,784 --> 00:02:40,389
+cela indique que vous écrivez du markdown. Et
+
+57
+00:02:40,408 --> 00:02:42,972
+lorsque vous écrivez un bloc de code markdown avec des backticks,
+
+58
+00:02:43,293 --> 00:02:45,936
+vous pouvez éventuellement y ajouter un identifiant de langue ici.
+
+59
+00:02:46,616 --> 00:02:49,260
+Si vous choisissez d'en mettre un, alors lorsque vous rendrez cela en
+
+60
+00:02:49,320 --> 00:02:51,905
+markdown, le contenu à l'intérieur de ces backticks,
+
+61
+00:02:52,365 --> 00:02:55,770
+sera rendu en utilisant la mise en évidence de la syntaxe de cette langue.
+
+62
+00:02:55,750 --> 00:02:58,393
+Donc, dans ce cas, Claude a décidé de mettre "bash" ici
+
+63
+00:02:58,612 --> 00:03:01,496
+juste pour dire, hé, nous devrions utiliser les styles bash
+
+64
+00:03:01,515 --> 00:03:04,058
+pour la mise en évidence de la syntaxe lorsque nous rendons cela.
+
+65
+00:03:04,079 --> 00:03:06,580
+Maintenant, pour nous, nous ne voulons pas de cela. Alors,
+
+66
+00:03:06,901 --> 00:03:09,764
+une façon d'aborder cela serait d'ajuster
+
+67
+00:03:09,985 --> 00:03:12,548
+notre message pré-rempli ici et d'inclure
+
+68
+00:03:12,587 --> 00:03:15,090
+"bash" nous-mêmes. Donc cela va maintenant
+
+69
+00:03:15,110 --> 00:03:17,832
+rendre très clair pour Claude lui-même que oui, vous
+
+70
+00:03:18,114 --> 00:03:21,257
+êtes dans un bloc de code Markdown. Et à l'intérieur
+
+71
+00:03:21,296 --> 00:03:24,120
+de ce bloc de code, vous devriez écrire des commandes formatées en bash.
+
+72
+00:03:24,808 --> 00:03:28,854
+Alors, laissez-moi essayer de l'exécuter à nouveau et de voir ce que ça donne maintenant. OK,
+
+73
+00:03:28,873 --> 00:03:31,477
+cela semble mieux. Je vous dirai maintenant qu'à partir de ce
+
+74
+00:03:31,556 --> 00:03:34,401
+point, il y a probablement deux erreurs supplémentaires que vous voudrez peut-être corriger.
+
+75
+00:03:35,020 --> 00:03:37,925
+La première est que parfois vous obtiendrez une seule commande,
+
+76
+00:03:38,406 --> 00:03:40,929
+ce qui indique que Claude pourrait vouloir écrire trois
+
+77
+00:03:41,088 --> 00:03:43,651
+blocs de code markdown distincts. L'autre problème que
+
+78
+00:03:43,671 --> 00:03:46,395
+vous pourriez rencontrer, parce que nous utilisons maintenant un bloc
+
+79
+00:03:46,474 --> 00:03:48,997
+de code bash, Claude pourrait essayer d'insérer des
+
+80
+00:03:49,079 --> 00:03:51,581
+commentaires formatés en bash là-dedans également. Donc, il
+
+81
+00:03:51,641 --> 00:03:54,644
+pourrait s'agir de quelque chose comme : Cette
+
+82
+00:03:54,704 --> 00:03:57,228
+commande fait XYZ, et vous
+
+83
+00:03:57,268 --> 00:03:59,842
+pourriez voir cela répété. Et donc nous ne voulons absolument pas
+
+84
+00:03:59,861 --> 00:04:02,806
+de ces commentaires, juste parce que c'était l'une des exigences
+
+85
+00:04:02,925 --> 00:04:05,550
+de cet exercice. Donc, pour supprimer
+
+86
+00:04:05,569 --> 00:04:08,152
+ces commentaires et pour nous assurer également que nous obtenons
+
+87
+00:04:08,272 --> 00:04:10,896
+les trois commandes de manière plus fiable, nous pouvons utiliser
+
+88
+00:04:10,937 --> 00:04:13,661
+cet indice que je vous ai donné. Rappelez-vous que l'indice était le pré-remplissage
+
+89
+00:04:13,700 --> 00:04:16,264
+des messages n'est pas limité à la désignation
+
+90
+00:04:16,303 --> 00:04:18,987
+de caractères comme les backticks ou autre chose. Nous pouvons également
+
+91
+00:04:19,088 --> 00:04:21,690
+utiliser le pré-remplissage des messages pour guider considérablement
+
+92
+00:04:21,812 --> 00:04:24,574
+Claude sur la façon dont il va nous répondre.
+
+93
+00:04:25,156 --> 00:04:28,060
+Donc, dans ce cas, nous pourrions ajouter quelque chose comme :
+
+94
+00:04:28,225 --> 00:04:31,488
+Voici les trois commandes dans
+
+95
+00:04:31,670 --> 00:04:34,333
+un seul bloc sans commentaires. Et
+
+96
+00:04:34,653 --> 00:04:37,156
+ensuite, je vais mettre un deux-points ici et ensuite un saut de ligne,
+
+97
+00:04:37,177 --> 00:04:39,920
+juste pour qu'il commence tout le matériel markdown sur la ligne suivante. Donc
+
+98
+00:04:39,980 --> 00:04:43,346
+je vais essayer de l'exécuter et nous devrions maintenant obtenir une sortie
+
+99
+00:04:43,365 --> 00:04:45,869
+beaucoup plus fiable. OK,
+
+100
+00:04:45,908 --> 00:04:48,572
+cela semble bien. Et bien sûr, je peux continuer à exécuter toute la journée
+
+101
+00:04:48,632 --> 00:04:51,196
+et nous verrons probablement exactement le résultat
+
+102
+00:04:51,216 --> 00:04:54,100
+que nous voulons. OK, cela semble bien.

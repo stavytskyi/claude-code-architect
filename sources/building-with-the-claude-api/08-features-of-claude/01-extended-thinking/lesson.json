@@ -1,0 +1,131 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Features of Claude",
+  "section_index": 8,
+  "lesson_number": 51,
+  "lesson_index_in_section": 1,
+  "title": "Extended thinking",
+  "lesson_type": "video",
+  "lesson_id": "287773",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287773",
+  "saved_at": "2026-03-19T18:15:57.551Z",
+  "media_id": "LRMLW8RN",
+  "downloads": [
+    "001_thinking.ipynb",
+    "001_thinking_complete.ipynb"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Important Note: Extended Thinking is not compatible with some other features, notable message pre-filling and temperature. See the full list of restrictions here: https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking#feature-compatibility   Extended thinking is Claude's advanced reasoning feature that gives the model time to work through complex problems before generating a final response. Think of it as Claude's \"scratch paper\" - you can see the reasoning process that leads to ",
+  "video": {
+    "duration": 421,
+    "poster": "https://cdn.jwplayer.com/v2/media/LRMLW8RN/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/0hsfWGTZ.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/qYnW1fg3.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/eqQC5Bgv.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/fVKlgUhw.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Xk9lkEh7.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/LHez9e1T.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/cAjWcBrN.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/LRMLW8RN-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/LRMLW8RN.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/LRMLW8RN-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 7903520
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/LRMLW8RN-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 9212879
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/LRMLW8RN-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 11063176
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/LRMLW8RN-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 16054684
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/LRMLW8RN-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 5974447
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/LRMLW8RN-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 23456588
+      }
+    ]
+  }
+}

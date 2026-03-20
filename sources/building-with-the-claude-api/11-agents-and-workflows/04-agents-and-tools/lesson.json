@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Agents and workflows",
+  "section_index": 11,
+  "lesson_number": 79,
+  "lesson_index_in_section": 4,
+  "title": "Agents and tools",
+  "lesson_type": "video",
+  "lesson_id": "287803",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287803",
+  "saved_at": "2026-03-19T18:15:57.627Z",
+  "media_id": "cLG8V8Al",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Agents represent a shift from the structured workflows we've been working with. While workflows are perfect when you know the exact steps needed to complete a task, agents shine when you're not sure what those steps should be. Instead of defining a rigid sequence, you give Claude a goal and a set of tools, then let it figure out how to combine those tools to achieve the objective. This flexibility makes agents attractive for building applications that need to handle varied, unpredictable tasks. ",
+  "video": {
+    "duration": 302,
+    "poster": "https://cdn.jwplayer.com/v2/media/cLG8V8Al/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/BnZDuPxe.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/gku5OOHX.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/tXkLg7OA.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/PWe3zJz6.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/vOccvUCG.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/jAo133c6.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/227gBPQx.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/cLG8V8Al-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/cLG8V8Al.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/cLG8V8Al-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 5187379
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/cLG8V8Al-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 5708543
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/cLG8V8Al-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 6664705
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/cLG8V8Al-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 8826950
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/cLG8V8Al-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 4284257
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/cLG8V8Al-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 11706819
+      }
+    ]
+  }
+}

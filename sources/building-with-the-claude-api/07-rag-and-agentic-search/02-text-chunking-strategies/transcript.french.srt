@@ -1,0 +1,1103 @@
+1
+00:00:00,031 --> 00:00:02,595
+Dans cette vidéo et les quelques prochaines, nous allons
+
+2
+00:00:02,616 --> 00:00:05,480
+commencer à implémenter notre propre flux RAG personnalisé
+
+3
+00:00:05,801 --> 00:00:08,406
+dans une série de différents notebooks. Nous allons d'abord
+
+4
+00:00:08,426 --> 00:00:10,949
+nous concentrer sur la création du flux RAG le plus simple et basique
+
+5
+00:00:10,990 --> 00:00:13,734
+possible, puis nous ajouterons des
+
+6
+00:00:13,775 --> 00:00:16,640
+étapes supplémentaires au fil du temps. Pour rappel, un flux RAG
+
+7
+00:00:16,681 --> 00:00:19,568
+typique ressemble à ceci pour simplifier les choses.
+
+8
+00:00:19,609 --> 00:00:22,315
+Nous allons prendre un document source, le diviser
+
+9
+00:00:22,336 --> 00:00:24,903
+en morceaux de texte, puis lorsque l'utilisateur nous
+
+10
+00:00:25,044 --> 00:00:28,012
+pose une question, nous trouverons un morceau de texte pertinent,
+
+11
+00:00:28,032 --> 00:00:31,100
+le placerons dans une invite, et c'est à peu près tout.
+
+12
+00:00:31,080 --> 00:00:34,003
+La première étape de ce flux complet consiste à prendre un document source
+
+13
+00:00:34,404 --> 00:00:36,947
+et à le diviser en morceaux de texte. Que vous le croyiez ou
+
+14
+00:00:36,987 --> 00:00:39,630
+non, ce processus de prise d'un document et de sa division
+
+15
+00:00:39,670 --> 00:00:42,192
+en morceaux distincts est l'une des étapes les plus complexes
+
+16
+00:00:42,213 --> 00:00:45,094
+de l'ensemble du flux RAG. Simplement parce que
+
+17
+00:00:45,136 --> 00:00:47,917
+la façon dont nous découpons notre document a un impact énorme
+
+18
+00:00:48,058 --> 00:00:50,962
+sur la qualité de notre flux RAG. Et
+
+19
+00:00:50,981 --> 00:00:53,524
+je veux vous donner un exemple tout de suite pour vous aider à comprendre
+
+20
+00:00:53,564 --> 00:00:56,148
+pourquoi c'est le cas. Alors regardez
+
+21
+00:00:56,167 --> 00:00:58,813
+ce document source. Ce ne sont que quelques petites lignes,
+
+22
+00:00:59,454 --> 00:01:01,959
+et il est censé représenter une sorte de rapport d'une
+
+23
+00:01:02,158 --> 00:01:04,724
+entreprise ou quelque chose comme ça. Et en le parcourant
+
+24
+00:01:04,765 --> 00:01:07,530
+rapidement, on voit qu'il y a vraiment trois zones générales.
+
+25
+00:01:08,090 --> 00:01:10,656
+Nous avons un en-tête, nous avons une section sur la recherche médicale,
+
+26
+00:01:10,796 --> 00:01:13,783
+et ensuite une section sur l'ingénierie logicielle. Or
+
+27
+00:01:13,843 --> 00:01:16,388
+il existe de nombreuses façons de diviser cela en
+
+28
+00:01:16,427 --> 00:01:18,992
+morceaux distincts, mais je vais en suggérer une. Je vais dire
+
+29
+00:01:19,391 --> 00:01:22,096
+que pour chaque ligne distincte dans ce document, nous allons
+
+30
+00:01:22,117 --> 00:01:24,781
+créer un morceau séparé. Nous nous retrouverions donc avec environ cinq morceaux
+
+31
+00:01:24,801 --> 00:01:27,344
+séparés comme ceux que vous voyez ici. Si vous considérez chacun de ces
+
+32
+00:01:27,385 --> 00:01:30,129
+morceaux différents maintenant, vous remarquerez quelque chose de vraiment intéressant.
+
+33
+00:01:30,109 --> 00:01:32,774
+Le troisième morceau de texte ici concerne
+
+34
+00:01:32,813 --> 00:01:35,399
+entièrement la recherche médicale. C'est le sujet de ce texte. Il était
+
+35
+00:01:35,519 --> 00:01:38,162
+dans la section de recherche médicale. Mais il contient
+
+36
+00:01:38,203 --> 00:01:41,067
+le mot "bug". Donc, à un niveau assez élevé,
+
+37
+00:01:41,207 --> 00:01:43,793
+si vous regardez simplement ce paragraphe seul, il
+
+38
+00:01:43,933 --> 00:01:46,737
+est presque comme s'il concernait l'ingénierie logicielle, simplement
+
+39
+00:01:46,778 --> 00:01:49,721
+parce qu'il contient le mot "bug". Et de même,
+
+40
+00:01:49,763 --> 00:01:52,406
+ici, nous avons la section d'ingénierie logicielle, et
+
+41
+00:01:52,427 --> 00:01:55,591
+à l'intérieur, il y a le terme "infection vectors". "Infection
+
+42
+00:01:55,652 --> 00:01:58,256
+vectors" est un terme plutôt médical. Donc
+
+43
+00:01:58,316 --> 00:02:00,900
+une fois de plus, nous avons une section qui concerne l'ingénierie logicielle,
+
+44
+00:02:01,322 --> 00:02:04,466
+mais le langage qu'elle contient concerne plutôt la recherche médicale.
+
+45
+00:02:05,287 --> 00:02:08,052
+Alors maintenant, nous voulons que vous réfléchissiez à ce qui se passerait si nous prenions ces
+
+46
+00:02:08,152 --> 00:02:11,337
+morceaux et que nous les ajoutions à notre flux RAG.
+
+47
+00:02:11,318 --> 00:02:13,841
+Imaginons qu'un utilisateur pose une question du genre :
+
+48
+00:02:14,181 --> 00:02:17,044
+combien de bugs les ingénieurs ont-ils corrigés cette année ? Donc
+
+49
+00:02:17,084 --> 00:02:19,687
+maintenant, notre tâche dans le cadre du flux RAG serait
+
+50
+00:02:19,706 --> 00:02:22,229
+de trouver les morceaux de texte que nous avons qui
+
+51
+00:02:22,269 --> 00:02:25,353
+sont les plus pertinents pour la question de l'utilisateur. Eh bien,
+
+52
+00:02:25,372 --> 00:02:28,395
+l'utilisateur a parlé de bugs. Alors, eh bien,
+
+53
+00:02:28,675 --> 00:02:32,039
+à première vue, ce morceau de texte semble pertinent,
+
+54
+00:02:32,060 --> 00:02:34,622
+simplement parce qu'il contient le mot "bug". Nous pourrions donc
+
+55
+00:02:34,662 --> 00:02:37,185
+décider de prendre ce morceau de texte et de l'ajouter
+
+56
+00:02:37,224 --> 00:02:40,228
+comme contexte dans l'invite globale.
+
+57
+00:02:40,207 --> 00:02:43,012
+Et comme vous pouvez le constater immédiatement, c'est une énorme erreur.
+
+58
+00:02:43,592 --> 00:02:46,336
+L'utilisateur veut comprendre quelque chose sur l'ingénierie logicielle
+
+59
+00:02:46,395 --> 00:02:48,899
+provenant du rapport. Nous voulions donc absolument cette section,
+
+60
+00:02:49,179 --> 00:02:51,983
+mais nous avons obtenu à tort quelque chose sur la recherche médicale
+
+61
+00:02:52,103 --> 00:02:54,866
+à la place. Ceci est donc un exemple
+
+62
+00:02:55,106 --> 00:02:57,610
+où une stratégie de découpage peut facilement introduire
+
+63
+00:02:57,969 --> 00:03:00,633
+des erreurs énormes et de très mauvaises insertions de contexte
+
+64
+00:03:00,894 --> 00:03:03,677
+dans votre invite. Pour résoudre ce problème, nous allons consacrer beaucoup
+
+65
+00:03:03,717 --> 00:03:06,360
+de temps à réfléchir à la façon dont nous allons prendre notre document source original
+
+66
+00:03:06,401 --> 00:03:09,625
+et le diviser en différents morceaux de texte.
+
+67
+00:03:10,026 --> 00:03:12,652
+Dans cette vidéo, nous allons couvrir trois stratégies ou méthodes de découpage différentes
+
+68
+00:03:12,733 --> 00:03:15,560
+pour diviser notre document
+
+69
+00:03:15,620 --> 00:03:18,206
+en morceaux de texte distincts, chacune ayant une caractéristique
+
+70
+00:03:18,306 --> 00:03:20,812
+ou une technique visant à résoudre le problème que
+
+71
+00:03:20,832 --> 00:03:24,080
+nous venons de voir. Nous allons donc discuter du découpage par taille,
+
+72
+00:03:24,100 --> 00:03:27,207
+du découpage par structure et du découpage sémantique.
+
+73
+00:03:27,272 --> 00:03:29,915
+La première que nous allons aborder est le découpage par taille.
+
+74
+00:03:30,377 --> 00:03:32,979
+C'est là que nous prenons notre gros document, donc un gros
+
+75
+00:03:33,039 --> 00:03:35,802
+morceau de texte, et nous le divisons en un certain nombre de chaînes
+
+76
+00:03:36,122 --> 00:03:38,786
+de longueur égale. C'est de loin la
+
+77
+00:03:39,086 --> 00:03:41,588
+technique la plus facile à implémenter, et dans certains cas, aussi
+
+78
+00:03:41,649 --> 00:03:44,793
+probablement celle que vous verrez le plus souvent dans les implémentations de production.
+
+79
+00:03:45,493 --> 00:03:48,257
+Alors regardons comment se fait le découpage par taille. Avec
+
+80
+00:03:48,456 --> 00:03:51,219
+le découpage par taille, nous allons prendre notre document original et
+
+81
+00:03:51,259 --> 00:03:53,763
+le diviser en un certain nombre de chaînes de longueur plus ou
+
+82
+00:03:53,823 --> 00:03:56,425
+moins égale. Dans notre cas particulier,
+
+83
+00:03:56,507 --> 00:03:59,711
+nous avons un document source d'environ 325 caractères.
+
+84
+00:04:00,292 --> 00:04:02,794
+Nous pourrions donc décider, de manière complètement arbitraire, de
+
+85
+00:04:02,835 --> 00:04:05,538
+le diviser en trois morceaux distincts. Et cela signifie que chaque
+
+86
+00:04:05,598 --> 00:04:08,262
+morceau aurait environ 108 caractères.
+
+87
+00:04:09,203 --> 00:04:11,746
+Nous pourrions donc prendre les 108 premiers caractères,
+
+88
+00:04:11,967 --> 00:04:14,650
+les mettre dans le morceau 1, les 108 suivants dans le morceau
+
+89
+00:04:14,669 --> 00:04:17,613
+2, et répéter cela pour l'ensemble du document.
+
+90
+00:04:17,728 --> 00:04:20,355
+Maintenant, technique très simple, mais elle a immédiatement
+
+91
+00:04:20,377 --> 00:04:23,064
+un inconvénient majeur. Et c'est que chaque morceau
+
+92
+00:04:23,245 --> 00:04:25,851
+se terminera probablement par un certain nombre de mots coupés
+
+93
+00:04:25,932 --> 00:04:28,821
+à l'intérieur. Vous voyez immédiatement que le premier morceau a
+
+94
+00:04:28,860 --> 00:04:32,752
+le mot "significatif coupé". Donc c'est juste significatif
+
+95
+00:04:32,771 --> 00:04:35,418
+clef. dans le premier morceau, et ensuite le mot dans le suivant.
+
+96
+00:04:35,538 --> 00:04:38,043
+De plus, chaque morceau manque
+
+97
+00:04:38,083 --> 00:04:40,608
+de contexte. Par exemple, le troisième morceau
+
+98
+00:04:40,649 --> 00:04:43,696
+ici n'inclut malheureusement pas l'en-tête de section
+
+99
+00:04:43,755 --> 00:04:46,341
+qui était juste au-dessus. Et cet en-tête de section aurait
+
+100
+00:04:46,360 --> 00:04:49,067
+fourni beaucoup de contexte sur ce dont ce texte
+
+101
+00:04:49,086 --> 00:04:51,793
+parle vraiment. Pour résoudre
+
+102
+00:04:51,812 --> 00:04:54,755
+ce problème qui surgit immédiatement si vous utilisez le découpage par taille,
+
+103
+00:04:54,815 --> 00:04:57,637
+nous pouvons implémenter une stratégie de chevauchement.
+
+104
+00:04:58,238 --> 00:05:01,382
+Une stratégie de chevauchement consiste à continuer le découpage par taille,
+
+105
+00:05:01,422 --> 00:05:04,504
+mais nous inclurons également un peu de chevauchement
+
+106
+00:05:04,644 --> 00:05:07,208
+des morceaux voisins. Par exemple, nous avons
+
+107
+00:05:07,247 --> 00:05:09,810
+le morceau 1 original ici, mais nous
+
+108
+00:05:09,870 --> 00:05:12,372
+pourrions décider d'inclure un certain nombre de caractères à partir
+
+109
+00:05:12,392 --> 00:05:14,975
+du morceau suivant. Dans ce cas, nous pourrions
+
+110
+00:05:15,016 --> 00:05:17,517
+inclure le reste du mot "significant" ainsi que la fin
+
+111
+00:05:17,557 --> 00:05:20,081
+de cette phrase entière. Nous obtiendrions donc
+
+112
+00:05:20,341 --> 00:05:22,903
+un morceau comme celui-ci qui a un peu plus de sens
+
+113
+00:05:22,963 --> 00:05:25,526
+pour lui. Et pour le morceau 2, nous aurions toujours
+
+114
+00:05:25,586 --> 00:05:28,249
+le corps dans cette zone ici, mais nous
+
+115
+00:05:28,309 --> 00:05:30,930
+inclurions un chevauchement d'un certain nombre de caractères
+
+116
+00:05:31,012 --> 00:05:33,514
+provenant d'avant et d'après le morceau. Ainsi, avec
+
+117
+00:05:33,553 --> 00:05:36,557
+cette stratégie, nous aurons une quantité appréciable de texte dupliqué.
+
+118
+00:05:36,576 --> 00:05:39,600
+Par exemple, dans ce cas, nous avons la section
+
+119
+00:05:39,620 --> 00:05:42,343
+1 recherche médicale incluse dans le deuxième morceau, et cela
+
+120
+00:05:42,362 --> 00:05:44,925
+était également inclus dans le premier.
+
+121
+00:05:44,904 --> 00:05:47,550
+Il y a donc une duplication de texte, mais l'avantage
+
+122
+00:05:47,610 --> 00:05:50,295
+ici est que chaque morceau de texte a, en général, un peu
+
+123
+00:05:50,314 --> 00:05:52,819
+plus de contexte. La
+
+124
+00:05:52,860 --> 00:05:55,786
+prochaine stratégie que vous allez voir est le découpage par structure.
+
+125
+00:05:55,906 --> 00:05:58,451
+C'est là que nous allons diviser le
+
+126
+00:05:58,471 --> 00:06:00,995
+texte en fonction de la structure globale de notre
+
+127
+00:06:01,036 --> 00:06:03,940
+document. Nous pourrions donc essayer de trouver des en-têtes ou des paragraphes
+
+128
+00:06:04,002 --> 00:06:06,666
+ou des sections générales et les utiliser comme lignes de division
+
+129
+00:06:06,726 --> 00:06:09,372
+pour chaque morceau. L'implémentation de cette stratégie de découpage
+
+130
+00:06:09,392 --> 00:06:12,057
+avec notre document serait très facile car notre document
+
+131
+00:06:12,119 --> 00:06:14,684
+est rédigé en syntaxe Markdown. Nous le savons car il y a
+
+132
+00:06:14,744 --> 00:06:17,470
+des doubles dièses ici
+
+133
+00:06:17,509 --> 00:06:20,214
+pour chaque section. Nous pourrions donc rechercher ces petits
+
+134
+00:06:20,334 --> 00:06:23,000
+symboles de dièse, et dire que chaque fois que nous voyons ce type
+
+135
+00:06:23,040 --> 00:06:25,906
+de symbole, cela signifie que nous devons commencer une nouvelle section. Donc
+
+136
+00:06:25,925 --> 00:06:28,471
+nous pourrions très facilement écrire du code pour diviser programmatiquement
+
+137
+00:06:28,630 --> 00:06:31,235
+les doubles dièses. Et nous obtiendrions des sections
+
+138
+00:06:31,336 --> 00:06:33,841
+assez bien formées, comme ce que vous voyez ici. Maintenant,
+
+139
+00:06:33,860 --> 00:06:36,605
+cela peut sembler une stratégie fantastique, mais malheureusement,
+
+140
+00:06:36,646 --> 00:06:39,971
+la réalité ne la favorise pas autant.
+
+141
+00:06:39,951 --> 00:06:42,495
+Dans de nombreux cas, vous allez ingérer des documents
+
+142
+00:06:42,535 --> 00:06:45,459
+qui ne sont pas du tout formatés avec la syntaxe Markdown. Ils
+
+143
+00:06:45,499 --> 00:06:48,101
+pourraient être des documents PDF simples contenant
+
+144
+00:06:48,221 --> 00:06:50,764
+du texte brut, auquel cas vous n'obtiendrez pas ces
+
+145
+00:06:50,805 --> 00:06:53,447
+sections clairement délimitées. Donc
+
+146
+00:06:53,487 --> 00:06:56,050
+encore une fois, même si cela semble être une excellente technique, son implémentation
+
+147
+00:06:56,170 --> 00:06:58,834
+peut être vraiment difficile, surtout si vous n'avez
+
+148
+00:06:58,915 --> 00:07:01,458
+aucune garantie concernant la structure de vos
+
+149
+00:07:01,478 --> 00:07:04,040
+documents. La dernière stratégie de découpage que nous allons
+
+150
+00:07:04,081 --> 00:07:06,865
+aborder est le découpage sémantique. C'est
+
+151
+00:07:06,906 --> 00:07:09,471
+là que vous pourriez prendre tout votre texte, le diviser en
+
+152
+00:07:09,490 --> 00:07:12,154
+phrases ou sections, et ensuite utiliser une sorte
+
+153
+00:07:12,214 --> 00:07:14,939
+de technique de traitement du langage naturel pour déterminer à quel point
+
+154
+00:07:15,000 --> 00:07:17,805
+chaque phrase consécutive est liée.
+
+155
+00:07:17,785 --> 00:07:20,389
+Vous construirez ensuite vos morceaux à partir de groupes
+
+156
+00:07:20,509 --> 00:07:23,173
+de ces phrases ou sections liées d'une manière ou d'une autre.
+
+157
+00:07:23,774 --> 00:07:26,478
+Comme vous pouvez le constater par la description, c'est de loin
+
+158
+00:07:26,557 --> 00:07:29,101
+une technique beaucoup plus avancée, donc nous n'allons pas
+
+159
+00:07:29,122 --> 00:07:31,947
+examiner de trop près l'implémentation réelle. La
+
+160
+00:07:32,026 --> 00:07:34,610
+seule raison pour laquelle je la mentionne est juste pour préciser qu'il
+
+161
+00:07:34,870 --> 00:07:37,634
+n'y a vraiment pas un nombre fini et fixe de stratégies de découpage.
+
+162
+00:07:37,675 --> 00:07:40,218
+Il existe en réalité une infinité de
+
+163
+00:07:40,278 --> 00:07:42,963
+manières de diviser notre texte. Et
+
+164
+00:07:42,983 --> 00:07:45,872
+donc, le choix de la méthode que vous utilisez dépend vraiment de votre
+
+165
+00:07:45,913 --> 00:07:48,641
+cas d'utilisation particulier et des garanties que vous avez concernant
+
+166
+00:07:48,661 --> 00:07:51,884
+les documents que vous essayez d'ingérer. Maintenant,
+
+167
+00:07:52,004 --> 00:07:54,668
+avant de passer à autre chose, je veux vous donner un exemple très rapide.
+
+168
+00:07:54,728 --> 00:07:57,291
+J'ai donc préparé un notebook Jupyter
+
+169
+00:07:57,492 --> 00:08:00,196
+avec trois stratégies de découpage différentes implémentées à
+
+170
+00:08:00,235 --> 00:08:03,019
+l'intérieur. Je vous encourage donc à trouver un notebook appelé 001
+
+171
+00:08:03,439 --> 00:08:06,564
+chunking. Assurez-vous également de télécharger le fichier
+
+172
+00:08:06,605 --> 00:08:09,108
+report.md correspondant et de le placer
+
+173
+00:08:09,127 --> 00:08:12,432
+dans le même répertoire que ce notebook. Ce fichier report.md
+
+174
+00:08:12,473 --> 00:08:15,216
+contient un exemple de rapport fictif
+
+175
+00:08:15,276 --> 00:08:17,779
+que nous allons utiliser à des fins de test
+
+176
+00:08:17,819 --> 00:08:20,886
+lorsque nous apprendrons à implémenter un flux RAG. Donc
+
+177
+00:08:20,925 --> 00:08:23,632
+à l'intérieur, vous trouverez quelques cellules différentes. La première
+
+178
+00:08:23,672 --> 00:08:26,237
+contient une implémentation d'exemple de découpage
+
+179
+00:08:26,336 --> 00:08:29,403
+par caractère. Il s'agit donc d'une implémentation basée
+
+180
+00:08:29,463 --> 00:08:32,009
+sur la stratégie basée sur la taille, où nous allons
+
+181
+00:08:32,048 --> 00:08:34,774
+diviser notre texte en chaînes de longueur égale qui
+
+182
+00:08:34,855 --> 00:08:37,539
+ont également un certain chevauchement.
+
+183
+00:08:37,739 --> 00:08:40,383
+Vous remarquerez que les arguments seront le texte, la
+
+184
+00:08:40,482 --> 00:08:43,067
+taille de chaque morceau, et ensuite une certaine quantité de chevauchement de morceau.
+
+185
+00:08:43,246 --> 00:08:45,851
+Donc, encore une fois, c'est le nombre de caractères que nous voulons avoir
+
+186
+00:08:46,152 --> 00:08:48,855
+de chaque côté du morceau. La cellule suivante montre
+
+187
+00:08:48,895 --> 00:08:51,460
+comment nous pourrions découper par phrase. Donc, idée très similaire,
+
+188
+00:08:51,559 --> 00:08:54,264
+mais maintenant j'utilise une expression régulière pour diviser
+
+189
+00:08:54,304 --> 00:08:56,807
+le texte en phrases individuelles, et ensuite
+
+190
+00:08:56,928 --> 00:08:59,572
+chaque morceau sera formé d'un certain nombre de phrases
+
+191
+00:08:59,893 --> 00:09:03,038
+avec éventuellement un peu de chevauchement de chaque côté.
+
+192
+00:09:03,018 --> 00:09:05,602
+Et enfin, si nous avons des garanties très solides
+
+193
+00:09:05,844 --> 00:09:09,029
+concernant la structure de notre document et son contenu exact,
+
+194
+00:09:09,049 --> 00:09:11,615
+nous pourrions essayer d'utiliser un découpage par section, ce qui serait
+
+195
+00:09:11,635 --> 00:09:14,642
+un exemple de découpage par structure. Donc
+
+196
+00:09:14,701 --> 00:09:17,466
+dans cet exemple, il va rechercher un caractère de nouvelle ligne, puis
+
+197
+00:09:17,508 --> 00:09:20,052
+deux dièses, puis un espace. Et cela
+
+198
+00:09:20,092 --> 00:09:22,677
+sera notre critère de séparation. Nous obtiendrions donc
+
+199
+00:09:22,717 --> 00:09:25,221
+en quelque sorte le résumé exécutif
+
+200
+00:09:25,422 --> 00:09:28,066
+qui serait le premier morceau. Eh bien, techniquement le deuxième, ceci
+
+201
+00:09:28,086 --> 00:09:30,609
+serait le premier morceau ici. Mais ensuite, nous aurions tout
+
+202
+00:09:30,649 --> 00:09:33,373
+ce qui est dans le résumé exécutif jusqu'à la table
+
+203
+00:09:33,393 --> 00:09:36,177
+des matières qui commencerait notre deuxième morceau.
+
+204
+00:09:37,099 --> 00:09:39,601
+Puis le morceau suivant serait la méthodologie, puis la section
+
+205
+00:09:39,701 --> 00:09:42,527
+un et ainsi de suite. Cela nous donnera le meilleur formatage
+
+206
+00:09:42,567 --> 00:09:45,072
+pour chaque morceau, car chaque morceau consistera en exactement
+
+207
+00:09:45,111 --> 00:09:47,756
+une section, mais cela ne fonctionne vraiment que parce que
+
+208
+00:09:47,817 --> 00:09:50,783
+nous avons une garantie concernant la structure du document. Nous
+
+209
+00:09:50,863 --> 00:09:53,528
+savons qu'il est en Markdown, et nous savons que nous ne verrons
+
+210
+00:09:53,567 --> 00:09:56,394
+que ce caractère de nouvelle ligne, deux dièses, un espace,
+
+211
+00:09:56,453 --> 00:09:59,219
+lorsqu'une nouvelle section commence. Testons maintenant chacun de ces rapidement.
+
+212
+00:09:59,399 --> 00:10:01,942
+Donc, de retour dans mon notebook, je vais descendre à la cellule du bas et
+
+213
+00:10:01,984 --> 00:10:04,508
+je vais d'abord essayer le découpage par caractère. Donc
+
+214
+00:10:04,528 --> 00:10:07,331
+j'ouvre le fichier, j'en extrais tout le texte. Je vais
+
+215
+00:10:07,393 --> 00:10:09,897
+découper par caractère, puis simplement imprimer chaque morceau avec
+
+216
+00:10:09,917 --> 00:10:12,500
+un petit séparateur entre chacun. Donc je vais
+
+217
+00:10:12,541 --> 00:10:15,065
+lancer cela, et je verrai que nous obtenons notre premier morceau
+
+218
+00:10:15,085 --> 00:10:17,730
+ici, le deuxième, et ainsi de suite. Et immédiatement, vous pouvez
+
+219
+00:10:17,750 --> 00:10:20,357
+voir que les paramètres par défaut ne produisent pas
+
+220
+00:10:20,418 --> 00:10:23,205
+de très bons morceaux. Les paramètres par défaut sont
+
+221
+00:10:23,245 --> 00:10:25,971
+une longueur de morceau de 150 avec un chevauchement
+
+222
+00:10:25,990 --> 00:10:28,597
+de 20. Donc, dans ce cas, chaque morceau
+
+223
+00:10:28,738 --> 00:10:32,307
+n'apporte pas vraiment beaucoup de sens. Par exemple, que
+
+224
+00:10:32,287 --> 00:10:35,052
+signifie cette phrase ici pour nous? Et pouvons-nous vraiment
+
+225
+00:10:35,091 --> 00:10:37,657
+l'utiliser pour répondre à une question d'utilisateur? Je
+
+226
+00:10:37,736 --> 00:10:40,302
+ne sais pas, peut-être pas. Nous pourrions donc décider de changer radicalement
+
+227
+00:10:40,322 --> 00:10:43,467
+nos paramètres par défaut. Peut-être
+
+228
+00:10:43,769 --> 00:10:46,553
+que je veux une longueur de morceau de 500 avec
+
+229
+00:10:46,594 --> 00:10:49,720
+un chevauchement de 150. Voyons si cela donne quelque chose
+
+230
+00:10:49,799 --> 00:10:52,445
+d'un peu mieux. D'accord, c'est un peu
+
+231
+00:10:52,467 --> 00:10:55,246
+mieux que ce que nous avions auparavant. Je peux donc
+
+232
+00:10:55,267 --> 00:10:57,769
+commencer à voir la formation de sections individuelles réelles
+
+233
+00:10:57,789 --> 00:11:00,673
+ici qui nous donnent un peu d'informations. Vous
+
+234
+00:11:00,714 --> 00:11:03,596
+remarquerez également très rapidement les chevauchements. Donc
+
+235
+00:11:03,657 --> 00:11:06,480
+je peux voir "addressing complex challenges."
+
+236
+00:11:10,005 --> 00:11:12,509
+Il s'avère que cette phrase exacte est incluse
+
+237
+00:11:12,548 --> 00:11:15,131
+dans le morceau juste au-dessus. C'est donc un exemple de
+
+238
+00:11:15,172 --> 00:11:18,796
+ce chevauchement que nous obtenons. Tout
+
+239
+00:11:18,817 --> 00:11:21,707
+bien, passons à notre deuxième stratégie, qui
+
+240
+00:11:21,807 --> 00:11:24,778
+est le découpage par phrase. Et
+
+241
+00:11:24,839 --> 00:11:27,799
+encore une fois, j'utiliserai les arguments par défaut. Et
+
+242
+00:11:27,840 --> 00:11:30,806
+celui-ci semble en fait assez solide. Il devrait donc nous donner cinq
+
+243
+00:11:30,865 --> 00:11:33,610
+phrases par défaut dans chaque morceau avec une phrase
+
+244
+00:11:33,650 --> 00:11:36,537
+de chevauchement. Et nous utilisons une expression régulière
+
+245
+00:11:36,557 --> 00:11:39,142
+pour diviser chaque phrase. Il peut donc y avoir des
+
+246
+00:11:39,162 --> 00:11:41,726
+cas où elle ne divise pas correctement une phrase. Mais à première
+
+247
+00:11:41,767 --> 00:11:44,611
+vue, oui, je dirais que cela semble assez bon. Chaque morceau semble
+
+248
+00:11:44,652 --> 00:11:47,658
+fournir une quantité solide d'informations. Et
+
+249
+00:11:47,677 --> 00:11:50,302
+enfin, nous pouvons essayer le découpage par section.
+
+250
+00:11:52,561 --> 00:11:55,246
+Maintenant, je lance cela. Et nous pouvons voir que le premier
+
+251
+00:11:55,307 --> 00:11:58,073
+morceau ne contiendra pas beaucoup d'informations utiles, mais
+
+252
+00:11:58,214 --> 00:12:00,759
+tout ce qui suit est vraiment très solide car nous
+
+253
+00:12:00,801 --> 00:12:03,306
+obtenons exactement une seule section à chaque
+
+254
+00:12:03,366 --> 00:12:06,092
+fois. J'obtiens juste le résumé exécutif, et
+
+255
+00:12:06,113 --> 00:12:08,719
+ensuite la table des matières, et ensuite la section un, la section
+
+256
+00:12:08,778 --> 00:12:11,287
+deux, la section trois, et ainsi de suite. Donc encore une fois,
+
+257
+00:12:11,326 --> 00:12:14,210
+la stratégie que vous utilisez dépend entièrement
+
+258
+00:12:14,270 --> 00:12:16,854
+de la nature de votre document
+
+259
+00:12:17,014 --> 00:12:19,957
+et des garanties que vous avez concernant sa structure. Pour
+
+260
+00:12:20,197 --> 00:12:23,201
+nous, le découpage par section semble fantastique. Mais
+
+261
+00:12:23,442 --> 00:12:26,105
+si nous nous attendons à recevoir des documents fournis par l'utilisateur où
+
+262
+00:12:26,125 --> 00:12:28,870
+il n'y a aucune garantie concernant le formatage de chaque document,
+
+263
+00:12:29,169 --> 00:12:31,773
+alors utiliser le découpage par section ne fonctionnera probablement pas
+
+264
+00:12:31,812 --> 00:12:34,395
+à long terme. Dans
+
+265
+00:12:34,416 --> 00:12:36,921
+ce cas, nous pourrions revenir au découpage par phrase. Mais
+
+266
+00:12:36,961 --> 00:12:39,927
+même cela pourrait ne pas fonctionner très bien, fonctionner très bien. Imaginez
+
+267
+00:12:39,947 --> 00:12:42,772
+que nous essayons de découper du code fourni par l'utilisateur, par exemple.
+
+268
+00:12:43,413 --> 00:12:46,700
+Eh bien, si nous essayons de diviser le code en phrases individuelles,
+
+269
+00:12:46,740 --> 00:12:49,404
+nous obtiendrons probablement beaucoup de résultats inattendus,
+
+270
+00:12:49,445 --> 00:12:52,129
+car le code a tendance à avoir des points
+
+271
+00:12:52,311 --> 00:12:54,871
+à des endroits très inattendus. Donc
+
+272
+00:12:54,912 --> 00:12:57,719
+cela pourrait signifier que nous revenons au bon vieux
+
+273
+00:12:57,759 --> 00:13:00,505
+standard, qui est le découpage par caractère. Le découpage
+
+274
+00:13:00,546 --> 00:13:03,113
+par caractère n'est pas garanti de donner les meilleurs résultats, mais
+
+275
+00:13:03,173 --> 00:13:05,759
+il fonctionnera la grande majorité du temps et donnera
+
+276
+00:13:05,778 --> 00:13:07,302
+des résultats raisonnablement bons.

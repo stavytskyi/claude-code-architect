@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Anthropic apps - Claude Code and computer use",
+  "section_index": 10,
+  "lesson_number": 73,
+  "lesson_index_in_section": 2,
+  "title": "Claude Code setup",
+  "lesson_type": "video",
+  "lesson_id": "287788",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287788",
+  "saved_at": "2026-03-19T18:15:57.610Z",
+  "media_id": "gPMxaOUi",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Claude Code is a terminal-based coding assistant that runs directly in your command line. Think of it as having Claude available right in your terminal to help with any coding task you're working on. What Claude Code Can Do Claude Code comes with a comprehensive set of tools to help with your development workflow: File operations - Search, read, and edit files in your project Terminal access - Run commands directly from the conversation Web access - Search documentation, fetch code examples, and",
+  "video": {
+    "duration": 93,
+    "poster": "https://cdn.jwplayer.com/v2/media/gPMxaOUi/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/a0M48rPx.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/zN4eiBwI.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ljmEOp6W.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/kuGDichu.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/nxKDUN8H.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/jBjw0xRe.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/MikbnL0B.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/gPMxaOUi-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/gPMxaOUi.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gPMxaOUi-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 1551239
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gPMxaOUi-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 1673749
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gPMxaOUi-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 1890781
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gPMxaOUi-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 2415650
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gPMxaOUi-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 1320750
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gPMxaOUi-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 3072084
+      }
+    ]
+  }
+}

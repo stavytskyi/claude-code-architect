@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Accessing Claude with the API",
+  "section_index": 3,
+  "lesson_number": 5,
+  "lesson_index_in_section": 3,
+  "title": "Making a request",
+  "lesson_type": "video",
+  "lesson_id": "287725",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287725",
+  "saved_at": "2026-03-19T18:15:57.426Z",
+  "media_id": "LXX0R5AO",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Making your first request to the Anthropic API is straightforward once you understand the basic setup and structure. This guide walks through the essential steps to get Claude responding to your prompts using Python. Setting Up Your Environment Before making any API calls, you need to install the required packages and configure your API key securely. First, install the necessary dependencies in your Jupyter notebook: %pip install anthropic python-dotenv Next, create a .env file in the same direc",
+  "video": {
+    "duration": 362,
+    "poster": "https://cdn.jwplayer.com/v2/media/LXX0R5AO/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/r3CpNsr9.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/QG30s4iC.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/bq998CoV.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/4228PDDT.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/EJnq1Kjr.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/8JuaFw8e.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/NpHk8MpM.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/LXX0R5AO-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/LXX0R5AO.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/LXX0R5AO-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 6198254
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/LXX0R5AO-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 6790473
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/LXX0R5AO-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 7797192
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/LXX0R5AO-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 10226662
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/LXX0R5AO-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 5143525
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/LXX0R5AO-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 13410430
+      }
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Prompt evaluation",
+  "section_index": 4,
+  "lesson_number": 17,
+  "lesson_index_in_section": 2,
+  "title": "A typical eval workflow",
+  "lesson_type": "video",
+  "lesson_id": "287736",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287736",
+  "saved_at": "2026-03-19T18:15:57.457Z",
+  "media_id": "325SRQ3R",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "A typical prompt evaluation workflow follows five key steps that help you systematically improve your prompts through objective measurement. While there are many different ways to assemble these workflows and various open source and paid tools available, understanding the core process helps you start small and scale up as needed. Step 1: Draft a Prompt Start by writing an initial prompt that you want to improve. For this example, we'll use a simple prompt: prompt = f\"\"\" Please answer the user's ",
+  "video": {
+    "duration": 276,
+    "poster": "https://cdn.jwplayer.com/v2/media/325SRQ3R/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/SsNHwfu3.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/FQdbbOgu.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/QHBedQJ4.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/EMxAE5XN.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/bcU5qeiz.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/7UE4qOEn.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/JFHk6vbe.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/325SRQ3R-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/325SRQ3R.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/325SRQ3R-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 4603148
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/325SRQ3R-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 4985203
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/325SRQ3R-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 5704484
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/325SRQ3R-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 7285746
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/325SRQ3R-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 3915232
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/325SRQ3R-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 9384216
+      }
+    ]
+  }
+}

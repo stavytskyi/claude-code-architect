@@ -1,0 +1,814 @@
+1
+00:00:00,031 --> 00:00:02,815
+La prochaine chose que nous allons implémenter dans notre flux de travail
+
+2
+00:00:02,855 --> 00:00:05,359
+d'évaluation de requêtes est un système de notation. Pour rappel,
+
+3
+00:00:05,378 --> 00:00:07,924
+un évaluateur va recevoir une sortie provenant
+
+4
+00:00:07,964 --> 00:00:10,487
+de notre modèle. Et notre espoir est que l'évaluateur
+
+5
+00:00:10,507 --> 00:00:13,112
+nous fournisse une sorte de signal objectif. Cela pourrait
+
+6
+00:00:13,151 --> 00:00:15,676
+être un nombre ou une valeur vraie ou fausse. Cela pourrait
+
+7
+00:00:15,695 --> 00:00:18,239
+être vraiment n'importe quoi, mais très couramment, très fréquemment,
+
+8
+00:00:18,260 --> 00:00:21,004
+vous verrez une sortie numérique entre 1 et
+
+9
+00:00:21,024 --> 00:00:23,528
+10. où 10 signifie que nous avons obtenu une sortie de très haute qualité,
+
+10
+00:00:23,568 --> 00:00:26,272
+et un signifie que nous avons obtenu une sortie de très basse qualité.
+
+11
+00:00:26,774 --> 00:00:29,298
+Encore une fois, ce n'est pas une exigence. Nous n'avons pas à obtenir de nombres
+
+12
+00:00:29,419 --> 00:00:32,103
+de ces évaluateurs, mais c'est une pratique très courante
+
+13
+00:00:32,124 --> 00:00:34,787
+que vous verrez très souvent. Il existe trois
+
+14
+00:00:34,807 --> 00:00:37,493
+types différents d'évaluateurs dont nous allons discuter dans cette vidéo.
+
+15
+00:00:38,033 --> 00:00:40,598
+Basés sur le code, basés sur un modèle, et humains. Commençons par
+
+16
+00:00:40,618 --> 00:00:43,182
+comprendre ce que sont les évaluateurs basés sur le code.
+
+17
+00:00:43,618 --> 00:00:46,344
+Avec un évaluateur basé sur le code, nous allons prendre la sortie de notre modèle
+
+18
+00:00:46,645 --> 00:00:49,890
+et l'injecter dans un extrait de code que vous et moi avons rédigé. À l'intérieur
+
+19
+00:00:49,911 --> 00:00:52,475
+de ce code, nous pouvons effectuer à peu près n'importe quel type de vérification
+
+20
+00:00:52,555 --> 00:00:55,100
+programmatique que vous pouvez imaginer. Ainsi, nous pouvons vérifier
+
+21
+00:00:55,140 --> 00:00:57,845
+pour nous assurer que la sortie du modèle n'était pas trop longue
+
+22
+00:00:57,945 --> 00:01:00,731
+ou trop courte. Nous pouvons nous assurer que la sortie contient
+
+23
+00:01:00,771 --> 00:01:03,475
+ou ne contient pas certains mots. Si nous retournons
+
+24
+00:01:03,517 --> 00:01:06,402
+du JSON ou du code, nous pouvons effectuer une validation de syntaxe
+
+25
+00:01:06,441 --> 00:01:09,067
+par programmation, et nous pouvons même effectuer des vérifications plus complexes
+
+26
+00:01:09,128 --> 00:01:11,912
+comme implémenter un score de lisibilité, où
+
+27
+00:01:11,953 --> 00:01:14,518
+nous nous assurons que le texte généré est à un niveau
+
+28
+00:01:14,578 --> 00:01:17,144
+de lecture approprié pour notre cas d'utilisation particulier.
+
+29
+00:01:17,164 --> 00:01:19,835
+La seule exigence ici est que lorsque
+
+30
+00:01:19,876 --> 00:01:22,739
+nous exécutons ce code, nous retournions une sorte de signal réel
+
+31
+00:01:22,838 --> 00:01:25,581
+que nous pouvons utiliser. Et encore une fois, il s'agit généralement d'un nombre
+
+32
+00:01:25,662 --> 00:01:28,263
+entre 1 et 10, mais ce n'est pas une exigence.
+
+33
+00:01:28,364 --> 00:01:30,906
+Le prochain type d'évaluateur que vous verrez très souvent est
+
+34
+00:01:30,986 --> 00:01:33,549
+un évaluateur basé sur un modèle. C'est là que nous prenons la
+
+35
+00:01:33,668 --> 00:01:36,231
+sortie de notre appel de modèle d'origine, donc celui que nous
+
+36
+00:01:36,272 --> 00:01:38,813
+avons déjà fait, et nous l'injectons dans un modèle supplémentaire.
+
+37
+00:01:38,953 --> 00:01:41,757
+Donc, c'est une autre requête API. Lorsque
+
+38
+00:01:41,796 --> 00:01:44,338
+nous utilisons un évaluateur de modèle, nous obtenons une quantité énorme de
+
+39
+00:01:44,379 --> 00:01:47,081
+flexibilité. Nous pouvons demander à un modèle d'évaluer une réponse
+
+40
+00:01:47,162 --> 00:01:49,665
+en fonction de sa qualité générale, peut-être de la façon dont il
+
+41
+00:01:49,784 --> 00:01:52,608
+a suivi les instructions de la requête, peut-être de l'exhaustivité
+
+42
+00:01:52,649 --> 00:01:55,953
+de la réponse, vraiment à peu près tout ce que vous pouvez imaginer. Encore
+
+43
+00:01:55,992 --> 00:01:58,536
+une fois, la seule vraie exigence ici est que le modèle nous renvoie
+
+44
+00:01:58,596 --> 00:02:01,478
+une sorte de signal objectif concret, généralement
+
+45
+00:02:01,498 --> 00:02:04,022
+sous forme de nombre entre un et 10. Et enfin,
+
+46
+00:02:04,061 --> 00:02:06,646
+l'évaluation humaine. Avec l'évaluation humaine,
+
+47
+00:02:06,706 --> 00:02:09,288
+nous allons prendre toutes les sorties de notre modèle et les mettre devant
+
+48
+00:02:09,348 --> 00:02:11,931
+une vraie personne. Cette personne sera
+
+49
+00:02:11,951 --> 00:02:14,454
+alors chargée d'évaluer ces réponses d'une manière
+
+50
+00:02:14,614 --> 00:02:17,156
+particulière. Comme vous pouvez l'imaginer, les humains sont très
+
+51
+00:02:17,235 --> 00:02:19,899
+flexibles, donc nous pouvons leur demander d'évaluer les réponses de n'importe
+
+52
+00:02:19,919 --> 00:02:22,881
+quelle manière ou pour n'importe quelle métrique que vous pouvez imaginer.
+
+53
+00:02:23,442 --> 00:02:25,943
+Le seul inconvénient majeur de l'évaluation humaine est qu'elle prend généralement
+
+54
+00:02:26,003 --> 00:02:28,766
+beaucoup de temps, et c'est certainement un travail très fastidieux.
+
+55
+00:02:28,847 --> 00:02:31,688
+Maintenant, quel que soit le style d'évaluation que vous utilisez,
+
+56
+00:02:31,949 --> 00:02:34,572
+vous devez décider à l'avance quels seront vos critères
+
+57
+00:02:34,611 --> 00:02:37,474
+d'évaluation. Donc, en d'autres termes, exactement
+
+58
+00:02:37,514 --> 00:02:40,076
+sur quels aspects de ces réponses allez-vous
+
+59
+00:02:40,097 --> 00:02:42,662
+vous concentrer ? Pour notre cas d'utilisation particulier,
+
+60
+00:02:42,822 --> 00:02:45,429
+je me suis concentré sur trois critères d'évaluation différents.
+
+61
+00:02:46,070 --> 00:02:48,598
+Je pense d'abord, nous devrions évaluer les réponses
+
+62
+00:02:48,657 --> 00:02:51,384
+pour nous assurer que nous recevons uniquement du Python, du JSON,
+
+63
+00:02:51,506 --> 00:02:54,212
+ou une expression régulière sans aucune explication supplémentaire
+
+64
+00:02:54,252 --> 00:02:57,000
+fournie par Claude. Deuxièmement,
+
+65
+00:02:57,219 --> 00:03:00,105
+chaque fois que nous recevons ce Python, JSON ou regex, nous
+
+66
+00:03:00,126 --> 00:03:02,730
+devrions nous assurer qu'il a une syntaxe valide afin qu'il
+
+67
+00:03:02,811 --> 00:03:06,037
+n'y ait pas de fautes de frappe ou quoi que ce soit de ce genre. Et
+
+68
+00:03:06,056 --> 00:03:09,143
+enfin, nous devrions probablement faire un suivi général des tâches
+
+69
+00:03:09,503 --> 00:03:12,088
+et nous assurer que le modèle a clairement répondu
+
+70
+00:03:12,128 --> 00:03:15,155
+à la tâche de l'utilisateur et y a répondu avec un code généralement
+
+71
+00:03:15,194 --> 00:03:18,181
+précis qui ne contient pas d'erreurs majeures
+
+72
+00:03:18,320 --> 00:03:20,975
+ou de problèmes de logique. Donc, pour ces trois
+
+73
+00:03:20,996 --> 00:03:23,618
+critères d'évaluation différents, je pense que nous pouvons évaluer
+
+74
+00:03:23,639 --> 00:03:26,581
+les deux premiers avec un évaluateur de code. Donc,
+
+75
+00:03:26,622 --> 00:03:29,526
+nous pouvons évaluer le format et nous assurer que nous avons obtenu du Python,
+
+76
+00:03:29,605 --> 00:03:32,188
+du JSON ou du regex avec du code. Et
+
+77
+00:03:32,229 --> 00:03:34,771
+nous pouvons également valider la syntaxe de ce
+
+78
+00:03:34,831 --> 00:03:37,775
+code en utilisant, eh bien, du code supplémentaire. Et
+
+79
+00:03:37,794 --> 00:03:40,457
+enfin, la réponse générale et s'assurer
+
+80
+00:03:40,518 --> 00:03:43,260
+que la question de l'utilisateur a été clairement traitée,
+
+81
+00:03:43,562 --> 00:03:46,163
+cela serait plus approprié d'aborder cela par le biais d'un évaluateur de modèle
+
+82
+00:03:46,365 --> 00:03:48,939
+compte tenu de sa flexibilité. Très bien,
+
+83
+00:03:49,260 --> 00:03:51,764
+commençons par implémenter d'abord l'évaluateur de modèle
+
+84
+00:03:51,865 --> 00:03:54,508
+car c'est, croyez-le ou non, le plus facile à mettre en œuvre. Je
+
+85
+00:03:54,549 --> 00:03:57,233
+vais d'abord retourner à mon notebook. Je
+
+86
+00:03:57,312 --> 00:04:00,236
+vais trouver cette tâche à faire que nous avions préparée ici dans notre
+
+87
+00:04:00,257 --> 00:04:02,781
+fonction `run_test_case`. Et puis
+
+88
+00:04:02,920 --> 00:04:05,444
+juste au-dessus de cette cellule, j'ajouterai une nouvelle cellule avec
+
+89
+00:04:05,504 --> 00:04:09,010
+une fonction que j'appellerai `grade_by_model`. Et
+
+90
+00:04:09,070 --> 00:04:11,955
+je vais supposer que je vais passer
+
+91
+00:04:12,276 --> 00:04:14,784
+mon dictionnaire de cas de test.
+
+92
+00:04:17,610 --> 00:04:20,314
+Rappelez-vous, le dictionnaire de cas de test est essentiellement ces
+
+93
+00:04:20,353 --> 00:04:23,038
+objets ici. Chacune de ces valeurs de dataset,
+
+94
+00:04:23,379 --> 00:04:26,603
+ce sont nos cas de test. Je
+
+95
+00:04:26,624 --> 00:04:29,208
+vais également passer la sortie de notre appel de modèle d'origine. Et puis à l'intérieur
+
+96
+00:04:29,247 --> 00:04:31,771
+de celle-ci, nous allons essentiellement faire un appel
+
+97
+00:04:31,790 --> 00:04:34,355
+à un modèle et lui demander de noter la sortie. Donc,
+
+98
+00:04:34,375 --> 00:04:37,680
+pour cela, nous avons l'habitude d'écrire une requête assez longue.
+
+99
+00:04:40,625 --> 00:04:43,471
+Et encore une fois, juste pour nous faire gagner un peu de temps, je vais copier-coller
+
+100
+00:04:43,490 --> 00:04:46,937
+une requête. Alors c'est parti. Je
+
+101
+00:04:46,956 --> 00:04:49,541
+vais coller ceci. Et oui,
+
+102
+00:04:49,601 --> 00:04:52,185
+c'est un peu long, mais c'est un peu le minimum requis de
+
+103
+00:04:52,247 --> 00:04:54,833
+ce que nous voulons. Donc, cette requête
+
+104
+00:04:54,872 --> 00:04:57,536
+va définir un rôle. Elle va ensuite demander
+
+105
+00:04:57,637 --> 00:05:00,360
+très clairement au modèle d'évaluer une
+
+106
+00:05:00,521 --> 00:05:03,165
+solution générée par IA. Nous
+
+107
+00:05:03,204 --> 00:05:05,949
+allons ensuite imprimer la tâche. Nous
+
+108
+00:05:05,968 --> 00:05:08,591
+allons lister la solution qui a été générée
+
+109
+00:05:08,632 --> 00:05:11,196
+par le modèle. Et puis nous allons fournir
+
+110
+00:05:11,235 --> 00:05:14,180
+des instructions sur la façon de répondre exactement. Dans
+
+111
+00:05:14,199 --> 00:05:16,783
+ce cas particulier, je demande au modèle de me donner une liste
+
+112
+00:05:17,064 --> 00:05:19,646
+de points forts et de points faibles de la solution générée par
+
+113
+00:05:19,708 --> 00:05:22,430
+IA, ainsi que des raisons et
+
+114
+00:05:22,490 --> 00:05:25,206
+un score réel. Nous pourrions simplement demander
+
+115
+00:05:25,266 --> 00:05:27,771
+un score seul, mais si vous le faites, vous verrez
+
+116
+00:05:27,790 --> 00:05:31,237
+très souvent des scores de juste six.
+
+117
+00:05:31,257 --> 00:05:33,940
+Donc, si vous ne demandez pas de points forts ou de points faibles
+
+118
+00:05:34,060 --> 00:05:36,886
+supplémentaires ou de justification, vous obtiendrez très souvent des
+
+119
+00:05:36,946 --> 00:05:39,529
+scores moyens, car le modèle suppose, eh bien, cela
+
+120
+00:05:39,569 --> 00:05:42,714
+pourrait être mieux, pourrait être pire, nous lui donnons un six. En
+
+121
+00:05:42,754 --> 00:05:45,540
+demandant au modèle de fournir une justification, des points forts et des points faibles,
+
+122
+00:05:45,839 --> 00:05:48,483
+vous le forcez vraiment à se concentrer et à décider d'un score plus concret.
+
+123
+00:05:48,564 --> 00:05:51,161
+Donc, maintenant que
+
+124
+00:05:51,182 --> 00:05:54,105
+nous avons cette requête ici, je vais appeler
+
+125
+00:05:54,286 --> 00:05:56,848
+notre modèle de notation supplémentaire. Donc,
+
+126
+00:05:56,908 --> 00:05:59,672
+juste en dessous, je créerai à nouveau une liste de messages.
+
+127
+00:06:01,233 --> 00:06:05,737
+J'ajouterai un message utilisateur. Et
+
+128
+00:06:05,757 --> 00:06:08,261
+comme nous recevons du JSON ici, nous
+
+129
+00:06:08,281 --> 00:06:11,144
+devons une fois de plus nous assurer de l'extraire proprement en
+
+130
+00:06:11,244 --> 00:06:13,966
+utilisant un message assistant pré-rempli et une séquence d'arrêt.
+
+131
+00:06:14,007 --> 00:06:16,629
+Nous ajouterons donc un message assistant.
+
+132
+00:06:17,651 --> 00:06:21,386
+avec `json`
+
+133
+00:06:21,666 --> 00:06:24,434
+JSON, et
+
+134
+00:06:24,454 --> 00:06:29,144
+je récupère un texte d'évaluation, et
+
+135
+00:06:29,185 --> 00:06:31,971
+nous appellerons `chat_with_messages` et une séquence d'arrêt
+
+136
+00:06:33,214 --> 00:06:35,821
+ou des séquences d'arrêt, une fois de plus, la fermeture de `json`. Maintenant,
+
+137
+00:06:35,862 --> 00:06:39,584
+ce texte d'évaluation devrait être un objet JSON
+
+138
+00:06:39,605 --> 00:06:42,250
+avec cette structure ici. Je vais donc
+
+139
+00:06:42,269 --> 00:06:44,913
+le parser et le retourner. Donc, retournez
+
+140
+00:06:47,858 --> 00:06:50,603
+`json.loads` avec
+
+141
+00:06:50,783 --> 00:06:53,286
+le texte d'évaluation.
+
+142
+00:06:53,307 --> 00:06:56,151
+Ok, donc c'est notre évaluateur de modèle. C'est vraiment
+
+143
+00:06:56,232 --> 00:06:58,755
+tout ce qu'il faut pour au moins commencer. Donc, maintenant
+
+144
+00:06:58,795 --> 00:07:01,701
+nous devons nous assurer que nous appelons réellement cet évaluateur. Pour
+
+145
+00:07:01,740 --> 00:07:04,305
+appeler l'évaluateur, je vais descendre vers notre tâche à faire ici.
+
+146
+00:07:05,449 --> 00:07:07,971
+Je vais remplacer `score` par `model_grade`.
+
+147
+00:07:08,673 --> 00:07:11,235
+Et cela proviendra de notre fonction `grade_by_model`.
+
+148
+00:07:11,295 --> 00:07:13,898
+Et rappelez-vous, nous devons passer le
+
+149
+00:07:13,918 --> 00:07:16,781
+cas de test, ainsi que la sortie
+
+150
+00:07:16,800 --> 00:07:20,363
+de l'exécution réelle de la requête. Et
+
+151
+00:07:20,384 --> 00:07:23,968
+à partir de cela, nous obtiendrons un score du
+
+152
+00:07:24,007 --> 00:07:26,529
+modèle. Et
+
+153
+00:07:26,569 --> 00:07:30,233
+je vais également extraire de ce dictionnaire qui est retourné la
+
+154
+00:07:30,274 --> 00:07:35,843
+raison derrière le score. Dans
+
+155
+00:07:35,884 --> 00:07:38,726
+ce dictionnaire `model_grade` que nous retournons,
+
+156
+00:07:39,067 --> 00:07:41,790
+il y a aussi la liste des points forts et des points faibles.
+
+157
+00:07:41,932 --> 00:07:44,514
+Vous pourriez certainement les extraire si vous le souhaitez, mais
+
+158
+00:07:44,555 --> 00:07:47,619
+je vais simplement garder notre exemple un peu plus concis. Je
+
+159
+00:07:47,658 --> 00:07:50,242
+vais prendre le score et la raison et les mettre dans ce
+
+160
+00:07:50,283 --> 00:07:52,826
+dictionnaire de sortie final. Donc,
+
+161
+00:07:52,886 --> 00:07:55,769
+j'ajouterai des clés supplémentaires ici,
+
+162
+00:07:55,829 --> 00:07:58,413
+score. Oh, j'ai déjà score ici. Mon erreur.
+
+163
+00:07:58,434 --> 00:08:01,276
+Je n'en ai pas besoin, mais j'ai besoin de la raison.
+
+164
+00:08:01,317 --> 00:08:03,841
+Et cela
+
+165
+00:08:03,860 --> 00:08:06,922
+sera la raison. Ok,
+
+166
+00:08:07,002 --> 00:08:09,545
+donc ça a l'air bien. Je vais m'assurer d'exécuter
+
+167
+00:08:09,586 --> 00:08:12,610
+ces cellules. J'exécuterai celle-ci, mettrai à jour
+
+168
+00:08:12,649 --> 00:08:15,555
+`run_test_case`. Et
+
+169
+00:08:15,574 --> 00:08:18,418
+puis je relancerai mon
+
+170
+00:08:18,519 --> 00:08:21,122
+évaluation réelle. Cela prendra
+
+171
+00:08:21,182 --> 00:08:23,786
+un certain temps. Pour moi, cela prend environ 22 secondes
+
+172
+00:08:23,826 --> 00:08:26,370
+cette fois-ci. Et maintenant, si j'imprime
+
+173
+00:08:26,389 --> 00:08:28,913
+ces résultats, voyons ce que nous obtenons. Donc,
+
+174
+00:08:28,932 --> 00:08:31,456
+j'ai maintenant la sortie générée ici. Et si je fais défiler un
+
+175
+00:08:31,497 --> 00:08:34,379
+peu, je peux regarder le score
+
+176
+00:08:34,418 --> 00:08:36,980
+qui a été généré par le modèle et une raison derrière
+
+177
+00:08:37,000 --> 00:08:39,884
+ce score. Donc, dans ce cas, j'ai obtenu un huit. Ce n'est
+
+178
+00:08:39,923 --> 00:08:42,666
+pas mal. Et c'est pourquoi j'ai eu le huit. Et
+
+179
+00:08:42,686 --> 00:08:45,749
+si je continue, le suivant a obtenu un sept. Et
+
+180
+00:08:45,769 --> 00:08:48,350
+puis enfin, j'en ai eu un six. Donc, la dernière chose
+
+181
+00:08:48,370 --> 00:08:50,874
+que nous voudrions probablement faire ici est de prendre tous ces scores,
+
+182
+00:08:51,494 --> 00:08:53,996
+de les additionner, d'obtenir une moyenne, et de l'imprimer.
+
+183
+00:08:54,297 --> 00:08:56,879
+Pour obtenir un score final très objectif, afin de nous dire
+
+184
+00:08:56,918 --> 00:08:59,881
+à quel point notre requête fonctionne actuellement.
+
+185
+00:08:59,861 --> 00:09:02,464
+Donc, pour faire la moyenne de tous ces scores et imprimer
+
+186
+00:09:02,484 --> 00:09:04,986
+les résultats, je vais trouver la fonction `run_eval`
+
+187
+00:09:05,027 --> 00:09:07,969
+ici. Et je vais calculer la moyenne
+
+188
+00:09:08,169 --> 00:09:10,751
+des scores avec une compréhension
+
+189
+00:09:11,332 --> 00:09:14,475
+de `result['score']` pour
+
+190
+00:09:14,514 --> 00:09:17,018
+chaque `result` dans `results`. Et je vais encapsuler cela
+
+191
+00:09:17,057 --> 00:09:19,580
+avec un appel de fonction `mean`. Et
+
+192
+00:09:19,620 --> 00:09:22,763
+puis j'importerai la fonction `mean` du
+
+193
+00:09:22,822 --> 00:09:26,105
+package `statistics`. Une
+
+194
+00:09:26,125 --> 00:09:28,668
+dernière étape. Assurons-nous d'imprimer réellement ce score moyen. Nous
+
+195
+00:09:28,687 --> 00:09:34,109
+ferons un `print(f"average score: {average_score}")` comme ceci. Ok,
+
+196
+00:09:37,133 --> 00:09:39,634
+maintenant, je vais exécuter ce code une fois de plus pour m'assurer que tout
+
+197
+00:09:39,695 --> 00:09:42,557
+fonctionne comme prévu. Et
+
+198
+00:09:42,697 --> 00:09:45,301
+après son exécution, je vois que j'obtiens effectivement une moyenne de
+
+199
+00:09:45,400 --> 00:09:48,083
+7,33. Et encore une fois, cela nous donne
+
+200
+00:09:48,163 --> 00:09:51,407
+enfin une métrique objective réelle. Oui,
+
+201
+00:09:51,427 --> 00:09:54,450
+c'est évalué par un modèle qui peut être un peu capricieux parfois.
+
+202
+00:09:54,870 --> 00:09:57,572
+Et peut-être que nous pourrions donner de meilleures indications sur la façon de noter les choses, mais au moins
+
+203
+00:09:57,634 --> 00:10:00,235
+nous avons un score sur lequel nous pouvons commencer à nous concentrer et essayer d'améliorer.
+
+204
+00:10:00,275 --> 00:10:01,037

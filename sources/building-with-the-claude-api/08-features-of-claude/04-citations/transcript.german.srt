@@ -1,0 +1,447 @@
+1
+00:00:00,335 --> 00:00:02,918
+In der PDF-Datei, an der wir gerade gearbeitet haben, scrolle ich nach unten
+
+2
+00:00:02,938 --> 00:00:05,681
+zur untersten Seite. Und hier unten,
+
+3
+00:00:05,740 --> 00:00:08,564
+werden Sie feststellen, dass dort erwähnt wird, dass die Erdatmosphäre und die Ozeane
+
+4
+00:00:08,605 --> 00:00:11,227
+durch vulkanische Aktivität und Ausgasung entstanden sind.
+
+5
+00:00:11,747 --> 00:00:14,391
+Nun möchte ich als kleine Übung versuchen, Claude
+
+6
+00:00:14,711 --> 00:00:17,655
+eine sehr einfache Frage zu stellen. Ich möchte es fragen, wie die Erdatmosphäre
+
+7
+00:00:17,754 --> 00:00:20,378
+und die Ozeane entstanden sind. Und ich würde wahrscheinlich erwarten,
+
+8
+00:00:20,417 --> 00:00:22,960
+eine Antwort zu sehen, die so etwas wie vulkanische Aktivität
+
+9
+00:00:23,080 --> 00:00:26,144
+und Ausgasung erwähnt. Ich werde das also hier kopieren und
+
+10
+00:00:26,204 --> 00:00:29,163
+in meine Eingabeaufforderung einfügen und Claude fragen. Power,
+
+11
+00:00:29,224 --> 00:00:32,408
+Erdatmosphäre und Ozeane gebildet. Nun,
+
+12
+00:00:32,448 --> 00:00:35,072
+ich werde das jetzt ganz schnell ausführen. Und für mich zumindest
+
+13
+00:00:35,152 --> 00:00:37,774
+werde ich feststellen, dass ich im allerersten Satz hier eine
+
+14
+00:00:37,795 --> 00:00:40,378
+sehr passende Antwort erhalte. Mir wird gesagt, dass diese
+
+15
+00:00:40,439 --> 00:00:43,061
+durch vulkanische Aktivität und Ausgasung entstanden sind. Das ist
+
+16
+00:00:43,243 --> 00:00:46,087
+also genau das, was ich erwarten würde. Aber ich möchte, dass Sie sich
+
+17
+00:00:46,127 --> 00:00:48,710
+vorstellen, diese Antwort aus der Perspektive eines Benutzers zu erhalten. Wenn
+
+18
+00:00:48,729 --> 00:00:51,353
+ein Benutzer diesen generierten Text sieht, könnte er denken, dass es nur
+
+19
+00:00:51,514 --> 00:00:54,097
+Claude ist, der direkt aus dem Gedächtnis spricht. Und der
+
+20
+00:00:54,116 --> 00:00:56,820
+Benutzer versteht vielleicht nicht wirklich, dass wir tatsächlich etwas
+
+21
+00:00:56,860 --> 00:00:59,384
+zitieren. In diesem Fall ist die Quelle nicht perfekt. Sie
+
+22
+00:00:59,463 --> 00:01:02,167
+ist Wikipedia, aber zumindest ist es etwas.
+
+23
+00:01:02,148 --> 00:01:04,731
+Also wäre es wirklich fantastisch, wenn es eine Möglichkeit gäbe,
+
+24
+00:01:04,751 --> 00:01:07,436
+den Benutzer irgendwie zu informieren oder ihm zu sagen, wie
+
+25
+00:01:07,516 --> 00:01:10,040
+wir diese Informationen erhalten. Glücklicherweise hat Claude
+
+26
+00:01:10,141 --> 00:01:13,165
+Zugriff auf eine Funktion namens Zitate. Zitate
+
+27
+00:01:13,185 --> 00:01:15,769
+ermöglichen es Claude, auf eine externe Informationsquelle
+
+28
+00:01:15,789 --> 00:01:18,352
+zu verweisen und zu sagen, dass es seine Antwort
+
+29
+00:01:18,453 --> 00:01:21,037
+erhalten hat, indem es ein anderes Dokument oder eine andere Textquelle
+
+30
+00:01:21,097 --> 00:01:23,781
+eingesehen hat. Nun, ich zeige Ihnen, wie Zitate funktionieren,
+
+31
+00:01:23,881 --> 00:01:26,483
+denn wenn Sie es in Aktion sehen, werden Sie eine wirklich
+
+32
+00:01:26,504 --> 00:01:29,027
+gute Vorstellung davon haben, was vor sich geht. Ich scrolle nach oben zu
+
+33
+00:01:29,126 --> 00:01:32,010
+unserer Eingabeaufforderung hier und ich werde eine kleine Änderung
+
+34
+00:01:32,049 --> 00:01:34,753
+am ersten Block vornehmen, den wir in
+
+35
+00:01:34,772 --> 00:01:37,275
+diese Nachricht einfügen. Direkt nach dem Quellfeld füge ich
+
+36
+00:01:37,295 --> 00:01:40,399
+einen Titel hinzu: earth.pdf,
+
+37
+00:01:40,519 --> 00:01:43,621
+da dies der Name der PDF-Datei ist, die wir öffnen, und
+
+38
+00:01:43,641 --> 00:01:46,344
+ein Feld für Zitate, das ein Wörterbuch mit
+
+39
+00:01:46,465 --> 00:01:49,147
+enabled true sein wird, so.
+
+40
+00:01:50,495 --> 00:01:53,319
+Jetzt sende ich diese Anfrage erneut ab. Und
+
+41
+00:01:53,460 --> 00:01:56,305
+sehen wir mal, was wir jetzt zurückbekommen. Wir werden sehen, dass unsere Antwort
+
+42
+00:01:56,445 --> 00:01:59,251
+viel komplizierter ist als zuvor. Unser
+
+43
+00:01:59,352 --> 00:02:02,076
+Inhaltsfeld hier ist eine Liste, die einige Textblöcke enthält
+
+44
+00:02:02,117 --> 00:02:04,762
+und einige dieser Textblock-Elemente haben eine
+
+45
+00:02:04,902 --> 00:02:07,626
+Liste von Zitaten mit etwas namens Zitat-Seiten-
+
+46
+00:02:07,746 --> 00:02:10,292
+Position. Konzentrieren wir uns also genau darauf, was
+
+47
+00:02:10,353 --> 00:02:13,419
+eine Zitat-Seiten-Position ist, für einen Moment. Zeigen wir Ihnen
+
+48
+00:02:13,438 --> 00:02:16,003
+ein Diagramm. Eine Zitat-Seiten-Position
+
+49
+00:02:16,044 --> 00:02:18,590
+ist Claudes Art, uns genau zu sagen, woher es eine
+
+50
+00:02:18,689 --> 00:02:21,194
+Tatsache oder eine Information bezogen hat. Also
+
+51
+00:02:21,275 --> 00:02:23,820
+in unserem Fall haben wir eine Struktur zurückbekommen, die
+
+52
+00:02:23,860 --> 00:02:26,445
+einen zitierten Text, Dokumentindex, Dokumenttitel,
+
+53
+00:02:26,485 --> 00:02:29,230
+Startseite und Endseite enthält. Der zitierte Text ist
+
+54
+00:02:29,251 --> 00:02:32,555
+der Text aus dem Quöldokument, in unserem Fall earth.pdf,
+
+55
+00:02:33,116 --> 00:02:35,818
+der Claudes Aussage irgendwie stützt. Der
+
+56
+00:02:35,859 --> 00:02:38,662
+Dokumentindex und der Dokumenttitel sagen uns genau, woher
+
+57
+00:02:38,741 --> 00:02:41,525
+diese Aussage stammt, und die Start- und Endseite
+
+58
+00:02:41,544 --> 00:02:44,147
+sagen uns genau, woher innerhalb dieses Dokuments diese
+
+59
+00:02:44,188 --> 00:02:46,730
+Aussage stammt. Nun, die eigentliche Absicht hinter
+
+60
+00:02:46,792 --> 00:02:49,414
+dem Bereitstellen dieser Zitate ist es, Ihnen zu ermöglichen, eine Benutzeroberfläche
+
+61
+00:02:49,435 --> 00:02:52,377
+aufzubauen, die etwa so aussieht wie diese Antwort von Claude.
+
+62
+00:02:52,358 --> 00:02:55,062
+Ich habe also die Antwort, die wir gerade von Claude erhalten haben, genommen. Ich
+
+63
+00:02:55,102 --> 00:02:57,806
+habe sie wieder an Claude zurückgegeben und sie gebeten, diese
+
+64
+00:02:57,846 --> 00:03:00,670
+gesamte Antwort in einem schön formatierten Dokument darzustellen und
+
+65
+00:03:00,691 --> 00:03:03,414
+mir einige Popups für alle verschiedenen Zitate zu geben.
+
+66
+00:03:03,435 --> 00:03:06,038
+Aber jetzt, wenn ich mit der Maus über die Eins, die Zwei oder die
+
+67
+00:03:06,118 --> 00:03:08,663
+Drei fahre, sehe ich ein schön formatiertes Popup erscheinen.
+
+68
+00:03:09,022 --> 00:03:12,008
+Dieses Popup enthält alle Informationen aus diesem Zitat-
+
+69
+00:03:12,068 --> 00:03:14,771
+Seiten-Objekt. Es soll den Benutzer informieren,
+
+70
+00:03:14,912 --> 00:03:17,537
+dass Claudes Antwort hier, insbesondere dieser Satz,
+
+71
+00:03:17,576 --> 00:03:20,181
+durch ein externes Dokument informiert wird.
+
+72
+00:03:20,602 --> 00:03:24,548
+Also in diesem Fall stammt dieser Satz aus earth.pdf,
+
+73
+00:03:24,568 --> 00:03:27,111
+speziell aus Text auf den Seiten vier bis fünf,
+
+74
+00:03:27,592 --> 00:03:30,237
+und der eigentliche Text, den wir zitieren, ist "Erdatmosphäre war,"
+
+75
+00:03:30,457 --> 00:03:33,241
+usw. usw. Diese gesamte Zitate-Funktion
+
+76
+00:03:33,262 --> 00:03:36,046
+ermöglicht es Ihnen, Benutzeroberflächen wie diese zu erstellen, bei denen ein Benutzer
+
+77
+00:03:36,086 --> 00:03:38,770
+sicher sein kann, dass die von Claude präsentierten Informationen
+
+78
+00:03:38,811 --> 00:03:41,655
+aus einer tatsächlichen externen Quelle stammen. Der
+
+79
+00:03:41,715 --> 00:03:44,278
+Benutzer kann dann die Quelle einsehen und sicherstellen, dass Claude
+
+80
+00:03:44,318 --> 00:03:46,962
+die Informationen in diesem externen Dokument korrekt interpretiert.
+
+81
+00:03:47,002 --> 00:03:49,706
+Diese Zitate-Funktion ist
+
+82
+00:03:49,766 --> 00:03:52,891
+nicht nur auf PDF-Dokumente beschränkt.
+
+83
+00:03:52,872 --> 00:03:55,656
+Sie können sie auch mit reinem Text verwenden. Also
+
+84
+00:03:55,735 --> 00:03:58,719
+als sehr schnelles Beispiel, in der Zelle direkt darüber, habe ich
+
+85
+00:03:58,759 --> 00:04:01,623
+manuell Text aus dem PDF-Dokument kopiert und eingefügt
+
+86
+00:04:01,663 --> 00:04:04,467
+und ihn einer Variablen namens article_text zugewiesen.
+
+87
+00:04:04,487 --> 00:04:07,271
+Nun kann ich zurück zu der Stelle gehen, an der ich meine Anfrage stelle, hier unten, und
+
+88
+00:04:07,292 --> 00:04:10,156
+ich werde eine große Änderung an diesem Block vornehmen. Ich
+
+89
+00:04:10,175 --> 00:04:12,778
+lasse den Dokumenttyp unverändert. Ich lasse diese
+
+90
+00:04:12,838 --> 00:04:16,264
+Quelle, aber ich ändere den Typ auf Text.
+
+91
+00:04:16,283 --> 00:04:19,267
+Ich ändere den Medientyp auf text/plain,
+
+92
+00:04:19,307 --> 00:04:21,834
+und dann die Daten auf
+
+93
+00:04:21,875 --> 00:04:24,478
+article. Das ist also der Text.
+
+94
+00:04:24,499 --> 00:04:27,142
+Das war, oh, Entschuldigung, es ist article_text. Da haben wir es. Das ist also
+
+95
+00:04:27,163 --> 00:04:30,548
+der Text, den ich dieser Variablen dort oben zugewiesen habe. Ich
+
+96
+00:04:30,567 --> 00:04:33,211
+ändere dann den Titel auf, wie wäre es mit etwas
+
+97
+00:04:33,271 --> 00:04:36,437
+wie earth article, da es sich nicht mehr wirklich um eine PDF-Datei handelt.
+
+98
+00:04:36,456 --> 00:04:39,281
+Und dann kann ich enabled true mit den Zitaten darin lassen. Wenn ich das jetzt
+
+99
+00:04:39,300 --> 00:04:42,045
+erneut ausführe
+
+100
+00:04:42,064 --> 00:04:44,947
+und mir die Antwort ansehe,
+
+101
+00:04:45,569 --> 00:04:48,153
+werden wir feststellen, dass wir anstelle einer Zitat-Seiten-Position
+
+102
+00:04:48,192 --> 00:04:51,218
+jetzt eine Zitat-Chart-Position erhalten. Also
+
+103
+00:04:51,259 --> 00:04:53,802
+wird uns das eine Position innerhalb dieses großen Textblocks
+
+104
+00:04:53,843 --> 00:04:56,447
+geben, aus dem Claude zitiert. Wir können
+
+105
+00:04:56,466 --> 00:04:59,091
+dies nun verwenden, um eine sehr ähnliche Benutzeroberfläche wie die gerade gezeigte aufzubauen
+
+106
+00:04:59,112 --> 00:05:02,055
+im Browser. Also können Sie wieder aus reinem Text
+
+107
+00:05:02,096 --> 00:05:04,781
+oder PDF-Dokumenten zitieren. Beides.
+
+108
+00:05:05,041 --> 00:05:07,687
+Ich empfehle Ihnen wirklich, die Zitate-Funktion zu nutzen, wann immer
+
+109
+00:05:07,708 --> 00:05:10,233
+es wichtig ist, sicherzustellen, dass Benutzer irgendwie
+
+110
+00:05:10,374 --> 00:05:13,199
+untersuchen können, wie Claude seine Antwort aufbaut und
+
+111
+00:05:13,240 --> 00:05:15,745
+sicherzustellen, dass Claude Informationen aus einigen
+
+112
+00:05:16,086 --> 00:05:18,853
+Quöldokumenten bezieht, entweder ein PDF oder reinen Text.

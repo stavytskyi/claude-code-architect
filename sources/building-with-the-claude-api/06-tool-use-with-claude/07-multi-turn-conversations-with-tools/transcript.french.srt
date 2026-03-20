@@ -1,0 +1,767 @@
+1
+00:00:00,031 --> 00:00:02,634
+Nous avons maintenant examiné un exemple de connexion d'un seul
+
+2
+00:00:02,674 --> 00:00:05,439
+outil à Claude. Mais pour rappel, l'objectif de ce projet
+
+3
+00:00:05,559 --> 00:00:08,384
+est de connecter plusieurs outils différents à Claude. Nous voulons donc avoir trois
+
+4
+00:00:08,444 --> 00:00:11,108
+outils différents au total. Je veux réfléchir à ce qui va se passer
+
+5
+00:00:11,188 --> 00:00:13,993
+dans notre code lorsque nous connecterons trois outils différents à Claude.
+
+6
+00:00:14,253 --> 00:00:16,817
+Passons donc rapidement en revue un exemple. Imaginons que
+
+7
+00:00:16,836 --> 00:00:19,541
+nous soumettions un message utilisateur à Claude lui demandant quel
+
+8
+00:00:19,580 --> 00:00:22,184
+jour nous serons 103 jours à partir d'aujourd'hui. Maintenant,
+
+9
+00:00:22,265 --> 00:00:25,010
+pour répondre à cela, Claude doit utiliser deux outils distincts. Premièrement,
+
+10
+00:00:25,089 --> 00:00:27,794
+il doit utiliser Get Current Date Time pour savoir quelle est la date actuelle,
+
+11
+00:00:28,155 --> 00:00:30,699
+et ensuite il doit utiliser Add duration to date time pour ajouter
+
+12
+00:00:30,719 --> 00:00:33,302
+103 jours à cela. Voici donc ce qui va se passer
+
+13
+00:00:33,343 --> 00:00:36,128
+en coulisses. Initialement, Claude va immédiatement
+
+14
+00:00:36,207 --> 00:00:39,052
+nous répondre avec un bloc d'utilisation d'outil demandant
+
+15
+00:00:39,093 --> 00:00:41,616
+que nous appelions Get Current Date Time. Nous
+
+16
+00:00:41,637 --> 00:00:44,481
+appellerons cette fonction, puis nous répondrons à Claude en lui disant
+
+17
+00:00:44,500 --> 00:00:47,125
+quelle est la date actuelle. Après cela, Claude
+
+18
+00:00:47,146 --> 00:00:50,170
+se rendra compte qu'il n'a pas encore suffisamment d'informations
+
+19
+00:00:50,250 --> 00:00:52,896
+pour répondre à la question initiale de l'utilisateur. Il doit maintenant prendre
+
+20
+00:00:52,936 --> 00:00:55,500
+la date actuelle et y ajouter 103 jours.
+
+21
+00:00:56,201 --> 00:00:58,826
+Claude va donc nous répondre avec un autre bloc
+
+22
+00:00:58,886 --> 00:01:01,429
+d'utilisation d'outil distinct nous demandant d'appeler
+
+23
+00:01:01,470 --> 00:01:03,975
+Add duration to date time. Nous l'appellerons,
+
+24
+00:01:03,994 --> 00:01:06,820
+puis nous transmettrons la réponse à Claude. Et maintenant Claude
+
+25
+00:01:06,941 --> 00:01:09,686
+a suffisamment d'informations pour répondre à notre requête actuelle.
+
+26
+00:01:10,207 --> 00:01:12,712
+Voici pourquoi je vous montre cet exemple en particulier.
+
+27
+00:01:13,293 --> 00:01:15,920
+Si nous obtenons notre entrée pour notre message utilisateur initial
+
+28
+00:01:15,959 --> 00:01:18,766
+d'un utilisateur réel, comme une personne réelle, nous
+
+29
+00:01:18,805 --> 00:01:21,531
+ne pouvons pas toujours prédire exactement ce qu'ils vont demander
+
+30
+00:01:21,570 --> 00:01:24,117
+à Claude. Un utilisateur peut donc poser une requête
+
+31
+00:01:24,197 --> 00:01:27,084
+étonnante qui nécessitera plusieurs appels d'outils différents
+
+32
+00:01:27,364 --> 00:01:30,091
+pour y répondre. Donc, lorsque nous ajoutons l'appel d'outils
+
+33
+00:01:30,111 --> 00:01:32,697
+dans notre application, nous devons vraiment permettre ce type
+
+34
+00:01:32,737 --> 00:01:35,564
+de situation. Chaque fois que nous soumettons une requête à Claude,
+
+35
+00:01:35,685 --> 00:01:38,290
+nous devons supposer que Claude pourrait vouloir utiliser plusieurs
+
+36
+00:01:38,311 --> 00:01:40,816
+outils d'affilée. Et chaque fois que Claude nous répond,
+
+37
+00:01:40,956 --> 00:01:43,459
+nous devons examiner la réponse et voir si
+
+38
+00:01:43,540 --> 00:01:46,043
+Claude demande à utiliser un outil. Si ce n'est pas le cas, alors
+
+39
+00:01:46,084 --> 00:01:48,808
+nous savons que nous avons une réponse finale que nous pouvons enfin
+
+40
+00:01:48,868 --> 00:01:51,453
+livrer à notre utilisateur. Voici un exemple de pseudo-code
+
+41
+00:01:51,533 --> 00:01:54,117
+de la manière dont nous pourrions implémenter cela. Nous pourrions créer une fonction
+
+42
+00:01:54,216 --> 00:01:56,820
+appelée quelque chose comme Run Conversation qui prendrait une
+
+43
+00:01:56,881 --> 00:01:59,545
+liste initiale de messages. Ensuite, dans une boucle while,
+
+44
+00:01:59,564 --> 00:02:02,447
+nous contacterons Claude, obtiendrons une réponse.
+
+45
+00:02:02,468 --> 00:02:04,969
+Nous examinerons ensuite cette réponse. Et si Claude ne
+
+46
+00:02:05,109 --> 00:02:07,772
+demande pas d'utilisation d'outil, alors nous savons que nous avons
+
+47
+00:02:07,893 --> 00:02:11,395
+une réponse que nous sommes prêts à renvoyer à un utilisateur. Sinon,
+
+48
+00:02:11,455 --> 00:02:14,239
+si Claude souhaite utiliser un outil, nous pouvons exécuter l'outil, obtenir
+
+49
+00:02:14,258 --> 00:02:16,980
+les blocs de résultats de l'outil, les ajouter
+
+50
+00:02:17,001 --> 00:02:19,723
+dans un message utilisateur, puis exécuter Claude à nouveau,
+
+51
+00:02:19,843 --> 00:02:22,407
+toujours dans la boucle while. Dans le
+
+52
+00:02:22,567 --> 00:02:25,408
+reste de cette vidéo, nous allons passer du temps à refactoriser
+
+53
+00:02:25,489 --> 00:02:28,213
+notre notebook pour créer une fonction comme celle-ci. Nous
+
+54
+00:02:28,253 --> 00:02:31,159
+allons donc créer une fonction comme run conversation qui
+
+55
+00:02:31,180 --> 00:02:33,884
+va passer par la même série d'opérations.
+
+56
+00:02:34,786 --> 00:02:37,390
+Pour mettre en place cette fonction, nous allons cependant devoir faire
+
+57
+00:02:37,411 --> 00:02:39,975
+un peu de travail. Nous allons devoir faire un peu
+
+58
+00:02:39,996 --> 00:02:42,520
+de refactorisation de nos fonctions utilitaires add user message
+
+59
+00:02:42,820 --> 00:02:45,506
+et add assistant message, ainsi que de la fonction de chat
+
+60
+00:02:45,545 --> 00:02:48,151
+également. J'ai rassemblé une liste de toutes les choses
+
+61
+00:02:48,170 --> 00:02:50,956
+que nous allons faire dans notre notebook pour préparer la définition de
+
+62
+00:02:51,037 --> 00:02:53,662
+cette fonction run conversation. À l'étape
+
+63
+00:02:53,681 --> 00:02:56,247
+un, nous allons mettre à jour nos fonctions utilitaires add user message et
+
+64
+00:02:56,266 --> 00:02:58,852
+add assistant message afin qu'elles puissent mieux gérer
+
+65
+00:02:58,891 --> 00:03:01,456
+les blocs de messages multiples.
+
+66
+00:03:01,437 --> 00:03:04,020
+Rappelez-vous que lorsque nous commencerons à travailler avec des outils, nous
+
+67
+00:03:04,061 --> 00:03:06,884
+recevrons des réponses de Claude qui pourraient avoir plusieurs
+
+68
+00:03:06,905 --> 00:03:09,729
+blocs différents à l'intérieur. Et actuellement, nos fonctions
+
+69
+00:03:10,110 --> 00:03:12,834
+utilitaires add user message et add assistant message sont
+
+70
+00:03:12,913 --> 00:03:15,478
+entièrement configurées, supposant toujours que nous travaillons toujours avec
+
+71
+00:03:15,557 --> 00:03:18,263
+un bloc de texte brut et rien d'autre. Donc,
+
+72
+00:03:18,282 --> 00:03:20,887
+prenons soin de cela dans notre notebook tout de suite. De retour
+
+73
+00:03:20,926 --> 00:03:23,430
+ici, je suis toujours dans le même notebook sur lequel nous travaillons.
+
+74
+00:03:23,510 --> 00:03:26,054
+J'ai juste supprimé quelques cellules en bas qui
+
+75
+00:03:26,115 --> 00:03:28,818
+cont تھیں۔ des exemples d'appels d'outils, juste pour que vous puissiez mieux voir
+
+76
+00:03:28,859 --> 00:03:31,411
+ce que je fais à l'écran. Très bien, je vais donc
+
+77
+00:03:31,450 --> 00:03:33,975
+développer la cellule des fonctions utilitaires. Je vais
+
+78
+00:03:34,036 --> 00:03:36,861
+trouver add user message et add assistant message. Donc,
+
+79
+00:03:36,921 --> 00:03:39,425
+encore une fois, actuellement nous supposons que nous recevons toujours
+
+80
+00:03:39,787 --> 00:03:42,451
+un bout de texte et que nous l'attribuons directement à la propriété
+
+81
+00:03:42,491 --> 00:03:45,497
+content. Nous voulons donc maintenant permettre un peu plus de flexibilité
+
+82
+00:03:45,538 --> 00:03:48,082
+ici. Voici donc comment nous allons procéder.
+
+83
+00:03:48,062 --> 00:03:50,906
+En haut de la cellule, je vais ajouter une importation de
+
+84
+00:03:50,925 --> 00:03:53,830
+Anthropic.types. J'importerai message.
+
+85
+00:03:55,091 --> 00:03:57,593
+Ensuite, je vais renommer le deuxième argument ici. Au lieu
+
+86
+00:03:57,633 --> 00:04:00,858
+de text, je vais l'appeler message. Je
+
+87
+00:04:00,978 --> 00:04:03,961
+vais développer ce dictionnaire comme
+
+88
+00:04:04,021 --> 00:04:07,004
+ceci. Et je vais mettre à jour text
+
+89
+00:04:07,645 --> 00:04:10,248
+pour qu'il devienne message.content si
+
+90
+00:04:11,229 --> 00:04:14,614
+isinstance(message, Message) sinon message
+
+91
+00:04:17,276 --> 00:04:21,420
+sinon message
+
+92
+00:04:21,500 --> 00:04:24,024
+assistant message aussi. Donc ici,
+
+93
+00:04:24,043 --> 00:04:26,627
+je vais renommer cela en message. Je vais
+
+94
+00:04:26,668 --> 00:04:29,451
+développer le dictionnaire. Et ensuite, pour gagner du temps,
+
+95
+00:04:29,612 --> 00:04:32,134
+je copierai cette instruction juste là, ici.
+
+96
+00:04:32,154 --> 00:04:34,879
+Très bien, je vais donc relancer la cellule et
+
+97
+00:04:34,899 --> 00:04:38,064
+je vais vous montrer ce que cette refactorisation va faire pour nous. Donc,
+
+98
+00:04:38,163 --> 00:04:40,891
+ici, je vais ajouter un petit
+
+99
+00:04:41,012 --> 00:04:43,595
+exemple d'appel comme ceci. Donc
+
+100
+00:04:43,636 --> 00:04:46,319
+je demande juste à Claude d'afficher l'heure actuelle au format
+
+101
+00:04:46,459 --> 00:04:49,341
+minutes secondes. Et je fournis notre outil get current daytime.
+
+102
+00:04:49,541 --> 00:04:52,485
+Ensuite, j'afficherai le message ou la réponse
+
+103
+00:04:52,526 --> 00:04:55,670
+que nous recevons. Donc, si j'exécute cela, nous verrons que nous recevons le message habituel
+
+104
+00:04:55,850 --> 00:04:58,392
+comme ceci. Et à l'intérieur
+
+105
+00:04:58,593 --> 00:05:01,495
+se trouve la propriété content qui contient à la fois un bloc texte et un bloc
+
+106
+00:05:01,596 --> 00:05:04,319
+d'utilisation d'outil. Donc, maintenant, pour ajouter facilement ceci
+
+107
+00:05:04,379 --> 00:05:06,942
+à mon historique de messages en tant que message assistant,
+
+108
+00:05:07,463 --> 00:05:10,451
+j'appellerais Add Assistant Message
+
+109
+00:05:11,132 --> 00:05:13,877
+with Messages, et ensuite je peux maintenant y mettre toute
+
+110
+00:05:13,958 --> 00:05:16,704
+cette réponse, tout le message que je viens de recevoir. Donc,
+
+111
+00:05:16,744 --> 00:05:19,730
+j'appellerai cela puis j'afficherai Messages
+
+112
+00:05:19,750 --> 00:05:22,314
+dans la cellule suivante. Et voilà.
+
+113
+00:05:22,334 --> 00:05:25,646
+J'ai mon historique de messages complet qui se construit. Une
+
+114
+00:05:25,687 --> 00:05:30,314
+autre façon dont je pourrais l'exécuter est d'y mettre response.content,
+
+115
+00:05:30,494 --> 00:05:33,458
+comme ceci. Cela fonctionnera tout aussi bien. Donc, si je fais cela, et
+
+116
+00:05:33,478 --> 00:05:36,240
+ensuite que j'affiche messages, j'obtiens toujours la bonne chose. Et
+
+117
+00:05:36,261 --> 00:05:39,084
+ensuite, bien sûr, si je veux, je pourrais toujours y mettre une chaîne
+
+118
+00:05:39,125 --> 00:05:42,769
+de caractères brute comme celle-ci. Et
+
+119
+00:05:42,829 --> 00:05:45,384
+afficher messages. Et nous verrons que oui,
+
+120
+00:05:45,403 --> 00:05:48,007
+l'historique des réponses se construit toujours. Nous avons donc maintenant une fonction
+
+121
+00:05:48,067 --> 00:05:50,589
+beaucoup plus flexible dans add
+
+122
+00:05:50,709 --> 00:05:53,233
+user message et add assistant message. Nous pouvons y mettre une
+
+123
+00:05:53,372 --> 00:05:55,956
+chaîne de caractères brute ou une liste de blocs ou un message entier
+
+124
+00:05:55,995 --> 00:05:58,598
+et cela décomposera la chose pour nous. Cela va
+
+125
+00:05:58,639 --> 00:06:01,461
+faciliter beaucoup la gestion d'un message qui contient des blocs d'utilisation d'outils
+
+126
+00:06:01,622 --> 00:06:04,365
+à l'intérieur. Passons à l'étape deux de notre refactorisation.
+
+127
+00:06:04,406 --> 00:06:07,048
+Nous allons mettre à jour la fonction de chat pour qu'elle reçoive une liste de schémas d'outils. Et nous
+
+128
+00:06:07,088 --> 00:06:09,591
+prendrons cette liste de schémas et la transmettrons à l'appel
+
+129
+00:06:09,651 --> 00:06:12,375
+de la fonction create de messages du client. En outre,
+
+130
+00:06:15,317 --> 00:06:18,182
+depuis la fonction de chat, nous ne retournerons plus de texte brut
+
+131
+00:06:18,242 --> 00:06:20,805
+du premier bloc qui se trouve dans
+
+132
+00:06:20,846 --> 00:06:23,649
+le message assistant. Au lieu de cela, nous retournerons l'intégralité du
+
+133
+00:06:23,730 --> 00:06:26,434
+message que nous avons reçu de Claude. Encore une fois, cela
+
+134
+00:06:26,473 --> 00:06:29,257
+est parce que nous anticipons maintenant des réponses de Claude
+
+135
+00:06:29,278 --> 00:06:32,081
+qui contiennent plusieurs blocs. Et actuellement,
+
+136
+00:06:32,182 --> 00:06:34,846
+notre fonction de chat suppose toujours que nous recevons toujours
+
+137
+00:06:34,946 --> 00:06:37,649
+un seul bloc, juste un seul bloc de texte
+
+138
+00:06:37,689 --> 00:06:40,309
+et rien d'autre. Donc, de retour ici,
+
+139
+00:06:40,488 --> 00:06:44,112
+voici la fonction de chat. Je vais ajouter des outils.
+
+140
+00:06:45,014 --> 00:06:47,718
+Ils seront par défaut à none. Et ensuite, nous allons le
+
+141
+00:06:47,737 --> 00:06:50,240
+connecter de la même manière que nous l'avons fait pour system ici. Donc, nous dirons
+
+142
+00:06:50,461 --> 00:06:53,345
+s'il y a des outils qui ont été passés, nous
+
+143
+00:06:53,365 --> 00:06:56,608
+les ajouterons en tant que paramètre tools. Ensuite,
+
+144
+00:06:56,709 --> 00:06:59,411
+je vais descendre à l'instruction de retour. Donc, ici,
+
+145
+00:06:59,471 --> 00:07:02,254
+comme je l'ai mentionné il y a un instant, notre
+
+146
+00:07:02,295 --> 00:07:04,817
+fonction de chat est actuellement configurée pour supposer que nous recevrons toujours
+
+147
+00:07:04,877 --> 00:07:07,600
+un seul bloc de Claude, et que le bloc
+
+148
+00:07:07,639 --> 00:07:10,201
+sera toujours un bloc de texte. C'est pourquoi nous avons ce code
+
+149
+00:07:10,221 --> 00:07:12,963
+ici. Nous faisons une très grande supposition que nous recevons toujours
+
+150
+00:07:13,024 --> 00:07:15,747
+ce seul bloc et qu'il contiendra toujours
+
+151
+00:07:15,786 --> 00:07:18,389
+du texte. Parce que nous utilisons maintenant des outils,
+
+152
+00:07:18,449 --> 00:07:20,951
+ce n'est plus le cas. Nous pourrions
+
+153
+00:07:20,992 --> 00:07:23,613
+recevoir un message qui contient plusieurs blocs, donc
+
+154
+00:07:23,634 --> 00:07:26,375
+plusieurs entrées dans cette liste content. Une
+
+155
+00:07:26,396 --> 00:07:28,959
+d'entre elles pourrait être un bloc texte, mais nous n'avons pas nécessairement
+
+156
+00:07:28,999 --> 00:07:31,742
+cette garantie. Donc, plutôt que de faire toujours
+
+157
+00:07:31,783 --> 00:07:34,408
+cette supposition, je vais maintenant retourner l'intégralité du
+
+158
+00:07:34,468 --> 00:07:37,113
+message. Ce sera un peu moins pratique
+
+159
+00:07:37,173 --> 00:07:39,779
+pour nous car maintenant si nous voulons accéder au texte,
+
+160
+00:07:40,060 --> 00:07:42,745
+nous devrons faire un peu plus de travail, mais c'est certainement beaucoup
+
+161
+00:07:42,786 --> 00:07:45,632
+plus sûr car encore une fois, cela reflète vraiment la réalité.
+
+162
+00:07:45,612 --> 00:07:48,315
+Ok, c'est fait.
+
+163
+00:07:48,336 --> 00:07:51,160
+Donc, dans le même ordre d'idées, nous allons maintenant
+
+164
+00:07:51,259 --> 00:07:54,285
+ajouter une petite fonction utilitaire. Nous allons l'appeler text
+
+165
+00:07:54,425 --> 00:07:57,048
+from message. Et le but ici est d'examiner
+
+166
+00:07:57,088 --> 00:07:59,612
+un message, d'examiner tous les blocs, de trouver tous
+
+167
+00:07:59,653 --> 00:08:02,697
+les blocs texte, et d'en extraire simplement le texte. Donc,
+
+168
+00:08:02,737 --> 00:08:05,300
+cela remplace en quelque sorte la fonctionnalité que nous venons de supprimer.
+
+169
+00:08:05,701 --> 00:08:08,305
+Cela rendra beaucoup plus facile d'extraire tout le texte
+
+170
+00:08:08,346 --> 00:08:10,916
+d'un message donné. Je vais donc ajouter cette
+
+171
+00:08:10,956 --> 00:08:13,682
+fonction utilitaire juste en dessous de chat. Je
+
+172
+00:08:13,721 --> 00:08:16,728
+l'appellerai text from message. Elle
+
+173
+00:08:16,747 --> 00:08:19,291
+recevra un message. Et à l'intérieur,
+
+174
+00:08:19,312 --> 00:08:22,057
+je retournerai un nouveau log nouvelle ligne qui
+
+175
+00:08:22,117 --> 00:08:25,444
+rejoindra une compréhension avec
+
+176
+00:08:25,504 --> 00:08:28,343
+block.text.pour block dans
+
+177
+00:08:28,884 --> 00:08:31,968
+message.content si block.type
+
+178
+00:08:32,469 --> 00:08:35,331
+est égal à text. Donc,
+
+179
+00:08:35,371 --> 00:08:37,934
+cela examinera tous les différents blocs à l'intérieur
+
+180
+00:08:37,955 --> 00:08:40,738
+d'un message. Et si le bloc est un bloc texte,
+
+181
+00:08:40,758 --> 00:08:43,461
+alors nous extrairons simplement le texte du bloc et
+
+182
+00:08:43,480 --> 00:08:46,203
+rejoindrons tout le texte des blocs et le retournerons. Donc,
+
+183
+00:08:46,244 --> 00:08:48,746
+encore une fois, juste une fonction utilitaire pour faciliter un peu
+
+184
+00:08:48,807 --> 00:08:51,629
+l'extraction de tout le texte d'un message particulier.
+
+185
+00:08:51,610 --> 00:08:54,157
+Très bien, nous avons donc réglé la plupart de notre refactorisation. Donc,
+
+186
+00:08:54,177 --> 00:08:56,803
+maintenant, la dernière étape, que nous allons régler dans un instant, est
+
+187
+00:08:56,965 --> 00:08:59,471
+d'ajouter la prise en charge de plusieurs appels d'outils dans une
+
+188
+00:08:59,552 --> 00:09:02,379
+seule conversation. Donc, essentiellement, nous devons implémenter
+
+189
+00:09:02,480 --> 00:09:05,047
+une fonction comme celle-ci. Nous devons créer une fonction qui
+
+190
+00:09:05,067 --> 00:09:07,573
+prendra la liste des messages, puis continuera d'appeler
+
+191
+00:09:07,634 --> 00:09:10,181
+Claude jusqu'à ce que nous recevions un signe que Claude ne
+
+192
+00:09:10,240 --> 00:09:11,745
+veut plus appeler d'outil.

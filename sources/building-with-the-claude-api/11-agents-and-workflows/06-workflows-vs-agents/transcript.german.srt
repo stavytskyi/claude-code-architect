@@ -1,0 +1,167 @@
+1
+00:00:00,031 --> 00:00:02,633
+Lassen Sie uns mit einem Vergleich und Kontrast einiger
+
+2
+00:00:02,673 --> 00:00:05,418
+unterschiedlicher Aspekte von Workflows und Agenten abschließen. Zuerst
+
+3
+00:00:05,618 --> 00:00:08,262
+erinnern wir uns, dass Workflows eine vordefinierte Reihe von Aufrufen
+
+4
+00:00:08,481 --> 00:00:11,185
+an Claude sind. Wir verwenden Workflows oft, wenn wir eine gute Vorstellung
+
+5
+00:00:11,285 --> 00:00:13,888
+von der genauen Schrittfolge haben, die zur Erledigung
+
+6
+00:00:13,909 --> 00:00:16,672
+einer Aufgabe erforderlich ist. Mit Agenten hingegen haben wir
+
+7
+00:00:16,693 --> 00:00:19,536
+keine genaue Vorstellung davon, welche Aufgabe bereitgestellt wird, also
+
+8
+00:00:19,577 --> 00:00:22,300
+stellen wir stattdessen einen soliden Satz von Basistools
+
+9
+00:00:22,620 --> 00:00:25,283
+zur Verfügung und erwarten, dass Claude diese Tools zur Erledigung
+
+10
+00:00:25,303 --> 00:00:28,147
+einer gegebenen Aufgabe kombiniert. Ihnen ist vielleicht aufgefallen, dass ein gemeinsames
+
+11
+00:00:28,187 --> 00:00:30,751
+Thema bei Workflows ist, dass wir eine große Aufgabe nehmen
+
+12
+00:00:30,890 --> 00:00:33,715
+und sie in viel kleinere Aufgaben zerlegen. Jede
+
+13
+00:00:33,734 --> 00:00:36,598
+dieser kleineren Aufgaben ist spezifischer, was
+
+14
+00:00:36,658 --> 00:00:39,902
+es Claude ermöglicht, sich auf einen Bereich nach dem anderen zu konzentrieren. Diese
+
+15
+00:00:40,023 --> 00:00:42,707
+erhöhte Konzentration führt im Allgemeinen zu einer höheren Genauigkeit
+
+16
+00:00:42,767 --> 00:00:45,429
+bei der Erledigung einer Aufgabe im Vergleich zu Agenten.
+
+17
+00:00:46,091 --> 00:00:49,094
+Da wir die genaue Schrittfolge kennen, die ein Workflow ausführt,
+
+18
+00:00:49,414 --> 00:00:52,279
+sind sie auch wesentlich einfacher zu testen und zu bewerten.
+
+19
+00:00:52,850 --> 00:00:55,412
+Bei Agenten sind wir nicht an eine Reihe von
+
+20
+00:00:55,472 --> 00:00:58,137
+fest definierten Schritten gebunden. Stattdessen kann Claude
+
+21
+00:00:58,176 --> 00:01:00,719
+kreativ herausfinden, wie es mit einer Vielzahl
+
+22
+00:01:00,740 --> 00:01:03,304
+von Herausforderungen umgeht. Zusammen mit dieser Flexibilität
+
+23
+00:01:03,344 --> 00:01:06,328
+erhalten wir auch Flexibilität im Benutzererlebnis. Während
+
+24
+00:01:06,408 --> 00:01:09,210
+Workflows eine sehr bestimmte Eingabesatz erwarten,
+
+25
+00:01:09,691 --> 00:01:12,295
+können Agenten ihre eigenen Eingaben basierend auf den vom
+
+26
+00:01:12,376 --> 00:01:15,179
+Benutzer erhaltenen Abfragen erstellen, und Agenten können den Benutzer auch
+
+27
+00:01:15,299 --> 00:01:18,085
+um weitere Eingaben bitten, wenn dies erforderlich ist. Der Nachteil
+
+28
+00:01:18,105 --> 00:01:21,013
+von Agenten ist, dass sie im Allgemeinen eine niedrigere Erfolgsquote
+
+29
+00:01:21,052 --> 00:01:23,718
+bei der Aufgabenbewältigung haben im Vergleich zu Workflows, weil
+
+30
+00:01:23,739 --> 00:01:26,344
+wir so viel Arbeit an Claude delegieren. Zusätzlich
+
+31
+00:01:26,385 --> 00:01:29,010
+sind sie auch schwieriger zu testen und zu bewerten,
+
+32
+00:01:29,412 --> 00:01:32,097
+da wir oft keine gute Vorstellung davon haben, welche Schrittfolge
+
+33
+00:01:32,197 --> 00:01:35,444
+ein Agent zur Erledigung einer gegebenen Aufgabe ausführen wird.
+
+34
+00:01:35,424 --> 00:01:38,248
+Letztendlich sind Agenten wirklich interessant,
+
+35
+00:01:38,509 --> 00:01:41,212
+aber denken Sie daran, Ihr Hauptziel als Ingenieur ist
+
+36
+00:01:41,272 --> 00:01:44,115
+es, Probleme zuverlässig zu lösen. Benutzer
+
+37
+00:01:44,236 --> 00:01:47,040
+kümmern sich wahrscheinlich nicht darum, dass Sie einen schicken Agenten erstellt haben. Sie
+
+38
+00:01:47,079 --> 00:01:49,602
+wollen wirklich nur ein Produkt, das 100 %
+
+39
+00:01:49,643 --> 00:01:52,146
+der Zeit funktioniert. Mit diesem im Hinterkopf ist die allgemeine
+
+40
+00:01:52,186 --> 00:01:55,269
+Empfehlung, immer die Implementierung von Workflows zu bevorzugen,
+
+41
+00:01:55,290 --> 00:01:58,013
+wo immer möglich, und nur auf Agenten zurückzugreifen, wenn
+
+42
+00:01:58,033 --> 00:01:59,474
+diese wirklich erforderlich sind.

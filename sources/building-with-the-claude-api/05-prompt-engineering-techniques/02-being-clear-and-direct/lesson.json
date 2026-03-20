@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Prompt engineering techniques",
+  "section_index": 5,
+  "lesson_number": 25,
+  "lesson_index_in_section": 2,
+  "title": "Being clear and direct",
+  "lesson_type": "video",
+  "lesson_id": "287744",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287744",
+  "saved_at": "2026-03-19T18:15:57.480Z",
+  "media_id": "5Y4oj2lw",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "The first line of your prompt is the most important part of your entire request. This is where you set the stage for everything that follows, and getting it right can dramatically improve your results. Being Clear and Direct When crafting that crucial first line, you want to focus on two key principles: clarity and directness. This means using simple language that leaves no room for ambiguity about what you want Claude to do. Clear Communication Being \"clear\" means: Use simple language that anyo",
+  "video": {
+    "duration": 125,
+    "poster": "https://cdn.jwplayer.com/v2/media/5Y4oj2lw/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/hFtx0aN7.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/k9uDv0e1.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/43GWjyrI.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/us8xaMsg.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/TeMIBInY.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/oFjPnBLV.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/sfDYDAVg.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/5Y4oj2lw-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/5Y4oj2lw.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/5Y4oj2lw-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 2259556
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/5Y4oj2lw-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 2585251
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/5Y4oj2lw-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 3086096
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/5Y4oj2lw-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 4541645
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/5Y4oj2lw-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 1779228
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/5Y4oj2lw-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 6754232
+      }
+    ]
+  }
+}

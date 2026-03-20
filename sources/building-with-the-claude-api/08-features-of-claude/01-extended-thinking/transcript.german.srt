@@ -1,0 +1,595 @@
+1
+00:00:00,031 --> 00:00:02,935
+Lassen Sie uns eine der fortschrittlicheren Funktionen von Claude untersuchen,
+
+2
+00:00:03,136 --> 00:00:05,780
+bekannt als erweitertes Denken. Erweitertes Denken
+
+3
+00:00:05,820 --> 00:00:08,464
+gibt Claude Zeit, über die Anfrage des Benutzers nachzudenken, bevor
+
+4
+00:00:08,564 --> 00:00:11,247
+es eine endgültige Antwort generiert. In vielen Chat-
+
+5
+00:00:11,327 --> 00:00:13,891
+UIs wird dies als separater Denkprozess angezeigt, den
+
+6
+00:00:13,992 --> 00:00:16,655
+der Benutzer optional einsehen kann, um
+
+7
+00:00:16,675 --> 00:00:19,760
+eine bessere Vorstellung davon zu bekommen, wie Claude an sein Problem herangeht.
+
+8
+00:00:20,045 --> 00:00:22,669
+Generell ermöglicht die Aktivierung des erweiterten Denkens, dass
+
+9
+00:00:22,748 --> 00:00:25,373
+Claude komplexere Aufgaben mit größerer Genauigkeit bewältigen kann,
+
+10
+00:00:25,413 --> 00:00:28,518
+aber es gibt hier einige größere Kompromisse. Sie
+
+11
+00:00:28,557 --> 00:00:31,080
+werden für Tokens berechnet, die von Claude während
+
+12
+00:00:31,120 --> 00:00:33,704
+der Denkphase generiert werden, und die Phase selbst dauert
+
+13
+00:00:33,825 --> 00:00:36,488
+einige Zeit, um abgeschlossen zu werden. Mit erhöhter
+
+14
+00:00:36,590 --> 00:00:39,173
+Intelligenz kommen also erhöhte Kosten und
+
+15
+00:00:39,192 --> 00:00:41,987
+es gibt auch eine erhöhte Latenz. Ein
+
+16
+00:00:42,027 --> 00:00:44,530
+häufiges Problem beim erweiterten Denken ist die Entscheidung,
+
+17
+00:00:44,549 --> 00:00:47,093
+wann es aktiviert werden soll. Und die Antwort darauf ist wirklich einfach.
+
+18
+00:00:47,253 --> 00:00:50,276
+Sie verlassen sich auf Ihre Prompt-Evaluierungen. Sie
+
+19
+00:00:50,317 --> 00:00:52,819
+schreiben also einen Prompt. Sie führen eine
+
+20
+00:00:52,939 --> 00:00:55,462
+Evaluierung dafür durch. Und wenn die Genauigkeit nicht dort ist,
+
+21
+00:00:55,481 --> 00:00:58,005
+wo Sie sie haben möchten, und Sie bereits viel Mühe
+
+22
+00:00:58,045 --> 00:01:00,927
+in die Verbesserung Ihres Prompts gesteckt haben, dann
+
+23
+00:01:00,987 --> 00:01:03,631
+ist es an der Zeit, die Aktivierung des erweiterten Denkens in Erwägung zu ziehen.
+
+24
+00:01:03,932 --> 00:01:06,954
+Die Verwendung des erweiterten Denkens ist ziemlich einfach. Denken Sie daran,
+
+25
+00:01:07,034 --> 00:01:09,597
+wenn wir Claude normalerweise verwenden, senden wir eine Benutzernachricht,
+
+26
+00:01:09,617 --> 00:01:12,141
+die einen Textblock enthalten kann. Und dann erhalten wir
+
+27
+00:01:12,281 --> 00:01:15,528
+eine Assistentennachricht zurück, die ebenfalls einen Textblock enthält. Wenn
+
+28
+00:01:15,569 --> 00:01:18,135
+wir das erweiterte Denken aktivieren, wird die Antwort, die wir erhalten,
+
+29
+00:01:18,174 --> 00:01:20,719
+einen neuen Blocktyp enthalten, den
+
+30
+00:01:20,739 --> 00:01:23,587
+wir noch nicht gesehen haben, namens Denkblock.
+
+31
+00:01:23,606 --> 00:01:26,393
+Innerhalb dieses Denkblocks befindet sich der Text, der generiert wurde,
+
+32
+00:01:26,433 --> 00:01:29,028
+während Claude nachgedacht hat. Es gibt etwas wirklich
+
+33
+00:01:29,048 --> 00:01:31,632
+Interessantes an diesem Denkblock, das ich Ihnen sofort
+
+34
+00:01:31,674 --> 00:01:34,338
+zeigen möchte, da Sie es sehr schnell sehen werden, sobald
+
+35
+00:01:34,379 --> 00:01:36,944
+Sie Code schreiben und Anfragen stellen
+
+36
+00:01:37,043 --> 00:01:39,629
+mit aktiviertem erweiterten Denken. Auf der rechten Seite
+
+37
+00:01:39,748 --> 00:01:42,515
+habe ich ein Beispiel für eine Assistentennachricht, die einen Denkblock
+
+38
+00:01:42,555 --> 00:01:45,159
+und einen Textblock enthält. Im Denkblock
+
+39
+00:01:45,198 --> 00:01:47,721
+werden Sie feststellen, dass es etwas namens Signatur gibt. Die
+
+40
+00:01:47,762 --> 00:01:50,265
+Signatur ist ein kryptografisches Token, und hier ist, was sie tut.
+
+41
+00:01:50,305 --> 00:01:52,929
+Wenn Sie diese Nachricht nehmen und sie zukünftig
+
+42
+00:01:52,989 --> 00:01:55,531
+als Teil der Konversation an Claude zurücksenden möchten,
+
+43
+00:01:55,992 --> 00:01:58,816
+möchte Claude sicherstellen, dass Sie den Text
+
+44
+00:01:58,896 --> 00:02:01,620
+im Denkblock in keiner Weise verändert haben. Die Signatur wird
+
+45
+00:02:01,780 --> 00:02:04,403
+verwendet, um sicherzustellen, dass Sie den Text nicht geändert haben.
+
+46
+00:02:04,382 --> 00:02:06,947
+Claude möchte nicht, dass Sie diesen Text ändern, da er
+
+47
+00:02:07,007 --> 00:02:09,631
+sehr stark bei der Generierung von Antworten herangezogen wird.
+
+48
+00:02:10,231 --> 00:02:12,836
+Und wenn Entwicklern erlaubt wäre, diesen Text zu ändern, könnten
+
+49
+00:02:12,876 --> 00:02:15,419
+sie Claude möglicherweise in eine unsichere
+
+50
+00:02:15,439 --> 00:02:18,044
+Richtung lenken. Es gibt noch einen weiteren Aspekt des Denkens,
+
+51
+00:02:18,084 --> 00:02:20,608
+der mit dieser Idee zusammenhängt. In einigen Fällen
+
+52
+00:02:20,647 --> 00:02:23,692
+erhalten Sie möglicherweise einen Denkblock mit dem Feld "redacted"
+
+53
+00:02:23,752 --> 00:02:26,776
+content ohne jeglichen Denkartikeln. Dies
+
+54
+00:02:26,836 --> 00:02:29,461
+geschieht immer dann, wenn Claude Denkartikel generiert, die
+
+55
+00:02:29,480 --> 00:02:32,145
+von einem internen Sicherheitssystem markiert werden.
+
+56
+00:02:32,125 --> 00:02:34,789
+Der redigierte Inhalt ist der tatsächliche Denkartikel,
+
+57
+00:02:34,990 --> 00:02:37,615
+aber in vollständig verschlüsselter Form. Er wird Ihnen
+
+58
+00:02:37,655 --> 00:02:40,219
+zur Verfügung gestellt, damit Sie die vollständige Nachricht zukünftig an Claude
+
+59
+00:02:40,280 --> 00:02:43,104
+als Teil einer Konversation zurückgeben können, ohne dass Claude
+
+60
+00:02:43,286 --> 00:02:45,991
+den Kontext seines vorherigen Denkens verliert. Um
+
+61
+00:02:46,031 --> 00:02:48,556
+das erweiterte Denken wirklich zu verstehen, müssen wir ein wenig
+
+62
+00:02:48,575 --> 00:02:51,501
+Code schreiben. Gehen wir also zurück zu unseren Jupyter Notebooks.
+
+63
+00:02:51,480 --> 00:02:54,224
+Ich habe ein neues Notebook namens 001 Thinking erstellt.
+
+64
+00:02:54,725 --> 00:02:57,248
+Auch hier gibt es viel von dem ähnlichen Code, mit dem wir
+
+65
+00:02:57,269 --> 00:02:59,893
+im Laufe des Kurses gearbeitet haben, aber ich habe ein oder zwei sehr spezielle
+
+66
+00:02:59,932 --> 00:03:02,676
+Dinge hinzugefügt. Ich ermutige Sie daher, dieses Notebook herunterzuladen.
+
+67
+00:03:02,777 --> 00:03:05,542
+Es ist an diese Vorlesung angehängt. Um das Denken
+
+68
+00:03:05,562 --> 00:03:08,104
+zu aktivieren, müssen wir unsere Chat-Funktion finden. Wir
+
+69
+00:03:08,125 --> 00:03:10,669
+werden zusätzliche Argumente an die Chat-Funktion übergeben,
+
+70
+00:03:10,930 --> 00:03:14,033
+die schließlich in dieses Params-Objekt eingefügt werden. Also
+
+71
+00:03:14,074 --> 00:03:17,276
+füge ich Thinking ein. mit
+
+72
+00:03:17,396 --> 00:03:20,502
+einem Standardwert von False und dann ein Thinking-Budget
+
+73
+00:03:20,662 --> 00:03:23,566
+von 1024. Das Denkbudget
+
+74
+00:03:23,626 --> 00:03:26,389
+ist die Anzahl der Tokens, die wir Claude zur Verfügung stellen möchten,
+
+75
+00:03:26,408 --> 00:03:28,932
+um einen Denkteil der Antwort zu generieren.
+
+76
+00:03:28,953 --> 00:03:31,937
+Der Mindestwert hier ist 1024,
+
+77
+00:03:32,076 --> 00:03:34,719
+daher kann kein Denkbudget kleiner als
+
+78
+00:03:34,741 --> 00:03:37,245
+1024 sein. Es ist durchaus möglich, dass Claude
+
+79
+00:03:37,264 --> 00:03:39,971
+nicht 1024 Tokens für das Denken aufwendet,
+
+80
+00:03:40,292 --> 00:03:43,076
+aber dies ist wieder das Minimum, das wir als Budget angeben können.
+
+81
+00:03:43,518 --> 00:03:46,223
+Es gibt noch eine weitere sehr wichtige Tatsache, die Sie in Bezug auf
+
+82
+00:03:46,243 --> 00:03:48,750
+das Denkbudget verstehen müssen. Und das ist, dass Max Tokens
+
+83
+00:03:49,069 --> 00:03:51,635
+größer sein muss als Ihr Denkbudget. Also
+
+84
+00:03:51,675 --> 00:03:54,842
+muss zum Beispiel, wenn wir ein Denkbudget von 1024 haben, Max Tokens
+
+85
+00:03:54,883 --> 00:03:57,468
+mindestens 1025 betragen. Und
+
+86
+00:03:57,508 --> 00:04:00,094
+das lässt nur ein Token übrig, um
+
+87
+00:04:00,155 --> 00:04:02,740
+tatsächlich Text zu generieren. Normalerweise möchten Sie also
+
+88
+00:04:02,780 --> 00:04:05,727
+einen Max Tokens-Wert haben, der im Allgemeinen
+
+88
+00:04:05,787 --> 00:04:08,372
+signifikant größer ist als Ihr Denkbudget. Also
+
+89
+00:04:08,432 --> 00:04:11,355
+werde ich in meinem Fall meine Max Tokens auf
+
+90
+00:04:11,376 --> 00:04:14,319
+4000 erhöhen. Und jetzt habe ich einen ziemlich großen Puffer. Das
+
+91
+00:04:14,379 --> 00:04:16,923
+bedeutet, dass ich eine Antwort generieren kann, die
+
+92
+00:04:16,942 --> 00:04:19,526
+1000 Tokens für das Denken zugewiesen hat, und
+
+93
+00:04:19,545 --> 00:04:22,149
+dann können 3000 verbleibende Tokens
+
+94
+00:04:22,189 --> 00:04:24,851
+für die eigentliche Textgenerierung zugewiesen werden. Sobald
+
+95
+00:04:24,872 --> 00:04:27,535
+wir diese beiden Schlüsselwortargumente hinzugefügt haben, fügen wir dann
+
+96
+00:04:27,555 --> 00:04:30,259
+einige zusätzliche Parameter zum Params-
+
+97
+00:04:30,298 --> 00:04:32,822
+Dictionary hinzu. Scrollen Sie also ein wenig nach unten und
+
+98
+00:04:32,882 --> 00:04:35,946
+hier sage ich, wenn Thinking
+
+99
+00:04:35,985 --> 00:04:38,531
+aktiviert ist, dann möchte ich einen neuen Schlüssel
+
+100
+00:04:38,771 --> 00:04:41,896
+zu meinem Params-Dictionary hinzufügen, speziell Thinking.
+
+101
+00:04:43,238 --> 00:04:46,043
+Dies wird ein verschachteltes Dictionary mit einem Typ
+
+102
+00:04:46,524 --> 00:04:49,790
+von enabled und einem Budget von Tokens
+
+103
+00:04:50,730 --> 00:04:53,576
+von dem, was auch immer wir als Denkbudget übergeben haben,
+
+104
+00:04:53,795 --> 00:04:57,423
+wie folgt. Und das war's. Also
+
+105
+00:04:57,444 --> 00:05:00,007
+führe ich die Zelle aus, dann scrolle ich nach unten,
+
+106
+00:05:00,028 --> 00:05:02,713
+damit wir das testen können. Ich bitte Claude, eine ein Absatz lange Anleitung zur Rekursion zu schreiben. Ich
+
+107
+00:05:02,773 --> 00:05:05,596
+werde dann sicherstellen, dass ich meinen Chat-Funktionsaufruf hier aktualisiere, um
+
+108
+00:05:05,617 --> 00:05:08,442
+das Denken durch Übergabe von Thinking true zu aktivieren. Ich
+
+109
+00:05:08,502 --> 00:05:11,245
+führe dies aus und sehen wir mal, wie es läuft. Und
+
+110
+00:05:14,074 --> 00:05:16,718
+hier ist unsere Antwort. In der Antwort erhalte ich
+
+111
+00:05:16,877 --> 00:05:19,422
+zwei separate Blöcke. Zuerst habe ich meinen Denkblock,
+
+112
+00:05:19,442 --> 00:05:22,026
+und dann etwas weiter unten befindet sich der Anfang meines
+
+113
+00:05:22,065 --> 00:05:24,649
+Textblocks. Innerhalb des Denkblocks
+
+114
+00:05:24,709 --> 00:05:27,392
+habe ich tatsächlich eine Signatur. Und zusammen mit ihr habe ich meinen Denkartikel.
+
+115
+00:05:27,452 --> 00:05:29,997
+Denken Sie daran, das Ziel der Signatur ist es,
+
+116
+00:05:30,036 --> 00:05:32,540
+sicherzustellen, dass wir den Denkartikel nicht versehentlich berühren
+
+117
+00:05:32,641 --> 00:05:35,384
+oder manipulieren. Und natürlich enthält unser Textblock hier
+
+118
+00:05:35,425 --> 00:05:38,067
+die tatsächliche Anleitung, die wir Claude geschrieben haben. Nun,
+
+119
+00:05:38,088 --> 00:05:40,630
+das Letzte, was ich Ihnen zeigen möchte, ist etwas, das Sie vielleicht verwenden, wenn Sie
+
+120
+00:05:40,730 --> 00:05:43,774
+Ihre Anwendung zunächst erstellen und testen.
+
+121
+00:05:43,814 --> 00:05:46,336
+Zur Erinnerung: Es kann Szenarien geben, in denen Claude einen
+
+122
+00:05:46,377 --> 00:05:49,019
+redigierten Denkblock zurückgibt. Während
+
+123
+00:05:49,060 --> 00:05:51,603
+Sie Ihre Anwendung entwickeln, möchten Sie vielleicht sicherstellen, dass
+
+124
+00:05:51,642 --> 00:05:54,206
+Ihr Code korrekt funktioniert, wenn ein redigierter Denkblock
+
+125
+00:05:54,245 --> 00:05:56,769
+an Sie gesendet wird. Wir können also tatsächlich erzwingen,
+
+126
+00:05:56,829 --> 00:05:59,512
+dass Claude uns einen redigierten Denkblock zurücksendet.
+
+127
+00:06:00,052 --> 00:06:02,634
+Alles, was wir tun müssen, ist, eine Nachricht zu senden, die
+
+128
+00:06:02,654 --> 00:06:05,158
+einen sehr, sehr speziell formatierten String enthält.
+
+129
+00:06:05,137 --> 00:06:07,641
+Wenn Sie also ganz oben in der zweiten Zelle nach oben scrollen,
+
+130
+00:06:07,721 --> 00:06:10,303
+werden Sie feststellen, dass ich Thinking Test
+
+131
+00:06:10,403 --> 00:06:13,288
+String eingefügt habe. Und dann hat er den Wert Anthropic,
+
+132
+00:06:13,307 --> 00:06:15,911
+Magic String triggered redacted thinking und dann eine Reihe
+
+133
+00:06:16,050 --> 00:06:18,713
+von Sonderzeichen und Buchstaben danach. Wenn Sie
+
+134
+00:06:18,754 --> 00:06:21,396
+genau diesen String an Claude senden, werden Sie garantiert
+
+135
+00:06:21,437 --> 00:06:24,120
+einen redigierten Denkblock erhalten. Nochmals,
+
+136
+00:06:24,259 --> 00:06:26,783
+wir würden dies nur zu Testzwecken tun, um sicherzustellen, dass wir diesen
+
+137
+00:06:26,822 --> 00:06:29,607
+Art von Antwort verarbeiten können. Lassen Sie mich Ihnen das also
+
+138
+00:06:29,646 --> 00:06:32,149
+ganz kurz zeigen. Ich gehe zurück zur unteren
+
+139
+00:06:32,189 --> 00:06:34,692
+Zelle. Ich füge eine Benutzernachricht hinzu, die nur diesen Thinking Test
+
+140
+00:06:34,713 --> 00:06:37,656
+String enthält. Ich sende dies dann ab. Und jetzt
+
+141
+00:06:37,797 --> 00:06:40,380
+sollten wir eine Antwort erhalten, die einen redigierten
+
+142
+00:06:40,420 --> 00:06:43,144
+Denkblock enthalten wird. Dort
+
+143
+00:06:43,184 --> 00:06:45,867
+haben wir es. Ich habe also meinen redigierten Denkblock und
+
+144
+00:06:45,908 --> 00:06:48,651
+er enthält nichts außer Daten und einem Typen von redacted
+
+145
+00:06:48,670 --> 00:06:51,435
+thinking. Wir können dies also jetzt, wie gesagt, einfach verwenden,
+
+146
+00:06:51,435 --> 00:06:54,098
+um sicherzustellen, dass unsere Anwendung beim Empfang
+
+147
+00:06:54,119 --> 00:06:56,922
+dieser Art von unerwartetem Denkblock
+
+148
+00:06:56,961 --> 00:06:59,706
+in der Antwort nicht abstürzt.

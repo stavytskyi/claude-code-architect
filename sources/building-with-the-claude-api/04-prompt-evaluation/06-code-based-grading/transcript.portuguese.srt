@@ -1,0 +1,619 @@
+1
+00:00:00,031 --> 00:00:02,653
+Em seguida, precisamos implementar nosso avaliador de código. Então
+
+2
+00:00:02,714 --> 00:00:05,216
+nosso avaliador de código receberá alguma saída do modelo e fará
+
+3
+00:00:05,277 --> 00:00:07,799
+com que retornemos apenas Python puro,
+
+4
+00:00:07,820 --> 00:00:10,843
+JSON ou expressão regular sem nenhum tipo de explicação.
+
+5
+00:00:11,423 --> 00:00:14,006
+Além disso, devemos também garantir que temos sintaxe válida
+
+6
+00:00:14,047 --> 00:00:17,111
+para qualquer tipo de código que realmente recebemos. Você
+
+7
+00:00:17,131 --> 00:00:19,774
+pode estar um pouco curioso, como vamos validar
+
+8
+00:00:19,814 --> 00:00:22,597
+a sintaxe de, digamos, Python? Bem,
+
+9
+00:00:22,838 --> 00:00:25,620
+usamos um pequeno truque para isso. Vamos definir
+
+10
+00:00:25,780 --> 00:00:28,585
+três funções auxiliares, uma será chamada Validate
+
+11
+00:00:28,605 --> 00:00:31,228
+JSON, outra Validate Python e outra
+
+12
+00:00:31,268 --> 00:00:33,970
+Validate Reg X. Então, dentro de cada uma delas,
+
+13
+00:00:34,192 --> 00:00:36,875
+pegaremos qualquer saída que recebemos do modelo e tentaremos
+
+14
+00:00:36,914 --> 00:00:39,578
+ou analisá-la como JSON, nós tentaremos
+
+15
+00:00:39,637 --> 00:00:42,362
+analisá-la como uma árvore de sintaxe abstrata
+
+16
+00:00:42,381 --> 00:00:45,265
+de Python ou AST, ou tentaremos compilá-la
+
+17
+00:00:45,304 --> 00:00:47,948
+como uma expressão regular. E para cada
+
+18
+00:00:47,969 --> 00:00:50,652
+uma dessas, se analisarmos ou carregarmos com sucesso ou
+
+19
+00:00:50,713 --> 00:00:53,517
+qualquer outra coisa, retornaremos uma pontuação total de 10.
+
+20
+00:00:54,036 --> 00:00:56,540
+Caso contrário, se tivermos um erro durante esta operação de análise,
+
+21
+00:00:56,820 --> 00:00:59,706
+assumiremos que falhamos completamente na verificação de sintaxe e retornaremos
+
+22
+00:00:59,725 --> 00:01:02,329
+um zero. Há mais uma coisa a ser
+
+23
+00:01:02,368 --> 00:01:04,873
+considerada aqui. Para saber quais desses diferentes
+
+24
+00:01:05,173 --> 00:01:07,876
+validadores ou essas funções de classificação a serem executadas, precisamos
+
+25
+00:01:07,936 --> 00:01:10,480
+que nosso conjunto de dados de teste inclua o
+
+26
+00:01:10,581 --> 00:01:13,344
+formato esperado que receberemos para cada saída.
+
+27
+00:01:13,786 --> 00:01:16,950
+Ou seja, de volta aqui dentro do nosso conjunto de dados,
+
+28
+00:01:16,930 --> 00:01:19,593
+na nossa primeira tarefa, pelo menos para mim, eu esperava
+
+29
+00:01:19,632 --> 00:01:22,135
+receber uma função Python e depois JSON e
+
+30
+00:01:22,156 --> 00:01:24,798
+depois uma reg X. Então, precisamos atualizar nosso conjunto de dados
+
+31
+00:01:24,858 --> 00:01:27,501
+para incluir algo como uma chave de formato que dirá,
+
+32
+00:01:27,561 --> 00:01:30,704
+ei, esta saída provavelmente deve ser Python. Esta
+
+33
+00:01:30,784 --> 00:01:33,507
+deve ser JSON e esta
+
+34
+00:01:33,768 --> 00:01:36,551
+uma RegX. Agora, é claro, eu poderia apenas editar este arquivo manualmente,
+
+35
+00:01:36,870 --> 00:01:39,433
+mas em vez disso, atualizaremos nosso prompt que está gerando
+
+36
+00:01:39,513 --> 00:01:42,316
+nosso conjunto de dados para que possamos eventualmente gerar grandes conjuntos
+
+37
+00:01:42,397 --> 00:01:45,134
+de dados para fins de teste. Agora, para
+
+38
+00:01:45,373 --> 00:01:47,878
+fazer tudo isso, temos que passar por algumas etapas diferentes.
+
+39
+00:01:47,918 --> 00:01:50,421
+Então, apenas para ajudá-lo a entender o lado do código
+
+40
+00:01:50,441 --> 00:01:52,944
+e manter tudo alinhado, criei esta lista de verificação rápida
+
+41
+00:01:53,025 --> 00:01:55,548
+de itens que abordaremos. Então, nosso primeiro
+
+42
+00:01:55,649 --> 00:01:58,552
+item, adicionar funções para validar JSON, Python
+
+43
+00:01:58,673 --> 00:02:01,256
+e expressões regulares. Para isso, vou voltar
+
+44
+00:02:01,316 --> 00:02:04,131
+para o meu notebook. Vou encontrar a célula de execução
+
+45
+00:02:04,311 --> 00:02:06,995
+de casos de teste. Vou adicionar uma nova célula bem
+
+46
+00:02:07,036 --> 00:02:09,838
+acima dela. E então lá dentro, adicionarei essas três
+
+47
+00:02:09,979 --> 00:02:12,543
+funções que você acabou de ver no diagrama. Mais uma
+
+48
+00:02:12,582 --> 00:02:15,687
+vez, para economizar um pouco de tempo, vou colá-las aqui. Você
+
+49
+00:02:15,706 --> 00:02:18,290
+sempre pode copiar o código completo da versão final
+
+50
+00:02:18,330 --> 00:02:21,014
+deste notebook. Então, no topo da célula,
+
+51
+00:02:21,215 --> 00:02:23,838
+estou importando estes dois módulos auxiliares. Tenho então
+
+52
+00:02:23,979 --> 00:02:27,442
+as três diferentes funções validadoras que acabamos de ver. E
+
+53
+00:02:27,461 --> 00:02:30,064
+então na parte inferior, tenho uma função meio que de propósito
+
+54
+00:02:30,104 --> 00:02:32,608
+geral para descobrir qual desses diferentes validadores
+
+55
+00:02:32,729 --> 00:02:35,651
+usar. Então, tenho grade_syntax bem aqui. Isso
+
+56
+00:02:35,671 --> 00:02:38,475
+vai olhar para o caso de teste. Isso
+
+57
+00:02:38,496 --> 00:02:41,019
+vai olhar para o formato em particular. Então, precisamos garantir
+
+58
+00:02:41,058 --> 00:02:43,701
+que nossos casos de teste tenham essa propriedade de formato que mencionei
+
+59
+00:02:43,741 --> 00:02:46,264
+há um momento. E então, dependendo disso, chamaremos
+
+60
+00:02:46,284 --> 00:02:49,663
+a função de formato apropriada. Ok,
+
+61
+00:02:49,682 --> 00:02:52,305
+essa é a etapa um. Agora, a etapa dois,
+
+62
+00:02:52,344 --> 00:02:55,268
+precisamos atualizar nosso conjunto de dados para garantir que incluímos essa chave
+
+63
+00:02:55,348 --> 00:02:57,991
+de formato. Então, para isso, vamos rolar um pouco
+
+64
+00:02:58,031 --> 00:03:00,673
+para cima e
+
+65
+00:03:00,752 --> 00:03:03,295
+encontrar nosso conjunto de dados.
+
+66
+00:03:04,576 --> 00:03:07,360
+Aqui está bem aqui. Então,
+
+67
+00:03:07,419 --> 00:03:10,223
+gerar conjunto de dados e vou adicionar ao
+
+68
+00:03:10,263 --> 00:03:13,025
+exemplo de saída. Na tarefa, vou
+
+69
+00:03:13,044 --> 00:03:15,907
+adicionar uma vírgula no final e adicionarei uma chave de formato
+
+70
+00:03:15,948 --> 00:03:18,551
+e dentro dela, diremos simplesmente
+
+71
+00:03:18,652 --> 00:03:21,537
+JSON ou Python ou
+
+72
+00:03:21,597 --> 00:03:24,723
+RegX. É realmente tudo o que temos que fazer. Então,
+
+73
+00:03:24,763 --> 00:03:28,288
+agora, se eu executar essa célula novamente e
+
+74
+00:03:28,367 --> 00:03:31,092
+executar novamente a célula abaixo dela que realmente gera o conjunto de
+
+75
+00:03:31,133 --> 00:03:34,618
+dados, aí
+
+76
+00:03:34,639 --> 00:03:37,282
+está. Agora vamos voltar para o meu arquivo de conjunto de dados.
+
+77
+00:03:37,870 --> 00:03:40,536
+E verei, sim, eu de fato recebi o formato lá dentro.
+
+78
+00:03:40,975 --> 00:03:43,562
+E parece que corresponde perfeitamente à tarefa. Então,
+
+79
+00:03:43,602 --> 00:03:46,307
+a primeira tarefa é criar uma configuração JSON, recebi
+
+80
+00:03:46,328 --> 00:03:49,092
+JSON, escrever Python, recebi Python, e
+
+81
+00:03:49,133 --> 00:03:51,799
+então escrever uma expressão regular, e recebi regx.
+
+82
+00:03:53,622 --> 00:03:57,318
+Ok, vamos para a etapa número três. Agora
+
+83
+00:03:57,337 --> 00:04:00,282
+para isso, vamos atualizar nosso rascunho de modelo de prompt,
+
+84
+00:04:00,302 --> 00:04:03,348
+apenas para garantir que fique bem claro que queremos apenas JSON,
+
+85
+00:04:03,467 --> 00:04:06,092
+Python ou expressão regular. Porque agora, nosso rascunho
+
+86
+00:04:06,152 --> 00:04:08,978
+de prompt apenas diz, sim, tente resolver a tarefa. Então,
+
+87
+00:04:09,138 --> 00:04:12,022
+inevitavelmente, receberemos algum conteúdo não JSON
+
+88
+00:04:12,103 --> 00:04:14,826
+ou não Python e sempre falharemos
+
+89
+00:04:15,147 --> 00:04:17,711
+na validação real. Então, apenas daremos ao nosso
+
+90
+00:04:17,771 --> 00:04:20,416
+prompt um pouco de ajuda, daremos a ele um trabalho que sabemos
+
+91
+00:04:20,456 --> 00:04:23,622
+que ele precisa. Então, para a etapa três,
+
+92
+00:04:23,720 --> 00:04:26,262
+voltaremos ao nosso run_prompt, que é onde
+
+93
+00:04:26,302 --> 00:04:29,185
+está nosso rascunho de prompt. E
+
+94
+00:04:29,206 --> 00:04:31,728
+eu atualizarei o prompt apenas um pouco. Vou
+
+95
+00:04:31,749 --> 00:04:35,173
+adicionar algumas notas e pedirei que responda
+
+96
+00:04:35,372 --> 00:04:38,877
+apenas com Python, JSON,
+
+97
+00:04:39,879 --> 00:04:43,523
+ou um regX simples. E
+
+98
+00:04:43,543 --> 00:04:46,125
+não adicione comentários,
+
+99
+00:04:47,107 --> 00:04:49,889
+ou comentários, ou
+
+100
+00:04:49,930 --> 00:04:52,738
+explicação. Em seguida,
+
+101
+00:04:52,838 --> 00:04:55,362
+farei questão de receber apenas
+
+102
+00:04:55,403 --> 00:04:58,048
+esse conteúdo bruto que realmente nos interessa. E mais uma vez, para fazer
+
+103
+00:04:58,108 --> 00:05:00,692
+isso, usaremos uma mensagem de assistente pré-preenchida
+
+104
+00:05:01,274 --> 00:05:03,858
+juntamente com uma sequência de parada. Então,
+
+105
+00:05:03,918 --> 00:05:06,684
+adicionarei uma mensagem de assistente
+
+106
+00:05:06,704 --> 00:05:09,762
+bem aqui. Na
+
+107
+00:05:09,802 --> 00:05:12,747
+minha mensagem de assistente, neste caso, posso colocar três
+
+108
+00:05:12,807 --> 00:05:15,492
+acento circunflexo, e então geralmente, como vimos anteriormente,
+
+109
+00:05:15,812 --> 00:05:18,315
+poderíamos colocar algo como JSON ou
+
+110
+00:05:18,355 --> 00:05:21,180
+Bash ou Python bem aqui. Mas
+
+111
+00:05:21,319 --> 00:05:23,843
+neste caso em particular, não sabemos com antecedência
+
+112
+00:05:23,923 --> 00:05:26,668
+o formato exato que esperamos receber.
+
+113
+00:05:26,687 --> 00:05:29,872
+Não sabemos se receberemos Python ou JSON ou RegX.
+
+114
+00:05:29,853 --> 00:05:32,355
+Então, um pequeno truque aqui, uma pequena solução alternativa,
+
+115
+00:05:32,437 --> 00:05:34,959
+podemos simplesmente colocar código e isso de alguma forma
+
+116
+00:05:34,980 --> 00:05:37,564
+pré-preenche a mensagem do assistente e diz ao Claude, ei,
+
+117
+00:05:37,584 --> 00:05:40,266
+você colocará algum código aqui dentro sem que precisemos
+
+118
+00:05:40,307 --> 00:05:43,170
+dizer especificamente que isso será Python ou JSON
+
+119
+00:05:43,250 --> 00:05:45,814
+ou reg X. Eu então adicionarei
+
+120
+00:05:45,875 --> 00:05:50,060
+a sequência de parada de fechamento com
+
+121
+00:05:50,161 --> 00:05:52,704
+acento circunflexo assim. Por último, precisamos realmente
+
+122
+00:05:52,884 --> 00:05:55,507
+mesclar as pontuações do nosso avaliador de modelo e do
+
+123
+00:05:55,548 --> 00:05:58,108
+avaliador de código. Então, para isso, voltando
+
+124
+00:05:58,149 --> 00:06:01,334
+para cá, vou rolar para baixo mais uma vez, e
+
+125
+00:06:01,394 --> 00:06:04,757
+encontraremos nossa função de execução
+
+126
+00:06:04,778 --> 00:06:07,302
+de avaliação. Então, é aqui que estamos executando nosso
+
+127
+00:06:07,362 --> 00:06:09,904
+avaliador de modelo. Logo abaixo, vou juntar
+
+128
+00:06:09,944 --> 00:06:12,608
+o avaliador de sintaxe, ou avaliador de código,
+
+129
+00:06:12,749 --> 00:06:15,531
+como você quiser chamar. Então, direi que minha pontuação de sintaxe
+
+130
+00:06:15,552 --> 00:06:18,656
+é grade_syntax.
+
+131
+00:06:18,677 --> 00:06:22,105
+Precisamos passar a saída e
+
+132
+00:06:22,125 --> 00:06:24,668
+nosso caso de teste. E então, finalmente,
+
+133
+00:06:24,749 --> 00:06:27,754
+vamos mesclar a pontuação de sintaxe com a pontuação do modelo.
+
+134
+00:06:27,774 --> 00:06:30,276
+Primeiro vou renomear score aqui
+
+135
+00:06:30,297 --> 00:06:33,822
+para model_score, apenas para ser claro. E
+
+136
+00:06:33,882 --> 00:06:36,446
+vou tirar a média dessas duas pontuações. Então,
+
+137
+00:06:36,466 --> 00:06:39,009
+direi que score será model_
+
+138
+00:06:39,170 --> 00:06:41,973
+score mais syntax_score dividido
+
+139
+00:06:42,014 --> 00:06:44,581
+por dois. E é isso.
+
+140
+00:06:44,661 --> 00:06:47,226
+Então, é tudo o que foi necessário para adicionar um pouco de
+
+141
+00:06:47,286 --> 00:06:49,812
+avaliação de código. Então, a última coisa a fazer é testar
+
+142
+00:06:49,951 --> 00:06:52,456
+tudo isso. Para fazer isso, vamos descer um pouco
+
+143
+00:06:52,497 --> 00:06:55,223
+aqui. Então, bem abaixo da função run_eval
+
+144
+00:06:55,262 --> 00:06:57,807
+é onde realmente chamamos run_eval e
+
+145
+00:06:57,867 --> 00:07:00,372
+calculamos nossa pontuação média geral. Então, vou executar novamente
+
+146
+00:07:00,392 --> 00:07:02,978
+isso e lembre-se que geralmente leva vários segundos
+
+147
+00:07:03,038 --> 00:07:05,612
+para concluir. E após uma pequena pausa,
+
+148
+00:07:05,651 --> 00:07:08,735
+obtenho uma pontuação final de 8,166. Então, agora
+
+149
+00:07:08,776 --> 00:07:11,839
+a questão é, isso é bom ou não? Bem,
+
+150
+00:07:11,860 --> 00:07:14,442
+a verdadeira resposta é que simplesmente não sabemos. A
+
+151
+00:07:14,564 --> 00:07:17,107
+única maneira de sabermos é se agora tentarmos alterar nosso
+
+152
+00:07:17,166 --> 00:07:19,949
+prompt em alguém e esperançosamente obter uma pontuação melhor. Então,
+
+153
+00:07:19,970 --> 00:07:22,574
+vamos tentar um exercício no próximo vídeo onde nós
+
+154
+00:07:22,613 --> 00:07:25,377
+tentaremos alterar nosso prompt um pouco e esperançosamente melhorar
+
+155
+00:07:25,437 --> 00:07:26,158
+nossa pontuação.

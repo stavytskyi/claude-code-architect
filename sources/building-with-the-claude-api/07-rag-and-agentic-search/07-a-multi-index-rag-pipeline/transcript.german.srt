@@ -1,0 +1,539 @@
+1
+00:00:00,031 --> 00:00:02,640
+Wir haben jetzt eine Implementierung für semantische Suche
+
+2
+00:00:02,920 --> 00:00:05,509
+und eine Implementierung für lexikalische Suche. Also jetzt
+
+3
+00:00:05,549 --> 00:00:08,058
+müssen wir diese Dinge miteinander verbinden. Lassen Sie mich Ihnen zeigen, wie
+
+4
+00:00:08,099 --> 00:00:10,781
+wir das machen werden. Das erste, was man bemerken sollte, ist
+
+5
+00:00:10,801 --> 00:00:13,644
+dass die Implementierung für beide diese Suchfunktionalitäten
+
+6
+00:00:14,025 --> 00:00:16,568
+die fast exakt gleiche öffentliche API haben.
+
+7
+00:00:17,009 --> 00:00:19,652
+Wir haben also eine Vektorindexklasse auf der linken Seite,
+
+8
+00:00:19,972 --> 00:00:22,657
+die Methoden wie add document und search hat, und
+
+9
+00:00:22,696 --> 00:00:25,721
+wir haben fast identische Methoden in unserem BM25-Index
+
+10
+00:00:25,942 --> 00:00:28,445
+ebenso. Um diese beiden Dinge miteinander zu verbinden
+
+11
+00:00:28,484 --> 00:00:31,208
+zu einer einzigen Suchpipeline, werden wir sie
+
+12
+00:00:31,228 --> 00:00:34,273
+in einer neuen Klasse kapseln, die wir Retriever nennen werden.
+
+13
+00:00:34,253 --> 00:00:37,118
+Dieser Retriever wird eine Frage des Benutzers erhalten und
+
+14
+00:00:37,139 --> 00:00:39,945
+sie dann an die Suchmethoden des Vektorindexes
+
+15
+00:00:40,006 --> 00:00:42,731
+und des BM25-Indexes weiterleiten. Der Retriever
+
+16
+00:00:42,811 --> 00:00:45,438
+wird dann die Ergebnisse von beiden erhalten und eine
+
+17
+00:00:45,478 --> 00:00:48,426
+Möglichkeit finden, die Ergebnisse tatsächlich zusammenzuführen. Jetzt
+
+18
+00:00:48,447 --> 00:00:50,969
+stellt sich heraus, dass die Zusammenführungsoperation tatsächlich
+
+19
+00:00:51,130 --> 00:00:53,853
+etwas knifflig ist. Daher möchte ich etwas ins Detail gehen
+
+20
+00:00:53,972 --> 00:00:56,555
+darauf, wie man Ergebnisse zusammenführen kann, die aus diesen
+
+21
+00:00:56,595 --> 00:00:59,399
+verschiedenen Suchmethoden stammen. Um die Ergebnisse zusammenzuführen,
+
+22
+00:00:59,478 --> 00:01:02,082
+werden wir eine Technik namens Reciprocal Rank Fusion verwenden.
+
+23
+00:01:02,222 --> 00:01:04,986
+Die einfachste Art, diese Technik zu verstehen,
+
+24
+00:01:05,165 --> 00:01:08,168
+ist, sie anhand eines Beispiels zu erklären. Machen wir das also jetzt. Stellen Sie sich
+
+25
+00:01:08,209 --> 00:01:10,792
+vor, wir führen eine Suche im Vektorindex durch und erhalten
+
+26
+00:01:10,811 --> 00:01:13,375
+die Ausgaben Abschnitt 27 und dann 6. Und
+
+27
+00:01:13,415 --> 00:01:16,037
+dann führen wir dieselbe Suche im BM25 durch und erhalten
+
+28
+00:01:16,097 --> 00:01:18,762
+6, 2 und 7. Also müssen wir jetzt diese beiden
+
+29
+00:01:18,781 --> 00:01:21,564
+Ergebnislisten nehmen und sie auf irgendeine Weise zusammenführen. Um
+
+30
+00:01:21,704 --> 00:01:24,409
+das zu tun, werde ich alle Suchergebnisse nehmen und sie
+
+31
+00:01:24,448 --> 00:01:27,272
+in einer einzigen Tabelle zusammenfassen, so. Also jetzt habe
+
+32
+00:01:27,293 --> 00:01:29,816
+ich Text-Chunk 27 und 6
+
+33
+00:01:29,855 --> 00:01:32,358
+und ich habe den Rang aus der Vektorindex-Ausgabe
+
+34
+00:01:32,578 --> 00:01:35,222
+und den Rang aus der BM25-Index-Ausgabe erfasst.
+
+35
+00:01:35,643 --> 00:01:38,566
+Und um das klarzustellen, wenn ich von Rang spreche, meine ich nur die
+
+36
+00:01:38,546 --> 00:01:41,094
+Art der Suchposition. Also Rang 1,
+
+37
+00:01:41,135 --> 00:01:43,823
+2, 3, Rang 1, 2, 3, ich bringe nur diese
+
+38
+00:01:43,843 --> 00:01:46,391
+gleichen Zahlen in diese Tabelle hier unten. Sobald
+
+39
+00:01:46,433 --> 00:01:49,316
+ich alle diese Ränge habe, werde ich eine Formel anwenden.
+
+40
+00:01:49,376 --> 00:01:52,542
+Hier ist die genaue Formel, und ich weiß, sie sieht schrecklich aus,
+
+41
+00:01:53,242 --> 00:01:55,966
+aber keine Sorge, sie ist nicht so kompliziert,
+
+42
+00:01:56,046 --> 00:01:58,650
+wie sie aussieht. So funktioniert es. Für jede Rang-
+
+43
+00:01:58,710 --> 00:02:01,694
+Spalte, die wir haben, wie diese Spalte dort und jene Spalte
+
+44
+00:02:01,834 --> 00:02:04,539
+dort, werden wir einen separaten Term aufschreiben. Also
+
+45
+00:02:04,558 --> 00:02:07,082
+hier ist der Term für die erste Spalte, hier ist der Term
+
+46
+00:02:07,123 --> 00:02:09,787
+für die zweite Spalte. Im ersten Term schreiben wir
+
+47
+00:02:09,806 --> 00:02:12,450
+1 durch 1 plus
+
+48
+00:02:12,471 --> 00:02:15,195
+die Zahl dort. Also erhalten wir
+
+49
+00:02:15,616 --> 00:02:18,121
+1 durch 1 plus 1. Und
+
+50
+00:02:18,140 --> 00:02:20,665
+der zweite Term ist 1 durch 1 plus
+
+51
+00:02:20,686 --> 00:02:23,250
+die Zahl dort. Also 1 durch 1 plus 2.
+
+52
+00:02:23,631 --> 00:02:26,235
+Sobald wir den Score für jeden Text-Chunk berechnet haben,
+
+53
+00:02:26,917 --> 00:02:29,420
+sortieren wir die Tabelle anhand des Scores von höchstem
+
+54
+00:02:29,441 --> 00:02:32,186
+zu niedrigstem. Also erhalten wir etwas wie das hier.
+
+55
+00:02:32,366 --> 00:02:35,352
+Also hätten wir Text-Chunk 2 als das relevanteste Suchergebnis. Abschnitt
+
+56
+00:02:35,331 --> 00:02:38,015
+2 als das relevanteste Suchergebnis.
+
+57
+00:02:38,356 --> 00:02:41,221
+Abschnitt 6 wäre das zweitrelevanteste und Abschnitt 7
+
+58
+00:02:41,241 --> 00:02:43,846
+wäre das am wenigsten relevante. Und das
+
+59
+00:02:43,885 --> 00:02:46,590
+macht Sinn. Wir können visuell bestätigen, dass diese
+
+60
+00:02:46,650 --> 00:02:49,514
+Ergebnisse Sinn ergeben, wenn man sich die einzelnen Rang-
+
+61
+00:02:49,574 --> 00:02:52,239
+Ergebnisse aus jeder Suchmethode ansieht. Also Abschnitt
+
+62
+00:02:52,338 --> 00:02:55,324
+2 war Rang 1 und 2. Das bedeutet,
+
+63
+00:02:58,348 --> 00:03:01,152
+dass es im Allgemeinen aufsteigt.
+
+64
+00:03:01,133 --> 00:03:03,735
+Abschnitt 6 ist 1 und 3. Das ist so
+
+65
+00:03:03,756 --> 00:03:06,679
+etwa in der Mitte. Es hat einen guten und einen schlechten Rang. Und
+
+66
+00:03:06,699 --> 00:03:09,201
+dann ist Abschnitt 7 2 und 3. Und so steigt es
+
+67
+00:03:09,262 --> 00:03:11,784
+nach unten ab. Mit einer visuellen Inspektion sind die
+
+68
+00:03:11,824 --> 00:03:14,587
+Ergebnisse meiner Meinung nach einigermaßen sinnvoll.
+
+69
+00:03:14,608 --> 00:03:17,350
+Okay. Jetzt, da wir verstehen, wie wir die Ergebnisse zusammenführen,
+
+70
+00:03:17,671 --> 00:03:20,335
+gehen wir zurück zu unserem Jupyter-Notebook und schauen uns
+
+71
+00:03:20,414 --> 00:03:23,557
+eine Beispielimplementierung einer Retriever-Klasse
+
+72
+00:03:23,598 --> 00:03:26,140
+und eine Beispielimplementierung für
+
+73
+00:03:26,322 --> 00:03:28,872
+die Zusammenführung der Ergebnisse an. Okay, zurück hier
+
+74
+00:03:28,912 --> 00:03:31,537
+gehe ich zum nächsten Notebook, das ist
+
+75
+00:03:31,556 --> 00:03:34,103
+005 hybrid. Noch einmal, es gibt
+
+76
+00:03:34,122 --> 00:03:36,728
+viel Setup hier oben. Also habe ich die
+
+77
+00:03:36,968 --> 00:03:40,216
+Vektor-Datenbank-Implementierung, die VM25-Implementierung,
+
+78
+00:03:40,556 --> 00:03:43,421
+und jetzt habe ich auch eine Implementierung für die Retriever-
+
+79
+00:03:43,442 --> 00:03:46,137
+Klasse hinzugefügt. Der Retriever hat die Methode add document. Und wenn Sie add document aufrufen,
+
+80
+00:03:46,157 --> 00:03:48,681
+wird es einfach das Dokument, das Sie übergeben, nehmen und es
+
+81
+00:03:48,760 --> 00:03:51,444
+an jeden der verschiedenen Indizes weitergeben, die
+
+82
+00:03:51,485 --> 00:03:54,109
+im Retriever enthalten sind. Also in unserem Fall sind unsere Indizes
+
+83
+00:03:54,149 --> 00:03:56,933
+der Vektorindex und der BM25-Index.
+
+84
+00:04:00,117 --> 00:04:03,203
+Dann hat der Retriever auch eine Suchfunktion.
+
+85
+00:04:03,182 --> 00:04:05,770
+Wenn Sie ihm einen Abfragetext übergeben, wird dieser
+
+86
+00:04:05,810 --> 00:04:08,516
+Abfragetext an jeden der verschiedenen Indizes weitergegeben,
+
+87
+00:04:08,978 --> 00:04:11,504
+die im Retriever enthalten sind. Wir nehmen dann
+
+88
+00:04:11,544 --> 00:04:14,072
+alle zurückkehrenden Ergebnisse und führen sie
+
+89
+00:04:14,111 --> 00:04:16,678
+zusammen. Hier ist also die Zusammenführungslogik, die
+
+90
+00:04:16,819 --> 00:04:20,502
+diese Reciprocal Rank Fusion implementiert.
+
+91
+00:04:20,521 --> 00:04:23,065
+Okay, Zeit für einen kleinen Test. Nun, ich möchte, dass Sie sich
+
+92
+00:04:23,086 --> 00:04:25,910
+erinnern, was uns zu diesem gesamten Pfad geführt hat, war
+
+93
+00:04:25,949 --> 00:04:29,093
+zurück zu unserer Vektor-Datenbank-Implementierung.
+
+94
+00:04:29,975 --> 00:04:32,778
+In diesem Notebook hier fanden wir, dass wenn wir nach etwas wie "Was geschah bei Vorfall 2023" suchen,
+
+95
+00:04:32,819 --> 00:04:35,382
+"Was geschah bei Vorfall 2023" suchen,
+
+96
+00:04:35,983 --> 00:04:38,507
+wir einige unerwartete Ergebnisse erhielten, wo
+
+97
+00:04:38,547 --> 00:04:41,471
+Abschnitt 10 als erstes Ergebnis erschien, was gut war.
+
+98
+00:04:41,490 --> 00:04:44,213
+Und dann war Abschnitt 3 das zweite Ergebnis. Und das war wirklich
+
+99
+00:04:44,355 --> 00:04:46,918
+unerwartet. Wir wollen, dass das zweite Ergebnis
+
+100
+00:04:46,937 --> 00:04:49,983
+Software Engineering ist. Wenn wir also jetzt diesen Hybrid-
+
+101
+00:04:50,084 --> 00:04:52,911
+Ansatz verwenden, der mehrere verschiedene Indizes kombiniert, hoffe ich,
+
+102
+00:04:53,012 --> 00:04:55,678
+dass wir zuerst Abschnitt 10 und dann
+
+103
+00:04:55,720 --> 00:04:58,286
+den Abschnitt für Software Engineering erhalten. Ich glaube,
+
+104
+00:04:58,326 --> 00:05:00,833
+das ist Abschnitt 2. Testen wir das also in
+
+105
+00:05:00,872 --> 00:05:03,480
+unserem neuen Notebook. Ich gehe zum Ende
+
+106
+00:05:03,562 --> 00:05:06,206
+und mache Ergebnisse = Retriever,
+
+107
+00:05:07,247 --> 00:05:09,870
+suche nach "was geschah mit
+
+108
+00:05:10,891 --> 00:05:13,495
+Vorfall 2023 Q4011".
+
+109
+00:05:15,237 --> 00:05:17,982
+Und ich werde die ersten drei Suchergebnisse erhalten.
+
+110
+00:05:18,603 --> 00:05:23,649
+Und dann drucke ich sie wieder alle so aus. Und ich mache den Score,
+
+111
+00:05:27,475 --> 00:05:30,620
+eine neue Zeile, den
+
+112
+00:05:30,680 --> 00:05:35,088
+Inhalt des Dokuments, aber nur die ersten 200 Zeilen. und
+
+113
+00:05:35,129 --> 00:05:38,574
+dann nur ein kleiner Trennstrich zwischen jedem Chunk. Also
+
+114
+00:05:38,595 --> 00:05:41,098
+führe ich das aus. Und jetzt bekommen wir, hey,
+
+115
+00:05:41,278 --> 00:05:44,103
+einige viel bessere Suchergebnisse als zuvor. Also
+
+116
+00:05:44,144 --> 00:05:47,088
+habe ich Abschnitt 10 und dann Abschnitt 2, genau
+
+117
+00:05:47,108 --> 00:05:49,653
+das, was wir wollten. Und dann Abschnitt 5, aber der ist hier
+
+118
+00:05:49,692 --> 00:05:52,377
+nicht sehr relevant. Wir haben also eine
+
+119
+00:05:52,478 --> 00:05:55,002
+viel bessere Ausgabe, indem wir diese beiden
+
+120
+00:05:55,182 --> 00:05:57,725
+verschiedenen Suchtechniken kombinieren. Und das Gute daran ist,
+
+121
+00:05:57,846 --> 00:06:00,509
+dass wir jeden dieser Indizes isoliert erstellen konnten.
+
+122
+00:06:00,528 --> 00:06:03,552
+Sie sind ihre eigenen separaten Klassen. Und
+
+123
+00:06:03,591 --> 00:06:06,113
+weil wir jede Implementierung die exakt gleiche
+
+124
+00:06:06,194 --> 00:06:08,857
+API mit der Suchfunktion und der add document-Funktion hatten,
+
+125
+00:06:08,896 --> 00:06:11,439
+konnten wir sie leicht in diese größere Retriever-Klasse einbinden. Wenn Sie also wollten,
+
+126
+00:06:11,478 --> 00:06:14,081
+könnten wir absolut einen zusätzlichen Such-
+
+127
+00:06:14,141 --> 00:06:16,925
+Index hier hinzufügen, der vielleicht eine andere, völlig
+
+128
+00:06:17,045 --> 00:06:20,127
+andere Suchfunktionalität implementiert. Und solange er diese
+
+129
+00:06:20,187 --> 00:06:22,831
+Suchfunktion und die add document-Funktion hat,
+
+130
+00:06:23,011 --> 00:06:25,552
+können wir ihn sehr einfach hinzufügen, Ergebnisse generieren lassen
+
+131
+00:06:25,612 --> 00:06:28,978
+lassen und die Ergebnisse mit den Ergebnissen aus den anderen Suchmethoden zusammenführen.
+
+132
+00:06:28,997 --> 00:06:31,620
+Okay, also lassen Sie uns sagen, das ist ein Erfolg, aber wir
+
+133
+00:06:31,661 --> 00:06:35,786
+sind noch nicht ganz fertig. Es gibt noch einige andere Techniken, die wir
+
+134
+00:06:35,807 --> 00:06:38,410
+besprechen werden, um die Genauigkeit unserer
+
+135
+00:06:38,470 --> 00:06:41,012
+RAG-Pipeline zu verbessern.

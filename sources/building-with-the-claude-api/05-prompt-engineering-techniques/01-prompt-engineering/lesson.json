@@ -1,0 +1,131 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Prompt engineering techniques",
+  "section_index": 5,
+  "lesson_number": 24,
+  "lesson_index_in_section": 1,
+  "title": "Prompt engineering",
+  "lesson_type": "video",
+  "lesson_id": "287745",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287745",
+  "saved_at": "2026-03-19T18:15:57.477Z",
+  "media_id": "YKw5dl7A",
+  "downloads": [
+    "001_prompting.ipynb",
+    "002_prompting_completed.ipynb"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Prompt engineering is about taking a prompt you've written and improving it to get more reliable, higher-quality outputs. This process involves iterative refinement - starting with a basic prompt, evaluating its performance, then systematically applying engineering techniques to improve it. The Iterative Improvement Process The approach follows a clear cycle that you can repeat until you achieve your desired results: Set a goal - Define what you want your prompt to accomplish Write an initial pr",
+  "video": {
+    "duration": 650,
+    "poster": "https://cdn.jwplayer.com/v2/media/YKw5dl7A/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/R3oW4lGI.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ljURmLbb.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/wKMVvdcj.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/DOejzzdL.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/wrm4X75i.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Ns5vx0zm.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/we1YgqHm.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/YKw5dl7A-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/YKw5dl7A.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YKw5dl7A-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 11680710
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YKw5dl7A-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 13272147
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YKw5dl7A-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 16030205
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YKw5dl7A-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 23143042
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YKw5dl7A-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 9218879
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/YKw5dl7A-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 32730845
+      }
+    ]
+  }
+}

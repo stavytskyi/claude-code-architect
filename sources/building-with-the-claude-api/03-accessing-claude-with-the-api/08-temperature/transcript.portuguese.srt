@@ -1,0 +1,511 @@
+1
+00:00:00,031 --> 00:00:02,774
+Anteriormente neste curso, falamos brevemente
+
+2
+00:00:02,874 --> 00:00:05,536
+sobre como Claude gera texto. Lembra-se,
+
+3
+00:00:05,657 --> 00:00:08,240
+alimentamos alguma quantidade de texto para o Claude, como as
+
+4
+00:00:08,279 --> 00:00:11,462
+palavras, o que você pensa. Claude irá então tokenizar
+
+5
+00:00:11,483 --> 00:00:14,746
+este texto ou dividi-lo em pedaços menores. Claude
+
+6
+00:00:14,787 --> 00:00:17,410
+irá então passar por uma fase de previsão onde ele decide
+
+7
+00:00:17,750 --> 00:00:20,413
+quais palavras possíveis podem vir a seguir e atribuir
+
+8
+00:00:20,432 --> 00:00:23,135
+uma probabilidade a cada uma dessas opções diferentes.
+
+9
+00:00:23,115 --> 00:00:25,617
+Finalmente, na fase de amostragem, um token é
+
+10
+00:00:25,899 --> 00:00:29,001
+realmente escolhido com base nessas probabilidades. Então,
+
+11
+00:00:29,041 --> 00:00:31,623
+neste diagrama que tenho na tela, dadas as entradas
+
+12
+00:00:31,864 --> 00:00:34,426
+de "o que você pensa", os possíveis próximos tokens
+
+13
+00:00:34,767 --> 00:00:37,588
+podem ser "sobre", "wood" (madeira) e
+
+14
+00:00:37,668 --> 00:00:40,591
+assim por diante. Tudo o que você vê aqui no lado direito. Cada
+
+15
+00:00:40,631 --> 00:00:43,334
+uma destas recebe uma probabilidade atribuída. E então, talvez,
+
+16
+00:00:43,414 --> 00:00:46,057
+neste caso, Claude seleciona "about" (sobre) como
+
+17
+00:00:46,097 --> 00:00:48,658
+sendo o melhor próximo token possível. Então,
+
+18
+00:00:48,698 --> 00:00:51,942
+teríamos uma frase: "o que você pensa sobre?".
+
+19
+00:00:52,207 --> 00:00:55,225
+Todo este processo é então repetido para completar
+
+20
+00:00:55,265 --> 00:00:58,292
+a frase ou completar toda a mensagem. Agora,
+
+21
+00:00:58,332 --> 00:01:00,874
+apenas para garantir que tudo fique bem claro, os números que estou
+
+22
+00:01:00,914 --> 00:01:03,457
+mostrando aqui são probabilidades, a porcentagem
+
+23
+00:01:03,557 --> 00:01:06,659
+de chance de cada token ser selecionado. E
+
+24
+00:01:06,679 --> 00:01:09,581
+apenas para tornar as coisas um pouco mais claras com essas probabilidades, vou
+
+25
+00:01:09,602 --> 00:01:12,164
+exibi-las em um gráfico para o resto deste
+
+26
+00:01:12,224 --> 00:01:14,766
+vídeo. Portanto, ainda as mesmas probabilidades, apenas em um
+
+27
+00:01:14,867 --> 00:01:17,489
+formato que é mais fácil para entendermos. Você
+
+28
+00:01:17,509 --> 00:01:20,370
+também notará que eu as ordenei da esquerda para a direita. Não há
+
+29
+00:01:20,391 --> 00:01:23,274
+ordenação interna real acontecendo. Estou apenas ordenando
+
+30
+00:01:23,313 --> 00:01:25,876
+da maior para essa probabilidade, apenas
+
+31
+00:01:25,896 --> 00:01:29,000
+para tornar este gráfico um pouco mais fácil de entender. Então,
+
+32
+00:01:29,040 --> 00:01:31,847
+agora que temos uma lembrança de como Claude gera texto,
+
+33
+00:01:32,228 --> 00:01:35,057
+quero mostrar uma maneira de influenciar diretamente
+
+34
+00:01:35,137 --> 00:01:37,683
+essas probabilidades e controlar qual
+
+35
+00:01:37,724 --> 00:01:40,591
+token o Claude pode decidir selecionar.
+
+36
+00:01:41,111 --> 00:01:44,036
+Portanto, podemos controlar essas probabilidades usando um parâmetro
+
+37
+00:01:44,135 --> 00:01:47,379
+chamado temperatura. Temperatura é um valor decimal
+
+38
+00:01:47,439 --> 00:01:50,043
+entre 0 e 1 que fornecemos
+
+39
+00:01:50,084 --> 00:01:52,647
+quando fazemos nossa chamada de modelo. Então, sempre que chamamos
+
+40
+00:01:52,686 --> 00:01:55,311
+aquela função de conversa, a temperatura irá
+
+41
+00:01:55,350 --> 00:01:58,394
+influenciar a distribuição exata das probabilidades.
+
+42
+00:01:59,156 --> 00:02:01,959
+Isso é um pouco complicado de entender. Então, você pode olhar para o gráfico
+
+43
+00:02:02,019 --> 00:02:04,543
+ou para estes gráficos que tenho aqui. Ou, alternativamente, eu preparei
+
+44
+00:02:04,582 --> 00:02:07,305
+uma pequena demonstração com o próprio gráfico
+
+45
+00:02:07,346 --> 00:02:10,090
+para lhe dar uma melhor ideia do que está acontecendo. Então, deixe-me mostrar essa demonstração.
+
+46
+00:02:10,728 --> 00:02:13,473
+Ok, então este é o mesmo gráfico que estávamos olhando há pouco naquele diagrama
+
+47
+00:02:13,592 --> 00:02:16,457
+há um momento. Sempre que fornecemos um valor de temperatura
+
+48
+00:02:16,518 --> 00:02:19,043
+diminuindo para zero, como você verá, tenho
+
+49
+00:02:19,103 --> 00:02:21,888
+a temperatura aqui, a probabilidade mais alta
+
+50
+00:02:21,927 --> 00:02:24,573
+torna-se mais provável de ocorrer. Então,
+
+51
+00:02:24,712 --> 00:02:27,298
+nossa probabilidade mais alta era "about" (sobre), e ela vai
+
+52
+00:02:27,318 --> 00:02:30,022
+aumentar até 100%. Então,
+
+53
+00:02:30,122 --> 00:02:33,590
+em temperaturas de zero, começamos a ter o que chamamos de saída determinística,
+
+54
+00:02:33,750 --> 00:02:36,615
+onde selecionamos sempre o token que tem a maior
+
+55
+00:02:36,715 --> 00:02:39,300
+probabilidade inicial. Então, à medida que começamos a aumentar
+
+56
+00:02:39,340 --> 00:02:42,045
+nossa temperatura, ela aumenta as chances de selecionarmos
+
+57
+00:02:42,126 --> 00:02:45,391
+um token que tem uma probabilidade inicial menor.
+
+58
+00:02:45,372 --> 00:02:47,914
+Então, passamos de ter talvez uma chance de 0% de
+
+59
+00:02:47,955 --> 00:02:50,557
+selecionar "we" (nós) como o próximo token,
+
+60
+00:02:50,877 --> 00:02:53,681
+para, digamos, 9%. Então, esta é a teoria
+
+61
+00:02:53,762 --> 00:02:56,465
+por trás da temperatura, mas o que isso realmente significa no mundo
+
+62
+00:02:56,504 --> 00:02:59,427
+real? Bem, começamos a usar diferentes valores de temperatura,
+
+63
+00:02:59,729 --> 00:03:02,532
+dado a tarefa real que estamos tentando completar. Estas
+
+64
+00:03:02,632 --> 00:03:05,275
+são algumas faixas de exemplo e tarefas que podem se encaixar
+
+65
+00:03:05,395 --> 00:03:08,038
+em cada faixa de amostra. Para algo como, por exemplo,
+
+66
+00:03:08,299 --> 00:03:11,223
+extração de dados, não queremos muita aleatoriedade
+
+67
+00:03:11,324 --> 00:03:14,088
+ou criatividade. Se dermos ao Claude um grande trecho
+
+68
+00:03:14,128 --> 00:03:16,913
+de texto e pedirmos para extrair partes muito específicas
+
+69
+00:03:16,973 --> 00:03:19,878
+de informação, não há realmente criatividade necessária
+
+70
+00:03:19,899 --> 00:03:22,483
+nisso de forma alguma. Só queremos que o Claude olhe para o texto exato
+
+71
+00:03:22,522 --> 00:03:25,908
+que fornecemos e retire a informação mais relevante.
+
+72
+00:03:25,889 --> 00:03:28,491
+E então, no lado da temperatura mais alta, é aqui que começamos a ter mais
+
+73
+00:03:28,651 --> 00:03:31,294
+criatividade. E começamos a ver tokens menos comuns
+
+74
+00:03:31,336 --> 00:03:33,838
+sendo usados. Provavelmente iremos
+
+75
+00:03:33,878 --> 00:03:36,562
+querer usar temperaturas mais altas em qualquer momento em que estivermos fazendo alguma
+
+76
+00:03:36,581 --> 00:03:39,985
+tarefa focada em criatividade, como brainstorming,
+
+77
+00:03:40,366 --> 00:03:42,989
+escrita, talvez fazendo algum marketing muito criativo, ou
+
+78
+00:03:43,028 --> 00:03:45,733
+algo como uma piada, onde muitas piadas realmente dependem
+
+79
+00:03:45,793 --> 00:03:48,496
+do uso de palavras de maneiras que não são
+
+80
+00:03:48,575 --> 00:03:51,438
+sempre esperadas. Agora que entendemos o que é a temperatura,
+
+81
+00:03:51,498 --> 00:03:54,062
+vamos voltar ao nosso notebook e entender como podemos
+
+82
+00:03:54,102 --> 00:03:56,743
+ajustar a temperatura em tempo real. Eu gostaria de atualizar nossa
+
+83
+00:03:56,804 --> 00:03:59,426
+função de chat para que ela receba um argumento de temperatura
+
+84
+00:03:59,546 --> 00:04:02,310
+que vamos passar para nossa chamada de função create. Então,
+
+85
+00:04:02,349 --> 00:04:04,951
+dentro da lista de argumentos, vou adicionar temperatura
+
+86
+00:04:04,991 --> 00:04:07,735
+e vou definir minha temperatura padrão como 1.0. Então,
+
+87
+00:04:08,175 --> 00:04:11,117
+quero ficar no lado mais criativo das coisas. Então,
+
+88
+00:04:11,138 --> 00:04:13,661
+vou pegar esse argumento e adicioná-lo ao objeto Params
+
+89
+00:04:13,800 --> 00:04:17,593
+como temperatura. E
+
+90
+00:04:17,632 --> 00:04:20,136
+é tudo o que temos que fazer para adicionar suporte para ajustar
+
+91
+00:04:20,156 --> 00:04:22,838
+a temperatura dentro de nossa aplicação. Então, agora para
+
+92
+00:04:22,877 --> 00:04:25,620
+testar isso, vou reexecutar esta célula. Vou
+
+93
+00:04:25,661 --> 00:04:28,264
+então descer para a próxima célula e pedir
+
+94
+00:04:28,324 --> 00:04:31,466
+ao Claude para gerar uma ideia de filme de
+
+95
+00:04:31,666 --> 00:04:34,370
+uma frase. E inicialmente, vou
+
+96
+00:04:34,389 --> 00:04:36,992
+fornecer uma temperatura de 0.0.
+
+97
+00:04:37,673 --> 00:04:40,495
+Então, em teoria, eu deveria receber ideias de filmes
+
+98
+00:04:40,536 --> 00:04:43,218
+que tendem a ser sempre um pouco semelhantes em natureza.
+
+99
+00:04:44,100 --> 00:04:46,738
+Então, vou executar isso. E
+
+100
+00:04:46,778 --> 00:04:49,985
+da primeira vez, receberei um arqueólogo viajante do tempo.
+
+101
+00:04:50,386 --> 00:04:53,031
+Você verá que este é um padrão muito comum, pelo menos
+
+102
+00:04:53,050 --> 00:04:55,735
+para mim. Eu muito frequentemente, quando tenho uma temperatura de zero, recebo
+
+103
+00:04:55,776 --> 00:04:58,439
+ideias de filmes que são sobre algo viajante do tempo.
+
+104
+00:04:59,040 --> 00:05:01,646
+Então, se eu executar isso novamente, provavelmente verei outra coisa viajante do tempo.
+
+105
+00:05:01,685 --> 00:05:04,350
+Sim, a mesma coisa. Talvez mais uma vez.
+
+106
+00:05:04,391 --> 00:05:07,235
+E sim, a mesma ideia, um historiador viajante do tempo
+
+107
+00:05:07,276 --> 00:05:10,125
+desiludido. Vamos agora ajustar
+
+108
+00:05:10,185 --> 00:05:12,836
+nossa temperatura um pouco para, esperançosamente, encorajar o Claude a nos dar ideias mais
+
+109
+00:05:12,855 --> 00:05:15,745
+originais ou criativas. Vou tentar ajustar
+
+110
+00:05:15,766 --> 00:05:18,314
+minha temperatura para 1.0. Agora,
+
+111
+00:05:18,355 --> 00:05:21,139
+se eu executar isso novamente, espero não receber uma ideia
+
+112
+00:05:21,240 --> 00:05:24,144
+sobre um viajante do tempo desiludido ou algo assim. E
+
+113
+00:05:24,185 --> 00:05:26,730
+quase imediatamente você pode ver que eu recebo. Então, isso é algo
+
+114
+00:05:26,769 --> 00:05:29,334
+a ter em mente. Só porque você aumenta a temperatura
+
+115
+00:05:29,375 --> 00:05:31,939
+não significa que você sempre obterá ideias dramaticamente diferentes.
+
+116
+00:05:32,279 --> 00:05:35,225
+Isso apenas aumenta a chance de obter uma diferente. Então,
+
+117
+00:05:35,264 --> 00:05:38,029
+se eu executar isso novamente, posso acabar vendo uma ideia mais criativa.
+
+118
+00:05:38,490 --> 00:05:40,995
+Ok, isso é definitivamente mais criativo. Nada sobre viagem no tempo desta
+
+119
+00:05:41,035 --> 00:05:44,093
+vez e mais um teste aqui. E
+
+120
+00:05:44,314 --> 00:05:46,918
+aí está, novamente, nada sobre um viajante do tempo ou
+
+121
+00:05:46,999 --> 00:05:49,584
+algo assim. Tudo bem, então essa é a temperatura.
+
+122
+00:05:49,884 --> 00:05:52,408
+Agora, lembre-se, há algumas orientações gerais aqui. Sempre que
+
+123
+00:05:52,449 --> 00:05:55,213
+estivermos realizando tarefas que exigem menos criatividade, ou sempre que
+
+124
+00:05:55,235 --> 00:05:57,838
+quisermos ter uma saída muito determinística, queremos usar
+
+125
+00:05:57,879 --> 00:06:00,444
+esse valor de temperatura mais baixo. E sempre que tivermos uma
+
+126
+00:06:00,504 --> 00:06:03,028
+tarefa que exige um pouco mais de criatividade, é quando
+
+127
+00:06:03,048 --> 00:06:05,875
+devemos começar a pensar em aumentar um pouco a temperatura.
+
+128
+00:06:05,894 --> 00:06:06,576
+um pouco.

@@ -1,0 +1,315 @@
+1
+00:00:00,031 --> 00:00:02,694
+In diesem Modul werden wir uns auf Workflows und
+
+2
+00:00:02,714 --> 00:00:05,216
+Agenten konzentrieren. Lassen Sie uns sofort eintauchen und verstehen,
+
+3
+00:00:05,237 --> 00:00:07,799
+was diese Dinge sind. Workflows und Agenten
+
+4
+00:00:07,839 --> 00:00:10,563
+sind Strategien, die wir verwenden, um die Benutzeraufgaben zu bewältigen,
+
+5
+00:00:10,622 --> 00:00:13,766
+die von Claude nicht in einer einzigen Anfrage abgeschlossen werden können.
+
+6
+00:00:13,805 --> 00:00:16,349
+Ob Sie es glauben oder nicht, Sie haben in diesem Kurs bereits Workflows und
+
+7
+00:00:16,489 --> 00:00:19,132
+Agenten erstellt. Zum Beispiel haben wir beim Erlernen
+
+8
+00:00:19,172 --> 00:00:21,914
+von Tools Aufgaben in Claude eingegeben und uns
+
+9
+00:00:21,954 --> 00:00:24,538
+darauf verlassen, dass Claude herausfindet, wie es sie mithilfe
+
+10
+00:00:24,617 --> 00:00:27,961
+bereitgestellter Tools abschließen kann. Das war ein Beispiel für einen Agenten.
+
+11
+00:00:27,942 --> 00:00:30,466
+Hier ist nun die Faustregel, die wir verwenden, wenn wir versuchen,
+
+12
+00:00:30,506 --> 00:00:33,329
+zu entscheiden, ob wir einen Workflow oder einen Agenten erstellen.
+
+13
+00:00:33,951 --> 00:00:36,475
+Wenn wir eine sehr genaue Vorstellung von der zu erledigenden Aufgabe haben
+
+14
+00:00:36,515 --> 00:00:39,058
+und wir die genaue Schrittfolge kennen, die zu ihrer Erledigung verwendet wird,
+
+15
+00:00:39,118 --> 00:00:42,103
+verwenden wir einen Workflow. Ansonsten,
+
+16
+00:00:42,124 --> 00:00:44,868
+wenn wir uns über die Details einer Aufgabe, die Claude lösen muss,
+
+17
+00:00:44,908 --> 00:00:47,531
+nicht wirklich sicher sind, verwenden wir einen Agenten. In diesem Video
+
+18
+00:00:47,652 --> 00:00:50,176
+und den nächsten paar werden wir uns zu 100 % auf Workflows konzentrieren.
+
+19
+00:00:50,216 --> 00:00:52,740
+Ich werde Ihnen mehrere Beispiele für Workflows zeigen, also schauen wir uns
+
+20
+00:00:52,780 --> 00:00:55,384
+gleich unseren ersten an. Stellen wir uns vor, wir bauen eine kleine Webanwendung.
+
+21
+00:00:55,424 --> 00:00:58,469
+Das Ziel dieser App ist es, einem Benutzer zu ermöglichen, ein Bild
+
+22
+00:00:58,850 --> 00:01:01,673
+eines Metallteils per Drag-and-Drop auf den Bildschirm zu ziehen.
+
+23
+00:01:01,795 --> 00:01:04,438
+Wir werden dieses Bild dann verwenden und daraus irgendwie ein 3D-Modell erstellen.
+
+24
+00:01:04,459 --> 00:01:07,423
+Wir werden dem Benutzer dann etwas zurückgeben, das man
+
+25
+00:01:07,563 --> 00:01:10,227
+STEP-Datei nennt. Wenn Sie mit einer STEP-Datei nicht vertraut sind,
+
+26
+00:01:10,268 --> 00:01:12,911
+dann ist eine STEP-Datei nur eine branchenübliche
+
+27
+00:01:12,932 --> 00:01:15,594
+Methode zur Kommunikation oder zum Austausch von 3D-Modellen.
+
+28
+00:01:15,614 --> 00:01:18,378
+Wir erstellen also im Wesentlichen ein 3D-Modell aus einem Bild.
+
+29
+00:01:18,858 --> 00:01:21,501
+Auch wenn Sie mit 3D-Modellierung nicht sehr vertraut sind, könnten Sie mit ein wenig Hilfe
+
+30
+00:01:22,082 --> 00:01:24,787
+und etwas Zeit einen Weg finden, diese Anwendung zu implementieren.
+
+31
+00:01:24,807 --> 00:01:27,370
+So könnten wir es machen. Wir könnten das Bild, das der Benutzer hochgeladen hat,
+
+32
+00:01:27,390 --> 00:01:30,173
+in Claude eingeben und Claude bitten, dieses Objekt
+
+33
+00:01:30,192 --> 00:01:32,736
+detailliert zu beschreiben. Dann
+
+34
+00:01:32,796 --> 00:01:35,299
+könnten wir diese Beschreibung nehmen, sie wieder in Claude eingeben
+
+35
+00:01:35,359 --> 00:01:37,944
+und Claude bitten, eine Python-Bibliothek namens CAD Query
+
+36
+00:01:37,963 --> 00:01:40,609
+zu verwenden, um das Objekt zu modellieren. CAD
+
+37
+00:01:40,670 --> 00:01:43,537
+Query ist eine Python-Bibliothek, die 3D-Solid-Modellierung ermöglicht,
+
+38
+00:01:43,596 --> 00:01:46,424
+und Sie können aus diesem Prozess eine STEP-Datei ausgeben.
+
+39
+00:01:46,444 --> 00:01:49,090
+Es ist durchaus möglich, dass Claude dieses Modell nicht auf Anhieb perfekt
+
+40
+00:01:49,251 --> 00:01:51,778
+hinbekommt. Nachdem wir dieses anfängliche Modell erstellt haben,
+
+41
+00:01:51,817 --> 00:01:54,382
+könnten wir einen Schritt zur Fehlerprüfung hinzufügen, bei dem wir ein Rendering
+
+42
+00:01:54,462 --> 00:01:57,248
+als einfaches Bild erstellen und dieses Bild dann
+
+43
+00:01:57,388 --> 00:01:59,974
+wieder in Claude eingeben und fragen, wie gut dieses
+
+44
+00:02:00,093 --> 00:02:02,698
+Bild das ursprüngliche Bild des Benutzers darstellt.
+
+45
+00:02:02,759 --> 00:02:05,364
+Und wenn Claude entscheidet, dass es größere Probleme in unserem Rendering gibt,
+
+46
+00:02:05,384 --> 00:02:08,028
+können wir zum zweiten Schritt zurückkehren und Claude bitten,
+
+47
+00:02:08,189 --> 00:02:11,034
+zu versuchen, das Teil erneut zu rendern. Wir können diesen Prozess dann
+
+48
+00:02:11,134 --> 00:02:14,241
+immer wieder wiederholen, bis wir hoffentlich irgendwann ein genaues Modell des Originalteils erhalten.
+
+49
+00:02:14,355 --> 00:02:17,181
+Das Wichtige hierbei ist, dass dies ein kompletter Ablauf von Schritten ist,
+
+50
+00:02:17,641 --> 00:02:20,325
+den wir uns im Voraus vorstellen können. Wir können uns zusammensetzen und
+
+51
+00:02:20,366 --> 00:02:22,871
+diesen gesamten Prozess entwerfen. Wir könnten problemlos Code schreiben, um ihn zu implementieren.
+
+52
+00:02:22,911 --> 00:02:25,495
+Tatsächlich habe ich zuvor etwas fast genau so etwas implementiert.
+
+53
+00:02:25,555 --> 00:02:28,360
+Da wir all diese Schritte im Voraus explizit auflisten und detailliert beschreiben können,
+
+54
+00:02:28,800 --> 00:02:31,305
+würden wir dies als Workflow bezeichnen. Denken Sie daran, wir definieren
+
+55
+00:02:31,485 --> 00:02:34,050
+einen Workflow als eine Reihe von Aufrufen an Claude, die dazu dienen,
+
+56
+00:02:34,090 --> 00:02:36,633
+ein sehr spezifisches Problem zu lösen, bei dem wir genau wissen,
+
+57
+00:02:36,673 --> 00:02:39,395
+wie diese Schritte im Voraus ablaufen sollen. Dieser Modellierungs-Workflow, den ich beschrieben habe,
+
+58
+00:02:39,455 --> 00:02:42,138
+ist ein Beispiel für etwas, das wir Evaluator-Optimizer nennen.
+
+59
+00:02:42,198 --> 00:02:45,341
+Die Idee hinter diesem Workflow ist, dass wir eine Eingabe in etwas geben, das Producer genannt wird.
+
+60
+00:02:45,381 --> 00:02:48,264
+In unserem Fall ist der Producer Claude, der die CAD Query-Bibliothek
+
+61
+00:02:48,283 --> 00:02:50,885
+verwendet, um ein Teil zu modellieren und dann ein Rendering davon zu erstellen.
+
+62
+00:02:50,925 --> 00:02:53,588
+Diese Ausgabe, das Rendering, wird in etwas eingegeben, das Grader genannt wird.
+
+63
+00:02:53,609 --> 00:02:56,170
+Der Grader wird die Ausgabe überprüfen und entscheiden, ob sie bestimmte Kriterien erfüllt.
+
+64
+00:02:56,290 --> 00:02:58,793
+Wenn ja, endet der Workflow. Ansonsten,
+
+65
+00:02:58,832 --> 00:03:01,716
+wenn die Ausgabe bestimmte Kriterien nicht erfüllt, wird Feedback an den Producer gegeben,
+
+66
+00:03:01,735 --> 00:03:04,318
+der die Möglichkeit erhält, die Ausgabe auf irgendeine Weise zu verbessern.
+
+67
+00:03:04,538 --> 00:03:07,141
+Dieser Zyklus wird sich dann wiederholen, bis schließlich der Grader
+
+68
+00:03:07,201 --> 00:03:10,085
+die Ausgabe akzeptiert. Zu diesem Zeitpunkt haben Sie wahrscheinlich eine einigermaßen vernünftige Vorstellung davon,
+
+69
+00:03:10,224 --> 00:03:12,908
+was es mit diesem Evaluator-Optimizer auf sich hat. Aber Sie fragen sich wahrscheinlich: Okay,
+
+70
+00:03:12,989 --> 00:03:15,651
+was genau passiert mit diesen Workflows? Es gibt also etwas, das ich hier
+
+71
+00:03:15,671 --> 00:03:18,294
+wirklich schnell klarstellen möchte. Die Identifizierung von Workflows
+
+72
+00:03:18,335 --> 00:03:21,318
+tut für uns nicht wirklich etwas von sich aus. Wir müssen immer noch den tatsächlichen
+
+73
+00:03:21,359 --> 00:03:24,383
+Code schreiben, um diese Dinge zu implementieren. Der einzige Grund, warum wir
+
+74
+00:03:24,923 --> 00:03:27,425
+Workflows diskutieren und der Grund, warum Sie Workflows als
+
+75
+00:03:27,486 --> 00:03:30,008
+beliebtes Gesprächsthema sehen werden, ist, dass viele andere Ingenieure
+
+76
+00:03:30,088 --> 00:03:33,112
+Workflows mit diesen exakt gleichen Mustern implementiert und viel Erfolg damit hatten.
+
+77
+00:03:33,193 --> 00:03:35,756
+Deshalb zeige ich Ihnen diese verschiedenen Workflows, damit Sie
+
+78
+00:03:35,795 --> 00:03:38,479
+diese gleichen Muster auch in Ihren eigenen Projekten verwenden und hoffentlich damit erfolgreich sind,
+
+79
+00:03:38,498 --> 00:03:41,081
+da sie für andere Ingenieure gut funktioniert haben.

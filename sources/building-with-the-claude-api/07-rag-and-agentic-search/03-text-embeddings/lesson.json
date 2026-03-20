@@ -1,0 +1,131 @@
+{
+  "course": "Building with the Claude API",
+  "section": "RAG and Agentic Search",
+  "section_index": 7,
+  "lesson_number": 46,
+  "lesson_index_in_section": 3,
+  "title": "Text embeddings",
+  "lesson_type": "video",
+  "lesson_id": "287759",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287759",
+  "saved_at": "2026-03-19T18:15:57.536Z",
+  "media_id": "eXm6NTy1",
+  "downloads": [
+    "002_embeddings.ipynb",
+    "VoyageAI_API_Key_Directions.pdf"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "After breaking a document into chunks, the next step in a RAG pipeline is finding which chunks are most relevant to a user's question. This is essentially a search problem - you need to look through all your text chunks and identify the ones that relate to what the user is asking about. Semantic Search The most common approach for finding relevant chunks is semantic search. Unlike keyword-based search that looks for exact word matches, semantic search uses text embeddings to understand the meani",
+  "video": {
+    "duration": 242,
+    "poster": "https://cdn.jwplayer.com/v2/media/eXm6NTy1/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/U1Dgi8Ey.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/2Rs00jJN.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/WpItv3kS.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/EQbC5xPk.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/bCHOk8wr.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/WlJwIpVw.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/3Edt46yM.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/eXm6NTy1-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/eXm6NTy1.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/eXm6NTy1-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 4144606
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/eXm6NTy1-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 4566546
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/eXm6NTy1-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 5279215
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/eXm6NTy1-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 7072159
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/eXm6NTy1-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 3432093
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/eXm6NTy1-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 9411817
+      }
+    ]
+  }
+}

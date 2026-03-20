@@ -1,0 +1,167 @@
+1
+00:00:00,031 --> 00:00:02,633
+Vamos concluir comparando e contrastando alguns
+
+2
+00:00:02,673 --> 00:00:05,418
+diferentes aspectos de fluxos de trabalho e agentes. Primeiro,
+
+3
+00:00:05,618 --> 00:00:08,262
+lembre-se de que fluxos de trabalho são uma série predefinida de chamadas
+
+4
+00:00:08,481 --> 00:00:11,185
+para o Claude. Frequentemente usamos fluxos de trabalho quando temos uma boa ideia
+
+5
+00:00:11,285 --> 00:00:13,888
+da série exata de etapas necessárias para completar
+
+6
+00:00:13,909 --> 00:00:16,672
+uma tarefa. Com agentes, por outro lado, nós
+
+7
+00:00:16,693 --> 00:00:19,536
+não sabemos exatamente qual tarefa será fornecida, então
+
+8
+00:00:19,577 --> 00:00:22,300
+nós fornecemos em vez disso um conjunto sólido de ferramentas básicas
+
+9
+00:00:22,620 --> 00:00:25,283
+e esperamos que o Claude combine essas ferramentas para completar
+
+10
+00:00:25,303 --> 00:00:28,147
+uma determinada tarefa. Você pode ter notado que um tema comum
+
+11
+00:00:28,187 --> 00:00:30,751
+em torno de fluxos de trabalho é que pegamos uma tarefa grande
+
+12
+00:00:30,890 --> 00:00:33,715
+e a dividimos em tarefas muito menores. Cada
+
+13
+00:00:33,734 --> 00:00:36,598
+uma dessas tarefas menores é muito mais específica em natureza, permitindo
+
+14
+00:00:36,658 --> 00:00:39,902
+que o Claude se concentre em uma única área por vez. Esse
+
+15
+00:00:40,023 --> 00:00:42,707
+foco aumentado geralmente leva a uma maior precisão
+
+16
+00:00:42,767 --> 00:00:45,429
+na conclusão de uma tarefa em comparação com agentes.
+
+17
+00:00:46,091 --> 00:00:49,094
+Como sabemos a série exata de etapas que um fluxo de trabalho executa,
+
+18
+00:00:49,414 --> 00:00:52,279
+eles também são muito mais fáceis de testar e avaliar.
+
+19
+00:00:52,850 --> 00:00:55,412
+Com os agentes, não estamos restritos a uma série de
+
+20
+00:00:55,472 --> 00:00:58,137
+etapas gravadas em pedra. Em vez disso, o Claude
+
+21
+00:00:58,176 --> 00:01:00,719
+pode descobrir criativamente como lidar com uma ampla variedade
+
+22
+00:01:00,740 --> 00:01:03,304
+de desafios. Juntamente com essa flexibilidade, também
+
+23
+00:01:03,344 --> 00:01:06,328
+temos flexibilidade na experiência do usuário. Enquanto
+
+24
+00:01:06,408 --> 00:01:09,210
+os fluxos de trabalho esperam receber um conjunto muito particular de entradas,
+
+25
+00:01:09,691 --> 00:01:12,295
+os agentes podem criar suas próprias entradas com base em consultas
+
+26
+00:01:12,376 --> 00:01:15,179
+recebidas do usuário, e os agentes também podem solicitar mais entradas
+
+27
+00:01:15,299 --> 00:01:18,085
+ao usuário quando necessário. A desvantagem
+
+28
+00:01:18,105 --> 00:01:21,013
+dos agentes é que eles geralmente têm uma taxa de conclusão
+
+29
+00:01:21,052 --> 00:01:23,718
+de tarefas bem-sucedida menor em comparação com fluxos de trabalho porque
+
+30
+00:01:23,739 --> 00:01:26,344
+estamos delegando muito trabalho ao Claude. Além
+
+31
+00:01:26,385 --> 00:01:29,010
+disso, eles também são mais difíceis de testar e avaliar,
+
+32
+00:01:29,412 --> 00:01:32,097
+já que muitas vezes não temos uma boa ideia de qual série de etapas
+
+33
+00:01:32,197 --> 00:01:35,444
+um agente executará para completar uma determinada tarefa.
+
+34
+00:01:35,424 --> 00:01:38,248
+No final das contas, os agentes são realmente interessantes,
+
+35
+00:01:38,509 --> 00:01:41,212
+mas lembre-se, seu principal objetivo como engenheiro é
+
+36
+00:01:41,272 --> 00:01:44,115
+resolver problemas de forma confiável. Os usuários
+
+37
+00:01:44,236 --> 00:01:47,040
+provavelmente não se importam que você tenha criado um agente sofisticado. Eles
+
+38
+00:01:47,079 --> 00:01:49,602
+realmente querem apenas um produto que funcione 100% das
+
+39
+00:01:49,643 --> 00:01:52,146
+vezes. Portanto, com isso em mente, a recomendação
+
+40
+00:01:52,186 --> 00:01:55,269
+geral é sempre focar na implementação de fluxos de trabalho
+
+41
+00:01:55,290 --> 00:01:58,013
+sempre que possível e só recorrer a agentes quando
+
+42
+00:01:58,033 --> 00:01:59,474
+eles forem realmente necessários.

@@ -1,0 +1,1107 @@
+1
+00:00:00,031 --> 00:00:02,595
+En este video y en los próximos, vamos a
+
+2
+00:00:02,616 --> 00:00:05,480
+empezar a implementar nuestro propio flujo de trabajo de RAG personalizado
+
+3
+00:00:05,801 --> 00:00:08,406
+dentro de una serie de cuadernos diferentes. Primero vamos
+
+4
+00:00:08,426 --> 00:00:10,949
+a centrarnos en hacer la configuración de RAG más simple y básica
+
+5
+00:00:10,990 --> 00:00:13,734
+que podamos hacer, y luego añadiremos algunos pasos adicionales
+
+6
+00:00:13,775 --> 00:00:16,640
+con el tiempo. Ahora, como recordatorio, un flujo de RAG típico
+
+7
+00:00:16,681 --> 00:00:19,568
+se parece un poco a esto. Para simplificar mucho
+
+8
+00:00:19,609 --> 00:00:22,315
+las cosas, tomaremos un documento fuente, lo dividiremos
+
+9
+00:00:22,336 --> 00:00:24,903
+en fragmentos de texto, y luego, cuando el usuario nos haga
+
+10
+00:00:25,044 --> 00:00:28,012
+una pregunta, encontraremos un fragmento de texto relevante,
+
+11
+00:00:28,032 --> 00:00:31,100
+lo pondremos en un prompt, y eso es prácticamente todo.
+
+12
+00:00:31,080 --> 00:00:34,003
+Así que el primer paso de todo este flujo es tomar un documento fuente
+
+13
+00:00:34,404 --> 00:00:36,947
+y dividirlo en fragmentos de texto. Ahora, lo creas o
+
+14
+00:00:36,987 --> 00:00:39,630
+no, este proceso de tomar un documento y dividirlo
+
+15
+00:00:39,670 --> 00:00:42,192
+en fragmentos separados es uno de los pasos más complejos
+
+16
+00:00:42,213 --> 00:00:45,094
+de todo el flujo de RAG. Simplemente porque
+
+17
+00:00:45,136 --> 00:00:47,917
+la forma en que dividimos nuestro documento tiene una gran
+
+18
+00:00:48,058 --> 00:00:50,962
+influencia en la calidad de nuestro flujo de RAG. Y
+
+19
+00:00:50,981 --> 00:00:53,524
+quiero darles un ejemplo de inmediato para ayudarles a entender
+
+20
+00:00:53,564 --> 00:00:56,148
+por qué es así. Así que echen un vistazo a
+
+21
+00:00:56,167 --> 00:00:58,813
+este documento fuente. Son solo un par de líneas,
+
+22
+00:00:59,454 --> 00:01:01,959
+y se supone que representan algún tipo de informe de una
+
+23
+00:01:02,158 --> 00:01:04,724
+empresa o algo así. Y solo leyéndolo
+
+24
+00:01:04,765 --> 00:01:07,530
+rápidamente, podemos ver que realmente hay tres áreas generales.
+
+25
+00:01:08,090 --> 00:01:10,656
+Tenemos un encabezado, tenemos una sección sobre investigación médica,
+
+26
+00:01:10,796 --> 00:01:13,783
+y luego una sección sobre ingeniería de software. Ahora
+
+27
+00:01:13,843 --> 00:01:16,388
+hay muchas maneras en que podríamos dividir esto en
+
+28
+00:01:16,427 --> 00:01:18,992
+fragmentos separados, pero solo voy a sugerir una forma. Voy a decir
+
+29
+00:01:19,391 --> 00:01:22,096
+que por cada línea distinta dentro de este documento, vamos
+
+30
+00:01:22,117 --> 00:01:24,781
+a crear un fragmento separado. Así que terminaríamos con unos cinco fragmentos
+
+31
+00:01:24,801 --> 00:01:27,344
+separados como los que ven aquí. Si consideran cada uno de estos
+
+32
+00:01:27,385 --> 00:01:30,129
+fragmentos diferentes ahora, notarán algo realmente interesante.
+
+33
+00:01:30,109 --> 00:01:32,774
+El tercer fragmento de texto aquí es todo
+
+34
+00:01:32,813 --> 00:01:35,399
+sobre investigación médica. De eso trata este texto. Estaba
+
+35
+00:01:35,519 --> 00:01:38,162
+dentro de la sección de investigación médica. Pero contiene
+
+36
+00:01:38,203 --> 00:01:41,067
+la palabra "bug" (error). Así que, a un nivel bastante alto,
+
+37
+00:01:41,207 --> 00:01:43,793
+si solo miran este párrafo,
+
+38
+00:01:43,933 --> 00:01:46,737
+es casi como si fuera sobre ingeniería de software, solo
+
+39
+00:01:46,778 --> 00:01:49,721
+porque contiene la palabra "bug". Y luego, del mismo modo,
+
+40
+00:01:49,763 --> 00:01:52,406
+aquí abajo, tenemos la sección de ingeniería de software, y
+
+41
+00:01:52,427 --> 00:01:55,591
+dentro de ella está la frase "vectores de infección". "Infección
+
+42
+00:01:55,652 --> 00:01:58,256
+de vectores" es un término un poco más médico. Así que
+
+43
+00:01:58,316 --> 00:02:00,900
+una vez más, tenemos una sección que trata sobre ingeniería de software,
+
+44
+00:02:01,322 --> 00:02:04,466
+pero el lenguaje dentro de ella es como sobre investigación médica.
+
+45
+00:02:05,287 --> 00:02:08,052
+Así que ahora queremos que piensen en qué pasaría si tomáramos estos
+
+46
+00:02:08,152 --> 00:02:11,337
+fragmentos y los añadiéramos a nuestro flujo de RAG.
+
+47
+00:02:11,318 --> 00:02:13,841
+Imaginemos que un usuario hace una pregunta como:
+
+48
+00:02:14,181 --> 00:02:17,044
+¿cuántos errores corrigieron los ingenieros este año? Así que
+
+49
+00:02:17,084 --> 00:02:19,687
+ahora nuestro trabajo como parte del flujo de RAG sería
+
+50
+00:02:19,706 --> 00:02:22,229
+encontrar los fragmentos de texto que tenemos que
+
+51
+00:02:22,269 --> 00:02:25,353
+son más relevantes para la pregunta del usuario. Bueno,
+
+52
+00:02:25,372 --> 00:02:28,395
+el usuario dijo algo sobre "bugs". Así que, bueno,
+
+53
+00:02:28,675 --> 00:02:32,039
+a primera vista, este fragmento de texto parece relevante,
+
+54
+00:02:32,060 --> 00:02:34,622
+simplemente porque contiene la palabra "bug". Así que podríamos
+
+55
+00:02:34,662 --> 00:02:37,185
+decidir tomar este fragmento de texto y añadirlo
+
+56
+00:02:37,224 --> 00:02:40,228
+como contexto al prompt general.
+
+57
+00:02:40,207 --> 00:02:43,012
+Y como pueden ver de inmediato, esto es un gran error.
+
+58
+00:02:43,592 --> 00:02:46,336
+El usuario quiere entender algo sobre ingeniería de software
+
+59
+00:02:46,395 --> 00:02:48,899
+del informe. Así que definitivamente queríamos esta sección,
+
+60
+00:02:49,179 --> 00:02:51,983
+pero erróneamente obtuvimos algo sobre investigación médica
+
+61
+00:02:52,103 --> 00:02:54,866
+en su lugar. Así que este es un ejemplo
+
+62
+00:02:55,106 --> 00:02:57,610
+de cómo una estrategia de fragmentación puede introducir fácilmente
+
+63
+00:02:57,969 --> 00:03:00,633
+grandes errores e inserciones de contexto muy malas
+
+64
+00:03:00,894 --> 00:03:03,677
+en su prompt. Así que para resolver este problema, vamos a dedicar mucho
+
+65
+00:03:03,717 --> 00:03:06,360
+tiempo a pensar en cómo vamos a tomar nuestro documento fuente original
+
+66
+00:03:06,401 --> 00:03:09,625
+y dividirlo en diferentes fragmentos de texto.
+
+67
+00:03:10,026 --> 00:03:12,652
+En este video, cubriremos tres estrategias o métodos de fragmentación
+
+68
+00:03:12,733 --> 00:03:15,560
+diferentes para dividir nuestro documento
+
+69
+00:03:15,620 --> 00:03:18,206
+en fragmentos de texto separados, cada uno de los cuales tiene alguna
+
+70
+00:03:18,306 --> 00:03:20,812
+característica o alguna técnica destinada a abordar el problema que
+
+71
+00:03:20,832 --> 00:03:24,080
+acabamos de ver. Así que discutiremos la fragmentación basada en tamaño,
+
+72
+00:03:24,100 --> 00:03:27,207
+basada en estructura y basada en semántica.
+
+73
+00:03:27,272 --> 00:03:29,915
+La primera que cubriremos es la fragmentación basada en tamaño.
+
+74
+00:03:30,377 --> 00:03:32,979
+Esto es donde tomamos nuestro gran documento, así que un gran
+
+75
+00:03:33,039 --> 00:03:35,802
+fragmento de texto, y simplemente lo dividimos en un número de cadenas
+
+76
+00:03:36,122 --> 00:03:38,786
+de igual longitud. Esta es, con mucho, la
+
+77
+00:03:39,086 --> 00:03:41,588
+técnica más fácil de implementar, y en algunos casos, también
+
+78
+00:03:41,649 --> 00:03:44,793
+probablemente la que verán con más frecuencia en implementaciones de producción.
+
+79
+00:03:45,493 --> 00:03:48,257
+Así que veamos cómo se realiza la fragmentación basada en tamaño. Con
+
+80
+00:03:48,456 --> 00:03:51,219
+la fragmentación basada en tamaño, tomaremos nuestro documento original y
+
+81
+00:03:51,259 --> 00:03:53,763
+lo dividiremos en un número de cadenas de longitud
+
+82
+00:03:53,823 --> 00:03:56,425
+más o menos igual. En nuestro caso particular,
+
+83
+00:03:56,507 --> 00:03:59,711
+tenemos un documento fuente con aproximadamente 325 caracteres.
+
+84
+00:04:00,292 --> 00:04:02,794
+Así que podríamos decidir, de manera completamente arbitraria,
+
+85
+00:04:02,835 --> 00:04:05,538
+dividirlo en tres fragmentos separados. Y eso significa que cada
+
+86
+00:04:05,598 --> 00:04:08,262
+fragmento tendría aproximadamente 108 caracteres.
+
+87
+00:04:09,203 --> 00:04:11,746
+Así que podríamos tomar los primeros 108 caracteres,
+
+88
+00:04:11,967 --> 00:04:14,650
+ponerlos en el fragmento 1, los siguientes 108 ponerlos en el fragmento
+
+89
+00:04:14,669 --> 00:04:17,613
+2, y simplemente repetir para todo el documento.
+
+90
+00:04:17,728 --> 00:04:20,355
+Ahora, técnica muy simple, pero de inmediato tiene
+
+91
+00:04:20,377 --> 00:04:23,064
+un gran inconveniente. Y es que cada fragmento probablemente
+
+92
+00:04:23,245 --> 00:04:25,851
+terminará con un número de palabras cortadas
+
+93
+00:04:25,932 --> 00:04:28,821
+dentro de él. Pueden ver de inmediato que el primer fragmento tiene
+
+94
+00:04:28,860 --> 00:04:32,752
+la palabra "significativo" cortada. Así que es solo "significativo"
+
+95
+00:04:32,771 --> 00:04:35,418
+y "clave" en el primer fragmento, y luego la palabra empieza en el siguiente.
+
+96
+00:04:35,538 --> 00:04:38,043
+Además, cada fragmento termina careciendo
+
+97
+00:04:38,083 --> 00:04:40,608
+de contexto. Así que, por ejemplo, el tercer fragmento
+
+98
+00:04:40,649 --> 00:04:43,696
+aquí abajo, lamentablemente, no incluye realmente el encabezado de la sección
+
+99
+00:04:43,755 --> 00:04:46,341
+que estaba justo encima. Y este encabezado de sección habría
+
+100
+00:04:46,360 --> 00:04:49,067
+proporcionado mucho contexto sobre de qué trata realmente este texto.
+
+101
+00:04:49,086 --> 00:04:51,793
+Así que para resolver
+
+102
+00:04:51,812 --> 00:04:54,755
+este problema que surge de inmediato si usas fragmentación por tamaño,
+
+103
+00:04:54,815 --> 00:04:57,637
+podemos implementar una estrategia de superposición.
+
+104
+00:04:58,238 --> 00:05:01,382
+Una estrategia de superposición es donde seguiremos haciendo fragmentación por tamaño,
+
+105
+00:05:01,422 --> 00:05:04,504
+pero también incluiremos un poco de superposición
+
+106
+00:05:04,644 --> 00:05:07,208
+de los fragmentos vecinos. Así que, por ejemplo, tenemos
+
+107
+00:05:07,247 --> 00:05:09,810
+el fragmento 1 original aquí, pero
+
+108
+00:05:09,870 --> 00:05:12,372
+podríamos decidir incluir solo un número de caracteres de
+
+109
+00:05:12,392 --> 00:05:14,975
+el siguiente fragmento. Así que en este caso, podríamos
+
+110
+00:05:15,016 --> 00:05:17,517
+incluir el resto de la palabra "significativo" más el final
+
+111
+00:05:17,557 --> 00:05:20,081
+de toda esa frase. Así que terminaríamos con
+
+112
+00:05:20,341 --> 00:05:22,903
+un fragmento que se vea así, que tenga un poco más de sentido
+
+113
+00:05:22,963 --> 00:05:25,526
+para él. Y luego, para el fragmento 2, todavía
+
+114
+00:05:25,586 --> 00:05:28,249
+tendríamos el cuerpo en esta área de aquí, pero
+
+115
+00:05:28,309 --> 00:05:30,930
+incluiríamos una superposición de un número de caracteres de
+
+116
+00:05:31,012 --> 00:05:33,514
+antes y después del fragmento. Así que con
+
+117
+00:05:33,553 --> 00:05:36,557
+esta estrategia, terminaremos con una cantidad decente de texto duplicado.
+
+118
+00:05:36,576 --> 00:05:39,600
+Por ejemplo, en este caso, tenemos la sección
+
+119
+00:05:39,620 --> 00:05:42,343
+1, investigación médica, dentro del segundo fragmento, y eso
+
+120
+00:05:42,362 --> 00:05:44,925
+también se incluyó en el primero.
+
+121
+00:05:44,904 --> 00:05:47,550
+Así que hay duplicación de texto, pero la ventaja
+
+122
+00:05:47,610 --> 00:05:50,295
+es que cada fragmento de texto tiene, en general, un poco
+
+123
+00:05:50,314 --> 00:05:52,819
+más de contexto proporcionado. El
+
+124
+00:05:52,860 --> 00:05:55,786
+siguiente tipo de estrategia que verán es la fragmentación basada en estructura.
+
+125
+00:05:55,906 --> 00:05:58,451
+Esto es donde dividiremos el
+
+126
+00:05:58,471 --> 00:06:00,995
+texto basándonos en la estructura general de nuestro
+
+127
+00:06:01,036 --> 00:06:03,940
+documento. Así que podríamos intentar encontrar encabezados o párrafos
+
+128
+00:06:04,002 --> 00:06:06,666
+o secciones generales y usarlos como nuestras líneas divisorias
+
+129
+00:06:06,726 --> 00:06:09,372
+para cada fragmento. Implementar esta estrategia de fragmentación
+
+130
+00:06:09,392 --> 00:06:12,057
+con nuestro documento sería muy fácil porque nuestro documento
+
+131
+00:06:12,119 --> 00:06:14,684
+está escrito con sintaxis markdown. Lo sabemos porque tiene
+
+132
+00:06:14,744 --> 00:06:17,470
+los pequeños símbolos de almohadilla aquí, los dobles hashes
+
+133
+00:06:17,509 --> 00:06:20,214
+para cada sección. Así que podríamos buscar estos pequeños
+
+134
+00:06:20,334 --> 00:06:23,000
+símbolos de almohadilla, y luego decir que cada vez que veamos este tipo
+
+135
+00:06:23,040 --> 00:06:25,906
+de símbolo, eso significa que debemos estar comenzando una nueva sección. Así que
+
+136
+00:06:25,925 --> 00:06:28,471
+podríamos escribir muy fácilmente código para dividir programáticamente
+
+137
+00:06:28,630 --> 00:06:31,235
+en los caracteres de doble almohadilla. Y terminaríamos con algunas
+
+138
+00:06:31,336 --> 00:06:33,841
+secciones bastante bien formadas, como lo que ven aquí. Ahora
+
+139
+00:06:33,860 --> 00:06:36,605
+esto podría sonar como una estrategia fantástica, pero desafortunadamente,
+
+140
+00:06:36,646 --> 00:06:39,971
+la realidad no la favorece tanto.
+
+141
+00:06:39,951 --> 00:06:42,495
+En muchos casos, estarán tratando de procesar documentos
+
+142
+00:06:42,535 --> 00:06:45,459
+que no están formateados con sintaxis Markdown en absoluto. Ellos
+
+143
+00:06:45,499 --> 00:06:48,101
+podrían ser documentos PDF simples que solo contienen
+
+144
+00:06:48,221 --> 00:06:50,764
+texto plano, en cuyo caso no obtendrán estas
+
+145
+00:06:50,805 --> 00:06:53,447
+secciones muy claramente delimitadas. Así que
+
+146
+00:06:53,487 --> 00:06:56,050
+de nuevo, aunque esto parece una gran técnica, implementarla
+
+147
+00:06:56,170 --> 00:06:58,834
+puede ser muy desafiante, especialmente si no tienen
+
+148
+00:06:58,915 --> 00:07:01,458
+garantías sobre la estructura de sus
+
+149
+00:07:01,478 --> 00:07:04,040
+documentos. La última estrategia de fragmentación que vamos
+
+150
+00:07:04,081 --> 00:07:06,865
+a discutir es la fragmentación basada en semántica. Esto
+
+151
+00:07:06,906 --> 00:07:09,471
+es donde podrían tomar todo su texto, dividirlo en
+
+152
+00:07:09,490 --> 00:07:12,154
+oraciones o secciones, y luego usar algún tipo
+
+153
+00:07:12,214 --> 00:07:14,939
+de técnica de procesamiento de lenguaje natural para determinar qué tan
+
+154
+00:07:15,000 --> 00:07:17,805
+relacionada está cada oración consecutiva.
+
+155
+00:07:17,785 --> 00:07:20,389
+Luego construirán sus fragmentos a partir de grupos
+
+156
+00:07:20,509 --> 00:07:23,173
+de estas oraciones o secciones relacionadas de alguna manera.
+
+157
+00:07:23,774 --> 00:07:26,478
+Ahora, como pueden decir solo por la descripción, esta es, con mucho,
+
+158
+00:07:26,557 --> 00:07:29,101
+la técnica más avanzada, así que no vamos a
+
+159
+00:07:29,122 --> 00:07:31,947
+entrar en detalles sobre la implementación. La
+
+160
+00:07:32,026 --> 00:07:34,610
+única razón por la que la menciono es solo para dejar claro que
+
+161
+00:07:34,870 --> 00:07:37,634
+realmente no hay un número finito y fijo de estrategias de fragmentación.
+
+162
+00:07:37,675 --> 00:07:40,218
+Realmente hay un número infinito de
+
+163
+00:07:40,278 --> 00:07:42,963
+maneras en que podemos decidir dividir nuestro texto. Y
+
+164
+00:07:42,983 --> 00:07:45,872
+por lo tanto, decidir qué método usar realmente depende de su
+
+165
+00:07:45,913 --> 00:07:48,641
+caso de uso particular y qué garantías tienen sobre
+
+166
+00:07:48,661 --> 00:07:51,884
+los documentos que intentan procesar. Ahora
+
+167
+00:07:52,004 --> 00:07:54,668
+antes de continuar, quiero repasar un ejemplo muy rápido
+
+168
+00:07:54,728 --> 00:07:57,291
+con ustedes. Así que tengo un cuaderno de Jupyter preparado
+
+169
+00:07:57,492 --> 00:08:00,196
+con tres estrategias de fragmentación diferentes implementadas dentro
+
+170
+00:08:00,235 --> 00:08:03,019
+de él. Así que les animo a que encuentren un cuaderno llamado 001
+
+171
+00:08:03,439 --> 00:08:06,564
+chunking. También asegúrense de descargar el archivo
+
+172
+00:08:06,605 --> 00:08:09,108
+accompanying report.md y colocarlo
+
+173
+00:08:09,127 --> 00:08:12,432
+en el mismo directorio que ese cuaderno. Este archivo report.md
+
+174
+00:08:12,473 --> 00:08:15,216
+tiene un pequeño informe ficticio de ejemplo
+
+175
+00:08:15,276 --> 00:08:17,779
+dentro de él que utilizaremos con fines de prueba
+
+176
+00:08:17,819 --> 00:08:20,886
+mientras aprendemos a implementar un flujo de trabajo de RAG. Así que
+
+177
+00:08:20,925 --> 00:08:23,632
+dentro de aquí, encontrarán un par de celdas diferentes. La primera
+
+178
+00:08:23,672 --> 00:08:26,237
+contiene una implementación de ejemplo de fragmento
+
+179
+00:08:26,336 --> 00:08:29,403
+por carácter. Así que esta es una implementación basada
+
+180
+00:08:29,463 --> 00:08:32,009
+en la estrategia de tamaño, donde vamos
+
+181
+00:08:32,048 --> 00:08:34,774
+a dividir nuestro texto en cadenas de igual longitud que
+
+182
+00:08:34,855 --> 00:08:37,539
+también tienen alguna cantidad de superposición.
+
+183
+00:08:37,739 --> 00:08:40,383
+Notarán que los argumentos van a ser el texto, el
+
+184
+00:08:40,482 --> 00:08:43,067
+tamaño de cada fragmento, y luego una cantidad de superposición de fragmento.
+
+185
+00:08:43,246 --> 00:08:45,851
+Así que, de nuevo, ese es el número de caracteres que queremos tener
+
+186
+00:08:46,152 --> 00:08:48,855
+a cada lado del fragmento. La siguiente celda muestra
+
+187
+00:08:48,895 --> 00:08:51,460
+cómo podríamos fragmentar por oración. Así que una idea muy similar,
+
+188
+00:08:51,559 --> 00:08:54,264
+pero ahora estoy usando una expresión regular para dividir
+
+189
+00:08:54,304 --> 00:08:56,807
+el texto en oraciones individuales, y luego
+
+190
+00:08:56,928 --> 00:08:59,572
+cada fragmento se formará a partir de un número de oraciones
+
+191
+00:08:59,893 --> 00:09:03,038
+con opcionalmente un poco de superposición en cada lado.
+
+192
+00:09:03,018 --> 00:09:05,602
+Y luego, finalmente, si tenemos garantías muy sólidas
+
+193
+00:09:05,844 --> 00:09:09,029
+sobre la estructura de nuestro documento y su contenido exacto,
+
+194
+00:09:09,049 --> 00:09:11,615
+podríamos intentar usar fragmento por sección, que sería
+
+195
+00:09:11,635 --> 00:09:14,642
+un ejemplo de fragmentación basada en estructura. Así que
+
+196
+00:09:14,701 --> 00:09:17,466
+en este ejemplo, buscará un carácter de nueva línea, y
+
+197
+00:09:17,508 --> 00:09:20,052
+luego dos signos de almohadilla, y luego un espacio. Y eso
+
+198
+00:09:20,092 --> 00:09:22,677
+será nuestro criterio de separación. Así que obtendríamos
+
+199
+00:09:22,717 --> 00:09:25,221
+como que el resumen ejecutivo
+
+200
+00:09:25,422 --> 00:09:28,066
+sería el primer fragmento. Bueno, técnicamente el segundo, este
+
+201
+00:09:28,086 --> 00:09:30,609
+sería el primer fragmento aquí arriba. Pero luego obtendríamos todo
+
+202
+00:09:30,649 --> 00:09:33,373
+lo que está en el resumen ejecutivo hasta la tabla
+
+203
+00:09:33,393 --> 00:09:36,177
+de contenidos que iniciaría nuestro segundo fragmento.
+
+204
+00:09:37,099 --> 00:09:39,601
+Y luego el siguiente fragmento sería la metodología y luego la sección
+
+205
+00:09:39,701 --> 00:09:42,527
+uno y así sucesivamente. Esto nos dará el mejor formato
+
+206
+00:09:42,567 --> 00:09:45,072
+para cada fragmento, porque cada fragmento consistirá exactamente en
+
+207
+00:09:45,111 --> 00:09:47,756
+una sección, pero realmente solo funciona porque
+
+208
+00:09:47,817 --> 00:09:50,783
+tenemos una garantía sobre la estructura del documento. Sabemos
+
+209
+00:09:50,863 --> 00:09:53,528
+que está en markdown, y sabemos que solo veremos
+
+210
+00:09:53,567 --> 00:09:56,394
+esa nueva línea, almohadilla, almohadilla, espacio, en
+
+211
+00:09:56,453 --> 00:09:59,219
+el caso de que tengamos una nueva sección que comience. Ahora probemos
+
+212
+00:09:59,399 --> 00:10:01,942
+cada uno de estos muy rápidamente. Así que de vuelta en mi
+
+213
+00:10:01,984 --> 00:10:04,508
+cuaderno, voy a ir a la última celda y
+
+214
+00:10:04,528 --> 00:10:07,331
+voy a probar primero el fragmento por carácter. Así que
+
+215
+00:10:07,393 --> 00:10:09,897
+estoy abriendo el archivo, extrayendo todo el texto. Voy a
+
+216
+00:10:09,917 --> 00:10:12,500
+fragmentar por carácter y luego simplemente imprimir cada fragmento con
+
+217
+00:10:12,541 --> 00:10:15,065
+un pequeño separador entre cada uno. Así que
+
+218
+00:10:15,085 --> 00:10:17,730
+ejecuto eso, y veré que obtenemos nuestro primer fragmento
+
+219
+00:10:17,750 --> 00:10:20,357
+aquí, el segundo, y así sucesivamente. Y de inmediato, pueden
+
+220
+00:10:20,418 --> 00:10:23,205
+ver que la configuración predeterminada no produce
+
+221
+00:10:23,245 --> 00:10:25,971
+fragmentos muy buenos. Así que la configuración predeterminada es
+
+222
+00:10:25,990 --> 00:10:28,597
+una longitud de fragmento de 150 con una superposición
+
+223
+00:10:28,738 --> 00:10:32,307
+de 20. Así que en este caso, cada fragmento
+
+224
+00:10:32,287 --> 00:10:35,052
+realmente no proporciona mucho significado. Como, ¿qué
+
+225
+00:10:35,091 --> 00:10:37,657
+hace esta oración aquí realmente por nosotros? ¿Y realmente podemos
+
+226
+00:10:37,736 --> 00:10:40,302
+usarla para responder alguna pregunta del usuario?
+
+227
+00:10:40,322 --> 00:10:43,467
+No lo sé, tal vez no. Así que podríamos decidir cambiar drásticamente
+
+228
+00:10:43,769 --> 00:10:46,553
+nuestra configuración predeterminada aquí. Tal vez
+
+229
+00:10:46,594 --> 00:10:49,720
+quiero una longitud de fragmento de 500 con
+
+230
+00:10:49,799 --> 00:10:52,445
+una superposición de 150. Veamos si eso nos da algo
+
+231
+00:10:52,485 --> 00:10:55,246
+un poco mejor. Bien, eso es un poco
+
+232
+00:10:55,267 --> 00:10:57,769
+mejor que lo que teníamos antes. Así que ahora puedo
+
+233
+00:10:57,789 --> 00:11:00,673
+ver la formación de secciones individuales reales
+
+234
+00:11:00,714 --> 00:11:03,596
+aquí que nos dan un poco de información. También
+
+235
+00:11:03,657 --> 00:11:06,480
+notarán muy rápidamente las superposiciones. Así que
+
+236
+00:11:06,520 --> 00:11:09,445
+puedo ver "abordar desafíos complejos".
+
+237
+00:11:10,005 --> 00:11:12,509
+Resulta que esa frase exacta está incluida
+
+238
+00:11:12,548 --> 00:11:15,131
+dentro del fragmento justo arriba. Así que ese es un ejemplo de
+
+239
+00:11:15,172 --> 00:11:18,796
+la superposición que obtenemos. Todo
+
+240
+00:11:18,817 --> 00:11:21,707
+bien, siguiente, probemos nuestra segunda estrategia, que
+
+241
+00:11:21,807 --> 00:11:24,778
+es fragmento por oración. Y
+
+242
+00:11:24,839 --> 00:11:27,799
+de nuevo, voy a usar los argumentos predeterminados. Y
+
+243
+00:11:27,840 --> 00:11:30,806
+esta parece que es bastante buena. Así que esto nos debería dar cinco
+
+244
+00:11:30,865 --> 00:11:33,610
+oraciones por defecto en cada fragmento con una oración
+
+245
+00:11:33,650 --> 00:11:36,537
+de superposición. Y estamos usando una expresión regular
+
+246
+00:11:36,557 --> 00:11:39,142
+para dividir cada oración. Así que puede haber
+
+247
+00:11:39,162 --> 00:11:41,726
+casos en los que no divida una oración correctamente. Pero a primera
+
+248
+00:11:41,767 --> 00:11:44,611
+vista, sí, diría que esto se ve bastante bien. Cada fragmento parece
+
+249
+00:11:44,652 --> 00:11:47,658
+proporcionarnos una cantidad sólida de información. Y
+
+250
+00:11:47,677 --> 00:11:50,302
+finalmente, podemos probar fragmento por sección.
+
+251
+00:11:52,561 --> 00:11:55,246
+Ahora ejecuto eso. Y ahora podemos ver que el primer
+
+252
+00:11:55,307 --> 00:11:58,073
+fragmento no va a contener mucha información útil, pero
+
+253
+00:11:58,214 --> 00:12:00,759
+todo lo que sigue es realmente, realmente bueno porque estamos
+
+254
+00:12:00,801 --> 00:12:03,306
+obteniendo exactamente una sola sección cada
+
+255
+00:12:03,366 --> 00:12:06,092
+vez. Obtengo solo el resumen ejecutivo, y
+
+256
+00:12:06,113 --> 00:12:08,719
+luego la tabla de contenidos, y luego la sección uno, sección
+
+257
+00:12:08,778 --> 00:12:11,287
+dos, sección tres, y así sucesivamente. Así que, de nuevo,
+
+258
+00:12:11,326 --> 00:12:14,210
+qué estrategia usas depende completamente
+
+259
+00:12:14,270 --> 00:12:16,854
+de la naturaleza de tu documento
+
+260
+00:12:17,014 --> 00:12:19,957
+y qué garantías tienes sobre su estructura. Para
+
+261
+00:12:20,197 --> 00:12:23,201
+nosotros, fragmento por sección se ve fantástico. Pero
+
+262
+00:12:23,442 --> 00:12:26,105
+si esperamos recibir documentos proporcionados por el usuario donde
+
+263
+00:12:26,125 --> 00:12:28,870
+no hay garantías sobre el formato de cada documento,
+
+264
+00:12:29,169 --> 00:12:31,773
+entonces usar fragmento por sección probablemente no va a
+
+265
+00:12:31,812 --> 00:12:34,395
+funcionar a largo plazo. En
+
+266
+00:12:34,416 --> 00:12:36,921
+ese caso, podríamos recurrir a fragmento por oración. Pero
+
+267
+00:12:36,961 --> 00:12:39,927
+incluso esto podría no funcionar muy bien. Imaginen
+
+268
+00:12:39,947 --> 00:12:42,772
+que estamos intentando fragmentar código proporcionado por el usuario, por ejemplo.
+
+269
+00:12:43,413 --> 00:12:46,700
+Bueno, si intentamos dividir código en
+
+270
+00:12:46,740 --> 00:12:49,404
+oraciones individuales, probablemente obtendremos muchos resultados inesperados,
+
+271
+00:12:49,445 --> 00:12:52,129
+porque el código tiende a tener puntos
+
+272
+00:12:52,311 --> 00:12:54,871
+en lugares muy inesperados. Así que
+
+273
+00:12:54,912 --> 00:12:57,719
+eso podría significar que recurrimos al viejo y confiable
+
+274
+00:12:57,759 --> 00:13:00,505
+estándar, que es fragmento por carácter. Fragmento
+
+275
+00:13:00,546 --> 00:13:03,113
+por carácter no está garantizado que te dé los mejores resultados, pero
+
+276
+00:13:03,173 --> 00:13:05,759
+funcionará la gran mayoría de las veces y funcionará
+
+277
+00:13:05,778 --> 00:13:07,302
+razonablemente bien.

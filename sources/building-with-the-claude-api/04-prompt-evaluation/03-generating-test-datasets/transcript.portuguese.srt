@@ -1,0 +1,391 @@
+1
+00:00:00,031 --> 00:00:02,573
+Vamos começar a construir nosso próprio
+
+2
+00:00:02,754 --> 00:00:05,378
+fluxo de trabalho de avaliação de prompt. Vamos escrever
+
+3
+00:00:05,397 --> 00:00:08,061
+um prompt e, em seguida, escrever algum código para avaliar quão
+
+4
+00:00:08,121 --> 00:00:10,766
+bem ele se sai. Então, vamos primeiro focar em fazer
+
+5
+00:00:10,785 --> 00:00:13,288
+um prompt. O objetivo do nosso prompt é
+
+6
+00:00:13,329 --> 00:00:16,112
+ajudar os usuários a escreverem código específico
+
+7
+00:00:16,152 --> 00:00:18,716
+para casos de uso da AWS. Então, vamos
+
+8
+00:00:18,736 --> 00:00:21,381
+permitir que o usuário insira algum tipo de tarefa com a qual
+
+9
+00:00:21,420 --> 00:00:23,966
+precisa de ajuda. E então responderemos com
+
+10
+00:00:24,245 --> 00:00:26,751
+um de três tipos de saída. Vamos
+
+11
+00:00:26,791 --> 00:00:29,696
+gerar Python, configuração JSON,
+
+12
+00:00:30,155 --> 00:00:32,960
+ou uma expressão regular bruta, simplesmente regular.
+
+13
+00:00:33,201 --> 00:00:35,826
+Essas são nossas três saídas possíveis.
+
+14
+00:00:35,805 --> 00:00:38,348
+Então, precisamos garantir que sempre que um usuário nos pedir para
+
+15
+00:00:38,389 --> 00:00:40,972
+completar algum tipo de tarefa, nós lhe daremos alguma saída
+
+16
+00:00:41,112 --> 00:00:43,695
+em uma dessas três saídas específicas, sem
+
+17
+00:00:43,875 --> 00:00:46,658
+nenhuma outra explicação, cabeçalho ou rodapé,
+
+18
+00:00:46,819 --> 00:00:49,503
+ou qualquer coisa assim. Então, esse é o objetivo
+
+19
+00:00:49,563 --> 00:00:52,165
+geral. Agora, o primeiro passo do nosso objetivo é,
+
+20
+00:00:52,286 --> 00:00:54,908
+claro, escrever um rascunho de prompt. Agora, eu já
+
+21
+00:00:54,948 --> 00:00:57,773
+fiz isso para nós no lado direito aqui. Tenho a V1 do nosso prompt,
+
+22
+00:00:58,073 --> 00:01:00,816
+onde apenas diz: por favor, forneça uma solução para a seguinte tarefa,
+
+23
+00:01:01,057 --> 00:01:03,679
+e colocaremos a tarefa do usuário lá. Passo dois
+
+24
+00:01:03,719 --> 00:01:06,664
+é montar um conjunto de dados. Lembre-se
+
+25
+00:01:06,823 --> 00:01:09,688
+que um conjunto de dados conterá um certo número de entradas
+
+26
+00:01:09,727 --> 00:01:12,272
+que alimentaremos em nosso prompt, e então executaremos
+
+27
+00:01:12,371 --> 00:01:15,236
+nosso prompt para cada combinação de prompt e entrada.
+
+28
+00:01:16,197 --> 00:01:19,061
+Para o nosso caso em particular, teremos um array de objetos JSON,
+
+29
+00:01:19,221 --> 00:01:22,125
+onde cada objeto tem uma propriedade de tarefa.
+
+30
+00:01:22,786 --> 00:01:25,308
+Essas tarefas descreverão algo que queremos
+
+31
+00:01:25,370 --> 00:01:27,912
+que seja feito pelo Claude, então pegaremos cada uma dessas tarefas,
+
+32
+00:01:28,233 --> 00:01:31,597
+colocaremos em nosso prompt e, em seguida, alimentaremos o resultado no Claude.
+
+33
+00:01:31,831 --> 00:01:34,537
+Lembre-se que ao criarmos um conjunto de dados, podemos montá-lo
+
+34
+00:01:34,578 --> 00:01:37,266
+manualmente, ou podemos gerá-lo automaticamente com
+
+35
+00:01:37,385 --> 00:01:40,174
+o Claude. Agora, como nota lateral, se você estiver usando o Claude
+
+36
+00:01:40,213 --> 00:01:42,921
+para algo assim, esta seria uma ótima oportunidade
+
+37
+00:01:43,040 --> 00:01:45,789
+para usar um modelo mais rápido como o Haiku. E
+
+38
+00:01:45,808 --> 00:01:48,655
+é isso que faremos aqui. Voltando ao Jupyter,
+
+39
+00:01:48,814 --> 00:01:51,397
+abriremos nosso notebook e escreveremos um pouco
+
+40
+00:01:51,418 --> 00:01:54,061
+de código que gerará um conjunto de dados de exemplo, como
+
+41
+00:01:54,081 --> 00:01:57,105
+o que você vê no lado esquerdo, usando o Haiku. De volta
+
+42
+00:01:57,165 --> 00:01:59,750
+aqui, criei um novo notebook, ele tem muito do mesmo
+
+43
+00:01:59,810 --> 00:02:02,634
+código com o qual temos trabalhado ao longo do curso. Então, estou criando um cliente
+
+44
+00:02:02,713 --> 00:02:05,677
+na célula superior e também carregando algumas variáveis de ambiente, e
+
+45
+00:02:05,718 --> 00:02:08,942
+crio as mesmas três funções auxiliares que temos desenvolvido.
+
+46
+00:02:08,921 --> 00:02:11,627
+Então, um pouco mais abaixo, defini uma função chamada generate
+
+47
+00:02:11,668 --> 00:02:14,334
+dataset. E dentro dela, montei um prompt
+
+48
+00:02:14,433 --> 00:02:16,979
+bastante grande para começarmos. Agora, peguei este
+
+49
+00:02:17,020 --> 00:02:19,825
+notebook e o anexei a esta aula. Então, eu encorajo
+
+50
+00:02:19,846 --> 00:02:22,431
+você a baixar este notebook e copiar o
+
+51
+00:02:22,532 --> 00:02:25,078
+prompt aqui, ou apenas usar este notebook diretamente para economizar
+
+52
+00:02:25,098 --> 00:02:27,663
+muito de digitação. Este prompt
+
+53
+00:02:27,703 --> 00:02:30,247
+pedirá ao Claude para gerar diferentes
+
+54
+00:02:30,287 --> 00:02:32,811
+casos de teste para nós. Nossos casos de teste serão
+
+55
+00:02:32,830 --> 00:02:35,735
+representados por um array de objetos JSON, e
+
+56
+00:02:35,816 --> 00:02:38,479
+cada objeto terá uma propriedade de tarefa que descreve a tarefa
+
+57
+00:02:38,520 --> 00:02:41,125
+a ser realizada. Por enquanto, estou apenas pedindo ao Claude para
+
+58
+00:02:41,164 --> 00:02:43,829
+gerar três desses objetos. Isso é suficiente
+
+59
+00:02:43,848 --> 00:02:46,413
+para começarmos e garantir que podemos realmente criar um
+
+60
+00:02:46,453 --> 00:02:49,277
+conjunto de dados. Então, vamos adicionar algum código
+
+61
+00:02:49,337 --> 00:02:51,861
+a esta função generate dataset que estamos. Ela
+
+62
+00:02:51,882 --> 00:02:54,665
+realmente pegará este prompt, o enviará ao Claude, receberá
+
+63
+00:02:54,725 --> 00:02:57,389
+de volta uma lista de tarefas e, em seguida, as analisará como
+
+64
+00:02:57,469 --> 00:03:00,033
+JSON. Para analisar o JSON, vamos
+
+65
+00:03:00,074 --> 00:03:02,998
+garantir que usamos o mesmo método de preenchimento
+
+66
+00:03:03,038 --> 00:03:05,582
+e sequência de parada. Falamos um pouco sobre isso antes. Então,
+
+67
+00:03:05,663 --> 00:03:08,227
+vamos lá. Aqui embaixo, dentro da
+
+68
+00:03:08,287 --> 00:03:11,132
+função, então vou garantir que eu indentar, eu
+
+69
+00:03:11,151 --> 00:03:13,915
+vou declarar uma lista de mensagens. Eu
+
+70
+00:03:14,036 --> 00:03:17,854
+adicionarei uma mensagem do usuário, desse
+
+71
+00:03:17,894 --> 00:03:20,798
+prompt, depois adicionarei uma mensagem do assistente
+
+72
+00:03:20,877 --> 00:03:23,961
+e
+
+73
+00:03:23,981 --> 00:03:26,544
+vou colocar em crase, crase, crase,
+
+74
+00:03:26,784 --> 00:03:29,549
+JSON. Em seguida, chamarei o chat
+
+75
+00:03:31,069 --> 00:03:33,894
+com nossas mensagens listadas e algumas sequências de parada.
+
+76
+00:03:35,115 --> 00:03:37,938
+Neste caso, nossa única sequência de parada será crase, crase,
+
+77
+00:03:38,079 --> 00:03:40,581
+crase. E então, finalmente, retornarei
+
+78
+00:03:40,923 --> 00:03:43,959
+JSON.loads, text. Ok,
+
+79
+00:03:43,979 --> 00:03:46,526
+então executarei a célula para garantir que a função seja definida,
+
+80
+00:03:46,826 --> 00:03:49,534
+e a testaremos aqui rapidamente. E
+
+81
+00:03:49,555 --> 00:03:52,081
+então, vamos imprimir o conjunto de dados para ter certeza de que
+
+82
+00:03:52,122 --> 00:03:55,204
+estamos recebendo dados com aparência realista. Ok,
+
+83
+00:03:55,223 --> 00:03:58,048
+aí está. Então, esses são nossos três casos de teste diferentes. Nós
+
+84
+00:03:58,209 --> 00:04:01,173
+estamos recebendo um caso em que geraremos uma função Python,
+
+85
+00:04:01,193 --> 00:04:03,798
+uma configuração JSON e, em seguida, uma expressão
+
+86
+00:04:03,897 --> 00:04:07,282
+regular. Então, digamos que este é um bom começo. Em seguida,
+
+87
+00:04:07,383 --> 00:04:10,008
+gostaria de pegar este conjunto de dados e escrevê-lo em um arquivo. Então,
+
+88
+00:04:10,027 --> 00:04:12,572
+podemos carregá-lo muito facilmente mais tarde, quando começarmos a
+
+89
+00:04:12,651 --> 00:04:15,776
+avaliar nosso prompt. Para fazer isso, vamos
+
+90
+00:04:15,818 --> 00:04:18,322
+abrir um arquivo em modo de escrita. Vou
+
+91
+00:04:18,382 --> 00:04:23,249
+chamar o arquivo de dataset.json. E
+
+92
+00:04:23,288 --> 00:04:28,136
+então json.dump com
+
+93
+00:04:28,196 --> 00:04:30,819
+um indent de dois. Então, vou executar
+
+94
+00:04:30,860 --> 00:04:33,423
+isso novamente. Após a execução da célula, dentro
+
+95
+00:04:33,442 --> 00:04:36,827
+do mesmo diretório do meu notebook, devo encontrar um arquivo dataset.json
+
+96
+00:04:36,867 --> 00:04:39,992
+e dentro dele deve estar nossa lista de tarefas.
+
+97
+00:04:40,012 --> 00:04:42,696
+Ok, este é um bom começo. Temos nosso conjunto
+
+97
+00:04:42,735 --> 00:04:43,838
+de dados de avaliação pronto.

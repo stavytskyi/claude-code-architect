@@ -1,0 +1,131 @@
+1
+00:00:00,031 --> 00:00:02,533
+Regardons Claude Code. Nous allons faire une
+
+2
+00:00:02,553 --> 00:00:05,078
+configuration, apprendre comment il fonctionne et voir quelques cas d'utilisation
+
+3
+00:00:05,097 --> 00:00:07,881
+avancés. Claude Code est un assistant de codage
+
+4
+00:00:08,021 --> 00:00:10,585
+basé sur terminal. C'est un programme qui s'exécute
+
+5
+00:00:10,644 --> 00:00:13,609
+dans votre terminal et qui peut vous aider avec une grande variété de tâches liées au code.
+
+6
+00:00:13,669 --> 00:00:16,693
+Pour vous aider dans vos projets de codage, Claude
+
+7
+00:00:16,733 --> 00:00:19,356
+Code a accès à de nombreux outils différents.
+
+8
+00:00:19,335 --> 00:00:22,199
+Il dispose donc de nombreux outils de base comme la possibilité de rechercher, lire,
+
+9
+00:00:22,300 --> 00:00:24,963
+et modifier des fichiers. Mais il dispose également de nombreux outils
+
+10
+00:00:25,003 --> 00:00:27,525
+avancés comme la récupération web et l'accès
+
+11
+00:00:27,646 --> 00:00:30,169
+au terminal. Enfin, Claude Code peut agir
+
+12
+00:00:30,309 --> 00:00:33,051
+en tant que client MCP. Et vous savez ce que cela signifie. Il
+
+13
+00:00:33,072 --> 00:00:36,216
+peut consommer des outils fournis par les serveurs MCP.
+
+14
+00:00:36,295 --> 00:00:39,118
+Nous pouvons donc facilement étendre les capacités
+
+15
+00:00:39,259 --> 00:00:42,122
+de Claude Code en ajoutant des serveurs MCP supplémentaires.
+
+16
+00:00:42,182 --> 00:00:44,887
+Passons maintenant un peu à la configuration et à
+
+17
+00:00:44,987 --> 00:00:47,593
+l'installation de Claude Code sur votre machine. La configuration
+
+18
+00:00:47,633 --> 00:00:50,237
+est facile. Nous allons d'abord installer une copie
+
+19
+00:00:50,317 --> 00:00:52,963
+de Node.js. Vous avez peut-être déjà Node installé
+
+20
+00:00:53,003 --> 00:00:55,567
+sur votre machine, et pour savoir si c'est le cas, ouvrez
+
+21
+00:00:55,607 --> 00:00:58,713
+votre terminal et exécutez la commande NPM help. Si
+
+22
+00:00:58,753 --> 00:01:01,279
+vous voyez un résultat, cela signifie que vous avez probablement déjà
+
+23
+00:01:01,319 --> 00:01:03,933
+installé Node. Ensuite,
+
+24
+00:01:04,194 --> 00:01:06,796
+vous exécuterez une commande NPM install qui installera
+
+25
+00:01:06,856 --> 00:01:09,420
+Claude Code lui-même. Une fois l'installation terminée,
+
+26
+00:01:09,640 --> 00:01:12,162
+exécutez la commande Claude dans votre terminal. Cela
+
+27
+00:01:12,201 --> 00:01:14,745
+vous demandera de vous connecter à votre compte Anthropic.
+
+28
+00:01:15,426 --> 00:01:18,429
+Un guide de configuration complet est disponible dans la documentation officielle d'Anthropic
+
+29
+00:01:18,468 --> 00:01:20,971
+sur docs.anthropic.com.
+
+30
+00:01:21,831 --> 00:01:24,515
+Je vais maintenant vous laisser suivre ce processus de configuration vous-même, à nouveau,
+
+31
+00:01:24,555 --> 00:01:27,076
+juste ces trois étapes. Dès que vous
+
+32
+00:01:27,138 --> 00:01:29,840
+aurez terminé, nous allons travailler sur un petit projet ensemble
+
+33
+00:01:29,879 --> 00:01:32,543
+et voir ce que Claude Code peut vraiment faire pour nous.

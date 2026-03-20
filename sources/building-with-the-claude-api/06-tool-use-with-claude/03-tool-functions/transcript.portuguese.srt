@@ -1,0 +1,455 @@
+1
+00:00:00,031 --> 00:00:02,533
+Vamos começar a trabalhar na nossa primeira ferramenta, que vai
+
+2
+00:00:02,555 --> 00:00:05,298
+permitir que o Claude recupere a data e hora atuais. Antes
+
+3
+00:00:05,317 --> 00:00:08,102
+de prosseguirmos, quero que saibam que criei um novo notebook
+
+4
+00:00:08,162 --> 00:00:11,006
+para vocês usarem. Este notebook tem o título 001
+
+5
+00:00:11,066 --> 00:00:13,990
+Ferramentas e está anexado a esta aula. Dentro
+
+6
+00:00:14,031 --> 00:00:16,553
+deste notebook, vocês vão encontrar muito do mesmo código que já escrevemos
+
+7
+00:00:16,594 --> 00:00:19,198
+durante o curso. No entanto, também adicionei
+
+8
+00:00:19,217 --> 00:00:21,800
+uma nova célula aqui em baixo, intitulada Ferramentas e
+
+9
+00:00:21,841 --> 00:00:24,405
+Esquemas. Dentro desta célula, coloquei uma quantidade
+
+10
+00:00:24,425 --> 00:00:27,109
+enorme de código boilerplate apenas para nos poupar um pouco de tempo
+
+11
+00:00:27,169 --> 00:00:29,692
+mais tarde. Em particular, vão encontrar a função
+
+12
+00:00:29,711 --> 00:00:32,213
+adicionar duração a data e hora, que vão usar
+
+13
+00:00:32,234 --> 00:00:35,057
+um pouco mais tarde. Por isso, novamente, encorajo-vos a descarregar
+
+14
+00:00:35,097 --> 00:00:37,679
+este notebook que está anexado a esta aula e a usá-lo como
+
+15
+00:00:37,700 --> 00:00:40,302
+ponto de partida. Muito bem. Então,
+
+16
+00:00:40,542 --> 00:00:43,125
+mais uma vez, vamos focar-nos na implementação desta primeira ferramenta
+
+17
+00:00:43,286 --> 00:00:45,828
+de obter a data e hora atuais. Vou
+
+18
+00:00:45,847 --> 00:00:48,371
+guiá-los por todo este processo passo a passo. Vamos
+
+19
+00:00:48,390 --> 00:00:50,893
+escrever muito código dentro do nosso notebook, e não vamos
+
+20
+00:00:50,914 --> 00:00:53,676
+usar nenhuma daquelas funções auxiliares que configurámos lá dentro.
+
+21
+00:00:53,695 --> 00:00:56,319
+As que são como adicionar mensagem de utilizador e adicionar mensagem de assistente
+
+22
+00:00:56,359 --> 00:00:58,881
+e por aí fora. A razão para isto é que vão ver que precisamos
+
+23
+00:00:58,921 --> 00:01:01,566
+de refatorar essas funções um pouco para
+
+24
+00:01:01,625 --> 00:01:04,450
+se adaptarem às ferramentas. Portanto, em vez de tentar misturar a atualização
+
+25
+00:01:04,471 --> 00:01:06,993
+dessas funções auxiliares e aprender sobre ferramentas ao mesmo tempo,
+
+26
+00:01:07,034 --> 00:01:09,778
+isso seria muito confuso. Por isso, vamos em vez disso focar-nos
+
+27
+00:01:09,978 --> 00:01:12,522
+apenas em fazer uma chamada de ferramenta sem usar
+
+28
+00:01:12,561 --> 00:01:15,426
+funções auxiliares, tanto quanto possível. OK,
+
+29
+00:01:15,445 --> 00:01:18,019
+então, vamos lá. Desmontei todo este
+
+30
+00:01:18,058 --> 00:01:20,701
+processo em várias etapas diferentes. Etapa um,
+
+31
+00:01:20,822 --> 00:01:23,564
+sempre que adicionarmos uma ferramenta à nossa implementação, é
+
+32
+00:01:23,605 --> 00:01:26,287
+escrever uma função de ferramenta. Uma função de ferramenta
+
+33
+00:01:26,308 --> 00:01:29,111
+é uma função Python simples que será executada
+
+34
+00:01:29,150 --> 00:01:31,873
+automaticamente em algum momento quando o Claude decidir
+
+35
+00:01:31,953 --> 00:01:34,697
+que precisa de recuperar informações adicionais para
+
+36
+00:01:34,757 --> 00:01:37,620
+ajudar o utilizador de alguma forma. Tenho um exemplo
+
+37
+00:01:37,819 --> 00:01:40,522
+de uma possível função de ferramenta no lado direito, chamada
+
+38
+00:01:40,643 --> 00:01:43,171
+obter clima. O Claude poderá usar esta
+
+39
+00:01:43,212 --> 00:01:45,828
+função de ferramenta para obter o clima atual em algum
+
+40
+00:01:45,888 --> 00:01:48,483
+local do mundo. Agora existem
+
+41
+00:01:48,503 --> 00:01:51,706
+algumas melhores práticas em torno das funções de ferramenta. Primeiro,
+
+42
+00:01:51,807 --> 00:01:54,390
+usamos sempre argumentos bem nomeados e descritivos.
+
+43
+00:01:54,430 --> 00:01:56,933
+Portanto, a própria função e os
+
+44
+00:01:57,013 --> 00:01:59,677
+argumentos que recebem devem ser razoavelmente bem nomeados
+
+45
+00:02:00,057 --> 00:02:03,061
+e pelo menos dar-nos uma pista sobre o que se tratam. Segundo,
+
+46
+00:02:03,180 --> 00:02:05,903
+validamos estas entradas e levantamos um erro se
+
+47
+00:02:06,084 --> 00:02:08,687
+algo estiver errado com a própria entrada. Por exemplo,
+
+48
+00:02:08,967 --> 00:02:11,711
+se não recebermos uma localização ou se a localização
+
+49
+00:02:11,770 --> 00:02:15,134
+for uma string vazia, levantaríamos um erro imediatamente.
+
+50
+00:02:15,115 --> 00:02:17,639
+E finalmente, sempre que levantarmos um erro, queremos
+
+51
+00:02:17,680 --> 00:02:20,346
+garantir que contém alguma mensagem de erro significativa.
+
+52
+00:02:20,926 --> 00:02:23,513
+Em alguns casos, se o Claude tentar chamar uma função
+
+53
+00:02:23,573 --> 00:02:26,157
+de ferramenta, e isso resultar num erro, o Claude vai
+
+54
+00:02:26,177 --> 00:02:28,764
+ver a mensagem de erro exata. E o Claude
+
+55
+00:02:28,783 --> 00:02:31,509
+poderá decidir tentar chamar a sua função de ferramenta novamente e
+
+56
+00:02:31,550 --> 00:02:34,094
+chamar de uma forma ligeiramente diferente que tenta corrigir
+
+57
+00:02:34,134 --> 00:02:36,838
+esse erro. Por exemplo, podem imaginar que se
+
+58
+00:02:36,938 --> 00:02:39,580
+o Claude tentar chamar esta função obter clima, e
+
+59
+00:02:39,600 --> 00:02:42,182
+passar uma string vazia, a verificação
+
+60
+00:02:42,263 --> 00:02:44,846
+de validação no topo falharia, e nós levantaríamos um
+
+61
+00:02:44,966 --> 00:02:47,788
+erro. O Claude veria a mensagem de erro de que a localização
+
+62
+00:02:47,867 --> 00:02:50,409
+não pode estar vazia. E o Claude poderia então decidir tentar
+
+63
+00:02:50,449 --> 00:02:53,112
+chamar esta função de ferramenta novamente, garantindo que passa
+
+64
+00:02:53,193 --> 00:02:55,735
+agora uma string que não esteja vazia. Muito bem, então,
+
+65
+00:02:55,754 --> 00:02:58,377
+vamos voltar ao nosso notebook, e vamos montar a nossa primeira
+
+66
+00:02:58,537 --> 00:03:01,120
+função de ferramenta. Lembrem-se, o objetivo da ferramenta que estamos
+
+67
+00:03:01,139 --> 00:03:04,021
+a implementar é obter a data e hora atuais.
+
+68
+00:03:04,002 --> 00:03:06,706
+De volta para cá, vou adicionar
+
+69
+00:03:06,747 --> 00:03:09,412
+uma nova célula no final e definirei uma nova
+
+70
+00:03:09,431 --> 00:03:12,237
+função chamada obter data e hora atuais.
+
+71
+00:03:13,139 --> 00:03:16,125
+Esta vai receber um argumento que chamarei formato de data.
+
+72
+00:03:16,705 --> 00:03:19,411
+Vou dar-lhe um valor predefinido. Vai ser um pouco
+
+73
+00:03:19,471 --> 00:03:22,697
+de uma string complicada. Vou colocar percentagem
+
+74
+00:03:22,978 --> 00:03:25,723
+Y maiúsculo, percentagem M minúsculo,
+
+75
+00:03:25,703 --> 00:03:28,545
+percentagem d minúsculo, e depois um espaço,
+
+76
+00:03:29,366 --> 00:03:31,889
+percentagem H, dois pontos, percentagem
+
+77
+00:03:32,129 --> 00:03:36,134
+M, dois pontos, percentagem S. Agora
+
+78
+00:03:36,155 --> 00:03:38,657
+essa string é um pouco complicada, por isso encorajo-vos
+
+79
+00:03:38,698 --> 00:03:41,260
+a pausar o vídeo aqui mesmo e a verificar cuidadosamente
+
+80
+00:03:41,320 --> 00:03:44,044
+a string que inseriram, certifiquem-se de que corresponde exatamente ao que tenho.
+
+81
+00:03:45,284 --> 00:03:48,087
+Então, dentro desta função, vou usar esse formato de data
+
+82
+00:03:48,108 --> 00:03:50,691
+para obter a data e hora atuais e formatá-la de uma forma que
+
+83
+00:03:50,931 --> 00:03:53,454
+corresponda a esta string de formato de data. Então
+
+84
+00:03:53,495 --> 00:03:56,890
+vou retornar datetime.now.strftime, vou passar esse
+
+85
+00:03:56,951 --> 00:03:59,514
+formato de data. Então, como um exemplo rápido
+
+86
+00:03:59,594 --> 00:04:02,438
+de como usaríamos realmente esta função, poderíamos chamar obter
+
+87
+00:04:02,579 --> 00:04:05,182
+data e hora atuais. E se a executássemos assim,
+
+88
+00:04:05,342 --> 00:04:07,846
+receberíamos uma data e hora no formato de
+
+89
+00:04:07,887 --> 00:04:10,449
+ano, mês, dia, hora, minuto, segundo.
+
+90
+00:04:10,490 --> 00:04:13,253
+Ou, alternativamente, eu poderia inserir uma string de formato de data
+
+91
+00:04:13,854 --> 00:04:16,377
+personalizada como percentagem
+
+92
+00:04:16,398 --> 00:04:18,920
+H, dois pontos, percentagem M maiúsculo. E
+
+93
+00:04:19,382 --> 00:04:22,103
+isso imprimiria apenas a hora e o minuto do meu
+
+94
+00:04:22,124 --> 00:04:24,625
+hora atual. Uma boa melhoria para esta função seria
+
+95
+00:04:24,887 --> 00:04:27,528
+adicionar alguma validação ao argumento de formato de data.
+
+96
+00:04:27,548 --> 00:04:30,230
+Infelizmente, não podemos validar facilmente a estrutura exata,
+
+97
+00:04:30,831 --> 00:04:33,613
+garantir que esta coisa é um formatador de string de data válido.
+
+98
+00:04:33,673 --> 00:04:36,437
+Mas podemos pelo menos verificar e garantir
+
+99
+00:04:36,476 --> 00:04:39,098
+que não estamos a passar uma string vazia. Então
+
+100
+00:04:39,139 --> 00:04:41,860
+eu poderia decidir adicionar um pouco de validação aqui com
+
+101
+00:04:41,940 --> 00:04:44,442
+um if not date format.
+
+102
+00:04:44,502 --> 00:04:47,466
+E então, se falharmos nessa verificação de validação, eu poderia levantar um erro de valor
+
+103
+00:04:47,446 --> 00:04:50,598
+e dizer algo como o formato de data
+
+104
+00:04:50,759 --> 00:04:53,370
+não pode estar vazio. Então
+
+105
+00:04:53,550 --> 00:04:56,889
+agora, se eu tentar chamar obter data e hora atuais com uma string
+
+106
+00:04:56,930 --> 00:05:02,242
+vazia, eu acabaria por receber uma mensagem de erro e ela dirá
+
+107
+00:05:02,283 --> 00:05:04,848
+o formato de data não pode estar vazio. Agora, para ser
+
+108
+00:05:04,867 --> 00:05:07,473
+honesto convosco, é um pouco improvável que o Claude
+
+109
+00:05:07,774 --> 00:05:10,360
+cometa este erro de passar uma string vazia aqui, mas
+
+110
+00:05:10,420 --> 00:05:13,026
+pelo menos pela pequena hipótese de isso acontecer, estamos a fornecer algum
+
+111
+00:05:13,127 --> 00:05:15,673
+sinal de volta ao Claude e estamos a dizer-lhe como
+
+112
+00:05:15,733 --> 00:05:18,399
+ele pode corrigir o erro. Ele pode tentar chamar obter data e hora atuais
+
+113
+00:05:18,439 --> 00:05:21,225
+novamente e garantir que passa um formato de data
+
+114
+00:05:21,264 --> 00:05:22,447
+que não esteja vazio.

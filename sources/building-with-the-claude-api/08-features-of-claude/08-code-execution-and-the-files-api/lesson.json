@@ -1,0 +1,131 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Features of Claude",
+  "section_index": 8,
+  "lesson_number": 58,
+  "lesson_index_in_section": 8,
+  "title": "Code execution and the Files API",
+  "lesson_type": "video",
+  "lesson_id": "287777",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287777",
+  "saved_at": "2026-03-19T18:15:57.570Z",
+  "media_id": "C9T2ygXC",
+  "downloads": [
+    "005_code_execution.ipynb",
+    "streaming.csv"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "The Anthropic API offers two powerful features that work exceptionally well together: the Files API and Code Execution. While they might seem separate at first, combining them opens up some really interesting possibilities for delegating complex tasks to Claude. Files API The Files API provides an alternative way to handle file uploads. Instead of encoding images or PDFs directly in your messages as base64 data, you can upload files ahead of time and reference them later. Here's how it works: Up",
+  "video": {
+    "duration": 667,
+    "poster": "https://cdn.jwplayer.com/v2/media/C9T2ygXC/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/8RUHj6j0.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/K3YES3SP.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Wt9vKNdF.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/60b4pROE.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Y2r99pA7.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/zeEyGso7.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/YAkAqTb4.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/C9T2ygXC-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/C9T2ygXC.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/C9T2ygXC-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 12661138
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/C9T2ygXC-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 14923684
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/C9T2ygXC-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 18324917
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/C9T2ygXC-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 28039142
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/C9T2ygXC-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 9459982
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/C9T2ygXC-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 41697180
+      }
+    ]
+  }
+}

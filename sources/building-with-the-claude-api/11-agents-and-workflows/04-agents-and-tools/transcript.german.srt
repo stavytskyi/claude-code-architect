@@ -1,0 +1,399 @@
+1
+00:00:00,031 --> 00:00:02,616
+Nachdem wir uns nun mit verschiedenen Workflows beschäftigt haben,
+
+2
+00:00:02,656 --> 00:00:05,461
+werden wir nun zu den Agenten übergehen und diese besprechen. Das Verständnis
+
+3
+00:00:05,561 --> 00:00:08,827
+von Agenten ist am einfachsten, wenn man an Workflows denkt, insbesondere
+
+4
+00:00:08,867 --> 00:00:11,451
+an die Fälle, in denen wir sie tatsächlich eingesetzt haben. Workflows waren am
+
+5
+00:00:11,492 --> 00:00:14,096
+effektivsten, wenn wir die genaue Abfolge der Schritte kannten, die zur
+
+6
+00:00:14,137 --> 00:00:16,721
+Erledigung einer bestimmten Aufgabe erforderlich waren. Agenten hingegen
+
+7
+00:00:16,760 --> 00:00:19,443
+sind effektiver, wenn wir nicht wirklich genau wissen,
+
+8
+00:00:19,484 --> 00:00:22,045
+welche Schritte erforderlich sind. In solchen Szenarien
+
+9
+00:00:22,225 --> 00:00:24,809
+geben wir Claude eine Aufgabe und eine Reihe von Werkzeugen. Und
+
+10
+00:00:24,829 --> 00:00:27,431
+dann verlassen wir uns darauf, dass Claude einen Plan zur
+
+11
+00:00:27,530 --> 00:00:30,653
+Erledigung der Aufgabe unter Verwendung der bereitgestellten Werkzeuge erstellt. Diese
+
+12
+00:00:30,695 --> 00:00:33,457
+Flexibilität bei Agenten macht sie wirklich attraktiv
+
+13
+00:00:33,476 --> 00:00:36,240
+für die Entwicklung. Die Idee ist, dass Sie einen Agenten erstellen, sicherstellen,
+
+14
+00:00:36,259 --> 00:00:38,982
+dass er einigermaßen gut funktioniert, und dann kann der Agent eine
+
+15
+00:00:39,023 --> 00:00:41,545
+Vielzahl von verschiedenen Aufgaben lösen. Es gibt jedoch
+
+16
+00:00:41,585 --> 00:00:44,268
+einige größere Nachteile bei diesem Ansatz, die wir gleich
+
+17
+00:00:44,387 --> 00:00:47,030
+besprechen werden. Ein wichtiger Aspekt von Agenten
+
+18
+00:00:47,191 --> 00:00:49,755
+ist ihre Fähigkeit, Werkzeuge in verschiedenen Kombinationen zu nutzen.
+
+19
+00:00:50,215 --> 00:00:52,899
+Um Ihnen das zu verdeutlichen, möchte ich Sie an ein früheres Beispiel erinnern,
+
+20
+00:00:52,939 --> 00:00:55,521
+das wir bereits in diesem Kurs durchgegangen sind, bei dem wir
+
+21
+00:00:55,561 --> 00:00:58,085
+drei verschiedene Werkzeuge zusammengestellt haben. Wir haben Werkzeuge wie
+
+22
+00:00:58,305 --> 00:01:00,868
+"Aktuelles Datum und Uhrzeit abrufen", "Dauer zu Datum und Uhrzeit hinzufügen" und
+
+23
+00:01:00,929 --> 00:01:03,753
+"Erinnerung festlegen" erstellt. Jedes dieser Werkzeuge war eher einfach
+
+24
+00:01:03,813 --> 00:01:06,617
+gestaltet, aber Claude konnte sie auf verschiedene,
+
+25
+00:01:06,757 --> 00:01:09,319
+etwas überraschende Weise kombinieren, um eine Vielzahl von
+
+26
+00:01:09,359 --> 00:01:11,924
+verschiedenen Aufgaben zu lösen, die wir möglicherweise nicht im Voraus geplant hatten.
+
+27
+00:01:11,944 --> 00:01:14,486
+Lassen Sie mich Ihnen einige Beispiele zeigen.
+
+28
+00:01:14,466 --> 00:01:16,989
+Auf der linken Seite dieses Diagramms sehen Sie einige Beispielaufgaben,
+
+29
+00:01:17,030 --> 00:01:19,713
+die wir Claude zusammen mit diesen drei verschiedenen Werkzeugen übergeben könnten.
+
+30
+00:01:19,733 --> 00:01:22,557
+Und auf der rechten Seite sehen Sie eine Reihe von Werkzeugaufrufen, die Claude ausführen könnte,
+
+31
+00:01:25,820 --> 00:01:28,465
+um die jeweilige Aufgabe zu erledigen. Wenn wir zum Beispiel
+
+32
+00:01:28,504 --> 00:01:31,087
+Claude fragen, wie spät es ist, reicht das ganz einfach. Claude kann
+
+33
+00:01:31,128 --> 00:01:33,771
+einfach das Werkzeug "Aktuelles Datum und Uhrzeit abrufen" selbst aufrufen und
+
+34
+00:01:33,911 --> 00:01:36,433
+die Frage beantworten. Wenn wir Claude fragen, welcher Tag
+
+35
+00:01:36,453 --> 00:01:39,298
+in 11 Tagen ist, könnte es zuerst das Werkzeug "Aktuelles Datum und Uhrzeit abrufen" aufrufen
+
+36
+00:01:39,358 --> 00:01:42,481
+und dann "Dauer zu Datum und Uhrzeit hinzufügen" verwenden.
+
+37
+00:01:42,462 --> 00:01:45,027
+Wenn wir Claude bitten, zum Beispiel eine Erinnerung einzurichten, um nächsten Mittwoch
+
+38
+00:01:45,087 --> 00:01:47,652
+ins Fitnessstudio zu gehen, könnte Claude zuerst den
+
+39
+00:01:47,671 --> 00:01:50,236
+aktuellen Wochentag ermitteln, eine Dauer hinzufügen und dann eine Erinnerung für diesen bestimmten Tag festlegen.
+
+40
+00:01:50,718 --> 00:01:53,423
+Schließlich kann Claude auch feststellen, wann es zusätzliche Informationen benötigt,
+
+41
+00:01:53,602 --> 00:01:56,268
+um ein Werkzeug erfolgreich aufrufen zu können. Wenn ein Benutzer also
+
+42
+00:01:56,347 --> 00:01:59,114
+fragt: "Wann läuft meine 90-tägige Garantie ab?" Nun,
+
+43
+00:01:59,233 --> 00:02:02,000
+es gibt keine Garantie, dass der Benutzer die Garantie heute erhalten hat.
+
+44
+00:02:02,120 --> 00:02:05,006
+Daher könnte Claude den Benutzer zuerst nach zusätzlichen Informationen fragen,
+
+45
+00:02:05,546 --> 00:02:08,051
+insbesondere wann er die Garantie tatsächlich erhalten hat.
+
+46
+00:02:08,072 --> 00:02:10,617
+Sobald der Benutzer diese Informationen bereitstellt, kann Claude
+
+47
+00:02:10,638 --> 00:02:13,463
+das Werkzeug "Dauer zu Datum und Uhrzeit hinzufügen" aufrufen und ermitteln,
+
+48
+00:02:16,248 --> 00:02:18,973
+wann die Garantie abläuft. Dies sind alles Beispiele
+
+49
+00:02:19,133 --> 00:02:21,697
+dafür, wie Claude eine Reihe von Werkzeugen auf interessante Weise kombinieren kann,
+
+50
+00:02:21,757 --> 00:02:24,520
+um eine bestimmte Aufgabe zu lösen. Und dies führt uns zu unserer ersten
+
+51
+00:02:27,163 --> 00:02:30,106
+wichtigen Lektion oder Erkenntnis über Agenten. Und
+
+52
+00:02:30,127 --> 00:02:32,628
+zwar, dass die Werkzeugmenge, die wir einem Agenten zur Verfügung stellen,
+
+53
+00:02:32,990 --> 00:02:35,733
+ziemlich abstrakt sein muss. Und ein gutes Beispiel dafür
+
+54
+00:02:35,853 --> 00:02:38,376
+und um Ihnen zu helfen zu verstehen, was ich damit meine,
+
+55
+00:02:38,415 --> 00:02:41,079
+ist, dass wir uns den Claude-Code genauer ansehen
+
+56
+00:02:41,118 --> 00:02:44,042
+und insbesondere einige der Werkzeuge, die ihm zur Verfügung gestellt werden.
+
+57
+00:02:44,021 --> 00:02:46,746
+Claude Code erhält Zugriff auf eine sehr kleine Menge an
+
+58
+00:02:47,127 --> 00:02:49,631
+abstrakten Werkzeugen. Und wenn ich abstrakt sage, meine ich
+
+59
+00:02:49,691 --> 00:02:52,314
+generisch, allgemein oder eher vage im
+
+60
+00:02:52,375 --> 00:02:55,019
+Zweck. Sie sind keineswegs hochspezialisiert.
+
+61
+00:02:55,058 --> 00:02:57,802
+Claude Code erhält Zugriff auf Werkzeuge wie
+
+62
+00:02:57,984 --> 00:03:00,728
+Bash, um Befehle auszuführen, Web-Fetch, um URLs abzurufen,
+
+63
+00:03:00,768 --> 00:03:03,331
+Write, um eine Datei zu erstellen, und so weiter.
+
+64
+00:03:03,431 --> 00:03:06,195
+Und Claude Code kann auf wirklich erstaunliche Weise herausfinden, wie man
+
+65
+00:03:06,216 --> 00:03:08,919
+einen bestehenden Code modifiziert und Funktionen hinzufügt,
+
+66
+00:03:09,060 --> 00:03:11,844
+indem diese verschiedenen Werkzeuge kombiniert werden.
+
+67
+00:03:12,324 --> 00:03:15,150
+Claude Code hat keinen Zugriff auf hochspezialisierte
+
+68
+00:03:15,189 --> 00:03:17,712
+Werkzeuge, die nur eine sehr spezifische Aufgabe
+
+69
+00:03:17,772 --> 00:03:20,638
+in einem spezifischen Szenario erfüllen. So zum Beispiel
+
+70
+00:03:20,717 --> 00:03:23,222
+sind dies auf der rechten Seite dieses Diagramms alles Werkzeuge, die Claude
+
+71
+00:03:23,282 --> 00:03:26,646
+Code bemerkenswerterweise nicht hat. Es gibt also kein
+
+72
+00:03:26,706 --> 00:03:29,570
+"Refactor"-Werkzeug, das eine Datei einfach magisch umformatiert.
+
+73
+00:03:29,550 --> 00:03:32,092
+Stattdessen sollte Claude Code herausfinden, wie er die
+
+74
+00:03:32,133 --> 00:03:34,955
+Werkzeuge auf der linken Seite nutzen kann, um etwas umzuformatieren.
+
+75
+00:03:35,676 --> 00:03:38,819
+Ebenso gibt es kein Werkzeug zum Installieren von Abhängigkeiten. Stattdessen
+
+76
+00:03:39,039 --> 00:03:42,122
+muss Claude Code Dateien lesen, um die Projektkonfiguration zu verstehen
+
+77
+00:03:42,503 --> 00:03:45,325
+und dann das Bash-Werkzeug ausführen, um den entsprechenden Befehl zum Installieren der
+
+78
+00:03:45,346 --> 00:03:47,868
+Abhängigkeiten auszuführen. Die Lektion, die wir daraus ziehen können,
+
+79
+00:03:48,028 --> 00:03:50,572
+ist, dass wir bei der Erstellung eines Agenten sicherstellen wollen, dass
+
+80
+00:03:50,592 --> 00:03:53,234
+wir einigermaßen abstrakte Werkzeuge bereitstellen, die
+
+81
+00:03:53,274 --> 00:03:55,817
+Claude irgendwie zusammensetzen kann, um ein Ziel zu erreichen.
+
+82
+00:03:58,668 --> 00:04:01,433
+Wenn wir zum Beispiel auf unser Beispiel zurückkommen, etwas wie einen Agenten zur Erstellung von Social-Media-Videos zu bauen,
+
+83
+00:04:01,574 --> 00:04:04,099
+könnten wir ihm verschiedene Werkzeuge zur Verfügung stellen.
+
+84
+00:04:04,139 --> 00:04:07,066
+Eines könnte Bash sein, das ihm Zugang zu FFmpeg verschafft. Das
+
+85
+00:04:07,086 --> 00:04:09,671
+ist ein häufig verwendetes CLI-Tool, mit dem Sie Videos erstellen können,
+
+86
+00:04:09,893 --> 00:04:12,758
+basierend auf Eingabebildern, Videos, Text oder Audio und so weiter.
+
+87
+00:04:13,120 --> 00:04:15,645
+Wir könnten ihm auch ein Tool zur Bilderzeugung, ein Text-zu-Sprache-Tool zur Verfügung stellen,
+
+88
+00:04:18,290 --> 00:04:21,014
+um den Prozess der Videoerstellung zu erweitern, und schließlich ein Post-
+
+89
+00:04:24,019 --> 00:04:26,642
+Media-Tool, damit es die erzeugten Inhalte, was auch immer es erstellt hat,
+
+90
+00:04:26,702 --> 00:04:29,206
+auf ein Social-Media-Konto posten kann. Claude kann
+
+91
+00:04:29,226 --> 00:04:31,831
+diese Werkzeugmenge auf eher unerwartete Weise nutzen. So
+
+92
+00:04:34,875 --> 00:04:37,639
+würde es beispielsweise einen Ablauf ermöglichen, wie Sie ihn auf der linken Seite sehen,
+
+93
+00:04:37,660 --> 00:04:40,303
+bei dem ein Benutzer mit unserem Agenten chatten und
+
+94
+00:04:40,384 --> 00:04:43,028
+ihn bitten könnte, ein Video über Python-Programmierung zu erstellen und zu posten.
+
+95
+00:04:43,007 --> 00:04:45,711
+Aber diese Werkzeugmenge könnte auch dynamischere
+
+96
+00:04:45,791 --> 00:04:48,415
+Interaktionen mit dem Benutzer ermöglichen. Auf der rechten Seite könnte ein Benutzer
+
+97
+00:04:48,776 --> 00:04:51,661
+zum Beispiel ein Video anfordern, aber zuerst den Agenten bitten,
+
+98
+00:04:51,740 --> 00:04:54,264
+ein Beispiel-Titelbild für das Video zu generieren. Dann könnte unser Agent zuerst ein
+
+99
+00:04:56,889 --> 00:04:59,572
+Bild generieren, es dem Benutzer zeigen, die Zustimmung des Benutzers einholen und
+
+100
+00:04:59,632 --> 00:05:02,096
+dann in den Prozess der Videoerstellung übergehen.

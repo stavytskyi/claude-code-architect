@@ -1,0 +1,267 @@
+1
+00:00:00,031 --> 00:00:02,536
+Para entender melhor alguns aspectos do MCP,
+
+2
+00:00:02,817 --> 00:00:05,442
+vamos começar a implementar nosso próprio
+
+3
+00:00:05,583 --> 00:00:08,087
+chatbot baseado em CLI. Isso nos dará uma melhor ideia de
+
+4
+00:00:08,167 --> 00:00:11,093
+como o Claude e os servidores realmente funcionam juntos. Neste
+
+5
+00:00:11,134 --> 00:00:13,679
+vídeo, quero fazer um pouco de configuração de projeto e apenas ajudar
+
+6
+00:00:13,718 --> 00:00:16,304
+você a entender exatamente o que vamos criar. Eu tenho
+
+7
+00:00:16,324 --> 00:00:18,890
+uma descrição de projeto aqui sobre o que vamos construir.
+
+8
+00:00:18,911 --> 00:00:21,457
+Passaremos por tudo isso ao longo do tempo. Por agora, só quero
+
+9
+00:00:21,477 --> 00:00:24,064
+que você tenha uma compreensão de alto nível. Então, como mencionei,
+
+10
+00:00:24,123 --> 00:00:26,829
+será um chatbot baseado em CLI.
+
+11
+00:00:27,292 --> 00:00:30,338
+Permitiremos que os usuários trabalhem com uma coleção de documentos.
+
+12
+00:00:30,820 --> 00:00:34,088
+Estes serão documentos fictícios. Eles serão apenas armazenados em memória.
+
+13
+00:00:34,067 --> 00:00:36,792
+Vamos construir um pequeno cliente MCP
+
+14
+00:00:36,953 --> 00:00:39,478
+que se conectará ao nosso próprio servidor MCP personalizado.
+
+15
+00:00:39,637 --> 00:00:42,143
+Por agora, o servidor terá duas
+
+16
+00:00:42,243 --> 00:00:44,847
+ferramentas implementadas dentro dele. Uma ferramenta para
+
+17
+00:00:44,887 --> 00:00:47,552
+ler o conteúdo de um documento e uma ferramenta para
+
+18
+00:00:47,793 --> 00:00:50,518
+atualizar o conteúdo de um documento. Novamente, estes
+
+19
+00:00:50,579 --> 00:00:53,264
+documentos estão aqui no lado direito. Todos são fictícios, então
+
+20
+00:00:53,323 --> 00:00:56,429
+eles serão persistidos apenas em memória. É isso.
+
+21
+00:00:56,409 --> 00:00:58,953
+Agora, antes de prosseguirmos, há uma nota muito
+
+22
+00:00:59,052 --> 00:01:01,576
+importante, algo que realmente quero que você entenda
+
+23
+00:01:01,615 --> 00:01:04,259
+em todo esse processo. E é que
+
+24
+00:01:04,418 --> 00:01:06,941
+em um projeto normal, normalmente nós
+
+25
+00:01:07,102 --> 00:01:09,945
+implementaríamos um cliente ou
+
+26
+00:01:09,965 --> 00:01:12,728
+um servidor MCP. Assim, em um projeto real,
+
+27
+00:01:12,989 --> 00:01:15,512
+poderíamos estar criando apenas um servidor MCP para
+
+28
+00:01:15,552 --> 00:01:18,295
+distribuir para o mundo e permitir que desenvolvedores acessem algum
+
+29
+00:01:18,355 --> 00:01:21,078
+serviço que construímos. Alternativamente, poderíamos estar construindo
+
+30
+00:01:21,099 --> 00:01:23,962
+um projeto onde criamos apenas um cliente MCP.
+
+31
+00:01:24,182 --> 00:01:27,126
+E a intenção aqui seria que nos conectaríamos
+
+32
+00:01:27,147 --> 00:01:29,753
+a alguns servidores MCP externos que
+
+33
+00:01:29,793 --> 00:01:32,659
+já foram implementados por outros engenheiros. Então,
+
+34
+00:01:32,679 --> 00:01:35,224
+neste projeto, estamos criando tanto um cliente quanto
+
+35
+00:01:35,243 --> 00:01:37,748
+um servidor. E estamos fazendo isso em um único projeto para
+
+36
+00:01:37,789 --> 00:01:40,555
+que você tenha uma melhor compreensão de como isso realmente funciona
+
+37
+00:01:40,614 --> 00:01:43,200
+junto. Tudo bem, agora que temos este aviso
+
+38
+00:01:43,281 --> 00:01:46,248
+deixado de lado, vamos passar por um pouco de configuração.
+
+39
+00:01:46,268 --> 00:01:48,813
+Anexo a este vídeo, você deve encontrar um arquivo chamado
+
+40
+00:01:49,013 --> 00:01:51,579
+CLIproject.zip, dentro dele há
+
+41
+00:01:51,620 --> 00:01:54,245
+algum código inicial para o nosso projeto. Certifique-se de baixar
+
+42
+00:01:54,266 --> 00:01:56,871
+esse arquivo zip, extraí-lo e depois abrir seu
+
+43
+00:01:56,953 --> 00:01:59,778
+editor de código dentro desse diretório de projeto.
+
+44
+00:01:59,759 --> 00:02:02,602
+Só para economizar um pouco de tempo, eu já fiz isso. Então,
+
+45
+00:02:02,641 --> 00:02:05,364
+já tenho meu editor de código aberto dentro desse pequeno
+
+46
+00:02:05,405 --> 00:02:07,927
+projeto. Dentro deste projeto, eu o encorajaria a
+
+47
+00:02:07,968 --> 00:02:11,072
+dar uma olhada no arquivo readme.md. Aqui
+
+48
+00:02:11,111 --> 00:02:13,655
+dentro, eu coloquei algumas instruções de configuração. Então, ele irá guiá-lo
+
+49
+00:02:13,675 --> 00:02:16,237
+através do processo de garantir que você coloque sua chave de API
+
+50
+00:02:16,277 --> 00:02:18,781
+no arquivo .env dentro deste projeto.
+
+51
+00:02:19,260 --> 00:02:22,425
+E também irá guiá-lo através do processo de instalação de dependências, seja
+
+52
+00:02:22,465 --> 00:02:24,987
+com uv ou sem uv. Assim que você
+
+53
+00:02:25,008 --> 00:02:27,830
+passar por toda essa configuração, você poderá executar o projeto inicial
+
+54
+00:02:27,890 --> 00:02:30,433
+imediatamente. Para fazer isso, dentro do seu terminal,
+
+55
+00:02:31,415 --> 00:02:34,060
+certifique-se de estar dentro do seu diretório de projeto.
+
+56
+00:02:34,180 --> 00:02:36,683
+Então, eu chamei meu projeto de MCP. E dentro dele,
+
+57
+00:02:36,743 --> 00:02:39,669
+tenho todos os meus diferentes arquivos e pastas de projeto. Para
+
+58
+00:02:39,729 --> 00:02:43,213
+executar o projeto, executaremos uv run main.py
+
+59
+00:02:43,234 --> 00:02:45,798
+se você estiver usando uv. Se você
+
+60
+00:02:45,837 --> 00:02:48,842
+não estiver usando uv, então será apenas python
+
+61
+00:02:49,123 --> 00:02:51,828
+main.py. Agora, eu estou usando
+
+62
+00:02:51,867 --> 00:02:55,212
+uv, então farei uv run main.py.
+
+63
+00:02:55,682 --> 00:02:58,270
+E então, quando eu executar isso, devo ver um prompt de chat
+
+64
+00:02:58,311 --> 00:03:00,919
+aparecer. E se eu perguntar qual é um mais um,
+
+65
+00:03:01,581 --> 00:03:04,189
+devo ver uma resposta bem rápido. É isso
+
+66
+00:03:04,270 --> 00:03:06,777
+para nossa configuração. Então, agora podemos começar a focar em adicionar
+
+67
+00:03:06,878 --> 00:03:09,186
+novos recursos a este aplicativo.

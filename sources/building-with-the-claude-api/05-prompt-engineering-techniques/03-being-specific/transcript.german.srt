@@ -1,0 +1,415 @@
+1
+00:00:00,031 --> 00:00:02,573
+Das nächste Thema, das wir in der Welt des Prompt Engineering behandeln werden, ist
+
+2
+00:00:02,613 --> 00:00:05,258
+die Idee, spezifisch zu sein. Um spezifisch zu sein,
+
+3
+00:00:05,338 --> 00:00:07,881
+möchten wir, dass unsere Prompts eine Art Richtlinien
+
+4
+00:00:08,041 --> 00:00:10,884
+oder Schritte auflisten, um unser Modell in eine bestimmte
+
+5
+00:00:10,904 --> 00:00:13,448
+Richtung zu lenken. Betrachten wir zum Beispiel den Prompt auf
+
+6
+00:00:13,487 --> 00:00:16,131
+der linken Seite des Bildschirms. In diesem Prompt bitte ich
+
+7
+00:00:16,192 --> 00:00:18,714
+Claude, eine Kurzgeschichte über eine Figur zu schreiben,
+
+8
+00:00:18,774 --> 00:00:21,559
+die ein verstecktes Talent entdeckt. Wenn ich diesen
+
+9
+00:00:21,660 --> 00:00:24,606
+Prompt allein in Claude eingebe, kann Claude
+
+10
+00:00:24,646 --> 00:00:27,234
+beliebige von unendlich vielen Richtungen einschlagen.
+
+11
+00:00:27,754 --> 00:00:30,481
+Es kann entscheiden, die Länge der Geschichte erheblich zu variieren.
+
+12
+00:00:30,922 --> 00:00:33,509
+Es kann entscheiden, zusätzliche Elemente hinzuzufügen oder Elemente
+
+13
+00:00:33,529 --> 00:00:36,375
+aus der Geschichte zu entfernen. Es könnte nur eine Figur haben, es könnte
+
+14
+00:00:36,415 --> 00:00:39,040
+fünf verschiedene Figuren einführen. Wenn ich sicherstellen möchte, dass
+
+15
+00:00:39,081 --> 00:00:41,662
+ich eine bestimmte Art von Ausgabe erhalte, könnte ich
+
+16
+00:00:41,703 --> 00:00:44,225
+eine Liste von Richtlinien einfügen, wie Sie auf
+
+17
+00:00:44,246 --> 00:00:47,067
+der rechten Seite sehen. Diese Richtlinien geben eine
+
+18
+00:00:47,167 --> 00:00:49,771
+hochrangige Anleitung oder eine Art Lenkung für Claude
+
+19
+00:00:49,790 --> 00:00:53,073
+in eine bestimmte Richtung vor, wenn es beginnt, die Antwort zu generieren. Also
+
+20
+00:00:53,094 --> 00:00:55,716
+zum Beispiel könnte ich entscheiden, einige Richtlinien einzufügen, wie
+
+21
+00:00:56,136 --> 00:00:58,819
+die Geschichte unter tausend Wörtern zu halten, einige
+
+22
+00:00:58,878 --> 00:01:01,661
+aufsteigende Handlungen einzufügen und mindestens eine unterstützende
+
+23
+00:01:01,720 --> 00:01:04,483
+Figur einzubeziehen. Nun habe ich ein wenig Anleitung gegeben,
+
+24
+00:01:04,524 --> 00:01:07,146
+um Claude zur Erstellung einer bestimmten Art von
+
+25
+00:01:07,245 --> 00:01:09,790
+Kurzgeschichte zu lenken. Nun gibt es
+
+26
+00:01:09,870 --> 00:01:12,513
+zwei Arten von Richtlinien, die Sie sehr oft in Prompts sehen werden.
+
+27
+00:01:13,736 --> 00:01:16,281
+Typ A auf der linken Seite ist so ähnlich wie das, was ich Ihnen gerade
+
+28
+00:01:16,340 --> 00:01:18,905
+im vorherigen Diagramm gezeigt habe. Sie könnten entscheiden, eine
+
+29
+00:01:18,944 --> 00:01:21,468
+Liste von Richtlinien einzufügen, und diese listen einige Eigenschaften
+
+30
+00:01:21,668 --> 00:01:24,433
+auf, die Ihre Ausgabe haben soll. Sie könnten also versuchen,
+
+31
+00:01:24,474 --> 00:01:27,018
+vielleicht die Länge der Ausgabe oder die Struktur
+
+32
+00:01:27,138 --> 00:01:30,003
+der Ausgabe zu steuern oder vielleicht einige verschiedene Attribute aufzulisten,
+
+33
+00:01:30,043 --> 00:01:32,617
+die die Ausgabe haben soll. Auf der rechten
+
+34
+00:01:32,637 --> 00:01:35,501
+Seite sind die zweiten Arten von Richtlinien, die wir bereitstellen können,
+
+35
+00:01:35,561 --> 00:01:38,506
+die Bereitstellung einiger tatsächlicher Schritte, denen das Modell folgen sollte,
+
+36
+00:01:38,525 --> 00:01:41,531
+mit der Absicht, das Modell dazu zu bringen, über spezifische
+
+37
+00:01:41,611 --> 00:01:44,316
+Dinge nachzudenken oder zwischen verschiedenen Richtungen zu wählen,
+
+38
+00:01:44,335 --> 00:01:47,421
+was die Qualität unserer Ausgabe hoffentlich erhöhen würde. Also
+
+39
+00:01:47,441 --> 00:01:49,944
+zum Beispiel könnten wir Claude anweisen, vielleicht zuerst
+
+40
+00:01:50,325 --> 00:01:53,030
+drei besondere Talente zu brainstormen, die wirklich
+
+41
+00:01:53,109 --> 00:01:55,915
+interessant wären und dann das interessanteste auszuwählen.
+
+42
+00:01:55,894 --> 00:01:58,519
+Wir könnten Claude dann bitten, zu versuchen, eine interessante
+
+43
+00:01:58,558 --> 00:02:01,263
+Szene zu skizzieren oder darüber nachzudenken, die dieses Talent offenbaren würde,
+
+44
+00:02:01,763 --> 00:02:04,308
+und dann über verschiedene Arten von unterstützenden Figuren nachzudenken,
+
+45
+00:02:04,367 --> 00:02:07,272
+die die Geschichte etwas interessanter machen könnten. Also
+
+46
+00:02:07,313 --> 00:02:09,856
+auf der linken Seite leiten wir wirklich die Attribute
+
+47
+00:02:09,877 --> 00:02:12,401
+in der Ausgabe. Auf der rechten Seite versuchen wir,
+
+48
+00:02:12,420 --> 00:02:15,145
+ein wenig spezifischer zu sein, wie Claude zu
+
+49
+00:02:15,164 --> 00:02:18,271
+dem Endergebnis gelangt. Sie können absolut,
+
+50
+00:02:18,513 --> 00:02:21,415
+und das werden Sie sehr oft in professionellen Prompts sehen, Sie
+
+51
+00:02:21,597 --> 00:02:24,280
+werden sehr oft diese beiden Techniken gemischt sehen.
+
+52
+00:02:24,741 --> 00:02:27,664
+Sie könnten also eine Liste von Richtlinien haben, die dazu dienen,
+
+53
+00:02:28,224 --> 00:02:30,989
+einige Attribute der Ausgabe zu steuern, und dann eine Liste von Schritten,
+
+54
+00:02:31,068 --> 00:02:33,592
+denen das Modell folgen soll. Beides sind
+
+55
+00:02:33,632 --> 00:02:36,295
+Beispiele dafür, wie man in seinem Prompting spezifisch ist.
+
+56
+00:02:37,798 --> 00:02:40,461
+Nun haben wir eine Vorstellung davon bekommen, was es bedeutet, spezifisch
+
+57
+00:02:40,501 --> 00:02:43,384
+zu sein. Kehren wir zu unserem Prompt in Arbeit zurück
+
+58
+00:02:43,786 --> 00:02:46,489
+und sehen wir, ob wir diese Idee der Spezifität einbeziehen können.
+
+59
+00:02:47,700 --> 00:02:50,405
+Okay, hier wieder angekommen, schaue ich mir meine Funktion zum Ausführen des Prompts an.
+
+60
+00:02:50,526 --> 00:02:53,069
+Um ein wenig Zeit zu sparen, werde ich zuerst eine Liste von Richtlinien einfügen.
+
+61
+00:02:56,074 --> 00:02:58,679
+Das ist also so etwas wie die erste Art, spezifisch zu sein,
+
+62
+00:02:59,159 --> 00:03:01,864
+bei der ich eine Liste von Attributen einfüge, die ich wirklich
+
+63
+00:03:01,903 --> 00:03:04,609
+in der Ausgabe sehen möchte. Ich
+
+64
+00:03:04,649 --> 00:03:08,033
+werde diese Zelle ausführen und dann
+
+65
+00:03:08,074 --> 00:03:13,533
+nach unten scrollen und die Auswertung erneut ausführen. Und
+
+66
+00:03:13,574 --> 00:03:16,377
+mal sehen, was wir hier bekommen. Nach einer kurzen
+
+67
+00:03:16,437 --> 00:03:19,322
+Pause werde ich einen Endwert von 7,86 erhalten.
+
+68
+00:03:19,542 --> 00:03:22,445
+Das ist eine unglaubliche Verbesserung
+
+69
+00:03:22,627 --> 00:03:25,850
+gegenüber unseren vorherigen 3,92, nur
+
+70
+00:03:25,890 --> 00:03:28,435
+durch das Hinzufügen einiger Anleitungen und die präzise Angabe,
+
+71
+00:03:28,474 --> 00:03:31,217
+welche Dinge wir in der Ausgabe sehen möchten. Jetzt werde ich versuchen, eine kleine
+
+72
+00:03:31,258 --> 00:03:33,897
+Variante davon zu erstellen, bei der ich die zweite Variante
+
+73
+00:03:33,918 --> 00:03:37,002
+des spezifisch Seins verwende. Also werde ich einige
+
+74
+00:03:37,021 --> 00:03:39,645
+Schritte bereitstellen, denen Claude folgen soll, wenn er genau
+
+75
+00:03:39,824 --> 00:03:42,868
+bestimmt, wie er diesen Essensplan erstellt. Also jetzt in diesem Szenario
+
+76
+00:03:45,832 --> 00:03:48,437
+sage ich Claude, er soll zuerst eine Berechnung durchführen und
+
+77
+00:03:48,456 --> 00:03:51,580
+dann darüber nachdenken und dann ein wenig planen. Sie
+
+78
+00:03:51,600 --> 00:03:54,243
+verstehen schon. Ich gebe Claude einige Schritte vor, denen er folgen soll.
+
+79
+00:03:54,283 --> 00:03:58,112
+Ich werde diese Zelle erneut ausführen. Und dann
+
+80
+00:03:58,133 --> 00:04:01,469
+nach unten scrollen und ich erinnere mich an diesen Score von 7,86, das ist wirklich,
+
+81
+00:04:01,550 --> 00:04:04,163
+wirklich hoch, könnte eine statistische Anomalie sein. Und
+
+82
+00:04:08,081 --> 00:04:11,127
+jetzt erhalten wir 7,3. Also immer noch eine dramatische Verbesserung,
+
+83
+00:04:11,426 --> 00:04:14,390
+aber nicht ganz so gut wie das Auflisten einiger
+
+84
+00:04:14,572 --> 00:04:17,456
+Attribute, die wir gerne in der Ausgabe sehen würden. Also ich
+
+85
+00:04:17,475 --> 00:04:20,279
+werde zurückgehen und wieder Richtlinien auflisten. Also wann würden Sie
+
+86
+00:04:20,319 --> 00:04:22,903
+eine Technik anstelle der anderen verwenden? Nun, ich würde generell
+
+87
+00:04:25,547 --> 00:04:28,050
+fast immer empfehlen, Qualitäten aufzulisten,
+
+88
+00:04:28,071 --> 00:04:30,774
+die die Ausgabe haben sollte, wie ich auf der linken Seite zeige, bei
+
+89
+00:04:30,814 --> 00:04:33,620
+nahezu jedem Prompt, an dem Sie arbeiten. Und Sie möchten normalerweise
+
+90
+00:04:33,680 --> 00:04:36,204
+Schritte angeben, denen das Modell folgen soll, wie auf
+
+91
+00:04:36,305 --> 00:04:38,850
+der rechten Seite gezeigt, immer dann, wenn Sie Claude bitten, an
+
+92
+00:04:38,949 --> 00:04:41,634
+ein komplexeres Problem zu arbeiten, bei dem Sie Claude zwingen möchten,
+
+93
+00:04:41,675 --> 00:04:44,300
+einen breiteren Überblick oder einige zusätzliche
+
+94
+00:04:44,319 --> 00:04:46,884
+Themen zu berücksichtigen, als es natürlich in Betracht ziehen würde.
+
+95
+00:04:47,365 --> 00:04:49,951
+Betrachten Sie zum Beispiel den Prompt auf der rechten Seite des Bildschirms, wo
+
+96
+00:04:50,011 --> 00:04:52,596
+ich Claude bitte herauszufinden, warum die Zahlen eines Verkaufsteams
+
+97
+00:04:52,797 --> 00:04:55,502
+im letzten Quartal gesunken sind. In diesem Szenario könnten wir
+
+98
+00:04:55,541 --> 00:04:58,086
+Claude dazu zwingen, einige zusätzliche
+
+99
+00:04:58,146 --> 00:05:01,011
+Blickwinkel oder zusätzliche Datenpunkte zu berücksichtigen, die es sonst nicht
+
+100
+00:05:01,052 --> 00:05:03,815
+sofort in Betracht ziehen würde. Okay, also jetzt, wo wir eine bessere Vorstellung
+
+101
+00:05:03,855 --> 00:05:06,360
+davon haben, was es wirklich bedeutet, spezifisch zu sein und diese
+
+102
+00:05:06,420 --> 00:05:09,045
+Idee, Richtlinien oder Schritte hinzuzufügen, je nach Situation,
+
+103
+00:05:09,105 --> 00:05:11,629
+machen wir hier eine weitere Pause und gehen dann gleich
+
+104
+00:05:11,670 --> 00:05:14,415
+zu unserem nächsten Prompt Engineering-Thema über.

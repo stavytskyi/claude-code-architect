@@ -1,0 +1,415 @@
+1
+00:00:00,638 --> 00:00:03,209
+Nun, da wir den gesamten RAG-Flow verstehen, werden wir
+
+2
+00:00:03,229 --> 00:00:06,323
+ein Beispiel in einem anderen Notebook durchgehen, das
+
+3
+00:00:06,343 --> 00:00:09,103
+003 VectorDB heißt. Also
+
+4
+00:00:09,163 --> 00:00:11,929
+in diesem Notebook habe ich eine Beispielimplementierung
+
+5
+00:00:12,109 --> 00:00:15,256
+einer Vektordatenbank bereitgestellt. Und ich habe sie Claude
+
+6
+00:00:15,696 --> 00:00:18,262
+Vektorindex genannt. Wenn Sie möchten, können Sie sich
+
+7
+00:00:18,321 --> 00:00:20,847
+gerne einen Überblick verschaffen, aber ich werde alles erklären, was Sie
+
+8
+00:00:20,986 --> 00:00:23,512
+darüber wissen müssen. In diesem Notebook werden wir
+
+9
+00:00:23,532 --> 00:00:26,117
+den gesamten RAG-Flow durchgehen, indem wir fünf
+
+10
+00:00:26,157 --> 00:00:28,762
+verschiedene Schritte implementieren. Dies sind dieselben fünf Schritte, die wir gerade
+
+11
+00:00:28,801 --> 00:00:31,606
+im letzten Video besprochen haben. Also legen wir los.
+
+12
+00:00:31,586 --> 00:00:34,289
+Schritt eins: Ich habe die Datei bereits geöffnet und
+
+13
+00:00:34,331 --> 00:00:37,655
+den Text daraus gelesen, insbesondere unsere report.md
+
+14
+00:00:37,674 --> 00:00:40,658
+Datei, die sich im selben Verzeichnis wie das Notebook befinden sollte.
+
+15
+00:00:40,679 --> 00:00:43,402
+In Schritt eins werden wir den Text nach
+
+16
+00:00:43,521 --> 00:00:46,365
+Abschnitten aufteilen. Ich habe bereits eine Funktion
+
+17
+00:00:46,386 --> 00:00:48,929
+hinzugefügt, um dabei zu helfen. Also dieselbe "chunk by section"-Funktion, die wir
+
+18
+00:00:48,988 --> 00:00:51,912
+zuvor hatten. Um unser Chunnking-Verfahren durchzuführen,
+
+19
+00:00:51,972 --> 00:00:54,877
+sage ich chunks = chunk_by_section und übergebe
+
+20
+00:00:55,097 --> 00:00:58,316
+den gesamten Text. Und um die Dinge zu testen
+
+21
+00:00:58,356 --> 00:01:01,143
+und sicherzustellen, dass alles korrekt funktioniert, versuche ich, chunks
+
+22
+00:01:01,503 --> 00:01:04,329
+am Index zwei auszugeben. Und
+
+23
+00:01:04,611 --> 00:01:07,597
+ich sollte eine Ausgabe des Inhaltsverzeichnisses sehen.
+
+24
+00:01:07,638 --> 00:01:10,243
+Und wenn ich dann zu Index drei gehe, sollte ich den
+
+25
+00:01:10,704 --> 00:01:13,391
+nächsten Abschnitt sehen und dann den nächsten Abschnitt
+
+26
+00:01:13,492 --> 00:01:16,197
+und so weiter. Dann,
+
+27
+00:01:16,218 --> 00:01:19,462
+weiter zu Schritt zwei. In Schritt zwei werden wir für jeden Chunk
+
+28
+00:01:19,682 --> 00:01:22,204
+eine Einbettung erstellen. Nur damit Sie es wissen: Ich habe
+
+29
+00:01:22,284 --> 00:01:25,106
+die Einbettungsfunktion leicht umgeschrieben, sodass wir jetzt
+
+30
+00:01:25,126 --> 00:01:27,730
+entweder einen einzelnen String oder eine Liste
+
+31
+00:01:27,769 --> 00:01:30,292
+von Strings übergeben können. Und wenn wir eine Liste von Strings übergeben, erstellt sie
+
+32
+00:01:30,331 --> 00:01:32,933
+eine Einbettung für jeden davon und gibt diese dann als Liste von
+
+33
+00:01:33,013 --> 00:01:35,617
+Einbettungen zurück. Um also Schritt Nummer zwei zu implementieren,
+
+34
+00:01:35,677 --> 00:01:38,239
+rufen wir generate_embedding auf und
+
+35
+00:01:38,780 --> 00:01:41,462
+übergeben alle Chunks und weisen das Ergebnis Embeddings zu.
+
+36
+00:01:41,522 --> 00:01:44,504
+Als Nächstes, in Schritt drei, erstellen wir eine Instanz des
+
+37
+00:01:45,786 --> 00:01:48,347
+Vektor-Stores. Sobald
+
+38
+00:01:48,507 --> 00:01:51,034
+der Store erstellt ist, werden wir dann über alle verschiedenen Paare
+
+39
+00:01:51,075 --> 00:01:53,924
+von Chunks und Embeddings iterieren. Wir werden sie
+
+40
+00:01:54,063 --> 00:01:56,671
+zusammenfügen und dann, wenn wir jedes Paar nehmen, werden wir
+
+41
+00:01:56,731 --> 00:01:59,400
+sie in den Store einfügen. Das machen wir mit einer
+
+42
+00:01:59,421 --> 00:02:01,975
+for embedding, chunk in
+
+43
+00:02:02,135 --> 00:02:05,219
+zip(embeddings, chunks). Und
+
+44
+00:02:05,299 --> 00:02:08,484
+nochmal, für jedes dieser verschiedenen Paare von Embeddings und Chunks werden wir
+
+45
+00:02:08,524 --> 00:02:11,427
+ein store.add(vector=embedding, metadata={"content": chunk}) machen.
+
+46
+00:02:11,448 --> 00:02:14,070
+das Embedding. Und als zweites Argument werden wir
+
+47
+00:02:14,110 --> 00:02:16,794
+ein Wörterbuch mit dem Inhalt des Chunks einfügen.
+
+48
+00:02:16,835 --> 00:02:20,460
+Ich bin in diesem Schritt ziemlich schnell vorgegangen. Machen wir also eine kurze Auszeit,
+
+49
+00:02:20,479 --> 00:02:23,263
+um zu erklären, warum wir über all diese Dinge iterieren, warum
+
+50
+00:02:23,383 --> 00:02:26,287
+wir es aufgeteilt haben und warum wir dieses zusätzliche Wörterbuch
+
+51
+00:02:26,306 --> 00:02:28,991
+mit dem Inhalt des Chunks hinzugefügt haben. Wie wir gerade besprochen haben,
+
+52
+00:02:29,211 --> 00:02:32,294
+werden wir irgendwann unsere Vektordatenbank kontaktieren
+
+53
+00:02:32,314 --> 00:02:35,000
+und eine Liste aller verschiedenen verwandten Embeddings
+
+54
+00:02:35,561 --> 00:02:38,406
+zur Eingabe zurückgeben. Wenn wir diese Liste hier erhalten,
+
+55
+00:02:38,445 --> 00:02:41,069
+reicht die reine Zahl allein nicht wirklich aus, denn
+
+56
+00:02:41,110 --> 00:02:43,713
+die Einbettung allein ist für uns nicht wirklich nützlich, da
+
+57
+00:02:43,734 --> 00:02:46,318
+die Einbettung für Sie und mich als Entwickler nicht wirklich viel Sinn ergibt. Was uns
+
+58
+00:02:46,338 --> 00:02:48,923
+wirklich interessiert, ist der
+
+59
+00:02:49,022 --> 00:02:51,867
+Text, der mit dieser Einbettung verbunden ist. Wenn Sie also normalerweise
+
+60
+00:02:52,027 --> 00:02:54,813
+diese verschiedenen Einbettungen in Ihrer Vektordatenbank speichern, werden Sie normalerweise
+
+61
+00:02:54,834 --> 00:02:57,520
+entweder den Text aus dem Chunk, aus dem die Einbettung generiert wurde,
+
+62
+00:02:57,561 --> 00:03:00,068
+oder zumindest die ID des Chunks mit einbeziehen, etwas, das
+
+63
+00:03:00,168 --> 00:03:02,775
+Sie zumindest auf den ursprünglichen Chunk-Text
+
+64
+00:03:02,876 --> 00:03:05,723
+zurückverweisen kann. In diesem Fall werde ich den
+
+65
+00:03:05,764 --> 00:03:08,290
+ursprünglichen Chunk-Text zusammen mit
+
+66
+00:03:08,431 --> 00:03:11,175
+jeder Einbettung einbeziehen. Wiederum, damit wir später bei der Abfrage,
+
+67
+00:03:11,537 --> 00:03:14,080
+wenn ich die ähnlichsten Chunks zurückbekomme, den tatsächlichen
+
+68
+00:03:14,281 --> 00:03:16,884
+Text habe, den ich suche. Nun zu Schritt vier. In
+
+69
+00:03:17,526 --> 00:03:20,150
+Schritt vier wird irgendwann ein Benutzer uns
+
+70
+00:03:20,229 --> 00:03:22,954
+eine Frage stellen. Wir müssen diese Frage nehmen und
+
+71
+00:03:23,014 --> 00:03:25,677
+eine Einbettung dafür erstellen. Wir werden also eine Benutzer-Einbettung erstellen,
+
+72
+00:03:25,737 --> 00:03:28,282
+indem wir generate_embedding aufrufen. Und
+
+73
+00:03:28,322 --> 00:03:31,627
+meine Frage lautet: Was hat
+
+74
+00:03:32,328 --> 00:03:35,073
+die Abteilung für Software-Engineering
+
+75
+00:03:35,092 --> 00:03:37,735
+letztes Jahr gemacht? Schließlich,
+
+76
+00:03:38,356 --> 00:03:40,961
+in Schritt fünf, werden wir versuchen, relevante
+
+77
+00:03:41,001 --> 00:03:43,864
+Dokumente zu finden. Ich möchte den Store
+
+78
+00:03:43,965 --> 00:03:46,508
+mit der Einbettung durchsuchen und ich möchte die beiden relevantesten
+
+79
+00:03:46,547 --> 00:03:49,231
+Chunks finden, nicht nur den relevantesten. Ich möchte
+
+80
+00:03:49,329 --> 00:03:51,934
+die beiden Chunks erhalten, die dieser Frage am relevantesten erscheinen.
+
+81
+00:03:52,115 --> 00:03:54,638
+Dafür mache ich also eine results = store.search(
+
+82
+00:03:57,562 --> 00:04:00,125
+Ich werde die Benutzer-Einbettung übergeben und
+
+83
+00:04:00,145 --> 00:04:02,829
+ich werde hier ein weiteres Argument von zwei übergeben, weil ich die
+
+84
+00:04:02,869 --> 00:04:05,774
+zwei relevantesten Chunks finden möchte. Und
+
+85
+00:04:05,813 --> 00:04:08,540
+dann werde ich für jeden
+
+86
+00:04:08,640 --> 00:04:11,264
+doc, distance in results ausgeben:
+
+87
+00:04:11,925 --> 00:04:14,710
+Ich werde die Distanz, eine neue Zeile und
+
+88
+00:04:14,751 --> 00:04:17,334
+dann den Inhalt des Dokuments ausgeben. Und weil
+
+89
+00:04:17,433 --> 00:04:20,140
+jeder Chunk hier sehr groß ist, werde ich
+
+90
+00:04:20,161 --> 00:04:23,144
+nur die ersten 200 Zeichen ausgeben. Und
+
+91
+00:04:23,184 --> 00:04:25,808
+dann noch eine neue Zeile wie diese. Und
+
+92
+00:04:25,848 --> 00:04:28,533
+ich werde das ausführen. Und da ist unser Ergebnis.
+
+93
+00:04:28,815 --> 00:04:31,600
+Also erhalten wir Abschnitt zwei als bestes Ergebnis.
+
+94
+00:04:31,939 --> 00:04:34,502
+Wir sehen hier auch die Kosinusdistanz. Sie ist
+
+95
+00:04:34,523 --> 00:04:37,166
+0,71. Und der nächst-
+
+96
+00:04:37,367 --> 00:04:39,951
+gelegene Chunk ist bei 0,72, und das war der
+
+97
+00:04:40,112 --> 00:04:42,655
+Methodik-Abschnitt. Das waren also die beiden
+
+98
+00:04:42,715 --> 00:04:45,378
+Chunks, die für die Benutzeranfrage am relevantesten gefunden wurden,
+
+99
+00:04:45,459 --> 00:04:48,284
+die wir gerade gestellt haben. Alles klar, das ist unser gesamter
+
+100
+00:04:48,344 --> 00:04:50,887
+RAG-Workflow. Das alles funktioniert, aber
+
+101
+00:04:50,908 --> 00:04:53,451
+es gibt ein oder zwei Szenarien, in denen nicht alles
+
+102
+00:04:53,531 --> 00:04:56,136
+wie erwartet funktioniert. Es gibt also noch
+
+103
+00:04:56,157 --> 00:04:58,660
+ein paar Verbesserungen, die wir in unserem Workflow vornehmen könnten, und
+
+104
+00:04:58,681 --> 00:05:00,683
+wir werden diese gleich besprechen.

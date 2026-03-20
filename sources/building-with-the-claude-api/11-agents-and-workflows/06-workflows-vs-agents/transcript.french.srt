@@ -1,0 +1,167 @@
+1
+00:00:00,031 --> 00:00:02,633
+Concluons en comparant et en contrastant certains
+
+2
+00:00:02,673 --> 00:00:05,418
+aspects des workflows et des agents. Premièrement,
+
+3
+00:00:05,618 --> 00:00:08,262
+rappelons que les workflows sont une série prédéfinie d'appels
+
+4
+00:00:08,481 --> 00:00:11,185
+à Claude. Nous utilisons souvent des workflows lorsque nous avons une bonne idée
+
+5
+00:00:11,285 --> 00:00:13,888
+de la série exacte d'étapes nécessaires pour accomplir
+
+6
+00:00:13,909 --> 00:00:16,672
+une tâche. Avec les agents, en revanche, nous
+
+7
+00:00:16,693 --> 00:00:19,536
+ne savons pas exactement quelle tâche sera fournie, alors
+
+8
+00:00:19,577 --> 00:00:22,300
+nous fournissons plutôt un solide ensemble d'outils de base
+
+9
+00:00:22,620 --> 00:00:25,283
+et nous nous attendons à ce que Claude combine ces outils pour accomplir
+
+10
+00:00:25,303 --> 00:00:28,147
+une tâche donnée. Vous avez peut-être remarqué qu'un thème courant
+
+11
+00:00:28,187 --> 00:00:30,751
+autour des workflows est que nous prenons une grande tâche
+
+12
+00:00:30,890 --> 00:00:33,715
+et nous la divisons en tâches beaucoup plus petites. Chacune
+
+13
+00:00:33,734 --> 00:00:36,598
+de ces petites tâches est beaucoup plus spécifique par nature, permettant
+
+14
+00:00:36,658 --> 00:00:39,902
+à Claude de se concentrer sur un seul domaine à la fois. Cette
+
+15
+00:00:40,023 --> 00:00:42,707
+concentration accrue conduit généralement à une précision plus élevée
+
+16
+00:00:42,767 --> 00:00:45,429
+pour l'accomplissement d'une tâche par rapport aux agents.
+
+17
+00:00:46,091 --> 00:00:49,094
+Parce que nous connaissons la série exacte d'étapes qu'un workflow exécute,
+
+18
+00:00:49,414 --> 00:00:52,279
+ils sont également beaucoup plus faciles à tester et à évaluer.
+
+19
+00:00:52,850 --> 00:00:55,412
+Avec les Agents, nous ne sommes pas contraints à une série
+
+20
+00:00:55,472 --> 00:00:58,137
+d'étapes gravées dans le marbre. Au lieu de cela, Claude
+
+21
+00:00:58,176 --> 00:01:00,719
+peut trouver de manière créative comment gérer une grande variété
+
+22
+00:01:00,740 --> 00:01:03,304
+de défis. Outre cette flexibilité, nous
+
+23
+00:01:03,344 --> 00:01:06,328
+obtenons également de la flexibilité dans l'expérience utilisateur. Alors que
+
+24
+00:01:06,408 --> 00:01:09,210
+les workflows s'attendent à recevoir un ensemble d'entrées très particulier,
+
+25
+00:01:09,691 --> 00:01:12,295
+les agents peuvent créer leurs propres entrées en fonction des requêtes
+
+26
+00:01:12,376 --> 00:01:15,179
+reçues de l'utilisateur, et les agents peuvent également demander à l'utilisateur
+
+27
+00:01:15,299 --> 00:01:18,085
+davantage d'informations lorsque cela est nécessaire. L'inconvénient
+
+28
+00:01:18,105 --> 00:01:21,013
+des agents est qu'ils ont généralement un taux de réussite
+
+29
+00:01:21,052 --> 00:01:23,718
+plus faible par rapport aux workflows parce que
+
+30
+00:01:23,739 --> 00:01:26,344
+nous déléguons tellement de travail à Claude. De
+
+31
+00:01:26,385 --> 00:01:29,010
+plus, ils sont également plus difficiles à tester et à évaluer,
+
+32
+00:01:29,412 --> 00:01:32,097
+puisque nous n'avons souvent pas une bonne idée de la série d'étapes
+
+33
+00:01:32,197 --> 00:01:35,444
+qu'un agent exécutera pour accomplir une tâche donnée.
+
+34
+00:01:35,424 --> 00:01:38,248
+Au final, les agents sont vraiment intéressants,
+
+35
+00:01:38,509 --> 00:01:41,212
+mais n'oubliez pas que votre objectif principal en tant qu'ingénieur est
+
+36
+00:01:41,272 --> 00:01:44,115
+de résoudre des problèmes de manière fiable. Les utilisateurs
+
+37
+00:01:44,236 --> 00:01:47,040
+se soucient probablement peu que vous ayez créé un agent sophistiqué. Ils
+
+38
+00:01:47,079 --> 00:01:49,602
+veulent vraiment un produit qui fonctionne 100% du
+
+39
+00:01:49,643 --> 00:01:52,146
+temps. Donc, dans cet esprit, la recommandation
+
+40
+00:01:52,186 --> 00:01:55,269
+générale est de toujours se concentrer sur la mise en œuvre de workflows
+
+41
+00:01:55,290 --> 00:01:58,013
+lorsque cela est possible et de recourir aux agents uniquement
+
+42
+00:01:58,033 --> 00:01:59,474
+lorsqu'ils sont véritablement nécessaires.

@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Accessing Claude with the API",
+  "section_index": 3,
+  "lesson_number": 8,
+  "lesson_index_in_section": 6,
+  "title": "System prompts",
+  "lesson_type": "video",
+  "lesson_id": "287733",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287733",
+  "saved_at": "2026-03-19T18:15:57.435Z",
+  "media_id": "9LaPc46s",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "System prompts are a powerful way to customize how Claude responds to user input. Instead of getting generic answers, you can shape Claude's tone, style, and approach to match your specific use case. Why System Prompts Matter Consider building a math tutor chatbot. When a student asks \"How do I solve 5x + 2 = 3 for x?\", you want Claude to act like a real tutor, not just spit out the answer. A good math tutor should: Initially give hints rather than complete solutions Patiently walk students thro",
+  "video": {
+    "duration": 380,
+    "poster": "https://cdn.jwplayer.com/v2/media/9LaPc46s/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/TICjzJkk.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/EUFCW9wA.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Om3mIckM.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/jZe1HSrD.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/xYc7An4m.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/do98VrEd.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/7CSFePno.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/9LaPc46s-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/9LaPc46s.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/9LaPc46s-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 6930155
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/9LaPc46s-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 7982662
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/9LaPc46s-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 9330609
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/9LaPc46s-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 13015631
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/9LaPc46s-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 5393251
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/9LaPc46s-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 18360834
+      }
+    ]
+  }
+}

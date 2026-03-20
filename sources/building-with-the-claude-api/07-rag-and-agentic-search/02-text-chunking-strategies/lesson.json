@@ -1,0 +1,131 @@
+{
+  "course": "Building with the Claude API",
+  "section": "RAG and Agentic Search",
+  "section_index": 7,
+  "lesson_number": 45,
+  "lesson_index_in_section": 2,
+  "title": "Text chunking strategies",
+  "lesson_type": "video",
+  "lesson_id": "287776",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287776",
+  "saved_at": "2026-03-19T18:15:57.534Z",
+  "media_id": "DYqTq9hh",
+  "downloads": [
+    "001_chunking.ipynb",
+    "report.md"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Text chunking is one of the most critical steps in building a RAG (Retrieval Augmented Generation) pipeline. How you break up your documents directly impacts the quality of your entire system. A poor chunking strategy can lead to irrelevant context being inserted into your prompts, causing your AI to give completely wrong answers. Consider this example: you have a document with sections on medical research and software engineering. If you chunk poorly, a user asking \"How many bugs did engineers ",
+  "video": {
+    "duration": 788,
+    "poster": "https://cdn.jwplayer.com/v2/media/DYqTq9hh/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/kg0Jjqlx.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/GLSdRLKo.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/k7Wi8bNp.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/KEwKUflN.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/bhumk3Gy.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/NVFWUHb0.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/gqQoCSbs.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/DYqTq9hh-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/DYqTq9hh.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/DYqTq9hh-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 15290074
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/DYqTq9hh-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 18494526
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/DYqTq9hh-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 23071903
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/DYqTq9hh-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 35958416
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/DYqTq9hh-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 11168887
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/DYqTq9hh-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 54935905
+      }
+    ]
+  }
+}

@@ -1,0 +1,299 @@
+1
+00:00:00,031 --> 00:00:02,576
+Das Letzte, was wir tun müssen, ist das Tool "Add Duration to
+
+2
+00:00:02,616 --> 00:00:05,402
+DateTime" und das Tool "Set Reminder" hinzuzufügen. Das
+
+3
+00:00:05,442 --> 00:00:07,987
+wird etwas antiklimaktisch, da das letzte
+
+4
+00:00:08,006 --> 00:00:10,772
+Video recht anspruchsvoll war. Dieses hier wird wirklich einfach,
+
+5
+00:00:10,813 --> 00:00:13,458
+kurz und bündig sein. Es stellt sich heraus, dass ich bereits viel
+
+6
+00:00:13,477 --> 00:00:16,103
+von dem Code, den wir dafür brauchen, in der Zelle
+
+7
+00:00:16,123 --> 00:00:18,708
+"Tools and Schemas" zusammengestellt habe. Sie werden feststellen,
+
+8
+00:00:18,748 --> 00:00:21,253
+dass ich bereits eine Implementierung von add_duration_to_datetime
+
+9
+00:00:21,292 --> 00:00:24,178
+hier drin habe. Und wenn Sie nach unten scrollen, sehen Sie, dass ich
+
+10
+00:00:24,198 --> 00:00:27,143
+auch unsere set_reminder Funktion fertiggestellt habe. Nun,
+
+11
+00:00:27,182 --> 00:00:29,786
+die set_reminder Funktion setzt nicht wirklich eine Erinnerung oder so
+
+12
+00:00:29,806 --> 00:00:32,331
+etwas. Sie wird einfach eine Aussage ausgeben, die besagt, hey, wir
+
+13
+00:00:32,371 --> 00:00:35,877
+haben eine Erinnerung zu dieser Zeit mit einem bestimmten Inhalt gesetzt.
+
+14
+00:00:35,856 --> 00:00:38,402
+Ich habe uns auch ein Schema für add_duration_to_date
+
+15
+00:00:38,421 --> 00:00:41,087
+time und ein Schema für set_reminder bereitgestellt.
+
+16
+00:00:41,468 --> 00:00:43,991
+Wir müssen also nur diese beiden Schemas
+
+17
+00:00:44,133 --> 00:00:46,777
+an Claude übergeben, und wir müssen auch sicherstellen, dass wir, wenn Claude jemals aufgefordert wird,
+
+18
+00:00:46,817 --> 00:00:49,323
+eines der Tools zu verwenden, die entsprechende Tool-Funktion aufrufen.
+
+19
+00:00:49,643 --> 00:00:52,228
+Also, legen wir los. Das sollte ziemlich unkompliziert sein.
+
+20
+00:00:52,427 --> 00:00:55,094
+Zuerst suche ich die Funktion run_conversation.
+
+21
+00:00:55,695 --> 00:00:58,301
+Darin suche ich die Liste der Tools und füge
+
+22
+00:00:58,360 --> 00:01:01,167
+ihr das Schema add_duration_to_date
+
+23
+00:01:01,188 --> 00:01:04,715
+time und das Schema set_reminder
+
+24
+00:01:04,975 --> 00:01:07,561
+hinzu. Jetzt ist Claude sich
+
+25
+00:01:07,602 --> 00:01:10,436
+der Existenz dieser beiden anderen Tools bewusst. Als Nächstes
+
+26
+00:01:10,557 --> 00:01:14,442
+muss ich nur ein wenig hier nach oben zur Funktion
+
+27
+00:01:14,483 --> 00:01:17,087
+run_tool gehen. Das ist die Funktion, bei der
+
+28
+00:01:17,106 --> 00:01:19,632
+wir einen Tool-Namen und einige Argumente erhalten. Wir müssen nur
+
+29
+00:01:19,652 --> 00:01:22,355
+den entsprechenden Tool-Funktionsaufruf finden, ihn aufrufen
+
+30
+00:01:22,415 --> 00:01:24,959
+und das Ergebnis zurückgeben. Das Hinzufügen zum Ganzen
+
+31
+00:01:24,980 --> 00:01:27,885
+ist wirklich einfach. Fügen wir eine if-Abfrage hinzu.
+
+32
+00:01:27,924 --> 00:01:30,448
+Prüfen wir also, ob der Tool-Name
+
+33
+00:01:31,391 --> 00:01:34,234
+add_duration_to_date
+
+34
+00:01:34,415 --> 00:01:36,924
+time ist. Und wenn ja, geben wir
+
+35
+00:01:36,963 --> 00:01:39,808
+einen Aufruf an add_duration_to_date
+
+36
+00:01:39,947 --> 00:01:43,013
+time mit **tool_input zurück. Ich wiederhole das dann für das andere Tool.
+
+37
+00:01:43,254 --> 00:01:46,438
+Der Tool-Name ist also set_reminder. Geben Sie
+
+38
+00:01:47,801 --> 00:01:51,266
+set_reminder mit **tool_input zurück. Und das war's. Also
+
+39
+00:01:51,346 --> 00:01:54,111
+set_reminder mit tool
+
+40
+00:01:54,450 --> 00:01:57,933
+input. Und das war's. Also,
+
+41
+00:01:58,295 --> 00:02:01,299
+sobald Sie diese Funktion run_tool und
+
+42
+00:02:01,340 --> 00:02:03,983
+die Funktion run_conversation fertiggestellt haben, wird nach dieser anfänglichen
+
+43
+00:02:04,043 --> 00:02:06,787
+Schwierigkeit alles rund um die Tool-Nutzung wirklich
+
+44
+00:02:06,947 --> 00:02:09,592
+einfach und geradlinig, weil das Hinzufügen zusätzlicher Tools
+
+45
+00:02:09,671 --> 00:02:12,456
+super einfach ist. Aktualisieren Sie einfach run_tool, fügen Sie
+
+46
+00:02:12,497 --> 00:02:15,140
+ein Tool-Schema hinzu, fügen Sie eine Implementierung für die eigentliche
+
+47
+00:02:15,181 --> 00:02:18,125
+Tool-Funktion hinzu, und das war's. Sie sind fertig. Also,
+
+48
+00:02:18,145 --> 00:02:20,908
+testen wir das jetzt. Ich werde sicherstellen, dass ich diese Zelle neu ausführe.
+
+49
+00:02:22,211 --> 00:02:26,137
+Ich werde run_conversation neu ausführen. Und
+
+50
+00:02:26,157 --> 00:02:28,659
+dann hier ganz unten aktualisieren wir unsere
+
+51
+00:02:28,719 --> 00:02:31,524
+Abfrage. Ich werde Claude bitten, eine Erinnerung einzustellen. Und
+
+52
+00:02:31,544 --> 00:02:34,507
+ich sage, dass die Erinnerung 177 Tage
+
+53
+00:02:34,526 --> 00:02:37,311
+nach dem 1. Januar 2050 eingestellt werden muss. Dies wird definitiv
+
+54
+00:02:37,330 --> 00:02:40,033
+zu mehr als einem Tool-Aufruf führen. Claude muss zuerst
+
+55
+00:02:40,074 --> 00:02:42,657
+add_duration_to_datetime aufrufen und dann eine
+
+56
+00:02:42,717 --> 00:02:45,240
+Erinnerung danach einstellen. Lassen Sie uns das dann ausführen und
+
+57
+00:02:45,300 --> 00:02:47,925
+sehen, wie es läuft. Claude teilt uns zunächst mit,
+
+58
+00:02:48,064 --> 00:02:50,670
+dass es 177 Tage nach dem 1. Januar herausfinden muss.
+
+59
+00:02:50,691 --> 00:02:53,197
+Sobald es das herausgefunden hat, wird es dann versuchen,
+
+60
+00:02:53,217 --> 00:02:55,883
+die Erinnerung einzustellen. Dann sehen wir hier eine Protokollmeldung.
+
+61
+00:02:56,123 --> 00:02:59,170
+Diese Protokollmeldung stammt aus der Funktion set_reminder. Denken Sie daran,
+
+62
+00:02:59,270 --> 00:03:01,896
+set_reminder tut eigentlich nichts, es gibt nur das Argument aus,
+
+63
+00:03:01,937 --> 00:03:04,683
+das ihm gegeben wird. Und dann erhalten wir schließlich eine Antwort von Claude,
+
+64
+00:03:04,743 --> 00:03:07,247
+die uns mitteilt, dass unser Termin am richtigen
+
+65
+00:03:07,268 --> 00:03:09,871
+Datum, Montag, 27. Juni 2050, eingestellt wurde.
+
+66
+00:03:10,491 --> 00:03:13,134
+Wir können auch zur Konversationshistorie der Nachrichten gehen.
+
+67
+00:03:13,876 --> 00:03:16,479
+Also haben wir wieder die Benutzernachricht, den
+
+68
+00:03:16,520 --> 00:03:19,163
+Assistenten hier, der einen Textblock hat.
+
+69
+00:03:19,183 --> 00:03:21,866
+Und zusätzlich zum Textblock, wieder einen Tool-
+
+70
+00:03:21,947 --> 00:03:24,651
+Nutzungsblock. Hier sehen wir also wieder ein Beispiel für eine Nachricht
+
+71
+00:03:24,911 --> 00:03:27,794
+mit mehreren verschiedenen Blöcken darin. Dann geben wir
+
+72
+00:03:27,875 --> 00:03:30,799
+die Tool-Ergebnisse zurück. Dann erhalten wir eine Folgeantwort. Und von
+
+73
+00:03:30,838 --> 00:03:33,343
+da an denke ich, dass Sie den Prozess verstehen. Alles
+
+74
+00:03:33,365 --> 00:03:35,998
+klar, das war's. Wir haben mehrere verschiedene Tools
+
+75
+00:03:36,120 --> 00:03:38,430
+in unser Notebook integriert. Ausgezeichnete Fortschritte.

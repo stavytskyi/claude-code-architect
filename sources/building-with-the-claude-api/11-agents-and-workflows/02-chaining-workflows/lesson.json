@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Agents and workflows",
+  "section_index": 11,
+  "lesson_number": 77,
+  "lesson_index_in_section": 2,
+  "title": "Chaining workflows",
+  "lesson_type": "video",
+  "lesson_id": "287800",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287800",
+  "saved_at": "2026-03-19T18:15:57.621Z",
+  "media_id": "HsDhRagL",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Chaining workflows might seem obvious at first, but they're actually one of the most useful patterns you'll encounter when working with Claude. This approach becomes especially valuable when you're dealing with complex tasks or long prompts that Claude struggles to handle consistently. What is Workflow Chaining? A chaining workflow breaks down a large, complex task into smaller, sequential subtasks. Instead of asking Claude to do everything at once, you split the work into focused steps that bui",
+  "video": {
+    "duration": 277,
+    "poster": "https://cdn.jwplayer.com/v2/media/HsDhRagL/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/UpUu87iH.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Q9bS0Kay.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/WT4Fd4Yx.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/qXERXf82.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/1nVMvIvh.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/PLZnLABi.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/VdEEbUaB.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/HsDhRagL-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/HsDhRagL.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/HsDhRagL-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 4788425
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/HsDhRagL-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 5355383
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/HsDhRagL-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 6335029
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/HsDhRagL-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 8725191
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/HsDhRagL-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 3933989
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/HsDhRagL-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 11744474
+      }
+    ]
+  }
+}

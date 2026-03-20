@@ -1,0 +1,439 @@
+1
+00:00:00,031 --> 00:00:02,533
+Commençons à travailler sur notre premier outil, qui va
+
+2
+00:00:02,555 --> 00:00:05,298
+permettre à Claude de récupérer la date et l'heure actuelles. Avant
+
+3
+00:00:05,317 --> 00:00:08,102
+d'aller plus loin, je veux que vous sachiez que j'ai créé un nouveau notebook
+
+4
+00:00:08,162 --> 00:00:11,006
+pour que vous l'utilisiez. Ce notebook s'intitule 001
+
+5
+00:00:11,066 --> 00:00:13,990
+Outils, et il est attaché à cette leçon. À l'intérieur
+
+6
+00:00:14,031 --> 00:00:16,553
+de ce notebook, vous trouverez une grande partie du même code que nous avons déjà écrit
+
+7
+00:00:16,594 --> 00:00:19,198
+dans le cours. Cependant, j'ai également ajouté
+
+8
+00:00:19,217 --> 00:00:21,800
+une nouvelle cellule ici, intitulée Outils et
+
+9
+00:00:21,841 --> 00:00:24,405
+Schémas. Dans cette cellule, j'ai placé une quantité énorme
+
+10
+00:00:24,425 --> 00:00:27,109
+de code de base juste pour nous faire gagner un peu de temps
+
+11
+00:00:27,169 --> 00:00:29,692
+plus tard. En particulier, vous trouverez la fonction
+
+12
+00:00:29,711 --> 00:00:32,213
+`add_duration_to_datetime`, que vous utiliserez un
+
+13
+00:00:32,234 --> 00:00:35,057
+peu plus tard. Donc encore une fois, je vous encourage à télécharger
+
+14
+00:00:35,097 --> 00:00:37,679
+ce notebook qui est attaché à cette leçon et à l'utiliser comme
+
+15
+00:00:37,700 --> 00:00:40,302
+point de départ. Très bien. Alors,
+
+16
+00:00:40,542 --> 00:00:43,125
+une fois de plus, nous allons nous concentrer sur l'implémentation de ce premier outil
+
+17
+00:00:43,286 --> 00:00:45,828
+pour obtenir la date et l'heure actuelles. Je vais
+
+18
+00:00:45,847 --> 00:00:48,371
+vous guider à travers tout ce processus étape par étape. Nous allons
+
+19
+00:00:48,390 --> 00:00:50,893
+écrire beaucoup de code dans notre notebook, et nous n'allons pas
+
+20
+00:00:50,914 --> 00:00:53,676
+utiliser aucune de ces fonctions d'aide que nous avons configurées à l'intérieur
+
+21
+00:00:53,695 --> 00:00:56,319
+de celui-ci. Celles comme `add_user_message` et `add_assistant_message`
+
+22
+00:00:56,359 --> 00:00:58,881
+et ainsi de suite. La raison pour cela est que vous verrez que nous
+
+23
+00:00:58,921 --> 00:01:01,566
+devons refactoriser ces fonctions juste un peu pour
+
+24
+00:01:01,625 --> 00:01:04,450
+qu'elles conviennent aux outils. Donc, plutôt que d'essayer de mélanger la mise à jour
+
+25
+00:01:04,471 --> 00:01:06,993
+de ces fonctions d'aide et d'apprendre sur les outils en même temps,
+
+26
+00:01:07,034 --> 00:01:09,778
+ce serait vraiment déroutant. Nous allons donc plutôt nous concentrer
+
+27
+00:01:09,978 --> 00:01:12,522
+sur la création d'un appel d'outil sans utiliser de
+
+28
+00:01:12,561 --> 00:01:15,426
+fonctions d'aide autant que possible. OK,
+
+29
+00:01:15,445 --> 00:01:18,019
+passons donc à l'action. J'ai décomposé tout ce
+
+30
+00:01:18,058 --> 00:01:20,701
+processus en plusieurs étapes différentes. Étape un,
+
+31
+00:01:20,822 --> 00:01:23,564
+chaque fois que nous ajoutons un outil à notre implémentation, c'est
+
+32
+00:01:23,605 --> 00:01:26,287
+d'écrire une fonction d'outil. Une fonction d'outil
+
+33
+00:01:26,308 --> 00:01:29,111
+est une simple fonction Python qui sera exécutée
+
+34
+00:01:29,150 --> 00:01:31,873
+automatiquement à un moment donné lorsque Claude décidera
+
+35
+00:01:31,953 --> 00:01:34,697
+qu'il doit récupérer des informations supplémentaires pour
+
+36
+00:01:34,757 --> 00:01:37,620
+aider l'utilisateur d'une manière ou d'une autre. J'ai un exemple
+
+37
+00:01:37,819 --> 00:01:40,522
+d'une fonction d'outil possible sur la droite, appelée
+
+38
+00:01:40,643 --> 00:01:43,171
+`get_weather`. Claude pourrait utiliser cette
+
+39
+00:01:43,212 --> 00:01:45,828
+fonction d'outil pour récupérer la météo actuelle à un
+
+40
+00:01:45,888 --> 00:01:48,483
+endroit particulier dans le monde. Maintenant, il y a
+
+41
+00:01:48,503 --> 00:01:51,706
+quelques bonnes pratiques autour des fonctions d'outil. Premièrement,
+
+42
+00:01:51,807 --> 00:01:54,390
+nous voulons toujours utiliser des arguments bien nommés et descriptifs.
+
+43
+00:01:54,430 --> 00:01:56,933
+Donc, la fonction elle-même et les
+
+44
+00:01:57,013 --> 00:01:59,677
+arguments à recevoir doivent être raisonnablement bien nommés
+
+45
+00:02:00,057 --> 00:02:03,061
+et nous donner au moins une indication de ce qu'ils sont. Deuxièmement,
+
+46
+00:02:03,180 --> 00:02:05,903
+nous voulons valider ces entrées et lever une erreur si
+
+47
+00:02:06,084 --> 00:02:08,687
+quelque chose ne va pas avec l'entrée elle-même. Donc, par exemple,
+
+48
+00:02:08,967 --> 00:02:11,711
+si nous ne recevons pas d'emplacement ou si l'emplacement
+
+49
+00:02:11,770 --> 00:02:15,134
+est une chaîne vide, nous voulons lever une erreur immédiatement.
+
+50
+00:02:15,115 --> 00:02:17,639
+Et enfin, lorsque nous levons une erreur, nous voulons
+
+51
+00:02:17,680 --> 00:02:20,346
+nous assurer qu'elle contient un message d'erreur significatif.
+
+52
+00:02:20,926 --> 00:02:23,513
+Dans certains cas, si Claude essaie d'appeler une fonction d'outil,
+
+53
+00:02:23,573 --> 00:02:26,157
+et que cela entraîne une erreur, Claude verra
+
+54
+00:02:26,177 --> 00:02:28,764
+le message d'erreur exact. Et Claude
+
+55
+00:02:28,783 --> 00:02:31,509
+pourrait décider d'essayer d'appeler votre fonction d'outil à nouveau et
+
+56
+00:02:31,550 --> 00:02:34,094
+de l'appeler d'une manière légèrement différente qui tente de corriger
+
+57
+00:02:34,134 --> 00:02:36,838
+cette erreur. Par exemple, vous pouvez imaginer que si
+
+58
+00:02:36,938 --> 00:02:39,580
+Claude essaie d'appeler cette fonction `get_weather`, et
+
+59
+00:02:39,600 --> 00:02:42,182
+qu'elle passe une chaîne vide, la vérification
+
+60
+00:02:42,263 --> 00:02:44,846
+de validation tout en haut échouerait, et nous lèverions
+
+61
+00:02:44,966 --> 00:02:47,788
+une erreur. Claude verrait le message d'erreur "l'emplacement
+
+62
+00:02:47,867 --> 00:02:50,409
+ne peut pas être vide". Et Claude pourrait alors décider d'essayer
+
+63
+00:02:50,449 --> 00:02:53,112
+d'appeler cette fonction d'outil à nouveau, en s'assurant de passer
+
+64
+00:02:53,193 --> 00:02:55,735
+maintenant une chaîne non vide. Très bien, alors
+
+65
+00:02:55,754 --> 00:02:58,377
+revenons à notre notebook, et nous allons mettre en place notre première
+
+66
+00:02:58,537 --> 00:03:01,120
+fonction d'outil. Rappelez-vous, le but de l'outil que nous
+
+67
+00:03:01,139 --> 00:03:04,021
+mettons en place est d'obtenir la date et l'heure actuelles.
+
+68
+00:03:04,002 --> 00:03:06,706
+Donc, de retour ici, je vais ajouter
+
+69
+00:03:06,747 --> 00:03:09,412
+une nouvelle cellule tout en bas et je vais définir une nouvelle
+
+70
+00:03:09,431 --> 00:03:12,237
+fonction appelée `get_current_datetime`.
+
+71
+00:03:13,139 --> 00:03:16,125
+Celle-ci prendra un argument que j'appellerai `date_format`.
+
+72
+00:03:16,705 --> 00:03:19,411
+Je lui donnerai une valeur par défaut. Ce sera une chaîne de caractères
+
+73
+00:03:19,471 --> 00:03:22,697
+un peu compliquée ici. Je vais mettre `%Y`, `%m`,
+
+74
+00:03:22,978 --> 00:03:25,723
+`%d`, puis un espace,
+
+75
+00:03:25,703 --> 00:03:28,545
+`%H:%M:%S`.
+
+76
+00:03:29,366 --> 00:03:31,889
+Cette chaîne est un peu compliquée, alors je vous encourage
+
+77
+00:03:31,889 --> 00:03:36,134
+à mettre la vidéo en pause ici et à vérifier attentivement la
+
+78
+00:03:36,155 --> 00:03:38,657
+chaîne que vous avez saisie, assurez-vous qu'elle correspond exactement à ce que j'ai.
+
+79
+00:03:38,698 --> 00:03:41,260
+Ensuite, à l'intérieur de cette fonction, j'utiliserai ce format de date
+
+80
+00:03:41,320 --> 00:03:44,044
+pour obtenir la date et l'heure actuelles et les formater d'une manière qui
+
+81
+00:03:44,044 --> 00:03:48,108
+correspond à cette chaîne de formatage de date. Donc, je vais
+
+82
+00:03:48,108 --> 00:03:50,691
+retourner `datetime.now().strftime()`, je vais passer ce
+
+83
+00:03:50,931 --> 00:03:53,454
+format de date. Alors, comme exemple rapide
+
+84
+00:03:53,495 --> 00:03:56,890
+de la façon dont nous utiliserions réellement cette fonction, nous pourrions appeler `get_current_datetime()`.
+
+85
+00:03:56,951 --> 00:03:59,514
+Et si nous l'exécuterions juste comme
+
+86
+00:03:59,594 --> 00:04:02,438
+ça, nous obtiendrions une date et une heure au format
+
+87
+00:04:02,579 --> 00:04:05,182
+année, mois, jour, heure, minute, seconde.
+
+88
+00:04:05,342 --> 00:04:07,846
+Ou alternativement, je pourrais mettre un format de date personnalisé
+
+89
+00:04:07,887 --> 00:04:10,449
+d'une chaîne comme `%H:%M`.
+
+90
+00:04:10,490 --> 00:04:13,253
+Et cela affichera juste l'heure et la minute de mon
+
+91
+00:04:13,854 --> 00:04:16,377
+heure actuelle. Une bonne amélioration à cette fonction serait
+
+92
+00:04:16,398 --> 00:04:18,920
+d'ajouter une validation de l'argument `date_format`.
+
+93
+00:04:19,382 --> 00:04:22,103
+Malheureusement, nous ne pouvons pas valider très facilement la structure exacte
+
+94
+00:04:22,124 --> 00:04:24,625
+pour nous assurer que c'est un format de chaîne de caractères valide.
+
+95
+00:04:24,887 --> 00:04:27,528
+Mais nous pouvons au moins vérifier et nous assurer
+
+96
+00:04:27,548 --> 00:04:30,230
+que nous ne passons pas une chaîne vide. Donc
+
+97
+00:04:30,831 --> 00:04:33,613
+je pourrais décider d'ajouter un peu de validation ici avec
+
+98
+00:04:33,673 --> 00:04:36,437
+un `if not date_format:`.
+
+99
+00:04:36,476 --> 00:04:39,098
+Et ensuite, si nous échouons à cette vérification de validation, je pourrais lever une erreur de valeur
+
+100
+00:04:39,139 --> 00:04:41,860
+et dire quelque chose comme "le format de date
+
+101
+00:04:41,940 --> 00:04:44,442
+ne peut pas être vide".
+
+102
+00:04:44,502 --> 00:04:47,466
+Alors maintenant, si j'essaie d'appeler `get_current_datetime` avec une chaîne
+
+103
+00:04:47,446 --> 00:04:50,598
+vide, j'obtiendrais un message d'erreur et il me dirait
+
+104
+00:04:50,759 --> 00:04:53,370
+"le format de date ne peut pas être vide". Maintenant, pour être
+
+105
+00:04:53,550 --> 00:04:56,889
+honnête, il est peu probable que Claude fasse cette erreur
+
+106
+00:04:56,930 --> 00:05:02,242
+de passer une chaîne vide ici, mais au moins pour la petite chance que cela se produise,
+
+107
+00:05:02,283 --> 00:05:04,848
+nous fournissons un signal à Claude et nous lui disons comment
+
+108
+00:05:04,867 --> 00:05:07,473
+il peut corriger l'erreur. Il peut essayer d'appeler `get_current_datetime`
+
+109
+00:05:07,774 --> 00:05:10,360
+à nouveau et s'assurer qu'il passe un format de date
+
+110
+00:05:10,420 --> 00:05:13,026
+qui n'est pas vide.

@@ -1,0 +1,131 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Features of Claude",
+  "section_index": 8,
+  "lesson_number": 54,
+  "lesson_index_in_section": 4,
+  "title": "Citations",
+  "lesson_type": "video",
+  "lesson_id": "287771",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287771",
+  "saved_at": "2026-03-19T18:15:57.560Z",
+  "media_id": "jPirK34o",
+  "downloads": [
+    "002_citations_complete.ipynb",
+    "earth.pdf"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "When Claude answers questions based on documents you provide, users might assume it's just drawing from its training data. But what if Claude could show exactly where it found specific information? That's where citations come in - a powerful feature that lets Claude reference specific parts of your source documents and show users exactly where each piece of information comes from. Why Citations Matter Imagine asking Claude about how Earth's atmosphere formed and getting a detailed answer. Withou",
+  "video": {
+    "duration": 319,
+    "poster": "https://cdn.jwplayer.com/v2/media/jPirK34o/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/srydf6wv.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/z9KPz7xB.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/YOxW4D5j.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/jBAnuWHP.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/NF96pFxm.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/kF7Xry7L.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/QVvR1Xnl.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/jPirK34o-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/jPirK34o.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/jPirK34o-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 6374513
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/jPirK34o-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 7802111
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/jPirK34o-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 10000819
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/jPirK34o-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 15871879
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/jPirK34o-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 4534595
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/jPirK34o-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 24188986
+      }
+    ]
+  }
+}

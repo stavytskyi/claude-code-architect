@@ -1,0 +1,535 @@
+1
+00:00:00,031 --> 00:00:02,694
+Nachdem unser Server nun an einem guten Punkt ist, werden wir
+
+2
+00:00:02,734 --> 00:00:05,299
+ein wenig umschalten und mit der Arbeit an unserem MCP-Client beginnen.
+
+3
+00:00:05,860 --> 00:00:08,845
+Der Client befindet sich in der Datei MCP client.py
+
+4
+00:00:08,904 --> 00:00:11,489
+im Stammverzeichnis des Projekts. Bevor wir nun etwas
+
+5
+00:00:11,509 --> 00:00:14,292
+in dieser Datei tun, möchte ich Ihnen eine sehr kurze Erinnerung geben.
+
+6
+00:00:14,352 --> 00:00:16,937
+Denken Sie daran, was ich Ihnen vorhin erzählt habe. Normalerweise
+
+7
+00:00:16,957 --> 00:00:19,762
+nutzen wir in einem typischen Projekt entweder einen Client
+
+8
+00:00:20,001 --> 00:00:22,745
+oder implementieren einen Server. Nur in diesem
+
+9
+00:00:22,966 --> 00:00:25,751
+einen bestimmten Projekt, an dem wir gerade arbeiten, tun wir beides. Nochmals,
+
+10
+00:00:25,830 --> 00:00:28,541
+damit Sie beide Seiten des Puzzles sehen können. Nun
+
+11
+00:00:28,561 --> 00:00:31,065
+besteht der MCP-Client selbst in dieser
+
+12
+00:00:31,126 --> 00:00:33,652
+Datei aus einer einzigen Klasse. Sie werden feststellen,
+
+13
+00:00:33,671 --> 00:00:36,296
+dass sich hier viel Code befindet und er nicht ganz so
+
+14
+00:00:36,396 --> 00:00:39,082
+hübsch aussieht wie der Code, den wir gerade für den Server geschrieben haben.
+
+15
+00:00:39,563 --> 00:00:42,128
+Lassen Sie mich Ihnen also genau erklären, was in dieser Datei vor sich geht und genau,
+
+16
+00:00:42,228 --> 00:00:44,789
+warum sie so groß ist. Okay, also
+
+17
+00:00:44,829 --> 00:00:47,414
+in dieser Datei erstellen wir die MCP-Client-Klasse.
+
+18
+00:00:47,575 --> 00:00:50,320
+Diese Klasse wird eine sogenannte Client-Sitzung umschließen. Die Client-Sitzung
+
+19
+00:00:50,380 --> 00:00:53,206
+ist die eigentliche Verbindung zu unserem MCP-Server.
+
+20
+00:00:53,225 --> 00:00:55,731
+Diese Client-Sitzung ist Teil des Anthropic
+
+21
+00:00:56,192 --> 00:00:58,976
+Python SDK. Diese Sitzung ist also wieder das, was uns diese Verbindung zum externen Server gibt.
+
+22
+00:00:59,116 --> 00:01:01,741
+Diese Sitzung selbst erfordert eine kleine Ressourcenbereinigung.
+
+23
+00:01:01,862 --> 00:01:04,647
+Mit anderen Worten, wenn wir unser Programm schließen oder beschließen,
+
+24
+00:01:04,628 --> 00:01:07,731
+dass wir den Server nicht mehr benötigen, müssen wir einen kleinen
+
+25
+00:01:07,751 --> 00:01:10,435
+Bereinigungsprozess durchlaufen. Und ich habe bereits
+
+26
+00:01:10,454 --> 00:01:12,977
+einen Großteil dieses Bereinigungscodes in der MCP-Client-Klasse
+
+27
+00:01:12,998 --> 00:01:15,581
+geschrieben. Das ist also der eigentliche Grund, warum diese Klasse existiert,
+
+28
+00:01:15,620 --> 00:01:18,263
+um diese Bereinigung ein wenig einfacher zu machen. Sie können einen Teil dieses
+
+29
+00:01:18,403 --> 00:01:21,126
+Bereinigungscodes in der Connect-Funktion und etwas weiter unten
+
+30
+00:01:21,227 --> 00:01:23,769
+in den Funktionen async enter und async exit sehen.
+
+31
+00:01:23,769 --> 00:01:26,474
+Es ist also eine sehr gängige Praxis, diese
+
+32
+00:01:26,493 --> 00:01:29,337
+Client-Sitzung nicht direkt zu nutzen, sondern sie stattdessen in eine größere Klasse zu verpacken,
+
+33
+00:01:30,817 --> 00:01:33,423
+die einige dieser unterschiedlichen Ressourcen für Sie verwaltet. Das
+
+34
+00:01:33,543 --> 00:01:36,088
+nächste, was ich klären möchte, ist, warum dieser Client überhaupt existiert.
+
+35
+00:01:36,108 --> 00:01:38,754
+Anders ausgedrückt: Was macht der Client wirklich für uns hier? Nun, erinnern Sie sich
+
+36
+00:01:39,135 --> 00:01:41,700
+an die Datei, die wir uns vorhin angesehen haben. Wir hatten unseren Code
+
+37
+00:01:41,739 --> 00:01:44,284
+hier. Und zu bestimmten Zeitpunkten benötigten wir beispielsweise
+
+38
+00:01:44,305 --> 00:01:46,810
+eine Liste von Werkzeugen, die an Claude gesendet werden sollten. Und dann später
+
+39
+00:01:46,849 --> 00:01:49,614
+benötigten wir auch, ein von Claude angefordertes Werkzeug auszuführen.
+
+40
+00:01:49,653 --> 00:01:52,456
+Um uns an unseren MCP-Server zu wenden und diese Liste von Werkzeugen abzurufen
+
+41
+00:01:52,516 --> 00:01:55,021
+oder ein Werkzeug auszuführen, dafür nutzen wir den MCP-Client.
+
+42
+00:01:55,061 --> 00:01:57,664
+Wir können uns also vorstellen, dass dieser Client einige Funktionalitäten
+
+43
+00:01:57,683 --> 00:02:00,606
+bereitstellt, die zum Server gehören, für den Rest unseres Codes.
+
+44
+00:02:00,808 --> 00:02:03,510
+Innerhalb unseres Codes, innerhalb dieses Projekts, insbesondere
+
+45
+00:02:03,570 --> 00:02:06,114
+im Kernverzeichnis, gibt es bereits viel Code, den ich zusammengestellt habe
+
+46
+00:02:06,415 --> 00:02:08,981
+und der diese Klasse nutzt.
+
+47
+00:02:09,022 --> 00:02:11,686
+Es gibt also anderen Code, der einige der verschiedenen Funktionen, die Sie hier sehen,
+
+48
+00:02:11,746 --> 00:02:14,308
+aufruft, wie z. B. list_tools, call_tool, list_prompts, get_prompt usw.
+
+49
+00:02:14,348 --> 00:02:17,073
+Für jetzt, in diesem Video, werden wir uns auf die Implementierung
+
+50
+00:02:17,112 --> 00:02:19,876
+von zwei Funktionen konzentrieren: list_tools und call_tool.
+
+51
+00:02:19,936 --> 00:02:23,060
+Wie Sie gerade in der Darstellung vor einem Moment gesehen haben, werden diese
+
+52
+00:02:23,120 --> 00:02:25,864
+beiden Funktionen in verschiedenen Teilen unserer Codebasis verwendet,
+
+53
+00:02:25,883 --> 00:02:28,706
+um eine Liste von Werkzeugen für Claude zu erhalten und dann
+
+54
+00:02:28,907 --> 00:02:31,570
+schließlich ein Werkzeug aufzurufen, wenn Claude dies anfordert.
+
+55
+00:02:31,610 --> 00:02:34,133
+Die Implementierung dieser beiden Funktionen ist sehr einfach und unkompliziert.
+
+56
+00:02:34,193 --> 00:02:36,818
+Lassen Sie mich Ihnen also zeigen, wie wir das machen. Wir beginnen zuerst mit list_tools. Ich
+
+57
+00:02:36,937 --> 00:02:39,581
+werde das "TODO" dort entfernen und es durch
+
+58
+00:02:39,662 --> 00:02:42,346
+result = await self.session.
+
+59
+00:02:42,466 --> 00:02:45,639
+ersetzen. Ich rufe das wie eine Funktion auf: list_underscore
+
+60
+00:02:45,680 --> 00:02:48,305
+tools. Und dann gebe ich result
+
+61
+00:02:48,324 --> 00:02:50,908
+.tools zurück. Das war's.
+
+62
+00:02:50,928 --> 00:02:53,685
+Damit erhalten wir Zugriff auf unsere Sitzung, die unsere
+
+63
+00:02:53,745 --> 00:02:56,387
+tatsächliche Verbindung zum MCP-Server ist. Sie wird
+
+64
+00:02:56,447 --> 00:02:59,310
+eine integrierte Funktion aufrufen, um eine Definition oder eine Liste
+
+65
+00:02:59,350 --> 00:03:02,595
+aller vom Server implementierten Werkzeuge zu erhalten. Ich
+
+66
+00:03:02,634 --> 00:03:05,156
+erhalte das Ergebnis zurück und gebe dann nur die Werkzeuge zurück und
+
+67
+00:03:05,195 --> 00:03:07,781
+das war's. Dann können wir call_tool
+
+68
+00:03:07,820 --> 00:03:10,406
+hier auf sehr ähnliche Weise implementieren. Das wird
+
+69
+00:03:10,445 --> 00:03:13,418
+also zurückgegeben:
+
+70
+00:03:13,437 --> 00:03:16,082
+await self.session, call
+
+71
+00:03:16,383 --> 00:03:20,129
+tool, tool name und tool input.
+
+72
+00:03:20,150 --> 00:03:22,754
+Noch einmal, wir erhalten Zugriff auf die Sitzung, das ist unsere
+
+73
+00:03:22,814 --> 00:03:25,419
+Verbindung zum Server, und ich werde versuchen, ein bestimmtes Werkzeug aufzurufen, das Werkzeug, dessen Namen wir übergeben haben,
+
+74
+00:03:25,439 --> 00:03:28,064
+zusammen mit den Eingabeparametern oder Eingabeargumenten dazu, die
+
+75
+00:03:28,205 --> 00:03:30,949
+von Claude bereitgestellt wurden. Nun, an diesem Punkt
+
+76
+00:03:30,969 --> 00:03:33,596
+würde ich diese beiden Funktionen gerne kurz testen.
+
+77
+00:03:34,196 --> 00:03:36,806
+Um dies zu tun, gehen wir zum Ende dieser Datei, wo
+
+78
+00:03:36,825 --> 00:03:39,791
+ich ein sehr kleines Testgerüst für uns zusammengestellt habe.
+
+79
+00:03:40,071 --> 00:03:42,655
+Hier unten sehen Sie, dass ich diesen Testblock
+
+80
+00:03:42,855 --> 00:03:45,581
+zusammengestellt habe, damit wir diese Datei MCP_client.py
+
+81
+00:03:45,701 --> 00:03:48,367
+direkt ausführen können. Und wenn wir das tun, werden wir
+
+82
+00:03:48,387 --> 00:03:51,110
+eine Verbindung zu unserem MCP-Server herstellen und dann können wir
+
+83
+00:03:51,130 --> 00:03:53,675
+einfach einige Befehle dagegen ausführen und sehen, was wir zurückbekommen.
+
+84
+00:03:53,716 --> 00:03:56,331
+Beachten Sie, dass in Ihrer Version des Codes
+
+85
+00:03:56,411 --> 00:03:59,156
+ein Kommentar darüber vorhanden ist, wie der Befehl und die Argumente
+
+86
+00:03:59,175 --> 00:04:01,899
+hier geändert werden müssen, falls Sie nicht mit uvicorn arbeiten.
+
+87
+00:04:01,920 --> 00:04:04,605
+Wenn Sie also nicht mit uvicorn arbeiten, stellen Sie sicher, dass Sie sich diesen Kommentar ansehen.
+
+88
+00:04:05,687 --> 00:04:08,250
+Innerhalb dieses with-Blocks werde ich
+
+89
+00:04:08,271 --> 00:04:10,855
+ein paar Testcodes einfügen. Ich werde also
+
+90
+00:04:10,896 --> 00:04:13,639
+sagen: result = await _
+
+91
+00:04:13,680 --> 00:04:16,305
+client.list_tools. Und
+
+92
+00:04:16,324 --> 00:04:18,908
+dann werde ich das Ergebnis, das wir zurückbekommen, ausgeben.
+
+93
+00:04:18,928 --> 00:04:21,685
+Dies wird also eine Kopie unseres MCP-Servers starten, dann
+
+94
+00:04:21,745 --> 00:04:24,590
+versuchen, eine Liste aller vom Server definierten Werkzeuge abzurufen,
+
+95
+00:04:24,630 --> 00:04:27,595
+und dann einfach das Ergebnis ausgeben.
+
+96
+00:04:27,634 --> 00:04:31,519
+Um dies zu testen, schalte ich zurück zu meinem Terminal und
+
+97
+00:04:31,538 --> 00:04:34,502
+führe uvicorn run MCP_client.py aus. Und wie üblich, wenn Sie
+
+98
+00:04:34,603 --> 00:04:37,185
+nicht uvicorn verwenden, führen Sie einfach python
+
+99
+00:04:37,245 --> 00:04:39,810
+MCP_client.py aus. Okay, ich führe das aus, und da ist unsere Liste von Werkzeugdefinitionen.
+
+100
+00:04:39,851 --> 00:04:44,744
+Ich sehe hier das read_contents-Werkzeug, das wir vorhin erstellt haben, und unser edit_document-Werkzeug ebenfalls.
+
+101
+00:04:44,763 --> 00:04:47,589
+Jedes hat eine Beschreibung und ein Eingabeschema.
+
+102
+00:04:47,608 --> 00:04:50,395
+Dies ist also unsere Werkzeugdefinition, die schließlich an Claude übergeben wird.
+
+103
+00:04:50,435 --> 00:04:53,159
+Bevor wir weitermachen, gibt es noch eine Sache, die ich testen möchte. Erinnern Sie sich, wir
+
+104
+00:04:53,199 --> 00:04:55,763
+haben gerade die Funktion implementiert, die es uns ermöglicht,
+
+105
+00:04:55,803 --> 00:04:58,479
+Werkzeuge aufzulisten und sie an Claude zu übergeben, und
+
+106
+00:04:58,519 --> 00:05:01,144
+die Funktion, die es uns ermöglicht, ein vom MCP-Server implementiertes Werkzeug aufzurufen
+
+107
+00:05:01,224 --> 00:05:03,768
+und dann das Ergebnis an Claude weiterzugeben. Ich habe bereits den Code implementiert,
+
+108
+00:05:03,807 --> 00:05:06,349
+der list_tools und call_tool für uns aufruft,
+
+109
+00:05:06,549 --> 00:05:09,053
+irgendwo anders in diesem Projekt.
+
+110
+00:05:09,072 --> 00:05:11,836
+Nachdem wir diese Funktionalität hinzugefügt haben, nachdem wir diese
+
+111
+00:05:11,856 --> 00:05:14,779
+Werkzeuge und die Möglichkeit, ein bestimmtes Werkzeug aufzurufen, definiert haben, können wir
+
+112
+00:05:14,818 --> 00:05:17,403
+jetzt wieder unsere CLI ausführen und versuchen,
+
+113
+00:05:17,423 --> 00:05:20,047
+Claude dazu zu bringen, diese Werkzeuge zu nutzen. Mit anderen Worten, wir können
+
+114
+00:05:20,066 --> 00:05:22,709
+Claude bitten, den Inhalt eines bestimmten Dokuments zu inspizieren
+
+115
+00:05:22,910 --> 00:05:25,615
+und sogar ein Dokument zu bearbeiten.
+
+116
+00:05:25,735 --> 00:05:28,420
+Lassen Sie mich Ihnen also zeigen, wie wir das machen. In meinem
+
+117
+00:05:28,619 --> 00:05:31,357
+MCP-Server möchte ich Sie nur daran erinnern, dass es
+
+118
+00:05:31,477 --> 00:05:34,824
+ein Dokument mit der ID report.pdf gibt, und es hat einen Text wie einen 20-Meter-Kondensatorturm.
+
+119
+00:05:34,843 --> 00:05:37,529
+Ich gehe zurück zu meinem Terminal und führe
+
+120
+00:05:37,570 --> 00:05:41,137
+mein Projekt mit uvicorn run main.py aus. Und dann frage ich Claude:
+
+121
+00:05:41,477 --> 00:04:44,366
+Was ist der Inhalt des Dokuments report.pdf?
+
+122
+00:04:44,406 --> 00:04:47,151
+Und stellen Sie sicher, dass Sie hier genau report.pdf eingeben.
+
+123
+00:04:47,170 --> 00:04:49,752
+Und wenn wir das ausführen, senden wir zusammen mit der Anfrage
+
+124
+00:04:49,772 --> 00:04:52,415
+unsere Liste von Werkzeugen.
+
+125
+00:04:52,515 --> 00:04:55,040
+Claude wird sich entscheiden, das read_document-Werkzeug zu verwenden.
+
+126
+00:04:55,400 --> 00:04:57,923
+Und es wird den Inhalt des Dokuments erhalten. Und dann werden wir sehen,
+
+127
+00:04:58,022 --> 00:05:00,585
+dass ja, Claude den Inhalt des Dokuments erhalten konnte.
+
+128
+00:05:00,605 --> 00:05:03,147
+Uns wird gesagt, dass der Bericht etwas über einen 20-Meter-Kondensatorturm ist.
+
+129
+00:05:03,188 --> 00:05:05,878
+Okay, an diesem Punkt haben wir also einige Funktionalitäten um unseren Client herum hinzugefügt.
+
+130
+00:05:05,919 --> 00:05:08,591
+Erinnern Sie sich, der Client ist das, was es uns ermöglicht,
+
+131
+00:05:08,630 --> 00:05:11,303
+auf Funktionalitäten zuzugreifen, die innerhalb des MCP-Servers implementiert sind.
+
+132
+00:05:11,383 --> 00:05:14,195
+An diesem Punkt konnten wir einige Werkzeuge auflisten, die
+
+133
+00:05:14,214 --> 00:05:17,099
+vom Server erstellt wurden, und ein vom Server implementiertes Werkzeug ausführen
+
+134
+00:05:17,119 --> 00:05:19,774
+und dann das Ergebnis an Claude weitergeben.

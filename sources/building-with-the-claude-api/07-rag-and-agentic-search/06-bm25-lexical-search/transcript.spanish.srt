@@ -1,0 +1,831 @@
+1
+00:00:00,031 --> 00:00:02,576
+Hemos montado la primera iteración de nuestro pipeline RAG.
+
+2
+00:00:02,596 --> 00:00:05,201
+Todo parece estar bien por ahora, pero nos daremos cuenta
+
+3
+00:00:05,222 --> 00:00:07,807
+muy rápidamente de que, bueno, quizás no estamos
+
+4
+00:00:07,847 --> 00:00:10,413
+obteniendo los mejores resultados de búsqueda. Déjenme mostrarles un
+
+5
+00:00:10,632 --> 00:00:13,378
+ejemplo. Si abren el archivo report.md
+
+6
+00:00:13,398 --> 00:00:16,065
+y se desplazan un poco hacia abajo
+
+7
+00:00:16,105 --> 00:00:18,864
+hasta la sección de ingeniería de software, aquí
+
+8
+00:00:18,885 --> 00:00:21,507
+está, justo aquí. Notarán que tiene la declaración
+
+9
+00:00:21,748 --> 00:00:24,370
+de INC, que es la abreviatura de Incidente, 2023
+
+10
+00:00:24,390 --> 00:00:27,254
+Q4-011. Y
+
+11
+00:00:27,274 --> 00:00:30,117
+parece que ese término de búsqueda aparece tres veces
+
+12
+00:00:30,158 --> 00:00:32,820
+dentro de este párrafo. Así que aquí hay uno, aquí, dos
+
+13
+00:00:32,881 --> 00:00:35,683
+allí, tres aquí. Y si sigo
+
+14
+00:00:35,743 --> 00:00:38,427
+buscando en todo el documento, veré que también se menciona
+
+15
+00:00:38,448 --> 00:00:41,530
+aquí abajo, en la Sección 10, Análisis de Ciberseguridad.
+
+16
+00:00:42,152 --> 00:00:44,755
+Se menciona dentro del encabezado, y luego una vez dentro del párrafo
+
+17
+00:00:44,814 --> 00:00:47,351
+actual, justo ahí. Ahora,
+
+18
+00:00:47,393 --> 00:00:49,917
+quiero intentar buscar este término, este incidente
+
+19
+00:00:49,936 --> 00:00:52,442
+2023 Q4011. Y simplemente
+
+20
+00:00:52,462 --> 00:00:54,966
+veremos qué sucede. En otras palabras, ¿qué resultados
+
+21
+00:00:55,006 --> 00:00:57,631
+de búsqueda obtenemos realmente usando búsqueda semántica?
+
+22
+00:00:58,253 --> 00:01:01,098
+Así que de vuelta en mi notebook, voy a actualizar la consulta del usuario
+
+23
+00:01:01,158 --> 00:01:03,704
+aquí para que sea qué pasó con el incidente
+
+24
+00:01:03,723 --> 00:01:06,308
+2023. Luego, volveré a ejecutar
+
+25
+00:01:06,349 --> 00:01:09,254
+todas las celdas y veremos qué resultado obtenemos.
+
+26
+00:01:09,843 --> 00:01:12,367
+Muy bien, así que miren esto. Es un resultado
+
+27
+00:01:12,406 --> 00:01:15,231
+un poco sorprendente. Obtenemos la sección 10, lo cual
+
+28
+00:01:15,311 --> 00:01:17,876
+es bueno. Ese es definitivamente el resultado que querríamos
+
+29
+00:01:17,915 --> 00:01:20,560
+ver primero en la lista, porque la sección
+
+30
+00:01:20,579 --> 00:01:23,164
+10 trata sobre este incidente. Pero luego,
+
+31
+00:01:23,224 --> 00:01:26,049
+sorprendentemente, el siguiente resultado es la sección 3,
+
+32
+00:01:26,248 --> 00:01:29,054
+análisis financiero. Bueno, si abren la sección
+
+33
+00:01:29,073 --> 00:01:31,890
+3, aquí mismo,
+
+34
+00:01:31,930 --> 00:01:34,635
+notarán que en ninguna parte de la sección 3
+
+35
+00:01:34,655 --> 00:01:37,159
+se menciona ese incidente. Así que
+
+36
+00:01:37,200 --> 00:01:39,944
+estamos obteniendo alguna salida de nuestra búsqueda semántica que es un poco
+
+37
+00:01:39,984 --> 00:01:42,489
+sorprendente aquí. Lo que realmente queríamos obtener
+
+38
+00:01:42,528 --> 00:01:45,033
+era la sección 10 y luego la sección 2,
+
+39
+00:01:45,554 --> 00:01:48,358
+pero lo que obtuvimos fue la sección 10 y luego, desafortunadamente,
+
+40
+00:01:48,399 --> 00:01:50,944
+la sección 3. Y la sección 3 parece ser
+
+41
+00:01:50,983 --> 00:01:54,108
+completamente irrelevante cuando se trata de investigar
+
+42
+00:01:54,168 --> 00:01:56,974
+este incidente. Así que, aunque la técnica de búsqueda semántica
+
+43
+00:01:57,034 --> 00:01:59,617
+que hemos implementado es realmente fantástica y funcionará
+
+44
+00:01:59,637 --> 00:02:02,221
+bien la mayor parte del tiempo, existen estos
+
+45
+00:02:02,260 --> 00:02:04,963
+casos extremos en los que realmente no funciona tan bien
+
+46
+00:02:05,043 --> 00:02:07,808
+como se esperaba. Así que veamos una técnica
+
+47
+00:02:07,828 --> 00:02:10,472
+que podemos usar para mejorar nuestros resultados de búsqueda y, con suerte,
+
+48
+00:02:10,512 --> 00:02:13,194
+obtener los resultados que queremos, que son la Sección 10
+
+49
+00:02:13,355 --> 00:02:15,961
+y luego la Sección 2. Muy bien, así que aquí está
+
+50
+00:02:15,981 --> 00:02:18,963
+la estrategia general que vamos a utilizar. Cuando
+
+51
+00:02:18,984 --> 00:02:21,546
+un usuario hace una pregunta, vamos a alimentar esa pregunta
+
+52
+00:02:21,687 --> 00:02:24,628
+en nuestro lado de búsqueda semántica de la ecuación, que
+
+53
+00:02:24,669 --> 00:02:27,171
+está generando esas incrustaciones y utilizando la base de datos
+
+54
+00:02:27,192 --> 00:02:29,813
+vectorial. Pero luego, en paralelo, al mismo
+
+55
+00:02:29,913 --> 00:02:33,197
+tiempo, también implementaremos un sistema de búsqueda léxica separada.
+
+56
+00:02:33,396 --> 00:02:35,939
+Ahora, la búsqueda léxica es más
+
+57
+00:02:36,000 --> 00:02:38,602
+como una búsqueda de texto clásica, donde vamos a dividir
+
+58
+00:02:38,622 --> 00:02:41,163
+la pregunta del usuario en palabras individuales y luego intentaremos
+
+59
+00:02:41,204 --> 00:02:44,026
+encontrar fragmentos de texto que parezcan incluir
+
+60
+00:02:44,067 --> 00:02:46,751
+esas palabras. Una vez que pasemos por el proceso de búsqueda
+
+61
+00:02:46,770 --> 00:02:49,376
+en ambos sistemas diferentes, obtendremos dos
+
+62
+00:02:49,436 --> 00:02:52,081
+conjuntos de resultados y luego fusionaremos los resultados.
+
+63
+00:02:52,102 --> 00:02:54,627
+Y la esperanza aquí es que obtengamos un poco
+
+64
+00:02:54,646 --> 00:02:57,231
+mejor equilibrio de resultados de búsqueda donde
+
+65
+00:02:57,271 --> 00:02:59,918
+obtenemos tanto el aspecto semántico como el aspecto de búsqueda de texto plano
+
+66
+00:03:00,237 --> 00:03:02,903
+incluidos en un conjunto de resultados.
+
+67
+00:03:02,963 --> 00:03:05,549
+Así que, con suerte, eventualmente obtendremos un resultado que
+
+68
+00:03:05,568 --> 00:03:08,521
+se vea así. Ahora,
+
+69
+00:03:08,581 --> 00:03:11,086
+para implementar esta búsqueda léxica, hay
+
+70
+00:03:11,167 --> 00:03:13,771
+una gran cantidad de métodos para implementar una búsqueda de texto,
+
+71
+00:03:13,792 --> 00:03:16,316
+pero un método muy común que verán
+
+72
+00:03:16,576 --> 00:03:19,401
+usado en pipelines RAG, como el que estamos construyendo ahora, es
+
+73
+00:03:19,442 --> 00:03:22,026
+una técnica conocida como BM25. Ahora
+
+74
+00:03:22,707 --> 00:03:25,673
+esta es la abreviatura de Best Match 25.
+
+75
+00:03:26,092 --> 00:03:28,816
+En el resto de este video, les daré una descripción general
+
+76
+00:03:29,015 --> 00:03:31,599
+de cómo funciona este algoritmo, y echaré un vistazo a
+
+77
+00:03:31,639 --> 00:03:34,163
+un notebook que implementa realmente BM25, así que
+
+78
+00:03:34,564 --> 00:03:37,229
+podremos jugar con él directamente y ver qué tipo de resultados
+
+79
+00:03:37,288 --> 00:03:40,032
+obtenemos. Así que aquí está la idea general detrás
+
+80
+00:03:40,073 --> 00:03:42,616
+del algoritmo BM25. Ahora, de nuevo, les daré
+
+81
+00:03:42,637 --> 00:03:45,420
+una descripción general, y omitiré un par de
+
+82
+00:03:45,520 --> 00:03:48,104
+pasos más pequeños solo para simplificar las cosas y hacerlas
+
+83
+00:03:48,185 --> 00:03:50,748
+más fáciles de entender. Todo comenzará con
+
+84
+00:03:50,909 --> 00:03:53,433
+nosotros recibiendo una consulta del usuario. Y imaginemos este
+
+85
+00:03:53,473 --> 00:03:56,278
+caso, ingresan una cadena de búsqueda como esta aquí, solo
+
+86
+00:03:56,840 --> 00:03:59,806
+A, así que la palabra A, y luego incidente 2023Q4011.
+
+87
+00:04:01,609 --> 00:04:04,193
+En el paso uno, tokenizaremos la consulta del usuario.
+
+88
+00:04:04,433 --> 00:04:07,218
+Y eso significa que la dividiremos en fragmentos separados.
+
+89
+00:04:07,199 --> 00:04:09,764
+Hay diferentes formas en que podemos tokenizar una consulta de usuario,
+
+90
+00:04:09,824 --> 00:04:12,649
+pero ahora usaremos un método muy simple,
+
+91
+00:04:12,709 --> 00:04:15,393
+que es simplemente eliminar la puntuación y dividir
+
+92
+00:04:15,574 --> 00:04:18,418
+todos los términos basándonos en los espacios. Así que
+
+93
+00:04:18,439 --> 00:04:20,963
+en este caso, terminaría con términos de búsqueda separados
+
+94
+00:04:21,043 --> 00:04:24,870
+de A e incidente 2023.
+
+95
+00:04:24,850 --> 00:04:27,473
+A continuación, veremos con qué frecuencia ocurre cada uno de estos términos de búsqueda
+
+96
+00:04:27,514 --> 00:04:30,319
+en todos nuestros diferentes documentos, o
+
+97
+00:04:30,358 --> 00:04:33,004
+en nuestro caso, realmente fragmentos de texto. Así que
+
+98
+00:04:33,043 --> 00:04:36,269
+imaginemos que solo tenemos dos fragmentos de texto en este escenario. Así que
+
+99
+00:04:36,309 --> 00:04:38,834
+veremos con qué frecuencia la palabra A, y la palabra
+
+100
+00:04:38,853 --> 00:04:41,458
+incidente, bla, bla, bla, ocurre en cada
+
+101
+00:04:41,478 --> 00:04:44,182
+uno de estos fragmentos. Y parece que este primer fragmento aquí tiene
+
+102
+00:04:44,202 --> 00:04:46,807
+A aquí, A aquí, y
+
+103
+00:04:46,826 --> 00:04:49,591
+luego el segundo tiene A, A, A.
+
+104
+00:04:49,572 --> 00:04:52,281
+Así que en total, sumaré todo eso y tendré cinco
+
+105
+00:04:52,321 --> 00:04:55,512
+A. Y luego veré cuántas veces tengo incidente
+
+106
+00:04:55,531 --> 00:04:58,461
+2023. Parece que solo hay uno
+
+107
+00:04:58,622 --> 00:05:01,351
+aquí. Así que terminaré con una frecuencia de
+
+108
+00:05:01,531 --> 00:05:04,470
+uno. A continuación, asignaremos una importancia relativa
+
+109
+00:05:04,589 --> 00:05:07,192
+a cada término basándonos en su frecuencia de uso.
+
+110
+00:05:07,333 --> 00:05:09,956
+Así que en el caso de la palabra A, se
+
+111
+00:05:09,995 --> 00:05:12,759
+usó cinco veces. Y como se usó con bastante
+
+112
+00:05:12,939 --> 00:05:15,523
+frecuencia, diremos que este término no es súper
+
+113
+00:05:15,543 --> 00:05:18,206
+importante porque se usa en todas partes en todos
+
+114
+00:05:18,286 --> 00:05:20,850
+nuestros diferentes documentos, o de nuevo, en nuestro caso, nuestros fragmentos
+
+115
+00:05:20,889 --> 00:05:23,793
+de texto. Pero incidente 2023,
+
+116
+00:05:23,834 --> 00:05:26,437
+se usó con muy poca frecuencia, lo que significa que es
+
+117
+00:05:26,557 --> 00:05:29,079
+probablemente de mayor importancia de búsqueda.
+
+118
+00:05:30,004 --> 00:05:32,569
+Luego, finalmente, en el último paso, encontraremos el fragmento de texto
+
+119
+00:05:32,730 --> 00:05:35,394
+que usa los términos de mayor peso con más frecuencia.
+
+120
+00:05:36,074 --> 00:05:38,600
+Así que en este caso, el primer fragmento de texto
+
+121
+00:05:38,620 --> 00:05:41,384
+aquí, solo tiene dos A, mientras que el segundo
+
+122
+00:05:41,403 --> 00:05:44,088
+tiene tres A, pero las A no son
+
+123
+00:05:44,129 --> 00:05:46,692
+súper importantes porque se usan con bastante frecuencia en
+
+124
+00:05:46,793 --> 00:05:49,478
+todos nuestros diferentes fragmentos. Sin embargo, el Fragmento de Texto 1
+
+125
+00:05:49,718 --> 00:05:52,461
+usa Incidente 2023 una vez,
+
+126
+00:05:52,622 --> 00:05:55,226
+y ese es un término con alto peso. Es un término realmente importante.
+
+127
+00:05:55,266 --> 00:05:58,011
+Así que en este caso, diríamos que este es probablemente
+
+128
+00:05:58,031 --> 00:06:00,675
+nuestro mejor fragmento de texto, y querríamos devolverlo
+
+129
+00:06:00,855 --> 00:06:03,418
+como un resultado de búsqueda principal. Ahora de nuevo, para ver
+
+130
+00:06:03,499 --> 00:06:06,963
+todo esto en acción, veamos un rápido Jupyter Notebook.
+
+131
+00:06:07,045 --> 00:06:09,591
+Así que de vuelta en mi editor, voy a
+
+132
+00:06:09,612 --> 00:06:12,540
+encontrar un nuevo notebook. Este se llama 004
+
+133
+00:06:12,701 --> 00:06:15,309
+underscore BM25. De nuevo, en
+
+134
+00:06:15,329 --> 00:06:18,237
+la parte superior, tengo algo de código relacionado con la división por sección.
+
+135
+00:06:19,432 --> 00:06:22,336
+Luego tengo una implementación básica de BM25
+
+136
+00:06:22,576 --> 00:06:25,341
+en forma de esta clase llamada BM25index.
+
+137
+00:06:26,423 --> 00:06:29,889
+Así que voy a colapsar esa celda, asegurarme de ejecutarla. Voy
+
+138
+00:06:30,009 --> 00:06:32,593
+a leer el contenido de nuestro archivo de informe. Y
+
+139
+00:06:32,612 --> 00:06:35,338
+luego pasaremos por tres pasos separados aquí. Primero
+
+140
+00:06:35,577 --> 00:06:39,004
+dividiremos el texto por sección. Crearemos un índice BM25
+
+141
+00:06:39,043 --> 00:06:41,788
+de almacenamiento. Y agregaremos cada fragmento de texto. Y
+
+142
+00:06:41,807 --> 00:06:44,673
+luego intentaremos buscar en el almacenamiento. Y una vez
+
+143
+00:06:44,733 --> 00:06:47,237
+más, nuestra esperanza aquí es que obtendremos
+
+144
+00:06:47,437 --> 00:06:50,223
+algunos resultados de búsqueda que se parezcan un poco más
+
+145
+00:06:50,302 --> 00:06:53,007
+a esto. Quizás no exactamente a estos resultados, pero
+
+146
+00:06:53,067 --> 00:06:56,132
+definitivamente quiero ver las secciones que usan Incidente
+
+147
+00:06:56,153 --> 00:06:58,697
+2023 antes de ver algún
+
+148
+00:06:58,757 --> 00:07:01,281
+resultado que no incluya ese término de búsqueda en absoluto.
+
+149
+00:07:01,581 --> 00:07:04,279
+Así que veamos cómo nos va. De acuerdo,
+
+150
+00:07:04,379 --> 00:07:07,043
+vamos a ocuparnos del paso uno aquí. Necesitamos dividir el texto
+
+151
+00:07:07,103 --> 00:07:09,766
+por sección. Así que ya hemos cubierto esto un par de veces
+
+152
+00:07:09,826 --> 00:07:12,389
+ya. Diremos que los fragmentos son chunk by
+
+153
+00:07:12,608 --> 00:07:15,331
+section con el texto. A continuación,
+
+154
+00:07:15,372 --> 00:07:19,817
+voy a crear un almacenamiento. Y
+
+155
+00:07:19,836 --> 00:07:22,360
+voy a iterar sobre todos mis fragmentos y agregarlos
+
+156
+00:07:22,500 --> 00:07:25,043
+como documentos al almacenamiento. Así que diré for chunk
+
+157
+00:07:25,283 --> 00:07:28,185
+in chunks store add
+
+158
+00:07:28,346 --> 00:07:30,891
+document. Y pasaré
+
+159
+00:07:30,951 --> 00:07:34,197
+un diccionario con el contenido del fragmento. Voy
+
+160
+00:07:34,216 --> 00:07:37,000
+a ejecutar eso. Y finalmente, voy a buscar
+
+161
+00:07:37,180 --> 00:07:39,824
+en el almacenamiento. Diré store
+
+162
+00:07:40,125 --> 00:07:42,668
+search. Y usaré el mismo término que usé en
+
+163
+00:07:42,709 --> 00:07:45,612
+el notebook anterior que no nos dio un buen resultado. Así que
+
+164
+00:07:45,673 --> 00:07:48,557
+preguntaré qué pasó con el incidente
+
+165
+00:07:48,577 --> 00:07:53,865
+2023 Q4011. Y
+
+166
+00:07:53,884 --> 00:07:56,449
+pediré los tres primeros resultados de búsqueda.
+
+167
+00:07:57,204 --> 00:07:59,970
+Y luego imprimiré los resultados de manera muy agradable para que podamos interpretarlos
+
+168
+00:07:59,990 --> 00:08:03,615
+muy bien. Diré for doc, distance
+
+169
+00:08:03,757 --> 00:08:06,601
+in results. Y imprimiré la distancia,
+
+170
+00:08:08,305 --> 00:08:10,829
+una nueva línea, doc con
+
+171
+00:08:10,928 --> 00:08:13,853
+contenido. Y de nuevo, solo imprimiré las primeras 200 líneas.
+
+172
+00:08:14,815 --> 00:08:17,480
+Y luego, ¿qué tal una nueva línea, un par de separadores
+
+173
+00:08:17,600 --> 00:08:20,125
+y otra nueva línea? Voy a ejecutar esto y
+
+174
+00:08:20,165 --> 00:08:22,690
+veremos qué obtenemos. Muy bien, así que ese es un
+
+175
+00:08:22,850 --> 00:08:25,637
+mucho mejor resultado de búsqueda que el que teníamos antes. Ahora
+
+176
+00:08:25,656 --> 00:08:28,702
+veo ingeniería de software primero y luego ciberseguridad
+
+177
+00:08:28,862 --> 00:08:31,588
+después de eso y luego metodología aquí abajo. Así que
+
+178
+00:08:31,629 --> 00:08:34,514
+ahora estoy priorizando las secciones que usan el término de búsqueda más
+
+179
+00:08:34,534 --> 00:08:37,159
+importante en mi consulta, que era el
+
+180
+00:08:37,299 --> 00:08:39,884
+incidente 2023. Y notarán que
+
+181
+00:08:40,046 --> 00:08:42,690
+no tengo tanta importancia en los otros términos
+
+182
+00:08:42,730 --> 00:08:45,315
+como "qué pasó con". Esos no son términos tan
+
+183
+00:08:45,375 --> 00:08:48,039
+importantes, y podrían usarse varias veces en
+
+184
+00:08:48,080 --> 00:08:50,924
+el informe original, así que no les daría tanto peso
+
+185
+00:08:50,946 --> 00:08:53,649
+en los resultados de salida. Pero este incidente 2023,
+
+186
+00:08:53,951 --> 00:08:56,596
+ese es un término muy raro dentro
+
+187
+00:08:56,635 --> 00:08:59,221
+de un informe, por lo que definitivamente debería tener un peso mucho mayor.
+
+188
+00:08:59,561 --> 00:09:02,166
+Y podemos ver eso reflejado claramente en nuestros resultados
+
+189
+00:09:02,206 --> 00:09:04,719
+de búsqueda. Muy bien, así que ahora,
+
+190
+00:09:05,000 --> 00:09:07,667
+en este momento, tenemos dos sistemas de búsqueda separados.
+
+191
+00:09:07,707 --> 00:09:10,455
+Tenemos la búsqueda semántica implementada, y
+
+192
+00:09:10,475 --> 00:09:13,403
+tenemos este tipo de búsqueda léxica, un poco más clásica
+
+193
+00:09:13,543 --> 00:09:16,312
+de texto. Y quizás noten que
+
+194
+00:09:16,513 --> 00:09:19,794
+en la implementación de estos dos almacenes, de vuelta
+
+195
+00:09:19,855 --> 00:09:22,360
+aquí arriba en la celda, los puse juntos con
+
+196
+00:09:22,419 --> 00:09:25,065
+una API bastante similar. Ambos tienen
+
+197
+00:09:25,125 --> 00:09:28,091
+una función add document y ambos tienen una función
+
+198
+00:09:28,611 --> 00:09:31,135
+search aquí abajo también. Así que ahora
+
+199
+00:09:31,176 --> 00:09:33,701
+que tenemos estos dos sistemas de búsqueda separados, uno
+
+200
+00:09:33,721 --> 00:09:36,426
+que implementa búsqueda semántica y uno que implementa
+
+201
+00:09:36,746 --> 00:09:39,451
+búsqueda léxica, volveremos en el próximo video y
+
+202
+00:09:39,471 --> 00:09:42,356
+fusionaremos estos dos sistemas de búsqueda.
+
+203
+00:09:42,336 --> 00:09:44,962
+Cuando un usuario envía una consulta, la enviaremos
+
+204
+00:09:45,003 --> 00:09:47,548
+a ambos sistemas de búsqueda diferentes. Obtendremos
+
+205
+00:09:47,568 --> 00:09:50,153
+un conjunto de resultados de ambos y fusionaremos esos resultados. Y esperemos
+
+206
+00:09:50,173 --> 00:09:52,700
+que tengamos todos los mejores resultados de la búsqueda semántica
+
+207
+00:09:52,740 --> 00:09:55,927
+junto con algunos de los resultados más clásicos de la búsqueda léxica
+
+208
+00:09:55,966 --> 00:09:58,833
+también.

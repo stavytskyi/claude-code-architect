@@ -1,0 +1,335 @@
+1
+00:00:00,031 --> 00:00:02,677
+Machen wir eine sehr schnelle Übung, um sicherzustellen,
+
+2
+00:00:02,717 --> 00:00:05,242
+dass die Idee von Stoppsequenzen und Nachrichten-Vorabfüllung
+
+3
+00:00:05,302 --> 00:00:07,868
+super klar ist. Bei dieser Übung möchte ich Sie
+
+4
+00:00:07,908 --> 00:00:10,734
+bitten, den genauen Code zu schreiben, den ich hier auf dem Bildschirm habe. Der
+
+5
+00:00:10,755 --> 00:00:13,701
+gesamte Code sollte Ihnen sehr vertraut sein. Wenn Sie sich den Prompt ansehen,
+
+6
+00:00:13,981 --> 00:00:16,827
+heißt es: Generiere drei verschiedene Beispiel-AWS-CLI-
+
+7
+00:00:16,867 --> 00:00:19,452
+Befehle. Wenn Sie diesen Code ausführen, erhalten Sie wahrscheinlich
+
+8
+00:00:19,472 --> 00:00:22,018
+eine Ausgabe, die vage so aussieht wie diese hier.
+
+9
+00:00:22,079 --> 00:00:24,963
+Um sie etwas besser lesbar zu machen, habe ich sie hier als Markdown gerendert.
+
+10
+00:00:25,024 --> 00:00:27,690
+Hier ist die Beispiel-Startausgabe, die ich erhalte.
+
+11
+00:00:28,170 --> 00:00:30,716
+Sie werden feststellen, dass drei verschiedene Beispielbefehle generiert werden, aber
+
+12
+00:00:30,736 --> 00:00:33,561
+mit viel Kommentar drumherum. Ich habe also eine Überschrift
+
+13
+00:00:33,601 --> 00:00:36,347
+und dann einige Nummern, die jeden einzelnen Befehl auflisten.
+
+14
+00:00:36,487 --> 00:00:39,353
+Für diese Übung möchte ich, dass Sie
+
+15
+00:00:39,906 --> 00:00:42,710
+diesen Code nehmen und ausschließlich mit Nachrichten-Vorabfüllung
+
+16
+00:00:42,770 --> 00:00:45,353
+und Stoppsequenzen
+
+17
+00:00:45,512 --> 00:00:48,036
+alle drei verschiedenen Befehle in einer einzigen Antwort erhalten.
+
+18
+00:00:48,055 --> 00:00:51,020
+Direkt nebeneinander, ohne zusätzliche Kommentare
+
+19
+00:00:51,079 --> 00:00:53,582
+oder Erklärungen oder so etwas. Und
+
+20
+00:00:53,802 --> 00:00:56,665
+das möchte ich mit nur Nachrichten-Vorabfüllung
+
+21
+00:00:56,706 --> 00:00:59,348
+und Stoppsequenzen tun, also ohne diesen Prompt anzupassen.
+
+22
+00:00:59,429 --> 00:01:02,152
+Also, versuchen Sie es mal. Ich
+
+23
+00:01:02,351 --> 00:01:04,906
+habe hier einen kleinen Hinweis hinterlassen, nur zur Erinnerung: Bei
+
+24
+00:01:04,947 --> 00:01:07,893
+Nachrichten-Vorabfüllung sind Sie nicht nur auf Zeichen wie Backticks beschränkt.
+
+25
+00:01:07,933 --> 00:01:10,718
+Sie können jede Art von Vorabfüllungsantwort verwenden, die Sie möchten.
+
+26
+00:01:10,778 --> 00:01:13,483
+Ich ermutige Sie, dieses Video jetzt zu pausieren und diese Übung
+
+27
+00:01:13,522 --> 00:01:16,308
+zu versuchen. Andernfalls werde ich gleich eine Lösung besprechen.
+
+28
+00:01:16,349 --> 00:01:18,873
+Also, los geht's. So lösen wir
+
+29
+00:01:19,054 --> 00:01:21,558
+das. Um dies zu lösen, empfehle ich als Erstes,
+
+30
+00:01:21,599 --> 00:01:24,164
+sich die Ausgabe ohne jegliche Vorabfüllung,
+
+31
+00:01:24,203 --> 00:01:26,972
+Stoppsequenzen oder Ähnliches anzusehen. Wenn wir uns
+
+32
+00:01:26,992 --> 00:01:29,614
+also ansehen, was wir hier haben, werden wir feststellen, dass jeder unserer drei Befehle
+
+33
+00:01:29,635 --> 00:01:32,156
+von einer Reihe von drei Backticks umschlossen ist.
+
+34
+00:01:32,237 --> 00:01:34,739
+Ein guter Ansatzpunkt wäre also wahrscheinlich, eine vorab gefüllte
+
+35
+00:01:34,780 --> 00:01:37,522
+Nachricht von drei Backticks zu verwenden, um
+
+36
+00:01:37,563 --> 00:01:40,224
+Claude ein wenig zu signalisieren, dass es sofort mit dem Schreiben des Befehls
+
+37
+00:01:40,245 --> 00:01:42,787
+beginnen und jegliche anfängliche Kommentierung überspringen soll.
+
+38
+00:01:42,808 --> 00:01:45,469
+Und dann könnten wir auch eine Stoppsequenz von drei
+
+39
+00:01:45,510 --> 00:01:48,272
+Backticks verwenden. Mal sehen, wie weit uns das bringt.
+
+40
+00:01:48,313 --> 00:01:51,695
+Also, ich füge eine Assistentennachricht ein.
+
+41
+00:01:51,676 --> 00:01:54,239
+Und ich beginne alles mit drei Backticks. Und
+
+42
+00:01:54,301 --> 00:01:57,566
+ich füge eine Stoppsequenz von drei schließenden Backticks ein.
+
+43
+00:01:57,585 --> 00:02:00,391
+Lassen Sie uns das ausführen und sehen, wie weit wir damit kommen. Meine anfängliche
+
+44
+00:02:00,391 --> 00:02:03,016
+Ausgabe sieht einigermaßen vernünftig aus, aber sie ist noch nicht perfekt.
+
+45
+00:02:03,016 --> 00:02:06,001
+Ich erhalte drei Befehle. Da ist einer, zwei und drei.
+
+46
+00:02:06,021 --> 00:02:09,507
+Aber Sie werden feststellen, dass ich auch das Wort "bash" am
+
+47
+00:02:09,887 --> 00:02:12,451
+Anfang habe. Woher kommt dieses Wort also genau?
+
+48
+00:02:12,491 --> 00:02:15,399
+Nun, lassen Sie mich Ihnen zeigen, was Claude hier wirklich versucht. Wir haben
+
+49
+00:02:15,479 --> 00:02:18,223
+die anfängliche Assistentennachricht mit diesen drei Backticks
+
+50
+00:02:18,743 --> 00:02:21,308
+eingegeben. Immer wenn Sie drei Backticks setzen,
+
+51
+00:02:21,669 --> 00:02:24,252
+signalisiert das, dass Sie Markdown schreiben. Und
+
+52
+00:02:24,272 --> 00:02:26,856
+wenn Sie einen Markdown-Codeblock mit Backticks schreiben,
+
+53
+00:02:26,897 --> 00:02:29,421
+können Sie optional einen Sprachidentifikator hier einfügen.
+
+54
+00:02:29,502 --> 00:02:32,126
+Wenn Sie sich dafür entscheiden, wird beim Rendern als Markdown der Inhalt innerhalb dieser Backticks
+
+55
+00:02:32,145 --> 00:02:34,870
+mit der Syntaxhervorhebung dieser Sprache gerendert.
+
+56
+00:02:34,909 --> 00:02:37,604
+In diesem Fall hat Claude hier "bash" eingefügt,
+
+57
+00:02:37,784 --> 00:02:40,389
+um zu sagen: Hey, wir sollten Bash-Stile für die Syntaxhervorhebung verwenden, wenn wir das rendern.
+
+58
+00:02:40,408 --> 00:02:42,972
+Nun, das wollen wir nicht. Also
+
+59
+00:02:43,293 --> 00:02:45,936
+könnten wir das beheben, indem wir unsere vorab gefüllte Nachricht hier
+
+60
+00:02:45,975 --> 00:02:48,780
+anpassen und selbst "bash" einfügen. Das macht es Claude nun ganz klar, dass ja,
+
+61
+00:02:49,320 --> 00:02:51,905
+Sie befinden sich innerhalb eines Markdown-Codeblocks. Und innerhalb
+
+62
+00:02:52,365 --> 00:02:55,770
+dieses Codeblocks sollten Sie Bash-formatierte Befehle schreiben.
+
+63
+00:02:55,750 --> 00:02:58,393
+Lassen Sie mich das noch einmal ausführen und sehen, wie es jetzt aussieht. Okay,
+
+64
+00:02:58,612 --> 00:03:01,496
+das sieht besser aus. Ich sage Ihnen aber, dass es von diesem
+
+65
+00:03:01,515 --> 00:03:04,058
+Punkt aus wahrscheinlich noch zwei zusätzliche Fehler gibt, die Sie beheben möchten.
+
+66
+00:03:04,079 --> 00:03:06,580
+Das erste ist, manchmal erhalten Sie einen einzelnen Befehl zurück,
+
+67
+00:03:06,901 --> 00:03:09,764
+was darauf hindeutet, dass Claude möglicherweise drei separate Markdown-Codeblöcke schreiben möchte.
+
+68
+00:03:09,985 --> 00:03:12,548
+Das andere Problem, auf das Sie stoßen könnten, da wir jetzt einen Bash-Codeblock
+
+69
+00:03:12,587 --> 00:03:15,090
+verwenden, ist, dass Claude auch Bash-formatierte Kommentare einfügen könnte.
+
+70
+00:03:15,110 --> 00:03:17,832
+Es könnte also etwas sein wie: Dieser Befehl macht XYZ, und Sie
+
+71
+00:03:18,114 --> 00:03:21,257
+sehen das vielleicht wiederholt. Und wir wollen diese Kommentare auf keinen Fall,
+
+72
+00:03:21,296 --> 00:03:24,120
+weil das eine der Anforderungen dieser Übung war.
+
+73
+00:03:24,808 --> 00:03:28,854
+Um diese Kommentare zu entfernen und sicherzustellen, dass wir alle drei Befehle zuverlässiger erhalten, können wir den Hinweis verwenden, den ich Ihnen gegeben habe.
+
+74
+00:03:28,873 --> 00:03:31,477
+Erinnern Sie sich, der Hinweis lautete: Nachrichten-Vorabfüllung ist nicht nur auf die Angabe von Zeichen wie Backticks oder ähnlichem beschränkt.
+
+75
+00:03:31,556 --> 00:03:34,401
+Wir können die Nachrichten-Vorabfüllung auch nutzen, um Claude dramatisch zu steuern, wie es antwortet.
+
+76
+00:03:35,020 --> 00:03:37,925
+In diesem Fall könnten wir so etwas hinzufügen wie:
+
+77
+00:03:38,406 --> 00:03:40,929
+Hier sind alle drei Befehle in einem einzigen Block ohne Kommentare.
+
+78
+00:03:41,088 --> 00:03:43,651
+Und dann füge ich einen Doppelpunkt ein und eine neue Zeile,
+
+79
+00:03:43,671 --> 00:03:46,395
+damit es mit dem ganzen Markdown-Kram auf der nächsten Zeile beginnt.
+
+80
+00:03:46,474 --> 00:03:48,997
+Ich werde versuchen, das erneut auszuführen, und wir sollten jetzt
+
+81
+00:03:49,079 --> 00:03:51,581
+eine viel zuverlässigere Ausgabe erhalten. Okay,
+
+82
+00:03:51,641 --> 00:03:54,644
+das sieht gut aus. Und natürlich kann ich das den ganzen Tag weiter ausführen
+
+83
+00:03:54,704 --> 00:03:57,228
+und wir werden wahrscheinlich genau das Ergebnis sehen, das wir wollen.
+
+84
+00:03:57,268 --> 00:03:59,842
+Okay, das sieht gut aus.

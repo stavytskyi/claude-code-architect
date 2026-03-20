@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Model Context Protocol",
+  "section_index": 9,
+  "lesson_number": 68,
+  "lesson_index_in_section": 9,
+  "title": "Defining prompts",
+  "lesson_type": "video",
+  "lesson_id": "287784",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287784",
+  "saved_at": "2026-03-19T18:15:57.597Z",
+  "media_id": "gFC96wgt",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Prompts in MCP servers let you define pre-built, high-quality instructions that clients can use instead of writing their own prompts from scratch. Think of them as carefully crafted templates that give better results than what users might come up with on their own. Why Use Prompts? Let's say you want Claude to reformat a document into markdown. A user could just type \"convert report.pdf to markdown\" and it would work fine. But they'd probably get much better results with a thoroughly tested prom",
+  "video": {
+    "duration": 464,
+    "poster": "https://cdn.jwplayer.com/v2/media/gFC96wgt/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/KjFDPQLA.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/D6fJZIAp.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/bgX3XYY8.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/1vAZb2lU.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/mSppYPwc.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/UKGz9fgt.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/eB36B7fo.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/gFC96wgt-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/gFC96wgt.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gFC96wgt-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 8583902
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gFC96wgt-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 9965314
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gFC96wgt-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 12121814
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gFC96wgt-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 18075891
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gFC96wgt-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 6587159
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/gFC96wgt-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 26456210
+      }
+    ]
+  }
+}

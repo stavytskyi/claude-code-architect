@@ -1,0 +1,539 @@
+1
+00:00:00,655 --> 00:00:03,359
+Neste vídeo, vamos analisar como podemos personalizar o tom e o
+
+2
+00:00:03,419 --> 00:00:06,182
+estilo de resposta que o Claude gera. Para
+
+3
+00:00:06,203 --> 00:00:08,987
+ajudá-lo a entender por que isso é importante, quero que imagine
+
+4
+00:00:09,106 --> 00:00:11,910
+que estamos criando um chatbot tutor de matemática.
+
+5
+00:00:12,371 --> 00:00:14,974
+Assim, um usuário usaria este chatbot para pedir ajuda na resolução de
+
+6
+00:00:15,035 --> 00:00:17,658
+problemas de matemática. Por exemplo, um usuário pode pedir ajuda
+
+7
+00:00:17,739 --> 00:00:20,653
+na resolução de 5x mais 2 igual a 3. Agora,
+
+8
+00:00:20,693 --> 00:00:23,217
+há algumas coisas que gostaríamos que nosso tutor de matemática fizesse
+
+9
+00:00:23,437 --> 00:00:26,542
+e algumas coisas que definitivamente não gostaríamos que fizesse. Então,
+
+10
+00:00:26,582 --> 00:00:29,167
+por exemplo, poderíamos querer que o Claude inicialmente apenas desse
+
+11
+00:00:29,207 --> 00:00:31,931
+aos alunos algumas dicas. Talvez apenas lhes dar uma pequena dica
+
+12
+00:00:31,972 --> 00:00:34,756
+ou duas sobre como eles poderiam abordar o problema inicialmente. E
+
+13
+00:00:34,795 --> 00:00:37,359
+então, se o aluno ainda não entender bem como resolver o
+
+14
+00:00:37,380 --> 00:00:39,944
+problema, só então talvez guiar o aluno passo a
+
+15
+00:00:40,003 --> 00:00:42,526
+passo por uma solução. Poderíamos
+
+16
+00:00:42,566 --> 00:00:45,130
+também querer que o Claude mostrasse soluções para um problema similar para
+
+17
+00:00:45,189 --> 00:00:47,994
+dar ao aluno um pouco de inspiração sobre como eles poderiam abordar
+
+18
+00:00:48,054 --> 00:00:50,560
+este problema em particular. Da mesma forma, existem algumas
+
+19
+00:00:50,579 --> 00:00:53,344
+coisas que definitivamente não gostaríamos que o Claude fizesse. Por
+
+20
+00:00:53,405 --> 00:00:56,270
+exemplo, não gostaríamos que o Claude respondesse imediatamente
+
+21
+00:00:56,289 --> 00:00:59,014
+com uma resposta completa. E também não gostaríamos que o Claude
+
+22
+00:00:59,274 --> 00:01:01,899
+dissesse ao aluno para simplesmente usar uma calculadora para resolver
+
+23
+00:01:01,920 --> 00:01:04,444
+o problema ou algo assim. Então, para resolver
+
+24
+00:01:04,463 --> 00:01:07,109
+este problema, vamos usar uma técnica conhecida como
+
+25
+00:01:07,310 --> 00:01:09,894
+prompt de sistema. Prompts de sistema são usados para personalizar
+
+26
+00:01:09,915 --> 00:01:12,680
+o estilo e o tom com que o Claude responderá.
+
+27
+00:01:12,700 --> 00:01:15,346
+Definimos um prompt de sistema como uma string simples e então o passamos
+
+28
+00:01:15,387 --> 00:01:17,912
+para a chamada da função create. A primeira
+
+29
+00:01:17,971 --> 00:01:20,558
+linha de um prompt de sistema geralmente atribuirá um papel ao Claude,
+
+30
+00:01:20,798 --> 00:01:23,603
+então poderíamos dizer diretamente ao Claude que ele é um tutor de matemática paciente,
+
+31
+00:01:23,623 --> 00:01:26,170
+o que encorajará o Claude a responder da mesma forma
+
+32
+00:01:26,230 --> 00:01:28,837
+que um tutor de matemática real responderia. Ele
+
+33
+00:01:28,856 --> 00:01:31,444
+provavelmente acabaria sendo paciente, fornecendo muitas explicações,
+
+34
+00:01:31,864 --> 00:01:34,671
+mas provavelmente não respondendo diretamente à pergunta de um aluno.
+
+35
+00:01:34,953 --> 00:01:38,034
+Em vez disso, ele os guiará para uma solução. Agora,
+
+36
+00:01:38,256 --> 00:01:41,180
+para ver em ação, vamos voltar ao nosso notebook e ver como o Claude
+
+37
+00:01:41,301 --> 00:01:43,825
+responde a perguntas de matemática com e sem um
+
+38
+00:01:43,885 --> 00:01:46,509
+prompt de sistema. De volta ao meu notebook,
+
+39
+00:01:47,069 --> 00:01:49,593
+criei um novo notebook e transportei apenas nossa
+
+40
+00:01:49,653 --> 00:01:52,197
+criação inicial de cliente e aquelas três funções auxiliares.
+
+41
+00:01:52,259 --> 00:01:54,843
+Você não precisa criar um novo notebook. Eu
+
+42
+00:01:54,862 --> 00:01:57,466
+estou apenas informando que fiz isso para organizar meu código.
+
+43
+00:01:58,105 --> 00:02:00,686
+Então, aqui embaixo, na próxima célula, vou fazer uma pergunta muito
+
+44
+00:02:00,727 --> 00:02:03,590
+simples ao Claude. Vou pedir para ele resolver um problema de matemática simples.
+
+45
+00:02:03,609 --> 00:02:06,132
+E veremos como ele responde inicialmente. Provavelmente nos dará
+
+46
+00:02:06,171 --> 00:02:08,794
+apenas uma resposta direta. E então voltaremos e adicionaremos um
+
+47
+00:02:08,854 --> 00:02:11,736
+prompt de sistema para incentivá-lo a nos dar um pouco mais de explicação,
+
+48
+00:02:11,877 --> 00:02:14,580
+um tipo de abordagem de tutor. Então, vejamos como o Claude
+
+49
+00:02:14,620 --> 00:02:17,222
+responde a nós sem nenhuma mensagem de sistema. Eu
+
+50
+00:02:17,262 --> 00:02:20,125
+vou criar uma lista de mensagens. Adicionarei uma mensagem de usuário
+
+51
+00:02:20,485 --> 00:02:23,086
+à minha lista de mensagens. E vou pedir a ele para
+
+52
+00:02:23,146 --> 00:02:26,289
+resolver 5x mais 3 igual a 2 para x.
+
+53
+00:02:26,270 --> 00:02:28,843
+Então obterei uma resposta chamando chat com minha lista
+
+54
+00:02:28,883 --> 00:02:31,685
+de mensagens e imprimirei a resposta. E
+
+55
+00:02:31,705 --> 00:02:34,389
+então, se eu executar a célula, provavelmente verei uma solução exata
+
+56
+00:02:34,549 --> 00:02:37,293
+passo a passo sobre como resolver isso. Agora,
+
+57
+00:02:37,332 --> 00:02:39,856
+isso provavelmente será útil para um aluno porque mostrará
+
+58
+00:02:39,877 --> 00:02:42,620
+a eles uma solução passo a passo, mas não é bem
+
+59
+00:02:42,659 --> 00:02:45,324
+o que estamos buscando. Queremos fazer o aluno pensar, e
+
+60
+00:02:45,364 --> 00:02:47,907
+queremos que ele chegue à solução sozinho.
+
+61
+00:02:48,127 --> 00:02:50,951
+Apenas queremos dar a eles pequenos passos e guiá-los na direção certa.
+
+62
+00:02:51,652 --> 00:02:54,236
+Então, vamos personalizar a forma como o Claude responde
+
+63
+00:02:54,537 --> 00:02:57,721
+usando um prompt de sistema. Deixe-me mostrar como fazemos isso. Lá
+
+64
+00:02:57,760 --> 00:03:01,086
+em nossa função de chat, vou criar uma nova variável de sistema.
+
+65
+00:03:01,758 --> 00:03:05,020
+Vou atribuir a ela uma string de várias linhas. E
+
+66
+00:03:05,040 --> 00:03:07,543
+dentro dela, vou montar um prompt de sistema que escrevi
+
+67
+00:03:07,622 --> 00:03:10,164
+com antecedência. Então, vou dizer ao Claude que ele é
+
+68
+00:03:10,185 --> 00:03:12,848
+um tutor de matemática paciente. Ele não deve responder diretamente
+
+69
+00:03:12,948 --> 00:03:15,810
+às perguntas dos alunos. Em vez disso, dê a eles um pouco de orientação
+
+70
+00:03:15,931 --> 00:03:18,453
+sobre como resolver o problema. Vou garantir que eu
+
+71
+00:03:18,492 --> 00:03:21,034
+passe o prompt de sistema como
+
+72
+00:03:21,094 --> 00:03:24,198
+o argumento de palavra-chave do sistema para a função create. Vou
+
+73
+00:03:24,237 --> 00:03:26,740
+então executar a célula novamente. Eu
+
+74
+00:03:26,780 --> 00:03:29,622
+vou voltar e vamos ver como o Claude responde
+
+75
+00:03:29,682 --> 00:03:32,207
+agora. Tudo bem, esta parece
+
+76
+00:03:32,247 --> 00:03:34,951
+uma resposta muito melhor. Em vez de apenas dizer diretamente
+
+77
+00:03:34,972 --> 00:03:37,516
+ao aluno como o problema foi resolvido, o Claude agora está incentivando o
+
+78
+00:03:37,576 --> 00:03:40,581
+usuário a passar por uma solução passo a passo. O Claude
+
+79
+00:03:40,622 --> 00:03:43,366
+está pedindo ao aluno para primeiro, talvez, isolar x
+
+80
+00:03:43,425 --> 00:03:46,070
+de um lado da equação e depois perguntar ao aluno como
+
+81
+00:03:46,131 --> 00:03:48,634
+podemos fazer isso. Então, agora temos uma experiência muito mais
+
+82
+00:03:48,775 --> 00:03:51,359
+interativa para o aluno. E isso ajudará
+
+83
+00:03:51,400 --> 00:03:53,924
+a eles, espero, a aprender o que está acontecendo aqui um pouco
+
+84
+00:03:53,963 --> 00:03:56,587
+melhor do que apenas dar a eles uma resposta direta.
+
+85
+00:03:56,568 --> 00:03:59,131
+Ok, então, claramente, usar um prompt de sistema é
+
+86
+00:03:59,191 --> 00:04:01,713
+uma ferramenta poderosa para direcionar o Claude em uma direção particular
+
+87
+00:04:01,774 --> 00:04:04,355
+sobre como ele deve responder a uma determinada entrada do usuário.
+
+88
+00:04:05,076 --> 00:04:07,719
+Antes de prosseguirmos, quero fazer um pequeno refatoramento em nossa
+
+89
+00:04:07,759 --> 00:04:10,483
+função de chat. Em vez de ter um prompt de sistema codificado
+
+90
+00:04:10,522 --> 00:04:13,265
+dentro dela, quero poder especificar um prompt de sistema
+
+91
+00:04:13,286 --> 00:04:15,808
+sempre que chamarmos a função de chat. Então,
+
+92
+00:04:15,908 --> 00:04:19,192
+em outras palavras, quero cortar isso aqui, colocar
+
+93
+00:04:19,232 --> 00:04:22,709
+isso na célula abaixo. E
+
+94
+00:04:22,728 --> 00:04:25,557
+então quero poder passar um prompt de sistema como
+
+95
+00:04:25,598 --> 00:04:28,245
+este. Então, agora temos uma função de chat muito mais reutilizável
+
+96
+00:04:28,326 --> 00:04:30,892
+que podemos usar em uma ampla variedade de problemas diferentes
+
+97
+00:04:30,973 --> 00:04:33,701
+no futuro, sem ter um prompt de sistema codificado dentro
+
+98
+00:04:33,721 --> 00:04:36,285
+dela. Então, agora precisamos garantir que peguemos este argumento de sistema
+
+99
+00:04:36,365 --> 00:04:39,471
+e o passemos para a função create. Agora,
+
+100
+00:04:39,730 --> 00:04:42,295
+fazer isso exigirá um pouco mais de trabalho do que você pode
+
+101
+00:04:42,336 --> 00:04:44,980
+imaginar. Deixe-me mostrar por quê. Vou adicionar muito rapidamente
+
+102
+00:04:45,060 --> 00:04:47,586
+um argumento de palavra-chave do sistema à função de chat, e eu
+
+103
+00:04:47,605 --> 00:04:50,211
+o definirei como none. Se eu agora executar
+
+104
+00:04:50,250 --> 00:04:53,136
+a célula, e então executar a célula abaixo, tudo
+
+105
+00:04:53,196 --> 00:04:55,701
+funcionará bem, exatamente como esperado.
+
+106
+00:04:55,680 --> 00:04:58,528
+No entanto, se eu descer para a função de chat e decidir
+
+107
+00:04:58,588 --> 00:05:01,314
+que não quero fornecer um prompt de sistema aqui,
+
+108
+00:05:01,596 --> 00:05:04,122
+então se eu excluir isso e executar a célula,
+
+109
+00:05:04,543 --> 00:05:07,370
+receberei uma mensagem de erro. Portanto, não temos permissão
+
+110
+00:05:07,391 --> 00:05:10,298
+para passar um prompt de sistema como none.
+
+111
+00:05:10,447 --> 00:05:13,071
+Então, precisamos montar nossos parâmetros. Vamos passar
+
+112
+00:05:13,091 --> 00:05:15,754
+para a função create um pouco mais dinamicamente. E
+
+113
+00:05:15,814 --> 00:05:18,338
+se tivermos um sistema como none, não queremos
+
+114
+00:05:18,358 --> 00:05:20,980
+incluir este parâmetro. Então, deixe-me mostrar como
+
+115
+00:05:21,021 --> 00:05:23,845
+vamos fazer isso com um pequeno refatoramento. Primeiro,
+
+116
+00:05:24,004 --> 00:05:27,149
+vou criar um dicionário de parâmetros logo acima. Vou
+
+117
+00:05:27,290 --> 00:05:29,973
+copiar e colar model max
+
+118
+00:05:30,012 --> 00:05:32,656
+tokens e messages. Eu
+
+119
+00:05:32,776 --> 00:05:35,360
+vou converter isso para sintaxe de dicionário. Então,
+
+120
+00:05:35,380 --> 00:05:38,043
+uso aspas duplas, dois pontos,
+
+121
+00:05:38,264 --> 00:05:41,252
+assim. Eu
+
+122
+00:05:41,271 --> 00:05:44,074
+então verificarei se um prompt de sistema foi passado. Então,
+
+123
+00:05:44,154 --> 00:05:46,798
+se um foi passado, então quero adicioná-lo
+
+124
+00:05:46,838 --> 00:05:49,620
+como a chave do sistema dentro
+
+125
+00:05:49,641 --> 00:05:52,884
+do dicionário de parâmetros, assim. Então,
+
+126
+00:05:52,964 --> 00:05:55,887
+vou atualizar a chamada create aqui para
+
+127
+00:05:55,947 --> 00:05:58,451
+star star parameters. E é isso.
+
+128
+00:05:58,531 --> 00:06:01,733
+Então, agora vou executar essa célula novamente. Vou
+
+129
+00:06:01,754 --> 00:06:04,297
+voltar para a próxima. E se eu chamar chat
+
+130
+00:06:04,377 --> 00:06:07,261
+sem nenhum argumento de palavra-chave do sistema sendo passado, nenhum
+
+131
+00:06:07,300 --> 00:06:09,869
+problema. Tudo funcionará bem. E
+
+132
+00:06:09,889 --> 00:06:12,762
+se eu decidir que quero fornecer um prompt de sistema, sim,
+
+133
+00:06:12,802 --> 00:06:15,918
+isso funcionará bem também. Ok,
+
+134
+00:06:15,939 --> 00:06:18,612
+então, isso parece bom. Então, agora temos suporte para um prompt de sistema
+
+135
+00:06:18,692 --> 00:06:20,480
+dentro de nossa função de chat.

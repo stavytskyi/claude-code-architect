@@ -1,0 +1,127 @@
+1
+00:00:00,031 --> 00:00:02,615
+Además de imágenes, Claude también puede leer contenido
+
+2
+00:00:02,654 --> 00:00:05,177
+directamente de un archivo PDF. Les voy a mostrar cómo
+
+3
+00:00:05,217 --> 00:00:07,862
+hacen eso en este video. Adjunto a este video, encontrarán
+
+4
+00:00:07,942 --> 00:00:10,826
+un documento llamado earth.pdf.
+
+5
+00:00:10,846 --> 00:00:13,368
+Si lo abren, verán que son solo un par de páginas del
+
+6
+00:00:13,388 --> 00:00:15,893
+artículo de Wikipedia sobre la Tierra. Así que asegúrense
+
+7
+00:00:15,913 --> 00:00:18,637
+de descargar este archivo PDF y colocarlo en el mismo
+
+8
+00:00:18,657 --> 00:00:21,341
+directorio que su notebook. Para leer un archivo PDF,
+
+9
+00:00:21,382 --> 00:00:23,888
+utilizamos casi el mismo código que usamos para
+
+10
+00:00:23,928 --> 00:00:26,978
+leer una imagen y alimentar la imagen a Claude. Así que
+
+11
+00:00:27,018 --> 00:00:29,585
+voy a buscar dónde estamos abriendo una imagen aquí,
+
+12
+00:00:29,605 --> 00:00:33,396
+y voy a cambiarlo a earth.pdf.
+
+13
+00:00:34,506 --> 00:00:37,030
+Voy a renombrar esta variable de image bytes a
+
+14
+00:00:37,070 --> 00:00:39,875
+cómo sea file bytes, porque ya no estamos leyendo
+
+15
+00:00:39,895 --> 00:00:42,478
+una imagen. Me aseguraré de actualizar la variable aquí abajo
+
+16
+00:00:42,518 --> 00:00:45,121
+también. Voy a cambiar el
+
+17
+00:00:45,262 --> 00:00:47,987
+tipo aquí de image a document, y
+
+18
+00:00:48,006 --> 00:00:50,850
+luego el tipo de medio pasará de image/png a application/pdf.
+
+19
+00:00:50,970 --> 00:00:53,814
+application/pdf.
+
+20
+00:00:54,892 --> 00:00:57,459
+Y luego, finalmente, la pregunta que le hacemos a Claude
+
+21
+00:00:57,579 --> 00:01:00,125
+sobre este documento, en lugar de alimentar nuestro gran
+
+22
+00:01:00,225 --> 00:01:02,874
+prompt que tenemos en la celda anterior, le pediré a Claude que
+
+23
+00:01:02,973 --> 00:01:05,981
+resuma el documento en una
+
+24
+00:01:06,046 --> 00:01:08,891
+sola frase. Y veamos qué obtenemos de Claude. Así que
+
+25
+00:01:08,912 --> 00:01:11,558
+voy a ejecutar esto. Y ahí está
+
+26
+00:01:11,597 --> 00:01:14,242
+el resumen. Parece que leyó correctamente el contenido de
+
+27
+00:01:14,284 --> 00:01:16,808
+ese archivo PDF. Ahora, Claude tiene la capacidad de
+
+28
+00:01:16,888 --> 00:01:19,515
+no solo leer texto de un PDF, también puede leer
+
+29
+00:01:19,534 --> 00:01:22,581
+imágenes o gráficos, tablas, etc. Así que
+
+30
+00:01:22,620 --> 00:01:25,167
+realmente deberían pensar en Claude como una solución integral
+
+31
+00:01:25,227 --> 00:01:28,072
+para extraer casi cualquier tipo de información de
+
+32
+00:01:28,212 --> 00:01:29,555
+un documento PDF.

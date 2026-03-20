@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Prompt engineering techniques",
+  "section_index": 5,
+  "lesson_number": 26,
+  "lesson_index_in_section": 3,
+  "title": "Being specific",
+  "lesson_type": "video",
+  "lesson_id": "287740",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287740",
+  "saved_at": "2026-03-19T18:15:57.483Z",
+  "media_id": "egQ7zod3",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "When working with Claude, one of the most effective ways to improve your results is to be specific about what you want. Instead of leaving everything up to the model's interpretation, you can provide clear guidelines or steps that direct Claude toward the kind of output you're looking for. Think about it this way: if you ask Claude to \"write a short story about a character who discovers a hidden talent,\" Claude could go in countless directions. The story might be 200 words or 2,000 words. It mig",
+  "video": {
+    "duration": 314,
+    "poster": "https://cdn.jwplayer.com/v2/media/egQ7zod3/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/PFqv7Uhi.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ngrzcCEm.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/NB0hhyfP.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/9NzYRyMw.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/zjswnDfv.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/1P4zn1Hx.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/36M8P66e.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/egQ7zod3-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/egQ7zod3.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/egQ7zod3-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 5632442
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/egQ7zod3-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 6385678
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/egQ7zod3-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 7649875
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/egQ7zod3-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 10959979
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/egQ7zod3-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 4458021
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/egQ7zod3-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 15739224
+      }
+    ]
+  }
+}

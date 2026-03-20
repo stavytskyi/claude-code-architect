@@ -1,0 +1,875 @@
+1
+00:00:00,115 --> 00:00:02,698
+Ahora que tenemos una idea de la evaluación de prompts, vamos
+
+2
+00:00:02,718 --> 00:00:05,482
+a pasar al mundo de la ingeniería de prompts. Recuerda, la ingeniería
+
+3
+00:00:05,522 --> 00:00:08,487
+de prompts se trata de tomar un prompt que hemos escrito y mejorarlo
+
+4
+00:00:08,506 --> 00:00:11,230
+de alguna manera para obtener resultados más confiables y de mayor
+
+5
+00:00:11,310 --> 00:00:14,234
+calidad. Para entender la ingeniería de prompts,
+
+6
+00:00:14,314 --> 00:00:16,939
+vamos a pasar por una serie de videos en este módulo, y
+
+7
+00:00:16,958 --> 00:00:19,963
+quiero ayudarte muy rápidamente a entender cómo está configurado el módulo.
+
+8
+00:00:19,943 --> 00:00:22,707
+En este video y el siguiente, vamos a escribir un prompt inicial.
+
+9
+00:00:22,748 --> 00:00:25,272
+Y luego, en los próximos videos, vamos a
+
+10
+00:00:25,312 --> 00:00:28,318
+intentar mejorarlo paso a paso implementando
+
+11
+00:00:28,359 --> 00:00:31,224
+nuevas técnicas de ingeniería de prompts sobre ese prompt original.
+
+12
+00:00:31,324 --> 00:00:33,969
+Así que, en resumen, en este video vamos a establecer
+
+13
+00:00:33,990 --> 00:00:36,674
+un objetivo. Algo que queremos que nuestro prompt haga. Luego
+
+14
+00:00:36,695 --> 00:00:39,198
+vamos a escribir una versión inicial de ese
+
+15
+00:00:39,238 --> 00:00:42,204
+prompt. Algo así como un primer intento muy malo.
+
+16
+00:00:42,185 --> 00:00:44,770
+Luego evaluaremos el prompt y luego veremos
+
+17
+00:00:44,789 --> 00:00:47,395
+inmediatamente que obtenemos una puntuación de evaluación muy pobre.
+
+18
+00:00:47,435 --> 00:00:49,979
+Y luego, como mencioné, en los próximos videos,
+
+19
+00:00:50,020 --> 00:00:52,765
+aprenderemos y aplicaremos algunas técnicas diferentes de ingeniería de prompts.
+
+20
+00:00:52,805 --> 00:00:55,350
+Y a medida que apliquemos cada una de ellas, volveremos a ejecutar
+
+21
+00:00:55,390 --> 00:00:57,915
+nuestra evaluación y veremos
+
+22
+00:00:57,956 --> 00:01:00,680
+que obtenemos un mejor rendimiento con cada mejora que hacemos.
+
+23
+00:01:00,740 --> 00:01:03,262
+Para ejecutar estas evaluaciones, vamos a
+
+24
+00:01:03,283 --> 00:01:06,149
+utilizar la misma canalización de evaluación que
+
+25
+00:01:06,168 --> 00:01:08,852
+configuramos en el módulo anterior. Solo
+
+26
+00:01:09,034 --> 00:01:11,697
+un pequeño giro aquí, algo de lo que realmente necesitas ser consciente si
+
+27
+00:01:11,718 --> 00:01:14,623
+quieres seguir y programar conmigo.
+
+28
+00:01:14,683 --> 00:01:17,227
+Tomé nuestra canalización de evaluación original que configuramos
+
+29
+00:01:17,248 --> 00:01:19,811
+en el último módulo e hice un par de mejoras diferentes
+
+30
+00:01:19,873 --> 00:01:22,477
+para asegurarme de que pueda funcionar con casi cualquier prompt,
+
+31
+00:01:22,496 --> 00:01:25,182
+a diferencia del prompt muy específico
+
+32
+00:01:25,242 --> 00:01:27,798
+con el que estábamos trabajando anteriormente. Así que
+
+33
+00:01:27,879 --> 00:01:30,984
+para obtener este notebook actualizado que tiene esta canalización de evaluación
+
+34
+00:01:31,025 --> 00:01:33,750
+más flexible, asegúrate de descargar
+
+35
+00:01:33,769 --> 00:01:36,314
+el notebook adjunto llamado 001
+
+36
+00:01:36,936 --> 00:01:39,441
+underscore prompting. Antes de abrir ese notebook,
+
+37
+00:01:39,460 --> 00:01:42,105
+sin embargo, quiero contarte muy rápidamente sobre el objetivo de nuestro prompt.
+
+38
+00:01:42,286 --> 00:01:44,870
+Así que este prompt inicial que vamos a escribir y exactamente lo que
+
+39
+00:01:45,010 --> 00:01:47,515
+se supone que debe hacer. Bien, entonces
+
+40
+00:01:47,534 --> 00:01:50,102
+vamos a crear un prompt que genere, esperamos, un
+
+41
+00:01:50,403 --> 00:01:53,031
+plan de comidas de un día para un atleta basándose
+
+42
+00:01:53,072 --> 00:01:55,859
+en su altura, peso, algún tipo de objetivo físico
+
+43
+00:01:55,960 --> 00:01:58,769
+que puedan tener y cualquier restricción dietética
+
+44
+00:01:58,930 --> 00:02:01,552
+que puedan tener. Así que puedes imaginar
+
+45
+00:02:01,653 --> 00:02:04,277
+que vamos a tomar algún tipo de entrada de muestra que
+
+46
+00:02:04,316 --> 00:02:06,861
+describa a un atleta. Quizás su altura, peso, objetivo,
+
+47
+00:02:06,980 --> 00:02:10,186
+y restricciones dietéticas. Luego vamos a interpolar
+
+48
+00:02:10,286 --> 00:02:12,789
+todas esas entradas en nuestro prompt. Y luego
+
+49
+00:02:12,810 --> 00:02:15,312
+lo enviaremos a nuestro modelo. Y esperamos obtener
+
+50
+00:02:15,353 --> 00:02:18,116
+algún tipo de salida, como lo que ves en el lado derecho.
+
+51
+00:02:18,157 --> 00:02:20,901
+Esto es lo que realmente buscamos. Esta es nuestra salida ideal.
+
+52
+00:02:20,941 --> 00:02:23,506
+En la primera versión de nuestro prompt, obtendremos
+
+53
+00:02:23,526 --> 00:02:26,132
+alguna salida que no se parecerá en nada a lo que
+
+54
+00:02:26,171 --> 00:02:28,697
+ves aquí en el lado derecho, pero a través de una variedad de diferentes
+
+55
+00:02:28,736 --> 00:02:31,301
+técnicas de ingeniería de prompts, refinaremos eventualmente el prompt
+
+56
+00:02:31,582 --> 00:02:34,168
+y eventualmente, con suerte, obtendremos algo que se parezca casi exactamente
+
+57
+00:02:34,209 --> 00:02:36,766
+a esto. Bien, ahora que
+
+58
+00:02:36,787 --> 00:02:39,330
+entendemos nuestro objetivo, abramos ese
+
+59
+00:02:39,371 --> 00:02:42,155
+nuevo notebook. Así que recuerden, 001 prompting. Puedo
+
+60
+00:02:42,194 --> 00:02:44,698
+darles un recorrido rápido porque hay un par de
+
+61
+00:02:44,717 --> 00:02:47,222
+cosas que han cambiado en comparación con el último módulo. Y solo para
+
+62
+00:02:47,241 --> 00:02:49,866
+asegurarme de que todo lo que hay dentro sea muy claro.
+
+63
+00:02:49,906 --> 00:02:52,468
+Luego usaremos el notebook para generar nuestro conjunto de datos inicial.
+
+64
+00:02:54,072 --> 00:02:56,716
+Bien, he abierto ese notebook. Inmediatamente notarán
+
+65
+00:02:56,756 --> 00:02:59,419
+que hay un par de celdas colapsadas en la parte superior. Así que
+
+66
+00:02:59,460 --> 00:03:02,364
+este es mucho código de configuración. Solo asegúrense de ejecutar
+
+67
+00:03:02,383 --> 00:03:04,927
+esas celdas al menos una vez. Puedo hacerlo ahora mismo.
+
+68
+00:03:04,967 --> 00:03:07,550
+A continuación, verán
+
+69
+00:03:07,570 --> 00:03:10,556
+que estoy creando una instancia de algo llamado prompt evaluator.
+
+70
+00:03:11,176 --> 00:03:13,800
+Prompt evaluator es una clase que creé que encapsula
+
+71
+00:03:13,919 --> 00:03:16,704
+toda la generación de datos, toda la calificación del modelo,
+
+72
+00:03:17,064 --> 00:03:19,587
+casi todo está encapsulado dentro de esta clase.
+
+73
+00:03:20,349 --> 00:03:23,112
+La clase toma un argumento, max concurrent tasks.
+
+74
+00:03:23,173 --> 00:03:26,117
+Así que esta clase soporta concurrencia.
+
+75
+00:03:26,298 --> 00:03:29,021
+Podemos hacer múltiples llamadas a la API al mismo tiempo.
+
+76
+00:03:29,663 --> 00:03:32,347
+La ventaja de esto es que acelerará drásticamente nuestro proceso
+
+77
+00:03:32,426 --> 00:03:35,070
+de evaluación y el proceso de generación de datos también.
+
+78
+00:03:35,131 --> 00:03:37,974
+Pero necesito que sean conscientes de que
+
+79
+00:03:38,055 --> 00:03:40,618
+dependiendo de su cuota de servicio,
+
+80
+00:03:40,938 --> 00:03:43,723
+es posible que empiecen a tener errores de límite de tasa
+
+81
+00:03:43,802 --> 00:03:46,326
+muy rápidamente. Así que si ven algún error de límite de tasa
+
+82
+00:03:46,387 --> 00:03:48,949
+en absoluto, a medida que avancen en este módulo, les animo
+
+83
+00:03:49,010 --> 00:03:51,533
+encarecidamente a cambiar este valor aquí hasta
+
+84
+00:03:51,574 --> 00:03:54,237
+abajo a uno por defecto, lo que significa sin
+
+85
+00:03:54,277 --> 00:03:56,921
+concurrencia. Para mí personalmente,
+
+86
+00:03:56,961 --> 00:03:59,566
+tengo límites de tasa muy altos. Así que voy a subir
+
+87
+00:03:59,586 --> 00:04:02,510
+esto a una concurrencia de 50. Probablemente
+
+88
+00:04:02,610 --> 00:04:05,534
+no podrán usar 50. Así que no prueben
+
+89
+00:04:05,616 --> 00:04:08,118
+50. Realmente recomendaría tal vez empezar con tres.
+
+90
+00:04:08,620 --> 00:04:11,243
+Y luego, si ven algún error de límite de tasa, empiecen a bajar a dos
+
+91
+00:04:11,283 --> 00:04:13,867
+o uno. De nuevo, voy a usar 50
+
+92
+00:04:14,088 --> 00:04:16,773
+para que puedan ver comentarios inmediatos en mi pantalla mientras
+
+93
+00:04:16,833 --> 00:04:20,137
+ejecuto todos estos pasos. Me voy a asegurar de ejecutar esa celda. Y luego vamos a
+
+94
+00:04:20,158 --> 00:04:22,822
+empezar a generar nuestro conjunto de datos real. Así que
+
+95
+00:04:22,862 --> 00:04:25,846
+para generar el conjunto de datos, he añadido este nuevo método de generar conjunto de datos
+
+96
+00:04:25,886 --> 00:04:28,509
+para nosotros. Para usar este método, vamos a
+
+97
+00:04:28,569 --> 00:04:31,093
+describir el propósito general de nuestro prompt.
+
+98
+00:04:31,153 --> 00:04:33,697
+Así que, ¿qué se supone que debe hacer nuestro prompt? Para
+
+99
+00:04:33,838 --> 00:04:36,461
+ustedes y yo, estamos intentando trabajar en un prompt que va a
+
+100
+00:04:36,502 --> 00:04:39,125
+escribir un plan de comidas compacto, conciso,
+
+101
+00:04:39,144 --> 00:04:42,149
+de un día para
+
+102
+00:04:42,990 --> 00:04:45,855
+un solo atleta. Y
+
+103
+00:04:45,975 --> 00:04:49,526
+luego, dentro de esta especificación de entrada del prompt, tendremos un diccionario
+
+104
+00:04:52,511 --> 00:04:55,033
+que enumerará todas las diferentes entradas que nuestro
+
+105
+00:04:55,113 --> 00:04:57,656
+prompt requiere. Como vimos hace un momento,
+
+106
+00:04:58,096 --> 00:05:00,819
+nuestro prompt requerirá una altura, un peso, un
+
+107
+00:05:00,880 --> 00:05:03,444
+objetivo y algunas restricciones dietéticas. Así que
+
+108
+00:05:03,483 --> 00:05:06,086
+estas son algunas propiedades adicionales que se generarán
+
+109
+00:05:06,127 --> 00:05:09,250
+como parte del conjunto de datos. Y eventualmente las tomaremos, caso de prueba
+
+110
+00:05:09,269 --> 00:05:12,074
+por caso de prueba, y las interpolaremos en nuestro prompt.
+
+111
+00:05:12,774 --> 00:05:16,168
+Así que voy a completar las cuatro propiedades diferentes. Mi
+
+112
+00:05:16,228 --> 00:05:19,350
+altura será la altura en CM
+
+113
+00:05:19,932 --> 00:05:22,634
+y para que quede claro, pondré la altura del atleta.
+
+114
+00:05:24,617 --> 00:05:27,119
+Y voy a duplicar eso porque será prácticamente lo mismo. Haremos
+
+115
+00:05:27,139 --> 00:05:31,463
+nuestro peso en kilogramos. Mi
+
+116
+00:05:31,483 --> 00:05:34,387
+objetivo será el objetivo del atleta
+
+117
+00:05:36,668 --> 00:05:39,391
+y mis restricciones serán
+
+118
+00:05:39,432 --> 00:05:43,115
+las restricciones dietéticas
+
+119
+00:05:43,315 --> 00:05:47,617
+del atleta. Y
+
+120
+00:05:47,637 --> 00:05:50,384
+la última entrada que deben tener en cuenta es el número de casos de prueba
+
+121
+00:05:50,423 --> 00:05:53,028
+a generar. Realmente recomiendo que lo dejen
+
+122
+00:05:53,069 --> 00:05:56,096
+en tres porque les permitirá completar este módulo
+
+123
+00:05:56,576 --> 00:05:59,221
+mucho más rápido porque las evaluaciones se ejecutarán mucho más
+
+124
+00:05:59,341 --> 00:06:01,846
+rápido. Solo recuerden, como mencioné muchas
+
+125
+00:06:01,887 --> 00:06:04,512
+veces cuando hacemos una evaluación en la realidad, queremos tener
+
+126
+00:06:04,533 --> 00:06:07,137
+un número de casos de prueba realmente sólido y realmente grande.
+
+127
+00:06:07,177 --> 00:06:09,985
+Así que yo voy a aumentar el mío personalmente
+
+128
+00:06:10,024 --> 00:06:12,752
+mucho. No recomiendo que hagan esto, recomiendo
+
+129
+00:06:12,791 --> 00:06:15,377
+que lo dejen en dos o tres, solo
+
+130
+00:06:15,398 --> 00:06:17,944
+para asegurarse de que todas sus evaluaciones se ejecuten muy rápido. Pero
+
+131
+00:06:17,985 --> 00:06:21,673
+de nuevo, voy a subir el mío a 50. Una vez que
+
+132
+00:06:21,713 --> 00:06:24,560
+ponga todo esto junto, ejecutaré la celda y eso generará
+
+133
+00:06:24,661 --> 00:06:27,326
+mi conjunto de datos. Una vez que haya generado
+
+134
+00:06:27,367 --> 00:06:30,350
+mi conjunto de datos, puedo abrir el archivo data set.json
+
+135
+00:06:30,389 --> 00:06:32,994
+que debería crearse en el mismo directorio. Y veremos
+
+136
+00:06:33,014 --> 00:06:35,817
+todos estos diferentes conjuntos de datos individuales que se han generado.
+
+137
+00:06:36,077 --> 00:06:38,740
+Así que tienen una estructura bastante similar a lo que estábamos haciendo
+
+138
+00:06:38,821 --> 00:06:41,964
+en nuestro módulo anterior cuando hablábamos de evaluaciones de prompts. Voy
+
+139
+00:06:42,004 --> 00:06:44,648
+a volver a mi notebook y luego me desplazaré
+
+140
+00:06:44,668 --> 00:06:47,531
+un poco hacia abajo a la función run prompt.
+
+141
+00:06:47,512 --> 00:06:50,254
+Aquí es donde escribiremos nuestro prompt y luego lo mejoraremos
+
+142
+00:06:50,314 --> 00:06:52,877
+con el tiempo. Esta función se llama
+
+143
+00:06:52,918 --> 00:06:56,000
+una vez por cada caso de prueba que generaste. Cada vez que
+
+144
+00:06:56,040 --> 00:06:58,603
+se llama esta función, recibirá las entradas de prompt
+
+145
+00:06:58,644 --> 00:07:01,627
+de tus casos de prueba como su único argumento. Así que
+
+146
+00:07:01,706 --> 00:07:04,790
+en otras palabras, prompt inputs, ahí estará ese
+
+147
+00:07:04,850 --> 00:07:07,834
+diccionario. Y luego esa función se llamará de nuevo, y
+
+148
+00:07:07,874 --> 00:07:10,396
+será ese diccionario, y luego otra vez, y será
+
+149
+00:07:10,416 --> 00:07:13,019
+ese diccionario y así sucesivamente. Así que tomaremos
+
+150
+00:07:13,060 --> 00:07:15,721
+este diccionario e interpolaremos
+
+151
+00:07:15,762 --> 00:07:18,425
+esas entradas en este prompt que vamos a escribir aquí mismo.
+
+152
+00:07:18,464 --> 00:07:21,307
+Escribamos inmediatamente una primera
+
+153
+00:07:21,447 --> 00:07:24,050
+versión de nuestro prompt. Y será muy simple,
+
+154
+00:07:24,250 --> 00:07:27,012
+muy ingenua. Obtendremos una puntuación de evaluación muy mala,
+
+155
+00:07:27,353 --> 00:07:29,855
+pero al menos nos pondrá en marcha. Así que escribiré
+
+156
+00:07:29,894 --> 00:07:32,458
+mi frontera de inicio inicial y usaré
+
+157
+00:07:32,497 --> 00:07:35,160
+un prompt muy malo. Diré, ¿qué
+
+158
+00:07:35,240 --> 00:07:37,762
+debería comer esta persona? Y
+
+159
+00:07:37,802 --> 00:07:41,187
+luego listaré su altura, su
+
+160
+00:07:41,226 --> 00:07:45,052
+peso, su objetivo y
+
+161
+00:07:45,093 --> 00:07:49,298
+restricciones dietéticas. Y
+
+162
+00:07:49,338 --> 00:07:51,901
+luego, para cada una de ellas, interpolaré un valor de
+
+163
+00:07:51,942 --> 00:07:54,766
+prompt inputs. Así que la primera será la altura.
+
+164
+00:07:55,387 --> 00:07:58,331
+Y voy a copiar y pegar eso solo
+
+165
+00:07:58,391 --> 00:08:01,033
+para ahorrar un poco de tiempo y actualizar las claves en cada
+
+166
+00:08:01,175 --> 00:08:03,718
+una. Así que asegúrense de tener primero la altura y luego
+
+167
+00:08:03,778 --> 00:08:07,663
+queremos el peso y luego nuestro objetivo y
+
+168
+00:08:07,704 --> 00:08:11,547
+las restricciones. Bien, una vez que tengamos nuestro prompt de inicio aquí,
+
+169
+00:08:14,091 --> 00:08:16,656
+ejecutaré esa celda. Y luego hagamos
+
+170
+00:08:16,675 --> 00:08:19,221
+nuestra evaluación. Así que podemos ejecutar nuestra evaluación aquí abajo
+
+171
+00:08:19,321 --> 00:08:21,925
+en la parte inferior. Ahora, antes de ejecutar nuestra evaluación,
+
+172
+00:08:22,125 --> 00:08:25,011
+quiero que sepan que esta función que iniciará el proceso de evaluación
+
+173
+00:08:25,071 --> 00:08:27,795
+toma un argumento de palabra clave adicional
+
+174
+00:08:27,815 --> 00:08:31,903
+que no estoy mostrando aquí. Se llama extra criteria.
+
+175
+00:08:31,882 --> 00:08:34,865
+Será una cadena. Esta cadena se utilizará durante el proceso de calificación
+
+176
+00:08:34,926 --> 00:08:37,528
+del modelo. Esta cosa de criterios adicionales
+
+177
+00:08:37,567 --> 00:08:40,149
+simplemente permite que ustedes y yo como desarrolladores pongamos
+
+178
+00:08:40,350 --> 00:08:43,113
+criterios adicionales que el modelo debería considerar cuando
+
+179
+00:08:43,153 --> 00:08:46,195
+esté haciendo alguna calificación. Así que diré específicamente
+
+180
+00:08:46,336 --> 00:08:50,379
+que para asegurarme de que la salida incluya un
+
+181
+00:08:50,418 --> 00:08:54,101
+total calórico diario, un
+
+182
+00:08:54,363 --> 00:08:57,024
+desglose de macronutrientes
+
+183
+00:08:57,304 --> 00:08:59,927
+y comidas con
+
+184
+00:08:59,966 --> 00:09:02,573
+alimentos exactos, porciones y tiempos.
+
+185
+00:09:02,813 --> 00:09:05,620
+De nuevo, esto solo añadirá un poco de validación adicional o
+
+186
+00:09:05,661 --> 00:09:09,720
+criterios de calificación adicionales. Bien, así que ahora ejecutemos nuestra evaluación para la
+
+187
+00:09:09,740 --> 00:09:13,720
+primera versión de nuestro prompt y veamos cómo estamos.
+
+188
+00:09:13,740 --> 00:09:16,346
+Bien, obtenemos una puntuación absolutamente terrible.
+
+189
+00:09:16,446 --> 00:09:19,052
+Obtengo un 2.32. Ahora,
+
+190
+00:09:21,817 --> 00:09:24,660
+solo para que lo sepan, probablemente obtendrán una puntuación mucho
+
+191
+00:09:24,701 --> 00:09:27,625
+mejor que la mía. La razón por la que tengo una
+
+192
+00:09:27,904 --> 00:09:30,427
+puntuación muy mala aquí es que estoy usando un modelo
+
+193
+00:09:30,488 --> 00:09:33,032
+que no es muy inteligente. Así que
+
+194
+00:09:33,072 --> 00:09:35,715
+me dará resultados muy malos a menos que
+
+195
+00:09:35,735 --> 00:09:38,278
+sea muy específico en cómo lo solicito.
+
+196
+00:09:38,318 --> 00:09:40,961
+Estoy usando este modelo muy malo solo para que puedan ver
+
+197
+00:09:41,081 --> 00:09:43,645
+el aumento de la puntuación con el tiempo a medida
+
+198
+00:09:43,706 --> 00:09:46,929
+que avanzamos en este módulo y agregamos todas estas diferentes
+
+199
+00:09:46,909 --> 00:09:49,475
+técnicas de ingeniería de prompts. Así que de nuevo,
+
+200
+00:09:49,514 --> 00:09:52,038
+probablemente obtendrán una mejor puntuación. Eso está totalmente bien. Ahora,
+
+201
+00:09:52,058 --> 00:09:54,683
+antes de seguir adelante, hay una última cosa que quiero mencionar muy
+
+202
+00:09:54,744 --> 00:09:57,990
+rápidamente. Cada vez que ejecuten una evaluación, se creará
+
+203
+00:09:58,029 --> 00:10:00,594
+un archivo en el mismo directorio que su notebook
+
+204
+00:10:00,634 --> 00:10:03,500
+llamado output.html. Si
+
+205
+00:10:03,620 --> 00:10:06,245
+abren ese archivo en su navegador con un simple
+
+206
+00:10:06,424 --> 00:10:09,090
+arrastrar y soltar, verán un informe muy bien formateado
+
+207
+00:10:09,149 --> 00:10:11,673
+que les da los resultados de cada caso de prueba que
+
+208
+00:10:11,874 --> 00:10:14,798
+se ejecutó junto con la puntuación, el razonamiento, los criterios de solución,
+
+209
+00:10:14,837 --> 00:10:17,402
+etc. Y también pueden ver la salida real.
+
+210
+00:10:17,422 --> 00:10:20,366
+Así que usaré este pequeño panel de control bastante
+
+211
+00:10:20,386 --> 00:10:22,931
+para ver la salida de la evaluación
+
+212
+00:10:23,051 --> 00:10:25,955
+y entender cómo necesito mejorar mi prompt.
+
+213
+00:10:26,075 --> 00:10:28,919
+Bien, me disculpo por el largo video, pero ahora
+
+214
+00:10:28,979 --> 00:10:32,424
+esperemos que tengan una idea de parte de la configuración
+
+215
+00:10:32,444 --> 00:10:35,498
+que estamos haciendo en este módulo. Así que ahora todo lo que realmente
+
+216
+00:10:35,538 --> 00:10:38,042
+tenemos que hacer, como pueden ver, tenemos una puntuación muy mala
+
+217
+00:10:38,142 --> 00:10:40,725
+en este momento. Todo lo que tenemos que hacer es empezar a mejorar nuestro prompt. Así que
+
+218
+00:10:40,745 --> 00:10:43,309
+empecemos a ver nuestra primera técnica de ingeniería de prompts
+
+219
+00:10:43,330 --> 00:10:46,173
+en el próximo video.

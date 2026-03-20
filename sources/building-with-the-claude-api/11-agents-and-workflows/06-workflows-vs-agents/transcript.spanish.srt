@@ -1,0 +1,167 @@
+1
+00:00:00,031 --> 00:00:02,633
+Vamos a terminar comparando y contrastando algunos
+
+2
+00:00:02,673 --> 00:00:05,418
+diferentes aspectos de flujos de trabajo y agentes. Primero,
+
+3
+00:00:05,618 --> 00:00:08,262
+recuerda que los flujos de trabajo son una serie predefinida de llamadas
+
+4
+00:00:08,481 --> 00:00:11,185
+a Claude. A menudo usamos flujos de trabajo cuando tenemos una buena idea
+
+5
+00:00:11,285 --> 00:00:13,888
+de la serie exacta de pasos que se necesitan para completar
+
+6
+00:00:13,909 --> 00:00:16,672
+una tarea. Con los agentes, por otro lado, nosotros
+
+7
+00:00:16,693 --> 00:00:19,536
+no sabemos exactamente qué tarea se proporcionará, así que
+
+8
+00:00:19,577 --> 00:00:22,300
+en su lugar proporcionamos un conjunto sólido de herramientas básicas
+
+9
+00:00:22,620 --> 00:00:25,283
+y esperamos que Claude combine estas herramientas para completar
+
+10
+00:00:25,303 --> 00:00:28,147
+una tarea dada. Es posible que hayas notado que un tema común
+
+11
+00:00:28,187 --> 00:00:30,751
+en torno a los flujos de trabajo es que tomamos una tarea grande
+
+12
+00:00:30,890 --> 00:00:33,715
+y la dividimos en tareas mucho más pequeñas. Cada
+
+13
+00:00:33,734 --> 00:00:36,598
+una de estas tareas más pequeñas son de naturaleza mucho más específica, permitiendo
+
+14
+00:00:36,658 --> 00:00:39,902
+que Claude se concentre en un solo área a la vez. Este
+
+15
+00:00:40,023 --> 00:00:42,707
+enfoque aumentado generalmente conduce a una mayor precisión
+
+16
+00:00:42,767 --> 00:00:45,429
+para completar una tarea en comparación con los agentes.
+
+17
+00:00:46,091 --> 00:00:49,094
+Dado que conocemos la serie exacta de pasos que ejecuta un flujo de trabajo,
+
+18
+00:00:49,414 --> 00:00:52,279
+también son mucho más fáciles de probar y evaluar.
+
+19
+00:00:52,850 --> 00:00:55,412
+Con los agentes, no estamos limitados a una serie de
+
+20
+00:00:55,472 --> 00:00:58,137
+pasos grabados en piedra. En cambio, Claude
+
+21
+00:00:58,176 --> 00:01:00,719
+puede averiguar creativamente cómo manejar una amplia variedad
+
+22
+00:01:00,740 --> 00:01:03,304
+de desafíos. Junto con esta flexibilidad, también
+
+23
+00:01:03,344 --> 00:01:06,328
+obtenemos flexibilidad en la experiencia del usuario. Mientras
+
+24
+00:01:06,408 --> 00:01:09,210
+que los flujos de trabajo esperan recibir un conjunto de entradas muy particular,
+
+25
+00:01:09,691 --> 00:01:12,295
+los agentes pueden crear sus propias entradas basadas en las consultas
+
+26
+00:01:12,376 --> 00:01:15,179
+recibidas del usuario, y los agentes también pueden pedir al usuario
+
+27
+00:01:15,299 --> 00:01:18,085
+más información cuando sea necesario. La desventaja
+
+28
+00:01:18,105 --> 00:01:21,013
+de los agentes es que generalmente tienen una tasa de finalización
+
+29
+00:01:21,052 --> 00:01:23,718
+de tareas exitosa más baja en comparación con los flujos de trabajo porque
+
+30
+00:01:23,739 --> 00:01:26,344
+delegamos mucho trabajo a Claude. Además,
+
+31
+00:01:26,385 --> 00:01:29,010
+también son más difíciles de probar y evaluar,
+
+32
+00:01:29,412 --> 00:01:32,097
+ya que a menudo no tenemos una buena idea de qué serie de pasos
+
+33
+00:01:32,197 --> 00:01:35,444
+ejecutará un agente para completar una tarea dada.
+
+34
+00:01:35,424 --> 00:01:38,248
+Al final del día, los agentes son realmente interesantes,
+
+35
+00:01:38,509 --> 00:01:41,212
+pero recuerda, tu objetivo principal como ingeniero es
+
+36
+00:01:41,272 --> 00:01:44,115
+resolver problemas de manera confiable. A los usuarios
+
+37
+00:01:44,236 --> 00:01:47,040
+probablemente no les importa que hayas creado un agente elegante. Ellos
+
+38
+00:01:47,079 --> 00:01:49,602
+realmente solo quieren un producto que funcione el 100% de
+
+39
+00:01:49,643 --> 00:01:52,146
+las veces. Así que, teniendo esto en cuenta, la recomendación
+
+40
+00:01:52,186 --> 00:01:55,269
+general es siempre centrarse en implementar flujos de trabajo
+
+41
+00:01:55,290 --> 00:01:58,013
+siempre que sea posible y solo recurrir a agentes cuando
+
+42
+00:01:58,033 --> 00:01:59,474
+realmente sean necesarios.

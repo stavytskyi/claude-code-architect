@@ -1,0 +1,267 @@
+1
+00:00:00,031 --> 00:00:02,536
+Para entender mejor algunos aspectos de MCP,
+
+2
+00:00:02,817 --> 00:00:05,442
+vamos a empezar a implementar nuestro propio sistema basado en CLI
+
+3
+00:00:05,583 --> 00:00:08,087
+chatbot. Esto nos dará una mejor idea de
+
+4
+00:00:08,167 --> 00:00:11,093
+cómo Claude y los servidores realmente trabajan juntos. En
+
+5
+00:00:11,134 --> 00:00:13,679
+este video, quiero hacer un poco de configuración del proyecto y simplemente ayudar
+
+6
+00:00:13,718 --> 00:00:16,304
+te a entender exactamente lo que vamos a crear. Tengo
+
+7
+00:00:16,324 --> 00:00:18,890
+una gran descripción del proyecto aquí sobre lo que vamos a construir.
+
+8
+00:00:18,911 --> 00:00:21,457
+Repasaremos todo esto con el tiempo. Por ahora, solo quiero
+
+9
+00:00:21,477 --> 00:00:24,064
+que tengas una comprensión general. Así que como mencioné,
+
+10
+00:00:24,123 --> 00:00:26,829
+será un chatbot basado en CLI.
+
+11
+00:00:27,292 --> 00:00:30,338
+Permitiremos a los usuarios trabajar con una colección de documentos.
+
+12
+00:00:30,820 --> 00:00:34,088
+Estos serán documentos ficticios. Simplemente se almacenarán en memoria.
+
+13
+00:00:34,067 --> 00:00:36,792
+Construiremos un pequeño cliente MCP
+
+14
+00:00:36,953 --> 00:00:39,478
+que se conectará a nuestro propio servidor MCP personalizado.
+
+15
+00:00:39,637 --> 00:00:42,143
+Por ahora, el servidor tendrá dos
+
+16
+00:00:42,243 --> 00:00:44,847
+herramientas implementadas en su interior. Una herramienta para
+
+17
+00:00:44,887 --> 00:00:47,552
+leer el contenido de un documento, y una herramienta para
+
+18
+00:00:47,793 --> 00:00:50,518
+actualizar el contenido de un documento. De nuevo, estos
+
+19
+00:00:50,579 --> 00:00:53,264
+documentos están aquí en el lado derecho. Todos son ficticios, así que
+
+20
+00:00:53,323 --> 00:00:56,429
+solo se persistirán en memoria. Eso es todo.
+
+21
+00:00:56,409 --> 00:00:58,953
+Ahora, antes de seguir adelante, hay una nota muy
+
+22
+00:00:59,052 --> 00:01:01,576
+importante, algo que realmente quiero que entiendas
+
+23
+00:01:01,615 --> 00:01:04,259
+en todo este proceso. Y es que
+
+24
+00:01:04,418 --> 00:01:06,941
+en un proyecto normal, típicamente
+
+25
+00:01:07,102 --> 00:01:09,945
+implementaríamos un cliente o
+
+26
+00:01:09,965 --> 00:01:12,728
+un servidor MCP. Así que en un proyecto real,
+
+27
+00:01:12,989 --> 00:01:15,512
+podríamos estar creando solo un servidor MCP para
+
+28
+00:01:15,552 --> 00:01:18,295
+distribuirlo al mundo y permitir que los desarrolladores accedan a algún
+
+29
+00:01:18,355 --> 00:01:21,078
+servicio que hayamos construido. Alternativamente, podríamos estar construyendo
+
+30
+00:01:21,099 --> 00:01:23,962
+un proyecto donde creamos solo un cliente MCP.
+
+31
+00:01:24,182 --> 00:01:27,126
+Y la intención aquí sería que nos conectaríamos
+
+32
+00:01:27,147 --> 00:01:29,753
+a servidores MCP externos que
+
+33
+00:01:29,793 --> 00:01:32,659
+ya hayan sido implementados por otros ingenieros. Así que
+
+34
+00:01:32,679 --> 00:01:35,224
+en este proyecto, estamos creando tanto un cliente como
+
+35
+00:01:35,243 --> 00:01:37,748
+un servidor. Y simplemente lo estamos haciendo en un solo proyecto para que
+
+36
+00:01:37,789 --> 00:01:40,555
+entiendas mejor cómo funciona todo esto
+
+37
+00:01:40,614 --> 00:01:43,200
+junto. Bien, ahora que tenemos esta advertencia
+
+38
+00:01:43,281 --> 00:01:46,248
+hecha, vamos a repasar un poco la configuración.
+
+39
+00:01:46,268 --> 00:01:48,813
+Adjunto a este video, deberías encontrar un archivo llamado
+
+40
+00:01:49,013 --> 00:01:51,579
+CLIproject.zip, dentro de él hay
+
+41
+00:01:51,620 --> 00:01:54,245
+algo de código de inicio para nuestro proyecto. Asegúrate de descargar
+
+42
+00:01:54,266 --> 00:01:56,871
+ese archivo zip, extraerlo y luego abrir tu
+
+43
+00:01:56,953 --> 00:01:59,778
+editor de código dentro de ese directorio del proyecto.
+
+44
+00:01:59,759 --> 00:02:02,602
+Solo para ahorrar un poco de tiempo, ya lo he hecho. Así que
+
+45
+00:02:02,641 --> 00:02:05,364
+ya tengo mi editor de código abierto dentro de ese pequeño
+
+46
+00:02:05,405 --> 00:02:07,927
+proyecto. Dentro de este proyecto, te animo a
+
+47
+00:02:07,968 --> 00:02:11,072
+que eches un vistazo al archivo readme.md. Dentro
+
+48
+00:02:11,111 --> 00:02:13,655
+de él, he colocado algunas instrucciones de configuración. Así que te guiará
+
+49
+00:02:13,675 --> 00:02:16,237
+a través del proceso de asegurarte de poner tu clave API
+
+50
+00:02:16,277 --> 00:02:18,781
+en el archivo .env dentro de este proyecto.
+
+51
+00:02:19,260 --> 00:02:22,425
+Y también te guiará a través del proceso de instalación de dependencias, ya sea
+
+52
+00:02:22,465 --> 00:02:24,987
+con uv o sin uv. Una vez que
+
+53
+00:02:25,008 --> 00:02:27,830
+hayas pasado por toda esta configuración, puedes ejecutar el proyecto de inicio
+
+54
+00:02:27,890 --> 00:02:30,433
+inmediatamente. Para hacerlo, dentro de tu terminal,
+
+55
+00:02:31,415 --> 00:02:34,060
+asegúrate de estar dentro del directorio de tu proyecto.
+
+56
+00:02:34,180 --> 00:02:36,683
+Así que llamé a mi proyecto MCP. Y dentro de él,
+
+57
+00:02:36,743 --> 00:02:39,669
+tengo todos mis diferentes archivos y carpetas del proyecto. Para
+
+58
+00:02:39,729 --> 00:02:43,213
+ejecutar el proyecto, ejecutaremos uv run main.py
+
+59
+00:02:43,234 --> 00:02:45,798
+si estás utilizando uv. Si no estás
+
+60
+00:02:45,837 --> 00:02:48,842
+utilizando uv, entonces será solo python
+
+61
+00:02:49,123 --> 00:02:51,828
+main.py. Ahora estoy utilizando
+
+62
+00:02:51,867 --> 00:02:55,212
+uv. Así que haré un uv run main.py.
+
+63
+00:02:55,682 --> 00:02:58,270
+Y luego, cuando ejecute eso, debería ver un prompt de chat
+
+64
+00:02:58,311 --> 00:03:00,919
+aparecer. Y si pregunto cuánto es uno más uno,
+
+65
+00:03:01,581 --> 00:03:04,189
+debería ver una respuesta bastante rápido. Eso es todo
+
+66
+00:03:04,270 --> 00:03:06,777
+para nuestra configuración. Así que ahora podemos empezar a centrarnos en añadir
+
+67
+00:03:06,878 --> 00:03:09,186
+nuevas funcionalidades a esta aplicación.

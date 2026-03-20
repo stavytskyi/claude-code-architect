@@ -1,0 +1,431 @@
+1
+00:00:00,031 --> 00:00:02,573
+El siguiente tema que vamos a discutir en el mundo de la ingeniería de prompts es
+
+2
+00:00:02,613 --> 00:00:05,258
+la idea de ser específico. Para ser específicos,
+
+3
+00:00:05,338 --> 00:00:07,881
+queremos que nuestros prompts enumeren algún tipo de directrices
+
+4
+00:00:08,041 --> 00:00:10,884
+o pasos para dirigir de alguna manera nuestro modelo en una
+
+5
+00:00:10,904 --> 00:00:13,448
+dirección particular. Por ejemplo, considera el prompt que
+
+6
+00:00:13,487 --> 00:00:16,131
+está en el lado izquierdo de la pantalla. En este prompt, le
+
+7
+00:00:16,192 --> 00:00:18,714
+estoy pidiendo a Claude que escriba un cuento corto sobre un personaje
+
+8
+00:00:18,774 --> 00:00:21,559
+que descubre un talento oculto. Si solo pongo ese
+
+9
+00:00:21,660 --> 00:00:24,606
+prompt por sí solo en Claude, Claude puede ir
+
+10
+00:00:24,646 --> 00:00:27,234
+en cualquiera de un número infinito de direcciones.
+
+11
+00:00:27,754 --> 00:00:30,481
+Puede decidir variar la longitud de la historia significativamente.
+
+12
+00:00:30,922 --> 00:00:33,509
+Puede decidir agregar elementos extra o eliminar elementos
+
+13
+00:00:33,529 --> 00:00:36,375
+de la historia. Podría tener solo un personaje, podría presentar
+
+14
+00:00:36,415 --> 00:00:39,040
+cinco personajes diferentes. Si quiero asegurar que
+
+15
+00:00:39,081 --> 00:00:41,662
+voy a obtener un tipo particular de resultado, podría
+
+16
+00:00:41,703 --> 00:00:44,225
+decidir poner una lista de directrices, como ves en
+
+17
+00:00:44,246 --> 00:00:47,067
+el lado derecho. Estas directrices proporcionarán alguna
+
+18
+00:00:47,167 --> 00:00:49,771
+orientación de alto nivel o dirigirán a Claude de alguna manera
+
+19
+00:00:49,790 --> 00:00:53,073
+en una forma específica cuando comience a generar la respuesta. Así
+
+20
+00:00:53,094 --> 00:00:55,716
+que, por ejemplo, podría decidir agregar algunas directrices de
+
+21
+00:00:56,136 --> 00:00:58,819
+mantener la historia por debajo de mil palabras, agregar
+
+22
+00:00:58,878 --> 00:01:01,661
+algo de acción ascendente e incluir al menos un personaje
+
+23
+00:01:01,720 --> 00:01:04,483
+secundario. Ahora he proporcionado un poco de orientación
+
+24
+00:01:04,524 --> 00:01:07,146
+para dirigir a Claude hacia la escritura de un tipo particular
+
+25
+00:01:07,245 --> 00:01:09,790
+de cuento corto. Ahora hay
+
+26
+00:01:09,870 --> 00:01:12,513
+dos tipos de directrices que verás muy a menudo en los prompts.
+
+27
+00:01:13,736 --> 00:01:16,281
+El Tipo A, en el lado izquierdo, es algo así como lo que te acabo de mostrar
+
+28
+00:01:16,340 --> 00:01:18,905
+en el diagrama anterior. Podrías decidir poner una
+
+29
+00:01:18,944 --> 00:01:21,468
+lista de directrices, y estas enumerarán algunas cualidades
+
+30
+00:01:21,668 --> 00:01:24,433
+que quieres que tenga tu resultado. Así que podrías intentar
+
+31
+00:01:24,474 --> 00:01:27,018
+controlar quizás la longitud del resultado o la estructura
+
+32
+00:01:27,138 --> 00:01:30,003
+del resultado, o quizás enumerar algunos atributos diferentes
+
+33
+00:01:30,043 --> 00:01:32,617
+que el resultado debería tener. En el lado
+
+34
+00:01:32,637 --> 00:01:35,501
+derecho, el segundo tipo de directrices que podemos proporcionar son
+
+35
+00:01:35,561 --> 00:01:38,506
+proporcionar algunos pasos reales que el modelo debe seguir, con
+
+36
+00:01:38,525 --> 00:01:41,531
+la intención de hacer que el modelo piense en cosas
+
+37
+00:01:41,611 --> 00:01:44,316
+específicas o elija entre diferentes direcciones que
+
+38
+00:01:44,335 --> 00:01:47,421
+esperemos que aumenten la calidad de nuestro resultado. Así
+
+39
+00:01:47,441 --> 00:01:49,944
+que, por ejemplo, podríamos instruir a Claude a que primero
+
+40
+00:01:50,325 --> 00:01:53,030
+haga una lluvia de ideas sobre tres talentos especiales que serían realmente
+
+41
+00:01:53,109 --> 00:01:55,915
+interesantes y luego elija el más interesante.
+
+42
+00:01:55,894 --> 00:01:58,519
+Luego podríamos pedirle a Claude que intente esbozar o pensar
+
+43
+00:01:58,558 --> 00:02:01,263
+en algún tipo de escena interesante que revele ese talento,
+
+44
+00:02:01,763 --> 00:02:04,308
+y luego pensar en diferentes tipos de personajes secundarios que
+
+45
+00:02:04,367 --> 00:02:07,272
+podrían hacer la historia un poco más interesante. Así
+
+46
+00:02:07,313 --> 00:02:09,856
+que, en el lado izquierdo, estamos guiando realmente los atributos
+
+47
+00:02:09,877 --> 00:02:12,401
+en la salida. En el lado derecho, estamos tratando de ser
+
+48
+00:02:12,420 --> 00:02:15,145
+un poco más específicos en cómo Claude llega a
+
+49
+00:02:15,164 --> 00:02:18,271
+el producto final. Absolutamente,
+
+50
+00:02:18,513 --> 00:02:21,415
+y verás esto muy a menudo en prompts profesionales,
+
+51
+00:02:21,597 --> 00:02:24,280
+verás absolutamente, muy a menudo estas dos técnicas combinadas.
+
+52
+00:02:24,741 --> 00:02:27,664
+Así que podrías tener una lista de directrices que tienen como objetivo controlar
+
+53
+00:02:28,224 --> 00:02:30,989
+algunos atributos de la salida, y luego una lista de pasos
+
+54
+00:02:31,068 --> 00:02:33,592
+que el modelo debe seguir. Ambas
+
+55
+00:02:33,632 --> 00:02:36,295
+son ejemplos de ser específico en tus prompts.
+
+56
+00:02:37,798 --> 00:02:40,461
+Ahora que hemos visto una idea de lo que significa ser
+
+57
+00:02:40,501 --> 00:02:43,384
+específico, volvamos a nuestro prompt en progreso
+
+58
+00:02:43,786 --> 00:02:46,489
+y veamos si podemos incorporar esta idea de ser específico.
+
+59
+00:02:47,700 --> 00:02:50,405
+Bien, volviendo aquí, estoy echando un vistazo a mi función de ejecución de prompt.
+
+60
+00:02:50,526 --> 00:02:53,069
+Ahora, solo para ahorrar un poco de tiempo, voy
+
+61
+00:02:53,090 --> 00:02:56,034
+a pegar primero una lista de directrices. Así
+
+62
+00:02:56,074 --> 00:02:58,679
+que esto es algo así como el primer tipo de ser específico,
+
+63
+00:02:59,159 --> 00:03:01,864
+donde incluyo una lista de atributos que realmente quiero
+
+64
+00:03:01,903 --> 00:03:04,609
+ver dentro de la salida. Voy
+
+65
+00:03:04,649 --> 00:03:08,033
+a ejecutar esa celda y
+
+66
+00:03:08,074 --> 00:03:13,533
+luego voy a ejecutar la evaluación de nuevo. Y
+
+67
+00:03:13,574 --> 00:03:16,377
+veamos qué obtenemos aquí. Así que después de una breve
+
+68
+00:03:16,437 --> 00:03:19,322
+pausa, obtendré una puntuación final de 7.86.
+
+69
+00:03:19,542 --> 00:03:22,445
+Es una mejora increíble
+
+70
+00:03:22,627 --> 00:03:25,850
+sobre nuestro anterior 3.92, solo
+
+71
+00:03:25,890 --> 00:03:28,435
+por agregar un poco de orientación y decirle
+
+72
+00:03:28,474 --> 00:03:31,217
+a Claude precisamente qué cosas queremos ver dentro
+
+73
+00:03:31,258 --> 00:03:33,897
+de la salida. Ahora voy a intentar poner una pequeña
+
+74
+00:03:33,918 --> 00:03:37,002
+variante de esto donde uso esa segunda variación
+
+75
+00:03:37,021 --> 00:03:39,645
+de ser específico. Así que voy a proporcionar algunos
+
+76
+00:03:39,824 --> 00:03:42,868
+pasos que Claude debería seguir al decidir exactamente
+
+77
+00:03:42,908 --> 00:03:45,592
+cómo construir este plan de comidas. Así que ahora, en este escenario,
+
+78
+00:03:45,832 --> 00:03:48,437
+le estoy diciendo a Claude que primero haga un cálculo y
+
+79
+00:03:48,456 --> 00:03:51,580
+luego piense en esto y luego haga un poco de planificación.
+
+80
+00:03:51,600 --> 00:03:54,243
+Te haces una idea. Estoy proporcionando algunos pasos que Claude debería
+
+81
+00:03:54,283 --> 00:03:58,112
+seguir. Voy a ejecutar esta celda de nuevo. Y
+
+82
+00:03:58,133 --> 00:04:01,469
+luego voy a bajar aquí, y voy a recordar esa puntuación de 7.86, que
+
+83
+00:04:01,550 --> 00:04:04,163
+es realmente, realmente alta, podría ser una pequeña
+
+84
+00:04:04,826 --> 00:04:08,062
+anomalía estadística. Y
+
+85
+00:04:08,081 --> 00:04:11,127
+ahora obtenemos 7.3. Así que sigue siendo una mejora drástica,
+
+86
+00:04:11,426 --> 00:04:14,390
+pero no tan buena como enumerar algunas
+
+87
+00:04:14,572 --> 00:04:17,456
+cualidades que nos gustaría ver en la salida. Así que para mí,
+
+88
+00:04:17,475 --> 00:04:20,279
+voy a revertir y volver a enumerar
+
+89
+00:04:20,319 --> 00:04:22,903
+algunas directrices. Así que, ¿cuándo querrías usar
+
+90
+00:04:22,944 --> 00:04:25,507
+una técnica frente a la otra? Bueno, yo generalmente
+
+91
+00:04:25,547 --> 00:04:28,050
+recomendaría casi siempre enumerar las cualidades
+
+92
+00:04:28,071 --> 00:04:30,774
+que debería tener la salida, como estoy mostrando en el lado izquierdo en
+
+93
+00:04:30,814 --> 00:04:33,620
+casi cualquier prompt en el que trabajes. Y normalmente querrás
+
+94
+00:04:33,680 --> 00:04:36,204
+proporcionar pasos que el modelo debería seguir, como se muestra
+
+95
+00:04:36,305 --> 00:04:38,850
+en el lado derecho, siempre que le pidas a Claude que trabaje
+
+96
+00:04:38,949 --> 00:04:41,634
+en un problema más complejo, donde quieras forzar a Claude
+
+97
+00:04:41,675 --> 00:04:44,300
+a considerar una visión más amplia o algunos temas adicionales
+
+98
+00:04:44,319 --> 00:04:46,884
+más allá de lo que naturalmente querría considerar.
+
+99
+00:04:47,365 --> 00:04:49,951
+Por ejemplo, considera el prompt en el lado derecho de la pantalla, donde
+
+100
+00:04:50,011 --> 00:04:52,596
+le pido a Claude que descubra por qué los números de un equipo de ventas
+
+101
+00:04:52,797 --> 00:04:55,502
+han caído en el último trimestre. En este escenario,
+
+102
+00:04:55,541 --> 00:04:58,086
+podríamos querer forzar a Claude a considerar algunas
+
+103
+00:04:58,146 --> 00:05:01,011
+perspectivas adicionales o piezas de datos adicionales que podría no considerar
+
+104
+00:05:01,052 --> 00:05:03,815
+inmediatamente. Bien, ahora que tenemos una mejor
+
+105
+00:05:03,855 --> 00:05:06,360
+idea de lo que realmente significa ser específico y esta
+
+106
+00:05:06,420 --> 00:05:09,045
+idea de agregar directrices o pasos según sea necesario,
+
+107
+00:05:09,105 --> 00:05:11,629
+tomemos otro descanso aquí y luego pasemos
+
+108
+00:05:11,670 --> 00:05:14,415
+a nuestro próximo tema de ingeniería de prompts en un momento.

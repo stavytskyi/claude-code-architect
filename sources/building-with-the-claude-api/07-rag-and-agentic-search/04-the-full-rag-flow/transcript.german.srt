@@ -1,0 +1,683 @@
+1
+00:00:00,031 --> 00:00:02,895
+An diesem Punkt des Moduls habe ich Ihnen einen umfassenden Überblick
+
+2
+00:00:03,075 --> 00:00:05,777
+gegeben, wie diese Rag-Pipeline funktioniert. Wir haben ein wenig
+
+3
+00:00:05,798 --> 00:00:08,362
+über Text-Chunking gesprochen und einen kleinen Einblick
+
+4
+00:00:08,481 --> 00:00:11,164
+in Text-Embeddings erhalten. Nun werden wir diese drei
+
+5
+00:00:11,224 --> 00:00:13,749
+verschiedenen Themen, unseren umfassenden Überblick über den Rag-
+
+6
+00:00:13,788 --> 00:00:16,551
+Prozess, Text-Embeddings und Text-Chunking, zusammenführen
+
+7
+00:00:16,591 --> 00:00:19,216
+und wirklich die gesamte Rag-Pipeline verstehen. Wir werden ein
+
+8
+00:00:19,275 --> 00:00:21,879
+vollständiges Rag-Beispiel durchgehen und viele
+
+9
+00:00:21,958 --> 00:00:24,483
+Details erläutern, um alles Schritt für Schritt zu verstehen.
+
+10
+00:00:24,522 --> 00:00:27,346
+Fangen wir also an. Schritt Nummer eins, genau wie
+
+11
+00:00:27,365 --> 00:00:29,890
+zuvor, nehmen wir ein Quellendokument und zerlegen es
+
+12
+00:00:29,951 --> 00:00:32,475
+in separate Textstücke. Für dieses Beispiel
+
+13
+00:00:32,536 --> 00:00:35,341
+gehe ich davon aus, dass ich hier nur zwei Textstücke habe,
+
+14
+00:00:35,381 --> 00:00:37,927
+nämlich Abschnitt eins, medizinische Forschung, und Abschnitt zwei,
+
+15
+00:00:38,249 --> 00:00:40,793
+Softwaretechnik. Schritt zwei, wir
+
+16
+00:00:40,834 --> 00:00:43,712
+erzeugen Embeddings für jedes dieser verschiedenen Textstücke.
+
+17
+00:00:43,731 --> 00:00:46,295
+Wir erzeugen Embeddings für jedes dieser verschiedenen Textstücke.
+
+18
+00:00:46,414 --> 00:00:49,298
+In diesem Beispiel werden wir so tun,
+
+19
+00:00:49,338 --> 00:00:52,201
+als hätten wir dieses imaginäre, super perfekte Embedding-
+
+20
+00:00:52,241 --> 00:00:55,085
+Modell. Und dieses Embedding-Modell hat zwei sehr
+
+21
+00:00:55,106 --> 00:00:57,908
+wichtige Eigenschaften. Erstens gehen wir davon aus, dass es immer
+
+22
+00:00:57,929 --> 00:01:00,631
+Embeddings der Länge zwei zurückgibt, also nur zwei separate
+
+23
+00:01:00,673 --> 00:01:03,276
+Zahlen. Und wir gehen auch davon aus, dass wir genau wissen,
+
+24
+00:01:03,316 --> 00:01:05,819
+worauf jede Zahl wirklich
+
+25
+00:01:05,938 --> 00:01:08,582
+bezüglich des Quelltextes abzielt. Denken Sie daran, in Wirklichkeit ist das
+
+26
+00:01:08,602 --> 00:01:11,549
+nicht der Fall. Aber in diesem Szenario stellen wir uns vor, wir wissen genau,
+
+27
+00:01:11,569 --> 00:01:14,094
+worauf jede Zahl wirklich abzielt. Wir sagen also,
+
+28
+00:01:14,155 --> 00:01:16,739
+dass die erste Zahl angibt, wie sehr der Text
+
+29
+00:01:16,780 --> 00:01:19,385
+über das medizinische Feld spricht, und die zweite, wie
+
+30
+00:01:19,405 --> 00:01:22,131
+sehr der Text über Softwaretechnik spricht.
+
+31
+00:01:22,111 --> 00:01:25,055
+Für das erste Textstück, wenn wir es einbetten,
+
+32
+00:01:25,075 --> 00:01:27,878
+spricht dieses Ding definitiv über medizinische Forschung. Also
+
+33
+00:01:27,918 --> 00:01:30,682
+gebe ich ihm vielleicht eine Bewertung von 0,97, um zu sagen, ja,
+
+34
+00:01:30,902 --> 00:01:33,406
+absolut, das spricht sehr stark über das medizinische Feld.
+
+35
+00:01:34,186 --> 00:01:36,689
+Und dann verwendet es auch den Begriff "Bug", der eine
+
+36
+00:01:36,890 --> 00:01:39,593
+leichte Konnotation von Softwaretechnik hat. Zusätzlich
+
+37
+00:01:39,853 --> 00:01:42,456
+ist "medizinisch" selbst ziemlich stark auf Softwaretechnik
+
+38
+00:01:42,496 --> 00:01:45,801
+ausgerichtet. Daher gebe ich ihm eine Bewertung von 0,344 für Softwaretechnik.
+
+39
+00:01:45,861 --> 00:01:48,701
+Dann für das zweite
+
+40
+00:01:48,983 --> 00:01:51,567
+Textstück hier. Nun, es spricht definitiv über Softwaretechnik,
+
+41
+00:01:51,587 --> 00:01:54,793
+also gebe ich ihm eine Bewertung von 0,97 dafür. Und
+
+42
+00:01:54,834 --> 00:01:57,500
+dann erwähnt es auch Infektionsvektoren, was diese
+
+43
+00:01:57,540 --> 00:02:00,084
+medizinische Konnotation hat. Also
+
+44
+00:02:00,105 --> 00:02:02,629
+gebe ich ihm auch eine etwas höhere medizinische Bewertung von
+
+45
+00:02:02,650 --> 00:02:05,215
+0,3. Nachdem wir diese
+
+46
+00:02:05,254 --> 00:02:07,850
+Embeddings generiert haben, machen wir einen
+
+47
+00:02:07,870 --> 00:02:10,435
+zusätzlichen kleinen Schritt der Mathematik,
+
+48
+00:02:10,574 --> 00:02:13,098
+etwas, das als Normalisierung bezeichnet wird. Nun, Sie
+
+49
+00:02:13,118 --> 00:02:15,663
+müssen die Normalisierung nicht wirklich so sehr verstehen.
+
+50
+00:02:15,924 --> 00:02:18,548
+Dies wird bereits für Sie in den meisten Fällen
+
+51
+00:02:18,848 --> 00:02:21,992
+von der Embedding-API, die Sie verwenden, erledigt. Dieser Normalisierungs-
+
+52
+00:02:22,013 --> 00:02:24,597
+Schritt skaliert die Größe jedes dieser
+
+53
+00:02:24,817 --> 00:02:27,420
+Vektorpaare auf 1,0. Und wenn Sie diese
+
+54
+00:02:27,441 --> 00:02:29,944
+Terminologie nicht verstehen, ist das völlig in Ordnung. Machen Sie sich nicht zu viele Gedanken.
+
+55
+00:02:30,246 --> 00:02:32,830
+Verstehen Sie einfach, dass wir eine kleine Anpassung vornehmen
+
+56
+00:02:32,889 --> 00:02:35,413
+an der tatsächlichen Größe jeder Zahl. Sobald wir
+
+57
+00:02:35,454 --> 00:02:37,978
+diese Embeddings generiert und normalisiert haben, können wir
+
+58
+00:02:38,018 --> 00:02:41,043
+sie auf einer solchen Grafik visualisieren. Also
+
+59
+00:02:41,264 --> 00:02:43,967
+auf dieser Grafik habe ich einen Einheitskreis gezeichnet, und jeder
+
+60
+00:02:44,008 --> 00:02:46,633
+unserer Punkte, die diese Embeddings darstellen, wird
+
+61
+00:02:46,652 --> 00:02:49,417
+genau auf dem Kreis liegen, da wir ihre Längen
+
+62
+00:02:49,497 --> 00:02:52,502
+auf genau eins normalisiert haben. Also haben wir den Softwaretechnik-
+
+63
+00:02:52,521 --> 00:02:55,247
+Abschnitt hier oben und hier die medizinische Forschung
+
+64
+00:02:55,347 --> 00:02:58,181
+dort drüben. Nachdem wir also diese Embeddings haben,
+
+65
+00:02:58,322 --> 00:03:00,825
+gehen wir zum nächsten Schritt über. In diesem Schritt
+
+66
+00:03:00,866 --> 00:03:03,469
+nehmen wir diese Embeddings und speichern sie in einer
+
+67
+00:03:03,490 --> 00:03:06,294
+sogenannten Vektordatenbank. Dies ist eine Datenbank,
+
+68
+00:03:06,474 --> 00:03:09,058
+die für die Speicherung, den Vergleich und die Suche
+
+69
+00:03:09,139 --> 00:03:11,703
+nach langen Zahlenlisten optimiert ist, genau
+
+70
+00:03:11,782 --> 00:03:14,366
+wie unsere Embeddings. Nun, an diesem Punkt
+
+71
+00:03:14,687 --> 00:03:17,191
+machen wir eine Pause, wir nehmen eine Auszeit, denn das
+
+72
+00:03:17,252 --> 00:03:19,794
+ist alles Vorverarbeitungsarbeit, die wir im Voraus
+
+73
+00:03:19,854 --> 00:03:22,419
+erledigt haben. An diesem Punkt sitzen wir also nur herum
+
+74
+00:03:22,659 --> 00:03:25,242
+und warten darauf, dass ein Benutzer eine Anfrage an
+
+75
+00:03:25,364 --> 00:03:28,007
+unsere Anwendung sendet. Wir stellen uns also vor, dass zu einem
+
+76
+00:03:28,046 --> 00:03:30,730
+bestimmten Zeitpunkt endlich ein Benutzer zu unserer App kommt und
+
+77
+00:03:30,771 --> 00:03:33,294
+vielleicht in einen Chatbot oder etwas Ähnliches eingibt
+
+78
+00:03:33,314 --> 00:03:35,959
+seine Frage oder seine Anfrage. Vielleicht in diesem Fall
+
+79
+00:03:36,019 --> 00:03:38,643
+ist seine Frage: Ich bin neugierig auf das Unternehmen,
+
+80
+00:03:38,943 --> 00:03:41,546
+insbesondere, was hat die Abteilung für Softwaretechnik
+
+81
+00:03:41,586 --> 00:03:44,235
+dieses Jahr gemacht? Nun, zu diesem Zeitpunkt
+
+82
+00:03:44,275 --> 00:03:47,116
+nehmen wir die Frage des Benutzers und führen sie durch dasselbe
+
+83
+00:03:47,318 --> 00:03:50,381
+imaginäre Embedding-Modell. In
+
+84
+00:03:50,420 --> 00:03:53,163
+diesem Szenario, da die Frage des Benutzers
+
+85
+00:03:53,223 --> 00:03:55,806
+spezifisch nach Softwaretechnik fragt, gebe ich ihr eine Bewertung
+
+86
+00:03:55,846 --> 00:03:58,489
+von 0,89. Und da es auch um das Unternehmen geht
+
+87
+00:03:58,549 --> 00:04:01,072
+und Softwaretechnik wieder mit dem medizinischen Bereich
+
+88
+00:04:01,092 --> 00:04:04,014
+verbunden ist, gebe ich ihm auch eine sehr geringe medizinische
+
+89
+00:04:04,235 --> 00:04:08,278
+Bewertung von 0,1. Nachdem wir also dieses Embedding haben,
+
+90
+00:04:08,318 --> 00:04:10,942
+gehen wir und durchlaufen
+
+91
+00:04:10,961 --> 00:04:13,592
+erneut diesen Normalisierungsschritt. Und
+
+92
+00:04:13,633 --> 00:04:16,177
+dann nutzen wir schließlich unsere Vektordatenbank. Wir nehmen die Anfrage des Benutzers.
+
+93
+00:04:16,197 --> 00:04:18,762
+Wir geben sie in die Vektordatenbank ein und sagen:
+
+94
+00:04:22,088 --> 00:04:24,672
+Bitte durchsuchen Sie alle Vektoren, die wir in Ihnen gespeichert haben,
+
+95
+00:04:24,711 --> 00:04:27,476
+und geben Sie uns den Vektor, der uns am nächsten
+
+96
+00:04:27,838 --> 00:04:30,341
+liegt. In unserem Fall
+
+97
+00:04:30,382 --> 00:04:33,028
+erwarte ich, Abschnitt 2 Softwaretechnik zu erhalten, weil das
+
+98
+00:04:33,108 --> 00:04:35,935
+etwa das ist, worum der Benutzer gebeten hat. Aber lassen Sie mich Ihnen genau erklären, was
+
+99
+00:04:35,975 --> 00:04:38,841
+vor sich geht. Aber lassen Sie mich Ihnen genau erklären, was
+
+100
+00:04:38,901 --> 00:04:41,487
+in der Vektordatenbank vor sich geht, die in der Lage ist,
+
+101
+00:04:41,627 --> 00:04:44,613
+uns dieses sehr eng verwandte Ergebnis zu liefern.
+
+102
+00:04:45,471 --> 00:04:47,995
+Okay, ein bisschen Mathematik hier, keine Sorge, es wird nicht
+
+103
+00:04:48,134 --> 00:04:50,937
+zu viel sein. Wenn wir also die Anfrage des Benutzers
+
+104
+00:04:50,997 --> 00:04:53,500
+nehmen und sie in diese Grafik einfügen, sehen wir sofort, dass
+
+105
+00:04:53,620 --> 00:04:56,223
+die Anfrage des Benutzers visuell einfach wirklich
+
+106
+00:04:56,324 --> 00:04:59,146
+nahe an Softwaretechnik ist. Sie und ich als Menschen
+
+107
+00:04:59,226 --> 00:05:01,810
+können diese Grafik ansehen und sagen: Oh ja, ganz klar sind diese beiden Dinge
+
+108
+00:05:01,889 --> 00:05:04,733
+sehr nah beieinander. Die Anfrage des Benutzers ist sehr ähnlich
+
+109
+00:05:04,773 --> 00:05:07,336
+wie Softwaretechnik. Wenn wir also natürlich
+
+110
+00:05:07,375 --> 00:05:10,178
+einige Chunks in der Vektordatenbank finden wollen, die mit der
+
+111
+00:05:10,218 --> 00:05:12,762
+Benutzeranfrage zusammenhängen, wäre dies derjenige, den wir wollen.
+
+112
+00:05:13,923 --> 00:05:16,665
+Aber natürlich verwenden wir Computer. Und unser Computer macht nicht
+
+113
+00:05:16,745 --> 00:05:19,309
+einfach eine Grafik wie diese und schaut sie sich dann an. Es gibt eine Berechnung, die
+
+114
+00:05:19,389 --> 00:05:21,930
+im Hintergrund läuft. Also
+
+115
+00:05:21,971 --> 00:05:24,894
+untersuchen wir genau, was diese Berechnung ist. Und
+
+116
+00:05:24,913 --> 00:05:27,476
+es ist wichtig, dass Sie sie kennen, denn schließlich, wenn Sie
+
+117
+00:05:27,516 --> 00:05:30,240
+anfangen, Vektordatenbanken zu verwenden, werden sie viel
+
+118
+00:05:30,259 --> 00:05:32,862
+Terminologie verwenden, die sich auf diese Art von Mathematik im
+
+119
+00:05:32,882 --> 00:05:35,625
+Hintergrund bezieht. Und um tatsächlich gut
+
+120
+00:05:35,644 --> 00:05:38,168
+mit der Vektordatenbank zu interagieren, müssen Sie
+
+121
+00:05:38,208 --> 00:05:40,951
+zumindest ein grundlegendes Verständnis der Mathematik haben.
+
+122
+00:05:41,130 --> 00:05:43,874
+Deshalb möchte ich, dass Sie es verstehen. Alles klar, hier ist
+
+123
+00:05:43,954 --> 00:05:46,516
+ein Blick auf die Map, die in Ihrer Vektordatenbank
+
+124
+00:05:46,576 --> 00:05:49,079
+berechnet wird. Um zu ermitteln, welche Embeddings
+
+125
+00:05:49,240 --> 00:05:51,963
+am ähnlichsten zur Anfrage des Benutzers sind, wollen wir etwas berechnen,
+
+126
+00:05:52,002 --> 00:05:54,505
+das Kosinus-Ähnlichkeit genannt wird. Das ist der
+
+127
+00:05:54,625 --> 00:05:57,369
+Kosinus des Winkels zwischen der Anfrage des Benutzers
+
+128
+00:05:57,709 --> 00:06:00,874
+und jedem der anderen in der Datenbank gespeicherten Embeddings. Also
+
+129
+00:06:00,913 --> 00:06:03,415
+wollen wir den Winkel A hier finden,
+
+130
+00:06:03,737 --> 00:06:06,300
+und den Kosinus davon nehmen, und Winkel B hier
+
+131
+00:06:06,339 --> 00:06:08,843
+und den Kosinus davon nehmen. Die Mathematik
+
+132
+00:06:08,882 --> 00:06:11,608
+dafür ist auf der rechten Seite dargestellt. Das Ergebnis
+
+133
+00:06:11,648 --> 00:06:14,232
+dieser Berechnung ist eine Zahl zwischen minus 1
+
+134
+00:06:14,351 --> 00:06:17,076
+und 1. Wenn wir ein Ergebnis nahe bei 1 erhalten,
+
+135
+00:06:17,276 --> 00:06:19,800
+wie wir es hier getan haben, bedeutet das, dass wir
+
+136
+00:06:19,821 --> 00:06:22,545
+ein Embedding gefunden haben, das der Anfrage des Benutzers sehr ähnlich ist. Ergebnisse
+
+137
+00:06:22,706 --> 00:06:25,209
+näher an minus 1 bedeuten, dass wir ein
+
+138
+00:06:25,350 --> 00:06:28,394
+Embedding gefunden haben, das überhaupt nicht ähnlich zur Anfrage des Benutzers ist.
+
+139
+00:06:28,375 --> 00:06:31,120
+In unserem Fall ist die Kosinus-Ähnlichkeit zwischen unserer Benutzeranfrage
+
+140
+00:06:31,199 --> 00:06:33,783
+und dem Softwaretechnik-Chunk 0,983,
+
+141
+00:06:34,625 --> 00:06:37,651
+was bedeutet, dass diese beiden Embeddings sehr ähnlich sind. Dies
+
+142
+00:06:37,711 --> 00:06:40,314
+ist also ein Zeichen für uns, dass wir den
+
+143
+00:06:40,475 --> 00:06:43,139
+Softwaretechnik-Text-Chunk nehmen und ihn in unsere
+
+144
+00:06:43,220 --> 00:06:46,105
+Anfrage mit der Frage des Benutzers aufnehmen möchten. Bevor wir weitermachen, eine
+
+145
+00:06:46,204 --> 00:06:48,750
+weitere schnelle Sache, die im Moment etwas verwirrend sein wird,
+
+146
+00:06:48,829 --> 00:06:51,454
+aber sehr, sehr hilfreich sein wird, wenn Sie mit Vektordatenbanken arbeiten. In
+
+147
+00:06:51,473 --> 00:06:54,059
+vieler Dokumentation von Vektordatenbanken werden Sie etwas
+
+148
+00:06:54,079 --> 00:06:56,802
+sehen, das als Kosinus-Distanz bezeichnet wird. Dies
+
+149
+00:06:56,843 --> 00:06:59,387
+ist anders als die Kosinus-Ähnlichkeit. Es
+
+150
+00:06:59,447 --> 00:07:02,713
+wird als eins minus der Kosinus-Ähnlichkeit
+
+151
+00:07:02,773 --> 00:07:05,598
+berechnet. Diese Anpassung wird oft vorgenommen,
+
+152
+00:07:05,617 --> 00:07:08,122
+einfach um uns eine leichter zu interpretierende Zahl zu geben. Mit
+
+153
+00:07:08,122 --> 00:07:11,026
+einer Kosinus-Distanz bedeuten Werte nahe null
+
+154
+00:07:11,107 --> 00:07:13,831
+eine hohe Ähnlichkeit. Und größere
+
+155
+00:07:13,870 --> 00:07:16,475
+Werte bedeuten weniger Ähnlichkeit.
+
+156
+00:07:16,516 --> 00:07:19,240
+Nochmals, dies ist etwas, das Sie sehr oft
+
+157
+00:07:19,220 --> 00:07:21,923
+in der Dokumentation von Vektordatenbanken sehen werden. Seien Sie
+
+158
+00:07:21,963 --> 00:07:24,567
+Sie sich also dessen bewusst, wenn Sie die Begriffe Kosinus-Distanz und
+
+159
+00:07:24,607 --> 00:07:27,211
+Kosinus-Ähnlichkeit sehen. Nachdem wir also einige dieser Mathematik
+
+160
+00:07:27,290 --> 00:07:29,935
+auf einer sehr hohen Ebene verstanden haben, kommen wir zurück zum Thema.
+
+161
+00:07:30,014 --> 00:07:32,658
+Nachdem wir einen Text-Chunk mit hoher Ähnlichkeit
+
+162
+00:07:32,678 --> 00:07:35,382
+zur Anfrage des Benutzers gefunden haben, nehmen wir die Anfrage des Benutzers und fügen sie
+
+163
+00:07:35,502 --> 00:07:38,146
+in unsere Anfrage ein, und den Text-Chunk, den wir gefunden haben,
+
+164
+00:07:38,185 --> 00:07:40,949
+der am relevantesten ist, und fügen diesen ebenfalls in unsere Anfrage ein. Wir
+
+165
+00:07:41,110 --> 00:07:44,093
+senden diese Anfrage dann an Claude.
+
+166
+00:07:44,134 --> 00:07:46,677
+Und das ist der gesamte Prozess im Detail.
+
+167
+00:07:46,658 --> 00:07:49,447
+Und das ist der gesamte Prozess im Detail.
+
+168
+00:07:50,168 --> 00:07:52,697
+Nachdem wir nun alles von Anfang bis Ende verstanden haben
+
+169
+00:07:52,817 --> 00:07:55,505
+mit all der dahinterstehenden Technik und sogar
+
+170
+00:07:55,547 --> 00:07:58,055
+einigen der Mathematik, wollen wir dies in einem Moment
+
+171
+00:07:58,095 --> 00:07:59,740
+in einem Notebook implementieren.

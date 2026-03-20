@@ -1,0 +1,491 @@
+1
+00:00:00,031 --> 00:00:02,536
+Dans ce module, nous allons discuter énormément
+
+2
+00:00:02,576 --> 00:00:05,142
+d'une technique appelée génération augmentée par récupération,
+
+3
+00:00:05,282 --> 00:00:07,828
+ou RAG pour faire court.
+
+4
+00:00:08,609 --> 00:00:11,435
+Dans cette vidéo en particulier, je veux vous donner une idée très solide
+
+5
+00:00:11,554 --> 00:00:14,201
+de ce qu'est le RAG. Pour vous aider à comprendre
+
+6
+00:00:14,260 --> 00:00:17,027
+le RAG, nous allons parcourir un exemple très rapide.
+
+7
+00:00:17,327 --> 00:00:20,050
+Alors, je veux que vous imaginiez que vous avez un très grand
+
+8
+00:00:20,231 --> 00:00:23,294
+document financier, comme celui que vous voyez sur la droite. Il
+
+9
+00:00:23,333 --> 00:00:25,916
+peut y avoir une quantité énorme de texte dedans. Il peut
+
+10
+00:00:25,955 --> 00:00:28,759
+y avoir entre, qui sait, cent et mille
+
+11
+00:00:28,818 --> 00:00:31,501
+pages. Et nous pourrions vouloir demander à Claude,
+
+12
+00:00:31,702 --> 00:00:34,384
+des questions très spécifiques sur des domaines très spécifiques
+
+13
+00:00:34,484 --> 00:00:37,006
+du document. Par exemple, nous pourrions vouloir poser une
+
+14
+00:00:37,067 --> 00:00:39,929
+question comme, quels sont les facteurs de risque de cette entreprise ?
+
+15
+00:00:39,969 --> 00:00:42,612
+Maintenant, vraisemblablement, ce document pourrait contenir
+
+16
+00:00:42,692 --> 00:00:45,274
+des informations pertinentes à l'intérieur. Donc nous
+
+17
+00:00:45,314 --> 00:00:47,817
+devons résoudre un problème très fondamental ici. Comment
+
+18
+00:00:47,838 --> 00:00:50,640
+pouvons-nous extraire des informations de ce document et les faire passer à Claude
+
+19
+00:00:50,979 --> 00:00:53,502
+pour qu'il puisse nous aider à répondre à notre question ? Je
+
+20
+00:00:53,542 --> 00:00:57,006
+veux vous montrer deux façons possibles de résoudre ce problème.
+
+21
+00:00:57,026 --> 00:00:59,628
+Alors, option numéro un, nous pourrions prendre tout
+
+22
+00:00:59,648 --> 00:01:02,469
+le texte de ce document et le placer directement
+
+23
+00:01:02,490 --> 00:01:05,433
+dans une invite, comme celle que vous voyez sur la droite. Donc
+
+24
+00:01:05,453 --> 00:01:08,155
+nous pourrions demander à Claude de répondre à la question d'un utilisateur, nous
+
+25
+00:01:08,174 --> 00:01:10,757
+allons ensuite insérer la question de l'utilisateur, puis prendre tout le
+
+26
+00:01:10,798 --> 00:01:13,659
+texte du document et l'insérer également dans l'invite.
+
+27
+00:01:14,719 --> 00:01:17,424
+Maintenant, ce n'est peut-être pas la meilleure solution.
+
+28
+00:01:17,944 --> 00:01:20,448
+Cela pourrait fonctionner, cela pourrait aussi ne pas fonctionner. Juste pour
+
+29
+00:01:20,468 --> 00:01:23,013
+que vous sachiez, il y a une limite stricte à la quantité de texte que nous pouvons
+
+30
+00:01:23,052 --> 00:01:25,816
+fournir à Claude. Donc si ce document est vraiment,
+
+31
+00:01:25,856 --> 00:01:28,540
+vraiment long et que nous extrayons tout le texte et que nous fournissons tout
+
+32
+00:01:28,581 --> 00:01:31,105
+le texte à Claude, nous pourrions immédiatement obtenir
+
+33
+00:01:31,144 --> 00:01:33,728
+une erreur, ce qui signifie que dès le départ, cette
+
+34
+00:01:33,769 --> 00:01:36,352
+solution ne fonctionnerait pas si notre document est vraiment,
+
+35
+00:01:36,373 --> 00:01:39,028
+vraiment long. Le deuxième problème avec cette approche
+
+36
+00:01:39,248 --> 00:01:42,153
+est que Claude devient un peu moins efficace à mesure que
+
+37
+00:01:42,194 --> 00:01:44,700
+votre invite s'allonge. Donc si vous commencez à mettre
+
+38
+00:01:44,719 --> 00:01:47,706
+une quantité énorme de texte dans une invite, Claude
+
+39
+00:01:47,725 --> 00:01:50,391
+aura plus de mal à comprendre exactement ce que
+
+40
+00:01:50,432 --> 00:01:52,998
+vous voulez et à répondre à votre question car il y a juste
+
+41
+00:01:53,097 --> 00:01:56,463
+une quantité énorme d'informations dans l'invite. Et
+
+42
+00:01:56,504 --> 00:01:59,028
+enfin, les invites plus longues coûtent plus cher
+
+43
+00:01:59,067 --> 00:02:01,572
+à traiter et prennent plus de temps à traiter.
+
+44
+00:02:02,013 --> 00:02:04,537
+Il y a donc aussi un fardeau financier et un
+
+45
+00:02:04,897 --> 00:02:07,441
+fardeau d'expérience utilisateur car ils doivent simplement attendre
+
+46
+00:02:07,460 --> 00:02:10,586
+plus longtemps pour obtenir une réponse. Donc
+
+47
+00:02:10,686 --> 00:02:13,270
+l'option numéro un pourrait fonctionner dans certains scénarios, dans
+
+48
+00:02:13,289 --> 00:02:16,414
+d'autres scénarios, elle pourrait échouer complètement. Donc
+
+49
+00:02:16,435 --> 00:02:19,748
+à ce stade, regardons l'option numéro deux. L'option
+
+50
+00:02:19,769 --> 00:02:22,373
+numéro deux est un peu plus complexe. Donc l'option
+
+51
+00:02:22,394 --> 00:02:25,018
+numéro deux comporte deux étapes distinctes. Dans l'étape
+
+52
+00:02:25,157 --> 00:02:27,701
+un, nous extrairons tout le texte du document et
+
+53
+00:02:27,782 --> 00:02:30,425
+le diviserons en petits morceaux. Ensuite,
+
+54
+00:02:30,467 --> 00:02:32,991
+chaque fois qu'un utilisateur pose une question, nous allons
+
+55
+00:02:33,031 --> 00:02:35,794
+prendre sa question et l'insérer dans l'invite comme auparavant.
+
+56
+00:02:36,295 --> 00:02:39,000
+Mais nous allons également passer par une petite étape supplémentaire. Nous allons
+
+57
+00:02:39,020 --> 00:02:41,584
+examiner attentivement la question de l'utilisateur. Et
+
+58
+00:02:41,604 --> 00:02:44,168
+nous allons trouver un morceau de texte qui semble
+
+59
+00:02:44,429 --> 00:02:47,112
+le plus pertinent pour la question de l'utilisateur.
+
+60
+00:02:47,092 --> 00:02:49,796
+Dans ce cas, si un utilisateur nous demande quels risques
+
+61
+00:02:49,877 --> 00:02:52,662
+cette entreprise encourt, et que nous avons un morceau de texte
+
+62
+00:02:52,701 --> 00:02:55,325
+ici qui semble parler des facteurs de risque, nous
+
+63
+00:02:55,346 --> 00:02:57,870
+allons alors prendre ce morceau de texte et l'inclure
+
+64
+00:02:57,930 --> 00:03:00,594
+dans l'invite. Donc
+
+65
+00:03:00,634 --> 00:03:03,218
+maintenant, nous concentrons toute l'attention de Claude sur ce
+
+66
+00:03:03,239 --> 00:03:06,144
+tout petit extrait du document financier global.
+
+67
+00:03:06,584 --> 00:03:09,108
+Et espérons que Claude pourra faire un bien meilleur travail pour répondre
+
+68
+00:03:09,128 --> 00:03:11,832
+à la question de l'utilisateur que lorsque nous avions simplement mis
+
+69
+00:03:11,853 --> 00:03:14,417
+tout le texte du document dans l'invite.
+
+70
+00:03:15,781 --> 00:03:18,746
+Donc, l'option numéro deux présente un ensemble distinct d'avantages
+
+71
+00:03:18,885 --> 00:03:21,409
+et d'inconvénients. Les avantages sont que
+
+72
+00:03:21,509 --> 00:03:25,116
+Claude peut se concentrer uniquement sur le contenu pertinent. Deuxièmement,
+
+73
+00:03:25,477 --> 00:03:28,040
+cela peut être étendu à des documents très, très longs
+
+74
+00:03:28,100 --> 00:03:30,645
+avec un nombre énorme de pages. Et cela
+
+75
+00:03:30,685 --> 00:03:33,209
+fonctionne également si nous avons plusieurs documents. Nous pouvons
+
+76
+00:03:33,248 --> 00:03:35,993
+prendre tous ces différents documents, les diviser tous en morceaux,
+
+77
+00:03:36,153 --> 00:03:38,677
+et ensuite une fois de plus, n'inclure que les morceaux pertinents
+
+78
+00:03:38,698 --> 00:03:41,556
+pour la question de l'utilisateur dans une invite. Cette
+
+79
+00:03:41,597 --> 00:03:44,580
+technique conduit également généralement à des invites beaucoup plus petites, ce qui
+
+80
+00:03:44,661 --> 00:03:47,264
+signifie qu'il faudra moins de temps pour s'exécuter et que cela
+
+81
+00:03:47,284 --> 00:03:49,907
+nous coûtera beaucoup moins cher. Mais il y a
+
+82
+00:03:50,008 --> 00:03:53,293
+aussi de gros inconvénients à cette approche. Premièrement,
+
+83
+00:03:53,413 --> 00:03:56,116
+il y a naturellement beaucoup plus de complexité.
+
+84
+00:03:56,637 --> 00:03:59,259
+Cela nécessite une étape de prétraitement, où nous extrayons tout
+
+85
+00:03:59,300 --> 00:04:02,084
+le texte du document et le divisons en
+
+86
+00:04:02,123 --> 00:04:04,955
+morceaux. Nous devons également trouver un moyen
+
+87
+00:04:05,116 --> 00:04:08,122
+de rechercher dans tous ces morceaux pour trouver ceux qui sont les plus pertinents
+
+88
+00:04:08,263 --> 00:04:10,788
+pour la question de l'utilisateur, et nous devons même définir
+
+89
+00:04:10,829 --> 00:04:13,394
+ce que signifie être pertinent pour la question de l'utilisateur.
+
+90
+00:04:14,056 --> 00:04:16,620
+Lorsque nous trouvons des morceaux pertinents et les incluons dans
+
+91
+00:04:16,661 --> 00:04:19,166
+l'invite, il n'y a vraiment aucune garantie qu'ils contiendront
+
+92
+00:04:19,206 --> 00:04:22,153
+tout le contexte dont Claude a besoin pour réellement répondre
+
+93
+00:04:22,192 --> 00:04:24,819
+à la question. Si l'utilisateur demande quels risques cette
+
+94
+00:04:24,880 --> 00:04:27,569
+entreprise encourt et que l'on n'inclut que la section des facteurs
+
+95
+00:04:27,608 --> 00:04:30,358
+de risque, cela pourrait inclure une autre zone importante
+
+96
+00:04:30,418 --> 00:04:33,146
+du document, peut-être les perspectives stratégiques, où certains
+
+97
+00:04:33,185 --> 00:04:35,884
+de ces risques sont abordés d'une manière ou d'une autre. Et
+
+98
+00:04:35,904 --> 00:04:38,487
+enfin, il existe de nombreuses façons différentes de diviser
+
+99
+00:04:38,507 --> 00:04:41,012
+le texte. Nous pourrions donc simplement prendre tout le texte
+
+100
+00:04:41,052 --> 00:04:43,814
+du document et le diviser en portions égales.
+
+101
+00:04:44,495 --> 00:04:47,019
+Ou nous pourrions parcourir le document et trouver tous
+
+102
+00:04:47,038 --> 00:04:49,541
+ces différents en-têtes et dire que pour chaque en-tête,
+
+103
+00:04:49,581 --> 00:04:52,505
+nous allons créer un nouveau morceau. Nous pourrions donc avoir le morceau un et
+
+104
+00:04:52,545 --> 00:04:55,490
+ensuite deux et ensuite trois quelque part plus bas. Il
+
+105
+00:04:55,550 --> 00:04:58,213
+existe de nombreuses façons différentes de définir ce qu'est un morceau.
+
+106
+00:04:58,814 --> 00:05:01,416
+Et donc nous devons faire un peu d'évaluation et décider
+
+107
+00:05:01,437 --> 00:05:05,201
+quelle technique est la meilleure pour notre application particulière.
+
+108
+00:05:05,502 --> 00:05:08,666
+Alors, comme vous l'avez peut-être deviné, l'option numéro deux est
+
+109
+00:05:08,706 --> 00:05:12,033
+le RAG. C'est la génération augmentée par récupération. Comme
+
+110
+00:05:12,072 --> 00:05:14,677
+nous venons de le discuter, le RAG a de nombreux grands
+
+111
+00:05:14,776 --> 00:05:17,562
+avantages et de nombreux grands inconvénients également. Il y a
+
+112
+00:05:17,581 --> 00:05:20,206
+beaucoup de défis techniques autour. Cela nécessite
+
+113
+00:05:20,225 --> 00:05:22,850
+une étape de prétraitement. Nous devons également trouver un
+
+114
+00:05:22,870 --> 00:05:25,375
+type de mécanisme de recherche pour trouver ces morceaux pertinents.
+
+115
+00:05:25,774 --> 00:05:28,360
+Nous devons diviser les documents en morceaux. Dans l'ensemble, il y a simplement
+
+116
+00:05:28,379 --> 00:05:31,425
+beaucoup plus de travail qu'avec l'option numéro un. Donc
+
+117
+00:05:31,466 --> 00:05:34,451
+chaque fois que nous envisageons de mettre en œuvre le RAG dans une application,
+
+118
+00:05:34,752 --> 00:05:37,336
+nous devons vraiment analyser toutes ces différentes étapes et déterminer
+
+119
+00:05:37,396 --> 00:05:40,101
+si c'est approprié ou non pour notre cas d'utilisation particulier.
+
+120
+00:05:41,324 --> 00:05:43,928
+Bien, nous avons donc une compréhension très, très générale
+
+121
+00:05:44,029 --> 00:05:46,714
+de ce qu'est le RAG. Commençons à
+
+122
+00:05:46,735 --> 00:05:49,459
+examiner la mise en œuvre réelle de ce processus
+
+123
+00:05:49,800 --> 00:05:50,562
+dans un instant.

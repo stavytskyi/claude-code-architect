@@ -1,0 +1,359 @@
+1
+00:00:00,031 --> 00:00:02,552
+Terminamos nosso projeto, mas antes de prosseguir, quero
+
+2
+00:00:02,573 --> 00:00:05,176
+fazer um rápido resumo das três primitivas de servidor
+
+3
+00:00:05,195 --> 00:00:07,937
+que aprendemos. Ferramentas, recursos e prompts.
+
+4
+00:00:08,579 --> 00:00:11,141
+Em particular, quero destacar algo interessante sobre cada uma
+
+5
+00:00:11,180 --> 00:00:14,064
+delas. Nomeadamente, que parte de um aplicativo é realmente
+
+6
+00:00:14,144 --> 00:00:16,666
+responsável por executar cada uma? Em outras palavras, em
+
+7
+00:00:16,725 --> 00:00:19,228
+um aplicativo típico, quem está realmente executando cada
+
+8
+00:00:19,248 --> 00:00:21,850
+uma dessas coisas e quem se beneficia delas? Bem,
+
+9
+00:00:22,010 --> 00:00:25,114
+diríamos que as ferramentas são controladas pelo modelo. Isso
+
+10
+00:00:25,173 --> 00:00:27,716
+significa que o Claude sozinho é realmente responsável por
+
+11
+00:00:27,775 --> 00:00:30,939
+decidir quando executar uma determinada ferramenta. Recursos
+
+12
+00:00:30,978 --> 00:00:33,642
+são controlados pelo aplicativo. Em outras palavras, algum código
+
+13
+00:00:33,661 --> 00:00:36,326
+executando dentro do seu aplicativo decidirá que
+
+14
+00:00:36,345 --> 00:00:38,969
+precisa de alguns dados fornecidos por um recurso. Será
+
+15
+00:00:38,988 --> 00:00:41,893
+o código do seu aplicativo que decidirá executar um recurso
+
+16
+00:00:42,472 --> 00:00:45,076
+e usar os dados retornados de alguma forma, talvez por
+
+17
+00:00:45,197 --> 00:00:48,140
+usar esses dados na interface do usuário ou algo assim. Em
+
+18
+00:00:48,179 --> 00:00:50,682
+nosso caso, buscamos um recurso e depois usamos
+
+19
+00:00:50,723 --> 00:00:53,406
+esses dados dentro da interface do usuário para fornecer uma lista de sugestões
+
+20
+00:00:53,506 --> 00:00:56,216
+de preenchimento automático. Também buscamos um recurso
+
+21
+00:00:56,517 --> 00:01:00,091
+para aumentar um prompt. Ambas essas coisas foram realmente código relacionado ao aplicativo
+
+22
+00:01:00,213 --> 00:01:02,722
+que foi criado por você e por mim para
+
+23
+00:01:02,783 --> 00:01:05,540
+montar. E finalmente, os prompts
+
+24
+00:01:05,659 --> 00:01:08,403
+são realmente controlados pelo usuário. Assim, um usuário decide
+
+25
+00:01:08,424 --> 00:01:11,168
+quando um prompt será executado. Um usuário pode
+
+26
+00:01:11,289 --> 00:01:13,914
+iniciar a invocação de um prompt clicando em algum elemento da interface do usuário,
+
+27
+00:01:13,993 --> 00:01:16,518
+como um botão ou uma opção de menu,
+
+28
+00:01:16,959 --> 00:01:19,483
+ou eles podem fazer uso de um comando de barra, que é o que nós
+
+29
+00:01:19,522 --> 00:01:22,027
+fizemos. A razão pela qual destaco o que controla cada
+
+30
+00:01:22,046 --> 00:01:24,932
+uma delas é para dar uma ideia do seu propósito.
+
+31
+00:01:24,912 --> 00:01:27,474
+Portanto, se você precisar adicionar funcionalidades ao
+
+32
+00:01:27,575 --> 00:01:30,299
+Claude, você provavelmente vai querer considerar
+
+33
+00:01:30,478 --> 00:01:33,343
+implementar algumas ferramentas dentro do seu servidor MCP ou
+
+34
+00:01:33,483 --> 00:01:36,025
+consumir ferramentas de algum servidor através
+
+35
+00:01:36,066 --> 00:01:38,688
+do seu cliente MCP. Se você algum dia
+
+36
+00:01:38,748 --> 00:01:41,352
+quiser obter dados para o seu aplicativo para fins de exibição
+
+37
+00:01:41,412 --> 00:01:43,956
+de conteúdo na interface do usuário ou algo semelhante, então você
+
+38
+00:01:43,995 --> 00:01:46,679
+provavelmente vai querer usar um recurso. E se você algum dia
+
+39
+00:01:46,879 --> 00:01:49,563
+quiser implementar algum tipo de fluxo de trabalho pré-definido, você
+
+40
+00:01:49,623 --> 00:01:52,272
+provavelmente vai querer considerar os prompts. Agora
+
+41
+00:01:52,293 --> 00:01:55,102
+você pode ver exemplos de todas essas ideias dentro
+
+42
+00:01:55,182 --> 00:01:57,689
+da interface oficial do Claude em
+
+43
+00:01:57,790 --> 00:02:00,299
+Claude.ai. Então, aqui está como está atualmente
+
+44
+00:02:00,338 --> 00:02:02,841
+para mim. Você notará que abaixo do
+
+45
+00:02:03,001 --> 00:02:05,745
+principal campo de entrada de chat estão alguns botões aqui. Se
+
+46
+00:02:05,864 --> 00:02:08,487
+eu clicar em um, e depois clicar em um desses
+
+47
+00:02:08,527 --> 00:02:11,131
+exemplos, você verá que eu mergulhei imediatamente
+
+48
+00:02:11,151 --> 00:02:14,174
+em um chat. Então, esta foi uma ação controlada pelo usuário.
+
+49
+00:02:14,213 --> 00:02:16,917
+Eu, como usuário, decidi iniciar
+
+50
+00:02:16,977 --> 00:02:19,479
+este fluxo de trabalho em particular, e estou usando um
+
+51
+00:02:19,539 --> 00:02:22,043
+prompt que provavelmente já foi escrito com antecedência
+
+52
+00:02:22,362 --> 00:02:24,985
+e provavelmente foi otimizado de alguma forma. Então,
+
+53
+00:02:25,006 --> 00:02:27,568
+para implementar essa lista de botões ali, provavelmente montaríamos
+
+54
+00:02:27,588 --> 00:02:30,512
+uma série de prompts diferentes dentro de um servidor MCP
+
+55
+00:02:30,551 --> 00:02:33,637
+. Da mesma forma, se eu voltar e
+
+56
+00:02:33,697 --> 00:02:36,562
+talvez clicar nesta pequena aba aqui, no botão mais,
+
+57
+00:02:36,582 --> 00:02:39,087
+você notará que tenho um botão Adicionar do Google Drive.
+
+58
+00:02:39,508 --> 00:02:42,054
+Agora, não vou clicar nele porque ele mostrará alguns dos meus documentos internos.
+
+59
+00:02:42,093 --> 00:02:44,800
+Mas se eu clicar naquele botão, verei alguns
+
+60
+00:02:44,860 --> 00:02:48,447
+documentos que posso adicionar a este chat como contexto.
+
+61
+00:02:48,628 --> 00:02:51,174
+Saber quais documentos exibir naquela lista,
+
+62
+00:02:51,435 --> 00:02:53,960
+e então quando eu clicar em um, injetar automaticamente seu conteúdo
+
+63
+00:02:54,241 --> 00:02:56,825
+no contexto deste chat, tudo isso é
+
+64
+00:02:56,866 --> 00:02:59,551
+código relacionado ao aplicativo. Portanto, é exclusivamente
+
+65
+00:02:59,592 --> 00:03:02,236
+o aplicativo que precisa conhecer a lista de documentos
+
+66
+00:03:02,277 --> 00:03:04,842
+a serem exibidos aqui. E isso é, novamente, especificamente
+
+67
+00:03:04,883 --> 00:03:07,508
+elementos relacionados à interface do usuário. Portanto, para implementar
+
+68
+00:03:07,548 --> 00:03:10,173
+essa listagem de documentos do Google Drive, eu
+
+69
+00:03:10,193 --> 00:03:12,818
+provavelmente consideraria implementar um recurso dentro
+
+70
+00:03:12,837 --> 00:03:15,402
+de um servidor MCP. E então, finalmente, se eu
+
+71
+00:03:15,483 --> 00:03:18,087
+digitar uma mensagem neste chat como,
+
+72
+00:03:18,587 --> 00:03:21,133
+"qual é 3 ao quadrado?" Use JavaScript para calcular o valor
+
+73
+00:03:21,353 --> 00:03:24,158
+e envie, eu claramente espero que o Claude
+
+74
+00:03:24,199 --> 00:03:26,723
+execute de alguma forma algum código JavaScript, o que seria
+
+75
+00:03:26,984 --> 00:03:29,639
+provavelmente feito através do uso de uma ferramenta. Neste
+
+76
+00:03:29,680 --> 00:03:32,949
+caso, a decisão de usar uma ferramenta foi 100% controlada pelo modelo.
+
+77
+00:03:32,989 --> 00:03:35,575
+É o modelo que decidiu usar alguma
+
+78
+00:03:35,616 --> 00:03:38,403
+execução de ferramenta JavaScript. Para implementar algo
+
+79
+00:03:38,424 --> 00:03:41,312
+assim dentro de um servidor MCP, provavelmente
+
+80
+00:03:41,372 --> 00:03:43,998
+consideraríamos, você adivinhou, fornecer uma ferramenta.
+
+81
+00:03:45,058 --> 00:03:47,622
+Então, no total, essas são nossas três diferentes primitivas de servidor.
+
+82
+00:03:47,662 --> 00:03:50,165
+E cada uma delas é realmente destinada a
+
+83
+00:03:50,186 --> 00:03:53,129
+ser usada por uma parte diferente da sua aplicação geral.
+
+84
+00:03:53,590 --> 00:03:56,213
+Então temos ferramentas que geralmente servirão ao seu modelo,
+
+85
+00:03:56,754 --> 00:03:59,437
+recursos, que geralmente servirão ao seu aplicativo,
+
+86
+00:03:59,457 --> 00:04:02,602
+e prompts que servirão aos seus usuários. E
+
+87
+00:04:02,622 --> 00:04:05,286
+mais uma vez, estas são diretrizes de alto nível. E a única razão
+
+88
+00:04:05,346 --> 00:04:07,889
+pela qual as mencionei é para dar uma ideia de quando
+
+89
+00:04:07,930 --> 00:04:10,652
+você deve usar cada uma dessas primitivas, dependendo do que
+
+90
+00:04:10,712 --> 00:04:11,995
+você está tentando montar.

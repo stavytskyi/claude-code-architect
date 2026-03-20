@@ -1,0 +1,63 @@
+1
+00:00:00,031 --> 00:00:02,573
+En este módulo, echaremos un vistazo a dos aplicaciones
+
+2
+00:00:02,593 --> 00:00:05,096
+que han sido creadas y desplegadas por Anthropic. Son
+
+3
+00:00:05,155 --> 00:00:07,698
+Claude code y computer use. Claude
+
+4
+00:00:07,738 --> 00:00:10,320
+code es un asistente de codificación basado en terminal. Te voy a ayudar
+
+5
+00:00:10,361 --> 00:00:12,903
+a pasar por el proceso de configuración y luego usaremos Claude code
+
+6
+00:00:13,003 --> 00:00:15,544
+en un proyecto de muestra muy pequeño para entender exactamente
+
+7
+00:00:15,585 --> 00:00:18,367
+cómo funciona. Después de eso, echaremos un vistazo a computer
+
+8
+00:00:18,388 --> 00:00:21,390
+use. Computer use es un conjunto de herramientas que amplía
+
+9
+00:00:21,451 --> 00:00:24,013
+drásticamente las capacidades de Claude. Tanto Claude code
+
+10
+00:00:24,152 --> 00:00:27,015
+como computer use son extremadamente útiles por sí solos, pero
+
+11
+00:00:27,036 --> 00:00:29,579
+hay otra razón por la que los vamos a discutir. Verás,
+
+12
+00:00:29,739 --> 00:00:32,774
+Claude code y computer use son ejemplos perfectos de agentes.
+
+13
+00:00:33,176 --> 00:00:36,030
+Y una vez que entendamos cómo funcionan, estaremos mucho mejor preparados
+
+14
+00:00:36,091 --> 00:00:38,944
+para entender qué son los agentes y cómo construir un agente
+
+15
+00:00:38,984 --> 00:00:41,496
+efectivo. Así que vamos a pasar por el proceso de configuración
+
+16
+00:00:41,597 --> 00:00:43,284
+de Claude code en el siguiente video.

@@ -1,0 +1,399 @@
+1
+00:00:00,031 --> 00:00:02,754
+O próximo fluxo de trabalho que vamos analisar vai parecer
+
+2
+00:00:02,774 --> 00:00:05,317
+um pouco óbvio e simples, mas acredite,
+
+3
+00:00:05,397 --> 00:00:08,242
+este acaba sendo um dos fluxos de trabalho mais úteis,
+
+4
+00:00:08,461 --> 00:00:10,965
+especificamente em uma situação particular em que você vai
+
+5
+00:00:10,986 --> 00:00:13,890
+se deparar com muita frequência. Então, vamos lá. Vamos
+
+6
+00:00:13,910 --> 00:00:16,432
+mudar um pouco nossa aplicação mais uma vez. Vamos
+
+7
+00:00:16,513 --> 00:00:19,637
+imaginar que estamos construindo uma ferramenta de marketing de mídia social. Os usuários
+
+8
+00:00:19,678 --> 00:00:22,240
+serão solicitados a inserir um tópico para quando suas contas
+
+9
+00:00:22,280 --> 00:00:25,245
+de mídia social, o foco de suas contas.
+
+10
+00:00:25,225 --> 00:00:27,908
+Então, o objetivo da nossa aplicação é gerar
+
+11
+00:00:27,948 --> 00:00:30,530
+e postar alguns vídeos em suas contas. Então,
+
+12
+00:00:30,710 --> 00:00:33,334
+aqui está como poderíamos implementar isso. Nós
+
+13
+00:00:33,374 --> 00:00:36,076
+não precisamos de um agente sofisticado com um monte de ferramentas
+
+14
+00:00:36,118 --> 00:00:38,881
+sofisticadas para implementar isso. Podemos construir um fluxo de trabalho
+
+15
+00:00:39,161 --> 00:00:41,904
+que passará por uma série de etapas predefinidas, uma
+
+16
+00:00:41,944 --> 00:00:44,767
+a uma. Então, na etapa um, podemos pegar qualquer
+
+17
+00:00:44,868 --> 00:00:47,530
+tópico que o usuário inseriu naquele formulário e fazer uma busca
+
+18
+00:00:47,591 --> 00:00:50,118
+por tópicos em alta no Twitter. Nós
+
+19
+00:00:50,158 --> 00:00:52,783
+poderíamos então pegar a lista de tópicos e alimentá-los
+
+20
+00:00:52,823 --> 00:00:55,707
+para o Claude e pedir ao Claude para selecionar o tópico mais interessante.
+
+21
+00:00:56,628 --> 00:00:59,533
+Então, poderíamos fazer uma solicitação de acompanhamento ao Claude, pedindo para fazer uma pesquisa
+
+22
+00:00:59,694 --> 00:01:02,219
+na web sobre o tópico. Então, uma vez que a pesquisa
+
+23
+00:01:02,279 --> 00:01:04,903
+esteja completa, poderíamos pedir ao Claude para escrever um roteiro para um vídeo
+
+24
+00:01:04,983 --> 00:01:07,688
+de formato curto. Uma vez que tenhamos o roteiro, poderíamos usar
+
+25
+00:01:07,707 --> 00:01:10,552
+um avatar de IA e algum programa de texto para fala
+
+26
+00:01:10,772 --> 00:01:13,317
+para criar um vídeo real e, finalmente, postar esse vídeo
+
+27
+00:01:13,418 --> 00:01:15,981
+nas redes sociais. Este é um exemplo de um
+
+28
+00:01:16,141 --> 00:01:18,786
+fluxo de trabalho de encadeamento. Em um fluxo de trabalho de encadeamento, pegamos
+
+29
+00:01:18,885 --> 00:01:21,769
+uma grande tarefa, que era inicialmente gerar
+
+30
+00:01:21,810 --> 00:01:24,433
+alguns vídeos e postá-los nas redes sociais, e a dividimos
+
+31
+00:01:24,534 --> 00:01:27,257
+em uma série de etapas distintas. Em nosso caso,
+
+32
+00:01:27,457 --> 00:01:29,981
+as subtarefas foram as chamadas individuais que enviamos ao
+
+33
+00:01:30,022 --> 00:01:32,626
+Claude. Poderíamos ter tentado realizar todas essas três
+
+34
+00:01:32,686 --> 00:01:35,269
+tarefas dentro de uma única chamada ao Claude. Então,
+
+35
+00:01:35,290 --> 00:01:38,093
+poderíamos ter apenas alimentado uma lista de tópicos ao Claude, pedindo
+
+36
+00:01:38,134 --> 00:01:40,817
+para selecionar o tópico mais interessante e pesquisar
+
+37
+00:01:40,858 --> 00:01:43,781
+o tópico e escrever um roteiro dentro de um único prompt.
+
+38
+00:01:43,762 --> 00:01:46,325
+Mas, dividindo isso em três chamadas separadas,
+
+39
+00:01:46,566 --> 00:01:49,150
+permitimos que o Claude se concentre em apenas uma tarefa individual
+
+40
+00:01:49,269 --> 00:01:51,995
+por vez. Agora, como eu disse, isso provavelmente
+
+41
+00:01:52,034 --> 00:01:54,718
+parece um fluxo de trabalho um tanto simples e óbvio,
+
+42
+00:01:55,039 --> 00:01:57,804
+talvez nem valha a pena discutir porque pode ser algo que você já
+
+43
+00:01:57,903 --> 00:02:00,548
+implementou no passado. Mas há uma razão muito
+
+44
+00:02:00,608 --> 00:02:03,132
+particular pela qual eu destaco este fluxo de trabalho em particular
+
+45
+00:02:03,432 --> 00:02:06,156
+porque ele acaba sendo um dos fluxos de trabalho mais importantes
+
+46
+00:02:06,176 --> 00:02:08,719
+para entender para obter resultados de qualidade
+
+47
+00:02:08,759 --> 00:02:11,484
+do Claude de forma consistente ao usar prompts
+
+48
+00:02:11,625 --> 00:02:14,269
+relativamente grandes. Então, deixe-me mostrar um pequeno cenário.
+
+49
+00:02:14,669 --> 00:02:17,213
+Você pode não ter encontrado isso antes, mas eu
+
+50
+00:02:17,253 --> 00:02:20,198
+posso garantir quase que você o encontrará em algum momento. Vamos
+
+51
+00:02:20,239 --> 00:02:22,842
+imaginar que você está usando o Claude para escrever um artigo sobre
+
+52
+00:02:22,902 --> 00:02:25,507
+um determinado tópico. Você pode inicialmente apenas enviar
+
+53
+00:02:25,586 --> 00:02:28,372
+um prompt muito simples ao Claude e pedir para ele escrever um artigo,
+
+54
+00:02:28,711 --> 00:02:31,516
+e então você pode receber alguns resultados, e embora possa ser ok,
+
+55
+00:02:31,676 --> 00:02:34,221
+pode haver alguns aspectos que você não gosta.
+
+56
+00:02:34,200 --> 00:02:36,764
+Então, você pode inicialmente notar que o Claude pode mencionar o
+
+57
+00:02:36,805 --> 00:02:39,449
+fato de que é uma IA escrevendo o artigo, o que você
+
+58
+00:02:39,550 --> 00:02:42,114
+provavelmente não quer. Pode fazer uso excessivo de
+
+59
+00:02:42,174 --> 00:02:44,798
+emojis, o que você pode não querer. E pode usar uma linguagem
+
+60
+00:02:44,818 --> 00:02:47,362
+um pouco clichê em todos os lugares, o que, novamente,
+
+61
+00:02:47,402 --> 00:02:49,907
+você pode não querer. E assim, ao longo do tempo, à medida que você
+
+62
+00:02:49,926 --> 00:02:52,450
+começa a desenvolver este prompt, você pode eventualmente configurar
+
+63
+00:02:52,510 --> 00:02:55,195
+uma longa lista de coisas que você diz ao Claude
+
+64
+00:02:55,235 --> 00:02:57,938
+para simplesmente não fazer. Mas inevitavelmente, o Claude
+
+65
+00:02:57,979 --> 00:03:01,163
+pode, eventualmente, não importa quantas vezes você repita esses itens, o Claude
+
+66
+00:03:01,223 --> 00:03:03,906
+pode retornar uma resposta que parece sempre
+
+67
+00:03:03,985 --> 00:03:06,487
+usar emojis, mencionar o fato de ter
+
+68
+00:03:06,528 --> 00:03:09,151
+sido escrito por uma IA, e simplesmente ter
+
+69
+00:03:09,211 --> 00:03:11,774
+um tom um tanto constrangedor e não profissional.
+
+70
+00:03:12,155 --> 00:03:14,776
+E o Claude pode persistir em escrever um artigo assim, não
+
+71
+00:03:14,796 --> 00:03:17,460
+importa quantas vezes você repita essas restrições ou coisas
+
+72
+00:03:17,500 --> 00:03:20,022
+que o Claude não deve fazer. Então, para resolver esse
+
+73
+00:03:20,062 --> 00:03:23,066
+problema, você pode usar um fluxo de trabalho de encadeamento de prompts muito simples.
+
+74
+00:03:23,486 --> 00:03:26,210
+É o que você poderia fazer. Você pode enviar aquele prompt longo inicial
+
+75
+00:03:26,250 --> 00:03:28,813
+que tem todas essas restrições e então apenas
+
+76
+00:03:28,954 --> 00:03:32,098
+aceitar que você receberá um artigo inicial que não
+
+77
+00:03:32,158 --> 00:03:34,741
+corresponde ao que você procura. O Claude pode
+
+78
+00:03:34,782 --> 00:03:37,325
+inevitavelmente decidir violar algumas das diferentes restrições que
+
+79
+00:03:37,346 --> 00:03:39,889
+você definiu. Para corrigir esses problemas, você pode
+
+80
+00:03:39,909 --> 00:03:42,993
+fazer uma solicitação de acompanhamento de volta ao Claude, fornecendo
+
+81
+00:03:43,033 --> 00:03:46,018
+o artigo que o Claude acabou de escrever. E embaixo
+
+82
+00:03:46,038 --> 00:03:48,581
+do artigo, você pode pedir ao Claude para reescrever o artigo de alguma
+
+83
+00:03:48,622 --> 00:03:51,467
+forma específica. Então, você pode dizer, encontre qualquer local
+
+84
+00:03:51,627 --> 00:03:54,290
+onde o autor se identifica como uma IA e remova
+
+85
+00:03:54,330 --> 00:03:57,155
+essa menção, encontre e remova todos os emojis, e
+
+86
+00:03:57,194 --> 00:03:59,799
+então escreva o texto da maneira que um redator técnico profissional
+
+87
+00:03:59,838 --> 00:04:02,582
+faria. Ao usar este fluxo de trabalho de encadeamento e dividir
+
+88
+00:04:02,623 --> 00:04:05,127
+a tarefa em várias etapas, você permite que o Claude
+
+89
+00:04:05,167 --> 00:04:07,811
+se concentre muito mais em cada tarefa individual
+
+90
+00:04:07,912 --> 00:04:10,695
+apresentada a ele. Então, mesmo que não atenda
+
+91
+00:04:10,756 --> 00:04:13,439
+a todos os requisitos que você colocou no prompt longo
+
+92
+00:04:13,479 --> 00:04:16,083
+originalmente, o prompt de acompanhamento permite que o Claude se concentre
+
+93
+00:04:16,223 --> 00:04:18,747
+apenas nas restrições que você realmente se importa, e
+
+94
+00:04:18,786 --> 00:04:21,329
+esperançosamente reescreverá o artigo em um estilo que você está
+
+95
+00:04:21,370 --> 00:04:24,012
+realmente procurando. Então, mais uma vez, embora o encadeamento de prompts
+
+96
+00:04:24,033 --> 00:04:26,916
+pareça algo um tanto óbvio e simples, isso
+
+97
+00:04:27,057 --> 00:04:29,579
+acaba sendo algo que você usará com bastante frequência,
+
+98
+00:04:29,980 --> 00:04:32,483
+sempre que tiver uma tarefa para o Claude com muitas restrições,
+
+99
+00:04:32,783 --> 00:04:35,387
+e o Claude não parecer estar sempre seguindo essas restrições tanto
+
+100
+00:04:35,468 --> 00:04:36,649
+quanto você esperaria.

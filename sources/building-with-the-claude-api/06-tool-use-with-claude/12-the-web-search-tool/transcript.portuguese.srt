@@ -1,0 +1,607 @@
+1
+00:00:00,031 --> 00:00:02,595
+Existe outra ferramenta integrada diretamente no Claude
+
+2
+00:00:02,734 --> 00:00:05,238
+chamada ferramenta de pesquisa na web. Como o nome
+
+3
+00:00:05,278 --> 00:00:07,923
+sugere, esta ferramenta permite que o Claude pesquise na web
+
+4
+00:00:08,183 --> 00:00:10,707
+informações atualizadas ou especializadas para responder
+
+5
+00:00:10,727 --> 00:00:13,371
+à pergunta de um usuário. Por exemplo, se perguntarmos sobre
+
+6
+00:00:13,471 --> 00:00:16,295
+eventos atuais em computação quântica, o Claude pode decidir
+
+7
+00:00:16,335 --> 00:00:19,361
+usar esta ferramenta para encontrar alguns artigos atualizados relacionados
+
+8
+00:00:19,400 --> 00:00:21,925
+à computação quântica e, em seguida, usar esse conteúdo para
+
+9
+00:00:21,984 --> 00:00:24,708
+formular uma resposta. Ao contrário da ferramenta de editor de texto,
+
+10
+00:00:24,768 --> 00:00:27,632
+não precisamos fornecer uma implementação
+
+11
+00:00:27,792 --> 00:00:30,678
+para realmente executar a pesquisa. A pesquisa é feita inteiramente
+
+12
+00:00:30,737 --> 00:00:33,301
+pelo Claude, e isso torna esta ferramenta realmente fácil
+
+13
+00:00:33,362 --> 00:00:35,945
+de executar e usar. Vamos escrever um código para
+
+14
+00:00:36,006 --> 00:00:38,570
+entender como esta ferramenta funciona. Estou de volta a um
+
+15
+00:00:38,630 --> 00:00:41,514
+notebook. Criei um novo chamado 006 web
+
+16
+00:00:41,554 --> 00:00:44,317
+search. E tenho uma célula aqui embaixo com algum código típico
+
+17
+00:00:44,398 --> 00:00:47,302
+para executar uma solicitação ao Claude. Na
+
+18
+00:00:47,323 --> 00:00:50,186
+célula logo acima, vou criar uma nova variável chamada
+
+19
+00:00:50,546 --> 00:00:53,073
+web search schema. Este é
+
+20
+00:00:53,112 --> 00:00:55,758
+o esquema que vamos criar e que vamos incluir
+
+21
+00:00:55,798 --> 00:00:58,362
+em nossa solicitação ao Claude, e vamos listá-lo
+
+22
+00:00:58,402 --> 00:01:01,206
+como uma ferramenta. Este esquema permitirá
+
+23
+00:01:01,246 --> 00:01:04,010
+a funcionalidade de pesquisa na web. Assim como a ferramenta de editor de texto,
+
+24
+00:01:04,070 --> 00:01:06,655
+temos que fornecer este esquema muito pequeno que
+
+25
+00:01:06,674 --> 00:01:09,399
+nos bastidores será expandido para um esquema muito maior.
+
+26
+00:01:09,438 --> 00:01:12,082
+Vamos adicionar alguns campos aqui,
+
+27
+00:01:12,444 --> 00:01:15,048
+em particular um tipo com
+
+28
+00:01:15,427 --> 00:01:20,376
+web search_2025-03-05
+
+29
+00:01:21,334 --> 00:01:24,597
+um nome de web_search,
+
+30
+00:01:24,698 --> 00:01:27,260
+um número máximo de usos de cinco, e
+
+31
+00:01:27,301 --> 00:01:29,864
+é isso por enquanto. Agora, o número máximo de usos é
+
+32
+00:01:29,903 --> 00:01:32,447
+o número de vezes que o Claude pode realizar uma pesquisa.
+
+33
+00:01:32,927 --> 00:01:35,909
+Uma única pesquisa pode retornar vários resultados de pesquisa diferentes, mas
+
+34
+00:01:35,950 --> 00:01:38,453
+dependendo do conteúdo desses resultados de pesquisa, o Claude
+
+35
+00:01:38,492 --> 00:01:41,016
+pode decidir fazer uma pesquisa de acompanhamento. Este
+
+36
+00:01:41,055 --> 00:01:43,718
+processo pode se repetir várias vezes, então estamos limitando o número
+
+37
+00:01:43,778 --> 00:01:46,802
+de vezes que o Claude pode pesquisar no total a apenas cinco.
+
+38
+00:01:47,591 --> 00:01:50,176
+Vou descer aqui depois de executar
+
+39
+00:01:50,215 --> 00:01:53,040
+essa célula. E vou perguntar ao Claude qual é
+
+40
+00:01:53,100 --> 00:01:55,864
+o melhor exercício para ganhar
+
+41
+00:01:56,126 --> 00:01:58,769
+músculo na perna. E vou adicionar
+
+42
+00:01:58,790 --> 00:02:01,353
+o esquema que acabamos de
+
+43
+00:02:01,394 --> 00:02:04,920
+montar. Então, web search schema,
+
+44
+00:02:05,260 --> 00:02:07,780
+assim. Agora vou
+
+45
+00:02:07,799 --> 00:02:10,462
+executar isso, e vai demorar um pouco para
+
+46
+00:02:10,503 --> 00:02:13,206
+recebermos uma resposta. A resposta que recebermos
+
+47
+00:02:13,247 --> 00:02:15,750
+será bem grande, então posso rolar por
+
+48
+00:02:15,789 --> 00:02:18,473
+ela aqui, e veremos que há uma quantidade tremenda
+
+49
+00:02:18,532 --> 00:02:21,116
+de informações aqui. Para ajudar você a entender a resposta que
+
+50
+00:02:21,156 --> 00:02:23,778
+recebemos, quero mostrar uma versão um pouco resumida
+
+51
+00:02:23,838 --> 00:02:26,481
+dessa resposta, onde peguei a lista de conteúdo dessas mensagens,
+
+52
+00:02:26,942 --> 00:02:29,444
+e removi um monte de conteúdo dela
+
+53
+00:02:29,504 --> 00:02:32,068
+apenas para que possamos entender melhor o que está acontecendo. Então, aqui
+
+54
+00:02:32,087 --> 00:02:34,811
+está uma forma ligeiramente editada. Novamente,
+
+55
+00:02:34,850 --> 00:02:37,555
+esta é a lista de conteúdo dentro da mensagem de resposta.
+
+56
+00:02:38,134 --> 00:02:41,158
+A lista de conteúdo conterá vários blocos diferentes, vários
+
+57
+00:02:41,179 --> 00:02:43,782
+blocos que não vimos antes. Inicialmente,
+
+58
+00:02:43,822 --> 00:02:46,564
+recebemos um bloco de texto, que é como o enquadramento de toda
+
+59
+00:02:46,585 --> 00:02:49,087
+a resposta que o Claude está nos dando. O Claude está dizendo que vai
+
+60
+00:02:49,108 --> 00:02:51,610
+fazer uma pesquisa na web para entender melhor como responder
+
+61
+00:02:51,631 --> 00:02:54,234
+à pergunta. Em seguida, veremos um bloco de uso de servidor
+
+62
+00:02:54,313 --> 00:02:56,917
+de ferramenta. E dentro dele está a
+
+63
+00:02:57,056 --> 00:02:59,780
+entrada para a ferramenta de pesquisa. Podemos ver que essa é a consulta exata
+
+64
+00:02:59,819 --> 00:03:02,502
+que o Claude usará para pesquisar na web.
+
+65
+00:03:02,634 --> 00:03:05,179
+Depois disso, veremos um bloco de resultados da ferramenta de pesquisa na
+
+66
+00:03:05,218 --> 00:03:07,901
+web e, dentro dele, haverá vários
+
+67
+00:03:07,943 --> 00:03:10,545
+blocos de resultados de pesquisa na web. Estes são
+
+68
+00:03:10,566 --> 00:03:13,530
+os diferentes resultados de pesquisa que o Claude recebeu
+
+69
+00:03:13,631 --> 00:03:16,274
+daquela consulta inicial. Agora, uma consulta real de
+
+70
+00:03:16,313 --> 00:03:18,918
+resposta provavelmente terá muitos resultados de pesquisa diferentes. Neste
+
+71
+00:03:18,957 --> 00:03:21,701
+caso, removi todos, exceto um, apenas para entender melhor
+
+72
+00:03:21,762 --> 00:03:24,586
+o que está acontecendo aqui. Então, este é um resultado real de pesquisa na
+
+73
+00:03:24,986 --> 00:03:27,569
+web. Podemos ver o título da página que
+
+74
+00:03:27,610 --> 00:03:30,294
+o Claude buscou, e o URL real. Não há
+
+75
+00:03:30,335 --> 00:03:32,925
+conteúdo aqui ainda. Isso apenas nos diz
+
+76
+00:03:33,066 --> 00:03:36,539
+exatamente o que o Claude encontrou quando fez essa pesquisa.
+
+77
+00:03:37,177 --> 00:03:39,721
+Em seguida, o Claude começará respondendo à pergunta do usuário.
+
+78
+00:03:40,502 --> 00:03:43,045
+E ele responderá à pergunta do usuário com uma variedade de diferentes
+
+79
+00:03:43,086 --> 00:03:45,808
+blocos de texto que podem incluir uma lista de citações.
+
+80
+00:03:46,270 --> 00:03:49,213
+A lista de citações é texto que deve apoiar
+
+81
+00:03:49,234 --> 00:03:51,776
+as declarações que o Claude está fazendo de alguma forma. Então,
+
+82
+00:03:51,817 --> 00:03:54,419
+neste caso, o Claude citou uma página da web específica
+
+83
+00:03:54,439 --> 00:03:57,084
+aqui. E está usando este texto específico
+
+84
+00:03:57,123 --> 00:03:59,667
+para apoiar o ponto ou o argumento
+
+85
+00:03:59,687 --> 00:04:02,408
+que está tentando fazer. Ao definir o esquema de pesquisa na
+
+86
+00:04:02,449 --> 00:04:05,173
+web, há uma variedade de campos que podemos adicionar.
+
+87
+00:04:05,312 --> 00:04:07,856
+Há um campo em particular que eu realmente
+
+88
+00:04:07,917 --> 00:04:10,721
+recomendo que você considere usar se você tiver um bom entendimento
+
+89
+00:04:10,760 --> 00:04:13,283
+de exatamente sobre o que seus usuários vão perguntar.
+
+90
+00:04:13,324 --> 00:04:15,948
+Então, no nosso caso, perguntamos sobre
+
+91
+00:04:15,967 --> 00:04:19,132
+os melhores exercícios para pernas para ganhar músculo na perna.
+
+92
+00:04:19,112 --> 00:04:21,819
+Não sei se você já pesquisou online por conselhos de exercícios,
+
+93
+00:04:22,079 --> 00:04:24,685
+mas há um número tremendo de blogs por aí
+
+94
+00:04:24,826 --> 00:04:28,014
+com conteúdo provavelmente gerado por IA. E
+
+95
+00:04:28,053 --> 00:04:30,800
+o conselho que você obtém desses blogs pode não ser realmente
+
+96
+00:04:30,839 --> 00:04:33,586
+o mais preciso, ou mesmo a melhor ideia de como realmente
+
+97
+00:04:33,627 --> 00:04:36,132
+ganhar músculo na perna. Por outro lado, existem
+
+98
+00:04:36,211 --> 00:04:39,357
+alguns sites que coletam diferentes publicações, como
+
+99
+00:04:39,516 --> 00:04:42,321
+o PubMed. Então, este é um site mantido
+
+100
+00:04:42,360 --> 00:04:44,904
+pelo governo dos EUA. Ele contém uma tonelada de
+
+101
+00:04:44,944 --> 00:04:47,970
+diferentes artigos científicos sobre medicina. Então,
+
+102
+00:04:47,990 --> 00:04:51,654
+podemos pesquisar aqui e encontrar uma quantidade tremenda de evidências de exercícios
+
+103
+00:04:51,716 --> 00:04:54,319
+com suporte. Então, seria muito
+
+104
+00:04:54,379 --> 00:04:56,942
+bom se pudéssemos dizer ao Claude para pesquisar apenas
+
+105
+00:04:57,002 --> 00:04:59,624
+nesta página da web e no conteúdo dentro dela. Isso
+
+106
+00:04:59,704 --> 00:05:02,286
+nos permitiria garantir que estamos fornecendo o melhor conselho possível para
+
+107
+00:05:02,326 --> 00:05:05,230
+nossos usuários e não apenas algum conteúdo gerado aleatoriamente
+
+108
+00:05:05,250 --> 00:05:07,872
+que encontramos online. Para fazer o Claude
+
+109
+00:05:07,911 --> 00:05:10,714
+pesquisar apenas nesta página, vamos encontrar o domínio,
+
+110
+00:05:10,875 --> 00:05:14,137
+que é nih.gov. Vou
+
+111
+00:05:14,278 --> 00:05:17,021
+voltar ao meu notebook. Vou encontrar meu esquema de pesquisa na
+
+112
+00:05:17,040 --> 00:05:19,663
+web e adicionar um campo adicional aqui
+
+113
+00:05:20,103 --> 00:05:22,639
+de domínios permitidos. Vou colocar
+
+114
+00:05:22,658 --> 00:05:26,045
+uma lista com NIH.gov. Isso
+
+115
+00:05:26,105 --> 00:05:28,870
+vai restringir a pesquisa do Claude apenas a esse
+
+116
+00:05:28,910 --> 00:05:32,036
+domínio específico, e ele não tentará encontrar mais nada. Então,
+
+117
+00:05:32,096 --> 00:05:34,721
+agora, se eu executar esta célula novamente e depois
+
+118
+00:05:34,761 --> 00:05:37,605
+fizer minha solicitação ao Claude novamente, terei que esperar
+
+119
+00:05:37,625 --> 00:05:40,130
+pela resposta. Mas quando
+
+120
+00:05:40,372 --> 00:05:42,976
+recebermos uma resposta, poderemos rolar um pouco por ela
+
+121
+00:05:43,718 --> 00:05:46,283
+e eventualmente ver que temos um URL aqui.
+
+122
+00:05:46,324 --> 00:05:50,252
+E devemos ter apenas URLs pertencentes ao domínio NIH.gov.
+
+123
+00:05:50,291 --> 00:05:52,817
+Não devemos ver mais nada. Então, novamente, isso
+
+124
+00:05:52,858 --> 00:05:55,783
+nos permitirá garantir que estamos fornecendo pelo menos alguns conselhos cientificamente
+
+125
+00:05:55,843 --> 00:05:58,488
+suportados aos nossos usuários. Agora, a última
+
+126
+00:05:58,528 --> 00:06:01,192
+coisa que vou fazer é mostrar exatamente como pretendemos realmente
+
+127
+00:06:01,232 --> 00:06:03,935
+usar esta lista gigante de diferentes tipos de blocos
+
+128
+00:06:03,954 --> 00:06:06,918
+que recebemos ao utilizar esta ferramenta. O
+
+129
+00:06:06,997 --> 00:06:09,560
+processo de pensamento aqui é que você renderizará todos
+
+130
+00:06:09,600 --> 00:06:12,103
+os blocos de texto como texto simples, e então
+
+131
+00:06:12,124 --> 00:06:14,627
+sempre que receber um bloco de resultado de pesquisa na web ou
+
+132
+00:06:14,646 --> 00:06:17,269
+um local de resultado de pesquisa na web com citação,
+
+133
+00:06:17,610 --> 00:06:20,173
+você pode renderizá-los na interface de forma que torne
+
+134
+00:06:20,233 --> 00:06:23,096
+óbvio para o usuário que você está tentando apoiar sua informação
+
+135
+00:06:23,197 --> 00:06:25,779
+de alguma forma. Aqui está um exemplo de como você pode fazer isso.
+
+136
+00:06:25,759 --> 00:06:28,487
+Escrevi uma pequena página que irá pegar todos
+
+137
+00:06:28,526 --> 00:06:31,413
+esses blocos diferentes que vimos dentro da mensagem de resposta e renderizá-los.
+
+138
+00:06:31,434 --> 00:06:34,060
+No topo aqui, tenho uma lista
+
+139
+00:06:34,240 --> 00:06:37,447
+de todos os meus blocos de resultado da ferramenta de pesquisa na web.
+
+140
+00:06:37,468 --> 00:06:40,254
+Então, estas são as diferentes páginas que o Claude encontrou quando fez a pesquisa na
+
+141
+00:06:40,295 --> 00:06:42,939
+web. Em seguida, vou iterar por toda
+
+142
+00:06:42,959 --> 00:06:45,620
+a lista de blocos e mostrar o texto de cada
+
+143
+00:06:45,701 --> 00:06:48,244
+bloco de texto. Sempre que encontrei um bloco de texto
+
+144
+00:06:48,543 --> 00:06:51,346
+que tem um local de resultado de pesquisa na web com citação,
+
+145
+00:06:51,487 --> 00:06:54,009
+eu sei que é um termo longo, então
+
+146
+00:06:54,069 --> 00:06:56,572
+é um destes aqui. Sempre que encontrar
+
+147
+00:06:56,653 --> 00:06:59,274
+um desses, posso renderizá-lo com uma pequena citação
+
+148
+00:06:59,435 --> 00:07:01,997
+assim, onde mostrarei o domínio, mostrarei o
+
+149
+00:07:02,038 --> 00:07:04,880
+título da página que encontrei, mostrarei o endereço exato
+
+150
+00:07:04,920 --> 00:07:07,983
+dele, e então o texto exato citado também.
+
+151
+00:07:07,963 --> 00:07:10,480
+Novamente, isso apenas permite que nossos usuários entendam melhor
+
+152
+00:07:10,519 --> 00:07:12,995
+como o Claude está obtendo suas informações.

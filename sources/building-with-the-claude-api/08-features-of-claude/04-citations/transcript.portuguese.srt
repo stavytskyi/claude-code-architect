@@ -1,0 +1,447 @@
+1
+00:00:00,335 --> 00:00:02,918
+No arquivo PDF com que estávamos trabalhando, vou rolar para baixo
+
+2
+00:00:02,938 --> 00:00:05,681
+até a última página. E aqui embaixo,
+
+3
+00:00:05,740 --> 00:00:08,564
+você notará que menciona que a atmosfera e os oceanos da Terra
+
+4
+00:00:08,605 --> 00:00:11,227
+foram formados por atividade vulcânica e desgaseificação.
+
+5
+00:00:11,747 --> 00:00:14,391
+Agora, como um pequeno exercício, quero tentar perguntar ao Claude
+
+6
+00:00:14,711 --> 00:00:17,655
+uma pergunta muito simples. Quero perguntar como as atmosferas da Terra
+
+7
+00:00:17,754 --> 00:00:20,378
+e os oceanos foram formados. E eu provavelmente esperaria
+
+8
+00:00:20,417 --> 00:00:22,960
+ver algum tipo de resposta que diga algo como atividade vulcânica
+
+9
+00:00:23,080 --> 00:00:26,144
+e desgaseificação. Então, vou copiar isso aqui e
+
+10
+00:00:26,204 --> 00:00:29,163
+colocar no meu prompt, e perguntar ao Claude. Poder,
+
+11
+00:00:29,224 --> 00:00:32,408
+atmosfera e oceanos da Terra formados. Agora,
+
+12
+00:00:32,448 --> 00:00:35,072
+vou executar isso rapidamente. E para mim, pelo menos,
+
+13
+00:00:35,152 --> 00:00:37,774
+notarei que na primeira frase, recebo
+
+14
+00:00:37,795 --> 00:00:40,378
+uma resposta muito apropriada. Sou informado de que foram
+
+15
+00:00:40,439 --> 00:00:43,061
+formados por atividade vulcânica e desgaseificação. Então é
+
+16
+00:00:43,243 --> 00:00:46,087
+realmente exatamente o que eu esperaria. Mas quero que você imagine
+
+17
+00:00:46,127 --> 00:00:48,710
+recebendo esta resposta da perspectiva de um usuário. Quando
+
+18
+00:00:48,729 --> 00:00:51,353
+um usuário vê este texto gerado, ele pode pensar que é apenas
+
+19
+00:00:51,514 --> 00:00:54,097
+o Claude falando diretamente da memória. E o
+
+20
+00:00:54,116 --> 00:00:56,820
+usuário pode não entender realmente que estamos citando
+
+21
+00:00:56,860 --> 00:00:59,384
+algum tipo de fonte. Neste caso, a fonte não é perfeita. É
+
+22
+00:00:59,463 --> 00:01:02,167
+a Wikipedia, mas pelo menos é alguma coisa.
+
+23
+00:01:02,148 --> 00:01:04,731
+Então, o que seria realmente fantástico é se houvesse alguma forma
+
+24
+00:01:04,751 --> 00:01:07,436
+de informar o usuário ou dizer a ele como
+
+25
+00:01:07,516 --> 00:01:10,040
+estamos obtendo essas informações. Felizmente, o Claude tem
+
+26
+00:01:10,141 --> 00:01:13,165
+acesso a um recurso chamado Citações. Citações
+
+27
+00:01:13,185 --> 00:01:15,769
+permitem que o Claude consulte alguma fonte externa
+
+28
+00:01:15,789 --> 00:01:18,352
+de informação diretamente e diga que obteve sua resposta
+
+29
+00:01:18,453 --> 00:01:21,037
+consultando outro documento ou outra fonte de
+
+30
+00:01:21,097 --> 00:01:23,781
+texto. Agora, vou mostrar como as citações funcionam
+
+31
+00:01:23,881 --> 00:01:26,483
+porque, uma vez que você veja em ação, acho que terá uma ideia muito
+
+32
+00:01:26,504 --> 00:01:29,027
+boa do que está acontecendo. Vou rolar para cima
+
+33
+00:01:29,126 --> 00:01:32,010
+para o nosso prompt aqui, e vou fazer uma pequena modificação
+
+34
+00:01:32,049 --> 00:01:34,753
+no primeiro bloco que estamos colocando
+
+35
+00:01:34,772 --> 00:01:37,275
+nesta mensagem. Logo após o campo de origem, adicionarei
+
+36
+00:01:37,295 --> 00:01:40,399
+um título de earth.pdf
+
+37
+00:01:40,519 --> 00:01:43,621
+porque esse é o nome do arquivo PDF que estamos abrindo e
+
+38
+00:01:43,641 --> 00:01:46,344
+um campo de citações que será um dicionário com
+
+39
+00:01:46,465 --> 00:01:49,147
+habilitado como verdadeiro, assim.
+
+40
+00:01:50,495 --> 00:01:53,319
+Agora, vou enviar essa solicitação novamente. E
+
+41
+00:01:53,460 --> 00:01:56,305
+vamos ver o que recebemos de volta agora. Agora veremos que nossa resposta
+
+42
+00:01:56,445 --> 00:01:59,251
+é muito mais complicada do que era anteriormente. Nosso
+
+43
+00:01:59,352 --> 00:02:02,076
+campo de conteúdo aqui é uma lista que tem alguns blocos de texto
+
+44
+00:02:02,117 --> 00:02:04,762
+e algumas dessas coisas de blocos de texto têm uma
+
+45
+00:02:04,902 --> 00:02:07,626
+lista de citações com algo chamado localização de página de citação
+
+46
+00:02:07,746 --> 00:02:10,292
+. Então, vamos nos concentrar exatamente no que
+
+47
+00:02:10,353 --> 00:02:13,419
+é uma localização de página de citação por um momento. Vamos
+
+48
+00:02:13,438 --> 00:02:16,003
+mostrar um diagrama. Uma localização de página de citação
+
+49
+00:02:16,044 --> 00:02:18,590
+é a maneira do Claude de nos dizer exatamente onde obteve algum
+
+50
+00:02:18,689 --> 00:02:21,194
+fato ou alguma informação. Então,
+
+51
+00:02:21,275 --> 00:02:23,820
+no nosso caso, recebemos uma estrutura que tem
+
+52
+00:02:23,860 --> 00:02:26,445
+um texto citado, índice do documento, título do documento,
+
+53
+00:02:26,485 --> 00:02:29,230
+página inicial e página final. O texto citado é
+
+54
+00:02:29,251 --> 00:02:32,555
+o texto do documento de origem, no nosso caso, earth.pdf,
+
+55
+00:02:33,116 --> 00:02:35,818
+que de alguma forma apoia a declaração do Claude. O
+
+56
+00:02:35,859 --> 00:02:38,662
+índice do documento e o título do documento nos dizem exatamente onde
+
+57
+00:02:38,741 --> 00:02:41,525
+essa declaração foi feita, e a página inicial e final
+
+58
+00:02:41,544 --> 00:02:44,147
+nos dizem exatamente onde, dentro desse documento,
+
+59
+00:02:44,188 --> 00:02:46,730
+essa declaração foi feita. Agora, a intenção real por trás
+
+60
+00:02:46,792 --> 00:02:49,414
+de lhe dar essas citações é permitir que você construa uma interface de usuário
+
+61
+00:02:49,435 --> 00:02:52,377
+que se pareça com isto com base na resposta do Claude.
+
+62
+00:02:52,358 --> 00:02:55,062
+Então, peguei a resposta que acabamos de obter do Claude. Eu
+
+63
+00:02:55,102 --> 00:02:57,806
+a alimentei de volta ao Claude e pedi para ele renderizar
+
+64
+00:02:57,846 --> 00:03:00,670
+toda essa resposta em um documento bem formatado e
+
+65
+00:03:00,691 --> 00:03:03,414
+me dar alguns pop-ups para representar todas as diferentes citações.
+
+66
+00:03:03,435 --> 00:03:06,038
+Mas agora, se eu passar o mouse sobre um, dois ou
+
+67
+00:03:06,118 --> 00:03:08,663
+três, verei um pop-up bem formatado aparecer.
+
+68
+00:03:09,022 --> 00:03:12,008
+Este pop-up contém todas as informações do objeto de localização de página de citação.
+
+69
+00:03:12,068 --> 00:03:14,771
+Ele serve para informar ao usuário
+
+70
+00:03:14,912 --> 00:03:17,537
+que a resposta do Claude aqui, especificamente esta frase,
+
+71
+00:03:17,576 --> 00:03:20,181
+realmente, é informada por algum documento externo.
+
+72
+00:03:20,602 --> 00:03:24,548
+Então, neste caso, esta frase vem de earth.pdf,
+
+73
+00:03:24,568 --> 00:03:27,111
+especificamente algum texto nas páginas quatro a cinco,
+
+74
+00:03:27,592 --> 00:03:30,237
+e o texto real que estamos citando é a atmosfera da Terra era,
+
+75
+00:03:30,457 --> 00:03:33,241
+etc., etc. Então, todo este recurso de citações
+
+76
+00:03:33,262 --> 00:03:36,046
+permite que você crie interfaces como esta onde um usuário
+
+77
+00:03:36,086 --> 00:03:38,770
+pode ter certeza de que as informações apresentadas pelo Claude
+
+78
+00:03:38,811 --> 00:03:41,655
+vêm de alguma fonte externa real. O
+
+79
+00:03:41,715 --> 00:03:44,278
+usuário pode então consultar essa fonte e garantir que o Claude
+
+80
+00:03:44,318 --> 00:03:46,962
+está interpretando corretamente as informações dentro
+
+81
+00:03:47,002 --> 00:03:49,706
+desse documento externo. Este recurso de citações
+
+82
+00:03:49,766 --> 00:03:52,891
+não se restringe a ser usado apenas com documentos PDF.
+
+83
+00:03:52,872 --> 00:03:55,656
+Você também pode usá-lo com texto simples. Então,
+
+84
+00:03:55,735 --> 00:03:58,719
+como um exemplo muito rápido, na célula acima, eu
+
+85
+00:03:58,759 --> 00:04:01,623
+copiei e colei manualmente algum texto do documento
+
+86
+00:04:01,663 --> 00:04:04,467
+PDF, e atribuí a uma variável de texto do artigo.
+
+87
+00:04:04,487 --> 00:04:07,271
+Agora posso voltar para onde estou fazendo minha solicitação aqui embaixo, e
+
+88
+00:04:07,292 --> 00:04:10,156
+vou fazer uma grande atualização neste bloco. Vou
+
+89
+00:04:10,175 --> 00:04:12,778
+deixar o tipo de documento. Vou deixar esta
+
+90
+00:04:12,838 --> 00:04:16,264
+origem, mas vou mudar o tipo para texto.
+
+91
+00:04:16,283 --> 00:04:19,267
+Vou mudar o tipo de mídia para text/plain,
+
+92
+00:04:19,307 --> 00:04:21,834
+e então os dados. para
+
+93
+00:04:21,875 --> 00:04:24,478
+ser artigo. Então, esse é o texto.
+
+94
+00:04:24,499 --> 00:04:27,142
+Que foi, ah, desculpe, é texto do artigo. Aí está. Então esse é
+
+95
+00:04:27,163 --> 00:04:30,548
+o texto que atribuí àquela variável lá em cima. Eu
+
+96
+00:04:30,567 --> 00:04:33,211
+então mudarei o título para que tal algo como
+
+97
+00:04:33,271 --> 00:04:36,437
+artigo da Terra, já que não é realmente diretamente
+
+98
+00:04:36,456 --> 00:04:39,281
+um arquivo PDF. E então posso deixar o habilitado
+
+99
+00:04:39,300 --> 00:04:42,045
+como verdadeiro com citações. Então, se eu executar
+
+100
+00:04:42,064 --> 00:04:44,947
+isso novamente, e der uma olhada na resposta,
+
+101
+00:04:45,569 --> 00:04:48,153
+veremos que, em vez de uma localização de página de citação,
+
+102
+00:04:48,192 --> 00:04:51,218
+agora recebemos uma localização de gráfico de citação. Então,
+
+103
+00:04:51,259 --> 00:04:53,802
+isso nos dará uma posição dentro desse grande bloco
+
+104
+00:04:53,843 --> 00:04:56,447
+de texto de onde o Claude está citando. Podemos
+
+105
+00:04:56,466 --> 00:04:59,091
+agora usar isso para construir uma interface muito semelhante à que acabei de mostrar
+
+106
+00:04:59,112 --> 00:05:02,055
+a você no navegador. Então, novamente, você pode citar de texto simples
+
+107
+00:05:02,096 --> 00:05:04,781
+ou documentos PDF. De qualquer forma,
+
+108
+00:05:05,041 --> 00:05:07,687
+eu realmente recomendo que você faça uso do recurso de citações sempre
+
+109
+00:05:07,708 --> 00:05:10,233
+que for crítico para garantir que os usuários possam de alguma forma
+
+110
+00:05:10,374 --> 00:05:13,199
+investigar como o Claude está construindo sua resposta e
+
+111
+00:05:13,240 --> 00:05:15,745
+garantir que o Claude esteja extraindo informações de
+
+112
+00:05:16,086 --> 00:05:18,853
+alguns documentos de origem, seja um PDF ou texto simples.

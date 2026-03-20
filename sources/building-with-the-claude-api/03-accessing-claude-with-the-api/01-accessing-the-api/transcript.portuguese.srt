@@ -1,0 +1,455 @@
+1
+00:00:00,031 --> 00:00:02,875
+Neste módulo, vamos examinar como acessamos o Claude
+
+2
+00:00:03,015 --> 00:00:05,578
+e o utilizamos para gerar texto. Para ajudar você a entender como
+
+3
+00:00:05,618 --> 00:00:08,403
+isso funciona, vou guiá-lo através do ciclo de vida completo das requisições
+
+4
+00:00:08,423 --> 00:00:11,006
+ para a API da Anthropic. Também vamos dar
+
+5
+00:00:11,086 --> 00:00:13,710
+uma breve olhada no que está acontecendo nos bastidores, dentro
+
+6
+00:00:13,750 --> 00:00:16,274
+do Claude. Para começar este guia, nós
+
+7
+00:00:16,314 --> 00:00:18,937
+consideraremos um aplicativo de chatbot simples e padrão.
+
+8
+00:00:19,077 --> 00:00:21,721
+Vamos imaginar que você está construindo um aplicativo web e
+
+9
+00:00:21,780 --> 00:00:25,025
+quer mostrar uma janela de chat para um usuário no navegador web.
+
+10
+00:00:25,006 --> 00:00:27,510
+Quando o usuário digita uma mensagem e clica em enviar, a
+
+11
+00:00:27,631 --> 00:00:30,315
+expectativa dele é que alguma resposta apareça magicamente.
+
+12
+00:00:30,376 --> 00:00:33,140
+Como eu disse, quero examinar o que está
+
+13
+00:00:33,201 --> 00:00:35,746
+acontecendo nos bastidores para gerar este texto
+
+14
+00:00:35,966 --> 00:00:38,530
+e exibi-lo na tela. Vamos dividir isso
+
+15
+00:00:38,570 --> 00:00:41,435
+em cinco etapas separadas, que descrevi
+
+16
+00:00:41,536 --> 00:00:44,098
+no topo deste diagrama. E vamos percorrer cada
+
+17
+00:00:44,139 --> 00:00:46,862
+etapa, uma por uma. Quando um usuário insere algum texto
+
+18
+00:00:47,023 --> 00:00:49,545
+e clica em enviar, esse texto será enviado
+
+19
+00:00:49,566 --> 00:00:52,570
+para um servidor que você, o desenvolvedor, implementa.
+
+20
+00:00:52,630 --> 00:00:55,353
+Mencionei esta etapa apenas para deixar uma coisa clara. Você
+
+21
+00:00:55,393 --> 00:00:57,996
+não deve tentar acessar a API da Anthropic
+
+22
+00:00:58,277 --> 00:01:00,981
+diretamente de um aplicativo web ou móvel. Sempre que
+
+23
+00:01:01,000 --> 00:01:03,685
+você fizer uma requisição para a API, é necessário incluir
+
+24
+00:01:03,704 --> 00:01:06,209
+uma chave de API secreta. E a melhor maneira
+
+25
+00:01:06,269 --> 00:01:08,813
+de garantir que essa chave permaneça secreta é nunca
+
+26
+00:01:08,894 --> 00:01:11,597
+incluí-la dentro do seu aplicativo do lado do cliente, e apenas
+
+27
+00:01:11,659 --> 00:01:14,602
+fazer uma requisição para a API através de um servidor que você implementa.
+
+28
+00:01:15,385 --> 00:01:18,168
+Passando para a etapa dois. Assim que o seu servidor receber uma requisição
+
+29
+00:01:18,189 --> 00:01:20,813
+do cliente, o servidor fará uma requisição diretamente
+
+30
+00:01:20,853 --> 00:01:23,498
+para a API da Anthropic. Geralmente, você
+
+31
+00:01:23,539 --> 00:01:26,405
+fará esta requisição através de um dos SDKs que a Anthropic
+
+32
+00:01:26,444 --> 00:01:29,150
+publicou. Existem implementações oficiais de SDK
+
+33
+00:01:29,212 --> 00:01:31,998
+para Python, TypeScript, JavaScript,
+
+34
+00:01:32,138 --> 00:01:34,703
+Go e Ruby. Agora, você não precisa usar um
+
+35
+00:01:34,864 --> 00:01:37,390
+SDK se não quiser. Você também pode fazer uma
+
+36
+00:01:37,489 --> 00:01:40,355
+requisição HTTP simples, se desejar.
+
+37
+00:01:40,335 --> 00:01:43,222
+Quando você faz essa requisição, é necessário passar vários
+
+38
+00:01:43,263 --> 00:01:45,968
+pedaços de dados. Em particular, você precisa incluir
+
+39
+00:01:46,009 --> 00:01:48,575
+uma chave de API, o nome do modelo que você deseja
+
+40
+00:01:48,594 --> 00:01:51,120
+executar, uma lista de mensagens, que incluirá o
+
+41
+00:01:51,200 --> 00:01:54,108
+texto que seu usuário submeteu, e um valor max_tokens
+
+42
+00:01:54,147 --> 00:01:56,853
+que limita o comprimento do texto que o Claude
+
+43
+00:01:56,875 --> 00:01:59,780
+irá gerar. Próximo é a API da Anthropic,
+
+44
+00:01:59,900 --> 00:02:02,584
+que é onde nosso texto será de fato gerado. Aqui
+
+45
+00:02:02,644 --> 00:02:05,408
+é onde entraremos em um pouco de detalhe sobre o processo
+
+46
+00:02:05,447 --> 00:02:08,312
+de geração de texto dentro do modelo de linguagem. Este
+
+47
+00:02:08,352 --> 00:02:11,055
+processo é complexo, então darei uma visão geral
+
+48
+00:02:11,094 --> 00:02:13,618
+simplificada de alto nível. Vamos dividir o
+
+49
+00:02:13,739 --> 00:02:16,483
+processo de geração de texto em quatro estágios separados.
+
+50
+00:02:17,084 --> 00:02:19,747
+No primeiro estágio, a entrada do usuário será dividida
+
+51
+00:02:19,888 --> 00:02:22,491
+em strings menores. Cada um desses trechos de texto
+
+52
+00:02:22,611 --> 00:02:25,256
+é referido como um token. Esses tokens podem
+
+53
+00:02:25,295 --> 00:02:28,040
+ser palavras inteiras, ou parte de uma palavra, ou até mesmo um espaço
+
+54
+00:02:28,161 --> 00:02:30,925
+ou um símbolo. Para manter as coisas claras, vamos assumir
+
+55
+00:02:30,966 --> 00:02:33,990
+que cada palavra forma um único token. Cada
+
+56
+00:02:34,070 --> 00:02:36,914
+token é então convertido em um embedding. Um embedding
+
+57
+00:02:36,935 --> 00:02:39,580
+é uma longa lista de números, e você pode pensar nessas listas
+
+58
+00:02:39,719 --> 00:02:42,463
+como uma definição baseada em números de uma determinada
+
+59
+00:02:42,524 --> 00:02:45,247
+palavra. Agora, um aspecto interessante da língua escrita
+
+60
+00:02:45,407 --> 00:02:48,372
+é que uma única palavra pode ter muitos significados possíveis, e
+
+61
+00:02:48,391 --> 00:02:50,935
+é apenas a posição da palavra em uma frase e a
+
+62
+00:02:50,995 --> 00:02:53,717
+presença de outras palavras ao redor dela que reduz a definição
+
+63
+00:02:53,758 --> 00:02:56,801
+para um significado particular. Por exemplo, "quântico"
+
+64
+00:02:56,943 --> 00:02:59,485
+é uma palavra que tem muitas definições diferentes, e quando
+
+65
+00:02:59,526 --> 00:03:02,269
+a vemos, não sabemos realmente o que significa
+
+66
+00:03:02,288 --> 00:03:04,831
+até vermos outras palavras ao redor dela. Da mesma forma,
+
+67
+00:03:04,891 --> 00:03:07,735
+cada embedding pode ser pensado como contendo todos os significados possíveis
+
+68
+00:03:07,776 --> 00:03:10,338
+de cada palavra. Para refinar cada embedding
+
+69
+00:03:10,378 --> 00:03:13,103
+para uma única definição precisa, um processo conhecido
+
+70
+00:03:13,263 --> 00:03:15,765
+como contextualização é usado.
+
+71
+00:03:15,786 --> 00:03:18,389
+Na contextualização, cada embedding é ajustado
+
+72
+00:03:18,430 --> 00:03:21,152
+com base em outros embeddings ao seu redor. Este
+
+73
+00:03:21,193 --> 00:03:23,695
+processo ajuda a destacar o significado de cada embedding que
+
+74
+00:03:23,735 --> 00:03:26,300
+faz mais sentido, dados os seus vizinhos. A última
+
+75
+00:03:26,340 --> 00:03:28,883
+etapa é a geração, que é onde o texto realmente
+
+76
+00:03:28,902 --> 00:03:31,646
+é escrito. Neste ponto, cada um dos embeddings absorveu
+
+77
+00:03:31,667 --> 00:03:34,210
+uma quantidade tremenda de informações de seus vizinhos.
+
+78
+00:03:34,751 --> 00:03:37,495
+Os embeddings finais processados são então passados para uma camada de saída,
+
+79
+00:03:37,836 --> 00:03:40,598
+que produz probabilidades para cada próxima palavra possível.
+
+80
+00:03:40,639 --> 00:03:43,143
+Agora, o modelo não escolhe automaticamente
+
+81
+00:03:43,223 --> 00:03:45,967
+a probabilidade mais alta. Em vez disso, ele usa
+
+82
+00:03:45,986 --> 00:03:48,531
+uma mistura de probabilidade e aleatoriedade para selecionar
+
+83
+00:03:48,570 --> 00:03:52,116
+palavras, o que ajuda a criar respostas mais naturais e variadas.
+
+84
+00:03:52,096 --> 00:03:54,699
+A palavra selecionada é então adicionada ao final da nossa
+
+85
+00:03:54,758 --> 00:03:57,423
+lista de embeddings e todo o processo se repete
+
+86
+00:03:57,562 --> 00:04:00,225
+novamente. Após gerar cada token de saída, o
+
+87
+00:04:00,246 --> 00:04:02,889
+modelo irá pausar e fazer a si mesmo várias perguntas
+
+88
+00:04:02,949 --> 00:04:05,772
+para decidir se terminou de gerar texto. Primeiro,
+
+89
+00:04:05,893 --> 00:04:08,675
+ele contará o número de tokens que gerou e
+
+90
+00:04:08,717 --> 00:04:11,319
+verificará se é maior que o parâmetro max_tokens
+
+91
+00:04:11,599 --> 00:04:14,122
+que foi fornecido com a requisição de entrada. Este
+
+92
+00:04:14,323 --> 00:04:17,107
+parâmetro max_tokens limitará o número total de tokens
+
+93
+00:04:17,146 --> 00:04:19,970
+que o modelo irá gerar. Há também um token especial
+
+94
+00:04:20,209 --> 00:04:23,072
+de fim de sequência que o modelo pode gerar. Este
+
+95
+00:04:23,153 --> 00:04:25,776
+não é uma palavra regular. É um sinal especial
+
+96
+00:04:25,855 --> 00:04:28,738
+que o modelo usa para indicar que atingiu o que considera
+
+97
+00:04:28,778 --> 00:04:31,300
+ser um fim natural para sua geração e que ele deve
+
+98
+00:04:31,341 --> 00:04:34,223
+parar. Uma vez que a geração esteja completa, a API
+
+99
+00:04:34,264 --> 00:04:36,826
+enviará a resposta de volta para o seu servidor. A resposta
+
+100
+00:04:36,846 --> 00:04:39,408
+conterá uma mensagem com o texto gerado
+
+101
+00:04:39,468 --> 00:04:41,990
+dentro dela, juntamente com uso e motivo de parada.
+
+102
+00:04:42,411 --> 00:04:45,053
+O uso é uma contagem do número de tokens que você forneceu
+
+103
+00:04:45,093 --> 00:04:48,057
+para o modelo e o número de tokens que foram gerados.
+
+104
+00:04:48,036 --> 00:04:50,581
+O motivo de parada dirá exatamente por que o modelo
+
+105
+00:04:50,620 --> 00:04:53,165
+decidiu parar de gerar texto, se atingiu
+
+106
+00:04:53,225 --> 00:04:56,050
+um token de fim de sequência natural, ou talvez excedeu
+
+107
+00:04:56,110 --> 00:04:58,654
+o número de tokens alocado. Assim que seu servidor
+
+108
+00:04:58,714 --> 00:05:01,220
+receber esta resposta, ele enviará o texto gerado
+
+109
+00:05:01,300 --> 00:05:03,803
+de volta para o seu aplicativo web ou móvel, onde você
+
+110
+00:05:03,824 --> 00:05:07,209
+o exibirá na tela. Então, esse é todo o fluxo.
+
+111
+00:05:07,189 --> 00:05:09,720
+Agora, cobrimos muitos tópicos neste vídeo. Eu
+
+112
+00:05:09,759 --> 00:05:12,550
+não espero que você memorize tudo isso ainda. O
+
+113
+00:05:12,651 --> 00:05:15,622
+único objetivo é começar a familiarizá-lo com alguma terminologia comum
+
+114
+00:05:15,663 --> 00:05:18,312
+sobre o acesso ao Claude através da API.

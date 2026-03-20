@@ -1,0 +1,751 @@
+1
+00:00:00,959 --> 00:00:03,460
+El código que hemos escrito hasta ahora simula un intercambio muy simple
+
+2
+00:00:03,500 --> 00:00:06,323
+con nuestro modelo. Y podemos visualizar esta conversación
+
+3
+00:00:06,344 --> 00:00:08,946
+dentro de un cuadro de chat como este. Enviamos
+
+4
+00:00:08,967 --> 00:00:11,628
+una solicitud preguntando algo como ¿qué es la computación cuántica?,
+
+5
+00:00:11,929 --> 00:00:14,752
+responde en una frase. Y obtuvimos una respuesta muy simple
+
+6
+00:00:14,973 --> 00:00:17,535
+de una sola frase. Naturalmente, podríamos querer
+
+7
+00:00:17,574 --> 00:00:20,638
+continuar esta conversación en algún momento. Así que
+
+8
+00:00:20,658 --> 00:00:23,381
+podríamos querer poder enviar una continuación preguntando algo
+
+9
+00:00:23,440 --> 00:00:25,963
+como escribe otra frase. Y
+
+10
+00:00:25,983 --> 00:00:28,565
+entonces esperaríamos recibir una respuesta que expanda sobre
+
+11
+00:00:28,646 --> 00:00:32,170
+la computación cuántica de alguna manera. Para tener una conversación de múltiples mensajes
+
+12
+00:00:32,270 --> 00:00:34,874
+como esta, hay algo realmente crítico que necesitas
+
+13
+00:00:34,893 --> 00:00:37,578
+entender sobre la API de Anthropic y Claude
+
+14
+00:00:37,677 --> 00:00:40,642
+en sí. Y es que la API de Anthropic
+
+15
+00:00:40,823 --> 00:00:43,405
+y Claude no almacenan ningún mensaje que tú
+
+16
+00:00:43,445 --> 00:00:45,990
+les envíes. Ninguno de los mensajes que envías se
+
+17
+00:00:46,049 --> 00:00:48,594
+almacena de ninguna manera, y ninguna de las respuestas
+
+18
+00:00:48,634 --> 00:00:51,216
+que obtienes se almacena de ninguna manera. Así que si
+
+19
+00:00:51,317 --> 00:00:53,841
+alguna vez quieres tener algún tipo de conversación en curso, donde
+
+20
+00:00:53,881 --> 00:00:56,664
+tienes múltiples mensajes que mantienen un contexto
+
+21
+00:00:56,825 --> 00:00:59,389
+o flujo, entonces hay dos cosas que necesitas
+
+22
+00:00:59,448 --> 00:01:01,954
+hacer. Necesitas mantener manualmente, dentro de tu
+
+23
+00:01:01,993 --> 00:01:04,698
+código, una lista de todos los mensajes que estás
+
+24
+00:01:04,718 --> 00:01:07,325
+intercambiando. Y segundo, necesitas asegurarte de que
+
+25
+00:01:07,344 --> 00:01:10,150
+proporcionas esa lista completa de mensajes con cada solicitud de seguimiento
+
+26
+00:01:10,170 --> 00:01:12,756
+que realizas. Así que vamos a entrar en detalle
+
+27
+00:01:12,816 --> 00:01:15,400
+sobre esta idea completa, solo para asegurarnos de que está realmente clara y
+
+28
+00:01:15,441 --> 00:01:17,986
+entiendes lo que está pasando aquí. Lo primero que quiero
+
+29
+00:01:18,025 --> 00:01:20,569
+hacer es escribir un poco de código de ejemplo solo para demostrarte
+
+30
+00:01:20,609 --> 00:01:23,254
+que Claude no almacena ningún mensaje ni nada
+
+31
+00:01:23,293 --> 00:01:25,978
+de ese tipo. Y puedo demostrar esto intentando simular esta
+
+32
+00:01:26,039 --> 00:01:28,703
+conversación en la que primero pregunto qué es la computación cuántica
+
+33
+00:01:28,802 --> 00:01:31,447
+y luego pregunto escribe otra frase.
+
+34
+00:01:31,466 --> 00:01:34,111
+Así que de vuelta en mi notebook, voy a ir a la celda donde inicialmente
+
+35
+00:01:34,131 --> 00:01:36,736
+pregunté qué es la computación cuántica. Y quiero pegar
+
+36
+00:01:36,835 --> 00:01:39,379
+una segunda solicitud a Claude que
+
+37
+00:01:39,459 --> 00:01:42,084
+escribí de antemano. Así que en esta segunda solicitud,
+
+38
+00:01:42,263 --> 00:01:45,027
+le estoy pidiendo a Claude que escriba otra frase, y
+
+39
+00:01:45,066 --> 00:01:47,670
+voy a imprimir el texto dentro de esa solicitud de seguimiento.
+
+40
+00:01:47,730 --> 00:01:50,614
+Así que ahora tenemos una simulación
+
+41
+00:01:50,754 --> 00:01:53,518
+de lo que está pasando aquí, donde hacemos esa primera pregunta y
+
+42
+00:01:53,537 --> 00:01:56,200
+luego enviamos una continuación. Y veremos que no obtenemos
+
+43
+00:01:56,561 --> 00:01:59,105
+ningún texto legible o utilizable.
+
+44
+00:01:59,265 --> 00:02:01,888
+Así que voy a ejecutar esto y veremos qué pasa.
+
+45
+00:02:02,796 --> 00:02:05,382
+Así que de vuelta aquí, voy a ejecutar esa celda ahora y veremos que
+
+46
+00:02:05,403 --> 00:02:08,250
+obtenemos algo que no tiene nada que ver con
+
+47
+00:02:08,349 --> 00:02:10,975
+la computación cuántica en absoluto. Así que de nuevo, para asegurarnos
+
+48
+00:02:11,016 --> 00:02:13,763
+de que está realmente claro por qué estamos viendo este resultado y
+
+49
+00:02:13,862 --> 00:02:16,389
+no vemos algo sobre computación cuántica, vamos a repasar
+
+50
+00:02:16,408 --> 00:02:18,973
+un par de diagramas. Muy bien, así que en
+
+51
+00:02:18,992 --> 00:02:21,638
+este diagrama, primero les mostraré exactamente lo que está sucediendo con
+
+52
+00:02:21,657 --> 00:02:24,302
+el código de consulta que he escrito, donde obtenemos una respuesta
+
+53
+00:02:24,342 --> 00:02:27,007
+que no tiene nada que ver con la computación cuántica. Así que
+
+54
+00:02:27,068 --> 00:02:29,651
+inicialmente, hago una solicitud similar a Claude, donde tengo
+
+55
+00:02:29,692 --> 00:02:32,477
+un mensaje de usuario, y le pido a Claude que defina la computación
+
+56
+00:02:32,516 --> 00:02:35,081
+cuántica en una frase. Luego obtengo una respuesta
+
+57
+00:02:35,122 --> 00:02:37,626
+que es exactamente lo que esperaría. Claude
+
+58
+00:02:37,667 --> 00:02:40,752
+me devuelve una definición de una frase de la computación cuántica.
+
+59
+00:02:41,120 --> 00:02:43,862
+Luego hago una segunda solicitud donde tengo solo
+
+60
+00:02:43,883 --> 00:02:46,426
+un mensaje dentro del cuerpo. Y el único mensaje es
+
+61
+00:02:46,526 --> 00:02:49,150
+preguntar a Claude que escriba otra frase. Cuando
+
+62
+00:02:49,169 --> 00:02:52,213
+envío esto, Claude no tiene memoria de ninguna conversación pasada
+
+63
+00:02:52,253 --> 00:02:55,157
+ni de ningún mensaje anterior que haya intercambiado con él. Así que
+
+64
+00:02:55,198 --> 00:02:58,141
+Claude simplemente hará lo mejor que pueda para cumplir
+
+65
+00:02:58,282 --> 00:03:00,805
+mi solicitud. Escribirá una frase, pero
+
+66
+00:03:00,884 --> 00:03:03,487
+definitivamente no será sobre computación
+
+67
+00:03:03,527 --> 00:03:06,111
+cuántica. Así que ahora les mostraré lo que
+
+68
+00:03:06,151 --> 00:03:08,735
+necesitamos hacer para solucionar este problema. Aquí es cómo
+
+69
+00:03:08,754 --> 00:03:11,304
+vamos a resolver el problema. Primero, vamos a
+
+70
+00:03:11,324 --> 00:03:14,171
+realizar una vez más esa solicitud inicial con solo un mensaje de usuario.
+
+71
+00:03:14,211 --> 00:03:16,979
+Luego tomaremos ese mensaje del asistente que
+
+72
+00:03:16,998 --> 00:03:19,846
+obtenemos y lo añadiremos a una lista
+
+73
+00:03:19,986 --> 00:03:22,532
+de mensajes. Así que tomaremos al asistente de ahí y podemos
+
+74
+00:03:22,574 --> 00:03:25,199
+imaginar que lo añadiremos a nuestra lista en el lado izquierdo.
+
+75
+00:03:25,240 --> 00:03:27,913
+Luego, cuando queramos seguir
+
+76
+00:03:27,973 --> 00:03:30,799
+adelante con esta conversación o continuarla de alguna manera, vamos
+
+77
+00:03:30,818 --> 00:03:33,324
+a añadir un mensaje de usuario en la parte inferior.
+
+78
+00:03:33,824 --> 00:03:36,409
+Así que ahora podemos leer esto como una conversación real. Yo
+
+79
+00:03:36,530 --> 00:03:39,436
+pedí que se definiera la computación cuántica, obtuve una respuesta,
+
+80
+00:03:39,796 --> 00:03:42,361
+y ahora estoy añadiendo una pregunta más o una
+
+81
+00:03:42,461 --> 00:03:45,228
+consulta que quiero hacerle a Claude. En este caso, escribe
+
+82
+00:03:45,247 --> 00:03:47,794
+otra frase. Ahora, cuando
+
+83
+00:03:47,854 --> 00:03:50,758
+envíe esta lista de mensajes a Claude, tendrá el contexto
+
+84
+00:03:50,837 --> 00:03:53,782
+y el historial completo de la conversación. Ha
+
+85
+00:03:53,801 --> 00:03:56,366
+visto todos los mensajes anteriores que hemos intercambiado sobre
+
+86
+00:03:56,385 --> 00:03:58,990
+esta línea de preguntas. Y esperemos que Claude
+
+87
+00:03:59,009 --> 00:04:01,993
+pueda darnos una respuesta más razonable, esperemos
+
+88
+00:04:02,114 --> 00:04:04,897
+que sea una continuación de una frase que extienda su respuesta anterior
+
+89
+00:04:04,997 --> 00:04:07,502
+un poco más. Para ver todo este flujo
+
+90
+00:04:07,562 --> 00:04:10,105
+en acción, voy a volver a mi notebook y vamos a intentar escribir
+
+91
+00:04:10,126 --> 00:04:12,830
+algo de código que nos permita mantener el contexto completo
+
+92
+00:04:12,870 --> 00:04:15,920
+de una conversación. De vuelta
+
+93
+00:04:15,961 --> 00:04:18,745
+en mi notebook, voy a empezar creando tres
+
+94
+00:04:18,824 --> 00:04:21,327
+funciones auxiliares diferentes que nos ayudarán a
+
+95
+00:04:21,367 --> 00:04:23,870
+mantener el historial o el contexto de una conversación.
+
+96
+00:04:24,391 --> 00:04:26,894
+Terminaremos usando estas funciones auxiliares bastante a lo largo del
+
+97
+00:04:26,935 --> 00:04:29,437
+resto de este curso. Así que en esta celda
+
+98
+00:04:29,478 --> 00:04:32,382
+de aquí, me voy a dar un poco de espacio en la parte superior y luego
+
+99
+00:04:32,401 --> 00:04:35,004
+definiré nuestra primera función auxiliar que nos ayudará
+
+100
+00:04:35,064 --> 00:04:37,668
+a mantener este historial. Voy a llamar a esta
+
+101
+00:04:37,709 --> 00:04:40,411
+función agregar mensaje de usuario. Va a
+
+102
+00:04:40,432 --> 00:04:43,415
+tomar una lista de mensajes y algún texto.
+
+103
+00:04:43,970 --> 00:04:46,833
+Luego haré una variable de mensaje de usuario. Eso
+
+104
+00:04:46,853 --> 00:04:50,076
+tendrá un rol de usuario y
+
+105
+00:04:50,096 --> 00:04:53,098
+algo de contenido del texto que pasemos. Y
+
+106
+00:04:53,117 --> 00:04:55,701
+luego agregaré este nuevo mensaje de usuario a la
+
+107
+00:04:55,901 --> 00:05:00,745
+lista de mensajes. Siguiente,
+
+108
+00:05:00,845 --> 00:05:03,528
+agregaré una segunda función auxiliar que se especializará
+
+109
+00:05:03,588 --> 00:05:06,170
+en agregar mensajes de asistente a un historial.
+
+110
+00:05:06,911 --> 00:05:09,552
+Así que copiaré esta función aquí para ahorrar un poco de tiempo.
+
+111
+00:05:10,274 --> 00:05:13,757
+La renombraré a agregar mensaje de asistente.
+
+112
+00:05:13,906 --> 00:05:16,427
+Y revisaré y donde vea la palabra usuario,
+
+113
+00:05:16,447 --> 00:05:19,791
+la cambiaré por asistente. Así que ahí, ahí
+
+114
+00:05:19,812 --> 00:05:23,774
+y ahí. De acuerdo,
+
+115
+00:05:23,875 --> 00:05:26,437
+ahora a nuestra tercera función auxiliar. Tomaré
+
+116
+00:05:26,458 --> 00:05:28,959
+nuestra función messages.create call
+
+117
+00:05:28,980 --> 00:05:31,742
+aquí abajo. Y la renombraré a chat.
+
+118
+00:05:32,463 --> 00:05:35,125
+Cada vez que llame a chat, pasaré una lista de mensajes.
+
+119
+00:05:35,386 --> 00:05:38,668
+Así que este será mi historial de mensajes. Luego
+
+120
+00:05:38,709 --> 00:05:41,432
+indentaré nuestra llamada aquí.
+
+121
+00:05:41,750 --> 00:05:44,754
+Reemplazaré messages con el argumento Messages,
+
+122
+00:05:45,915 --> 00:05:48,639
+y luego lo que se devolverá de esta función será
+
+123
+00:05:49,161 --> 00:05:52,966
+message content en cero punto text. Muy bien,
+
+124
+00:05:52,985 --> 00:05:55,509
+así que aquí están las tres funciones auxiliares. Y
+
+125
+00:05:55,550 --> 00:05:58,334
+de nuevo, las usaremos bastante a lo largo del resto de este curso completo.
+
+126
+00:05:58,394 --> 00:06:01,358
+Estas funciones auxiliares harán que sea significativamente
+
+127
+00:06:01,458 --> 00:06:04,021
+más fácil para nosotros tener una conversación que mantenga algún
+
+128
+00:06:04,122 --> 00:06:06,725
+historial o contexto a lo largo del tiempo. Así que ahora
+
+129
+00:06:06,745 --> 00:06:09,850
+les daré una demostración de cómo las vamos a usar.
+
+130
+00:06:10,285 --> 00:06:12,887
+Muy bien, así que aquí abajo, en la siguiente celda, escribiré
+
+131
+00:06:12,968 --> 00:06:15,511
+un par de comentarios que nos guiarán a través del proceso de
+
+132
+00:06:15,651 --> 00:06:18,254
+mantener una conversación que tenga algún historial asociado
+
+133
+00:06:18,293 --> 00:06:20,877
+a ella. Primero comenzaré creando una lista
+
+134
+00:06:21,036 --> 00:06:23,680
+de mensajes vacía. Así que esta variable de mensajes
+
+135
+00:06:23,740 --> 00:06:26,543
+aquí, podemos imaginar que almacena nuestro historial de conversación completo.
+
+136
+00:06:26,584 --> 00:06:29,247
+Con el tiempo, agregaremos una colección
+
+137
+00:06:29,326 --> 00:06:31,990
+de diferentes mensajes de usuario y asistente.
+
+138
+00:06:32,509 --> 00:06:35,074
+Siguiente, agregaré mi mensaje de usuario inicial.
+
+139
+00:06:35,434 --> 00:06:38,117
+Así que llamaré a la función agregar mensaje de usuario.
+
+140
+00:06:38,619 --> 00:06:41,382
+Pasaré la lista de mensajes a la que estoy agregando mensajes
+
+141
+00:06:41,442 --> 00:06:43,966
+y luego mi texto de usuario será
+
+142
+00:06:44,005 --> 00:06:46,971
+definir la computación cuántica en una frase. Ahora,
+
+143
+00:06:46,990 --> 00:06:49,533
+solo para asegurarnos de que vamos por el camino correcto aquí, voy a imprimir
+
+144
+00:06:49,613 --> 00:06:52,137
+la lista de mensajes y ejecutar la celda.
+
+145
+00:06:52,404 --> 00:06:55,170
+Y podemos ver de inmediato que tenemos una estructura correcta
+
+146
+00:06:55,250 --> 00:06:57,915
+de mensajes. Así que tengo una lista. Tiene un diccionario
+
+147
+00:06:57,935 --> 00:07:00,499
+dentro con un rol de usuario y un contenido que
+
+148
+00:07:00,538 --> 00:07:03,605
+contiene algo que quiero pasarle a Claude. Así que
+
+149
+00:07:03,665 --> 00:07:06,370
+ahora podemos llamar fácilmente a Claude utilizando la función chat
+
+150
+00:07:06,410 --> 00:07:09,055
+que acabamos de crear. Llamaré a chat y
+
+151
+00:07:09,134 --> 00:07:11,860
+pasaré mi lista de mensajes. Y luego de eso, obtendremos
+
+152
+00:07:11,879 --> 00:07:14,463
+algún tipo de respuesta. Voy a imprimir
+
+153
+00:07:14,483 --> 00:07:17,689
+la respuesta y ejecutar la celda nuevamente. Así que
+
+154
+00:07:17,728 --> 00:07:20,232
+obtenemos la respuesta, deberíamos ver una frase aquí
+
+155
+00:07:20,351 --> 00:07:23,175
+sobre computación cuántica. Así que ahora estamos en esta
+
+156
+00:07:23,235 --> 00:07:25,817
+situación. Hemos enviado un mensaje inicial a
+
+157
+00:07:25,858 --> 00:07:28,482
+Claude y hemos recibido un mensaje del asistente en respuesta.
+
+158
+00:07:29,062 --> 00:07:31,564
+Ahora necesitamos tomar esta respuesta y agregarla a nuestro
+
+159
+00:07:31,824 --> 00:07:34,447
+historial de conversación. Así que necesitamos agregarla o
+
+160
+00:07:34,528 --> 00:07:37,151
+agregarla usando la función agregar mensaje de asistente
+
+161
+00:07:37,211 --> 00:07:39,975
+que acabamos de definir. Así que de vuelta
+
+162
+00:07:40,035 --> 00:07:43,081
+aquí. Llamaré a agregar asistente
+
+163
+00:07:43,360 --> 00:07:45,887
+mensaje. Quiero agregarlo a nuestra lista de mensajes
+
+164
+00:07:45,927 --> 00:07:48,533
+y quiero agregar específicamente el contenido
+
+165
+00:07:48,572 --> 00:07:51,238
+de la respuesta que acabamos de obtener. Así que ahora
+
+166
+00:07:51,259 --> 00:07:53,764
+hagamos otra verificación y aseguremos que nuestra lista de mensajes
+
+167
+00:07:53,803 --> 00:07:56,507
+se vea correcta. Si imprimo la lista de mensajes,
+
+168
+00:07:56,807 --> 00:07:59,730
+debería ver mi mensaje de usuario, luego el mensaje del asistente de seguimiento
+
+169
+00:08:00,011 --> 00:08:02,514
+con el contenido que obtuvimos de Claude. De acuerdo, eso
+
+170
+00:08:02,553 --> 00:08:05,237
+se ve bien. Así que ahora al último paso. Vamos
+
+171
+00:08:05,257 --> 00:08:08,019
+a agregar un último mensaje de usuario y
+
+172
+00:08:08,100 --> 00:08:10,802
+enviar todo el historial de la conversación a Claude una vez
+
+173
+00:08:10,843 --> 00:08:13,545
+más. Así que para eso,
+
+174
+00:08:13,564 --> 00:08:16,449
+haré otro agregar mensaje de usuario con
+
+175
+00:08:16,488 --> 00:08:19,071
+nuestra lista de mensajes. Y luego nuestra pregunta de seguimiento aquí o nuestra
+
+176
+00:08:19,110 --> 00:08:21,754
+solicitud de seguimiento será escribir otra
+
+177
+00:08:21,793 --> 00:08:24,413
+frase. Luego llamaré
+
+178
+00:08:24,454 --> 00:08:27,137
+a chat nuevamente con la lista actualizada
+
+179
+00:08:27,177 --> 00:08:29,740
+de mensajes. Lo asignaré a
+
+180
+00:08:29,841 --> 00:08:33,164
+respuesta, y luego imprimiré la respuesta. Así que
+
+181
+00:08:33,184 --> 00:08:36,970
+vamos a ejecutar esto ahora y ver cómo estamos. Muy bien,
+
+182
+00:08:36,990 --> 00:08:39,572
+después de una breve pausa, obtenemos lo que es definitivamente
+
+183
+00:08:39,592 --> 00:08:42,297
+un mensaje de seguimiento que definitivamente sigue
+
+184
+00:08:42,356 --> 00:08:45,220
+siendo sobre computación cuántica. Y así parece que hemos mantenido correctamente
+
+185
+00:08:45,240 --> 00:08:47,889
+todo nuestro historial de conversación. Muy bien,
+
+186
+00:08:47,909 --> 00:08:50,934
+así que esto se ve bastante bien. Ahora tenemos tres funciones reutilizables
+
+187
+00:08:51,015 --> 00:08:53,738
+que seguiremos utilizando durante el resto del curso.
+
+188
+00:08:53,758 --> 00:08:54,988
+El resto del curso.

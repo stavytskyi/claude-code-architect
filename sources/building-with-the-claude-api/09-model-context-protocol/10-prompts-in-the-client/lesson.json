@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "Model Context Protocol",
+  "section_index": 9,
+  "lesson_number": 69,
+  "lesson_index_in_section": 10,
+  "title": "Prompts in the client",
+  "lesson_type": "video",
+  "lesson_id": "287786",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287786",
+  "saved_at": "2026-03-19T18:15:57.600Z",
+  "media_id": "xQu08m25",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Prompts in MCP define a set of user and assistant messages that can be used by the client. These prompts should be high quality, well-tested, and relevant to the overall purpose of the MCP server. Implementing List Prompts The first step is implementing the list_prompts method in your MCP client. This method retrieves all available prompts from the server: async def list_prompts(self) -> list[types.Prompt]: result = await self.session().list_prompts() return result.prompts This simple implementa",
+  "video": {
+    "duration": 181,
+    "poster": "https://cdn.jwplayer.com/v2/media/xQu08m25/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/7wxkjHQ5.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/e1dAJMoL.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/2seH2rQB.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/WD8MDCya.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/8f7oYe6R.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/lsXmxdZ8.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/zfzd4Hze.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/xQu08m25-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/xQu08m25.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/xQu08m25-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 3463740
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/xQu08m25-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 4067475
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/xQu08m25-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 4914474
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/xQu08m25-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 7178376
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/xQu08m25-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 2580327
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/xQu08m25-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 10108412
+      }
+    ]
+  }
+}

@@ -1,0 +1,275 @@
+1
+00:00:00,318 --> 00:00:03,343
+Si has completado este curso, has invertido una cantidad de esfuerzo
+
+2
+00:00:03,403 --> 00:00:06,128
+tremenda, y te felicito. Antes de
+
+3
+00:00:06,168 --> 00:00:08,952
+cerrar, quiero recapitular muy rápidamente algunos de los temas principales
+
+4
+00:00:08,993 --> 00:00:11,717
+que discutimos y darte algunos temas recomendados para seguimiento
+
+5
+00:00:11,756 --> 00:00:14,301
+en el futuro. Primero, un
+
+6
+00:00:14,342 --> 00:00:17,065
+rápido resumen de lo que hemos cubierto. Comenzamos este curso
+
+7
+00:00:17,106 --> 00:00:19,690
+discutiendo algunos de los diferentes modelos ofrecidos por Anthropic.
+
+8
+00:00:20,091 --> 00:00:22,936
+Recuerda, tenemos acceso a Haiku para solicitudes rápidas y pequeñas,
+
+9
+00:00:23,256 --> 00:00:25,881
+y Sonnet para mayor inteligencia. Luego pasamos
+
+10
+00:00:25,900 --> 00:00:28,864
+mucho tiempo discutiendo cómo acceder a Claude a través de la API
+
+11
+00:00:29,225 --> 00:00:31,827
+y los diferentes parámetros que podíamos pasarle a Claude para
+
+12
+00:00:31,867 --> 00:00:34,610
+ajustar su respuesta. Por ejemplo, discutimos
+
+13
+00:00:34,792 --> 00:00:37,615
+temperatura y secuencias de parada, relleno previo de mensajes.
+
+14
+00:00:38,076 --> 00:00:40,579
+Todos estos son parámetros que podemos usar para dirigir a Claude en
+
+15
+00:00:40,639 --> 00:00:43,161
+ciertas direcciones, controlar su creatividad y asegurar
+
+16
+00:00:43,182 --> 00:00:46,625
+que obtenemos el formato correcto de datos o salida que esperamos.
+
+17
+00:00:46,606 --> 00:00:49,331
+Luego dedicamos una buena cantidad de tiempo a hablar sobre la evaluación de prompts.
+
+18
+00:00:49,972 --> 00:00:52,837
+No puedo enfatizarlo lo suficiente. La evaluación de prompts es,
+
+19
+00:00:53,076 --> 00:00:55,720
+con mucho, la práctica más importante que debes implementar en
+
+20
+00:00:55,762 --> 00:00:58,466
+tus propios proyectos. Puedes sentarte y ejecutar
+
+21
+00:00:58,506 --> 00:01:01,131
+un prompt 10 veces por tu cuenta y pensar que todo está bien,
+
+22
+00:01:01,430 --> 00:01:04,215
+pero tan pronto como lo despliegues en producción, tus usuarios podrían
+
+23
+00:01:04,256 --> 00:01:06,900
+no obtener los resultados que esperas. La única
+
+24
+00:01:06,941 --> 00:01:09,465
+manera de asegurarte de que estás escribiendo prompts efectivos es
+
+25
+00:01:09,525 --> 00:01:12,188
+evaluándolos. Y recuerda, las evaluaciones de prompts no
+
+26
+00:01:12,248 --> 00:01:14,754
+tienen que ser difíciles. No tienes que usar
+
+27
+00:01:14,873 --> 00:01:17,597
+un framework sofisticado o hacer algún tipo de configuración compleja.
+
+28
+00:01:17,679 --> 00:01:20,183
+Puedes usar Claude para generar
+
+29
+00:01:20,322 --> 00:01:22,968
+un framework de evaluación de prompts por tu cuenta. Y eso es
+
+30
+00:01:23,087 --> 00:01:25,591
+lo que viste dentro de este curso. El framework de evaluación de prompts
+
+31
+00:01:25,632 --> 00:01:28,236
+que utilizamos, gran parte de ese código fue escrito directamente por
+
+32
+00:01:28,337 --> 00:01:30,859
+Claude. Luego pasamos un tiempo discutiendo la ingeniería de prompts.
+
+33
+00:01:30,900 --> 00:01:33,501
+Recuerda, hay un puñado de técnicas para
+
+34
+00:01:33,542 --> 00:01:36,284
+que tengas en cuenta. La principal de ellas es simplemente ser
+
+35
+00:01:36,405 --> 00:01:39,188
+claro y decirle directamente a Claude qué esperas
+
+36
+00:01:39,248 --> 00:01:41,911
+de él. Después de eso, dedicamos mucho esfuerzo al
+
+37
+00:01:41,971 --> 00:01:44,653
+uso de herramientas, y esa fue probablemente una de las secciones más complicadas
+
+38
+00:01:44,834 --> 00:01:47,496
+dentro del curso. El uso de herramientas es extremadamente importante
+
+39
+00:01:47,576 --> 00:01:50,480
+porque expande drásticamente las capacidades de Claude.
+
+40
+00:01:50,879 --> 00:01:53,623
+Luego dedicamos un tiempo a dos aplicaciones importantes
+
+41
+00:01:53,662 --> 00:01:56,346
+que luego lanzó Anthropic directamente, Claude Code
+
+42
+00:01:56,486 --> 00:01:59,049
+y uso de computadora. Espero que hayas disfrutado de
+
+43
+00:01:59,108 --> 00:02:01,754
+tener experiencia práctica con Claude Code. Personalmente, es
+
+44
+00:02:01,793 --> 00:02:04,317
+lo que uso para ayudarme a escribir código en proyectos.
+
+45
+00:02:04,698 --> 00:02:07,563
+En realidad, no uso un asistente de editor sofisticado
+
+46
+00:02:07,603 --> 00:02:10,228
+mucho. Simplemente ejecuto Claude Code en la terminal
+
+47
+00:02:10,549 --> 00:02:13,092
+en el mismo estilo exacto que viste en esos videos.
+
+48
+00:02:13,326 --> 00:02:16,170
+Y finalmente, dedicamos una cantidad considerable de tiempo discutiendo flujos de trabajo
+
+49
+00:02:16,372 --> 00:02:18,955
+y agentes. Ahora, recuerda, los agentes son
+
+50
+00:02:18,996 --> 00:02:21,539
+definitivamente interesantes. Es un tema muy emocionante, pero
+
+51
+00:02:21,580 --> 00:02:24,143
+muy a menudo obtendrás mejores resultados y mayor
+
+52
+00:02:24,223 --> 00:02:26,948
+precisión con el uso de flujos de trabajo.
+
+53
+00:02:26,967 --> 00:02:29,632
+Por falta de tiempo, no pudimos cubrir todos los temas
+
+54
+00:02:29,731 --> 00:02:32,455
+dentro de este curso. Hay algunos temas importantes
+
+55
+00:02:32,556 --> 00:02:35,120
+que recomiendo que investigues por tu cuenta. La principal de ellas
+
+56
+00:02:35,199 --> 00:02:37,883
+son muchos temas sobre
+
+57
+00:02:37,924 --> 00:02:40,587
+agentes. Comprender cómo hacer que los agentes trabajen
+
+58
+00:02:40,628 --> 00:02:43,132
+juntos con orquestación de agentes, comprender
+
+59
+00:02:43,192 --> 00:02:46,097
+cómo evaluar el rendimiento de un agente y monitorearlo,
+
+60
+00:02:46,116 --> 00:02:48,760
+y una variación de RAG, conocida como
+
+61
+00:02:48,781 --> 00:02:51,304
+RAG agéntico, son todos temas que recomiendo que
+
+62
+00:02:51,343 --> 00:02:53,867
+dediques tiempo a investigar por tu cuenta. También
+
+63
+00:02:53,927 --> 00:02:56,752
+recomiendo que eches un vistazo a algunas técnicas diferentes para la evaluación de RAG
+
+64
+00:02:56,853 --> 00:02:59,456
+y la evaluación de herramientas. La evaluación de
+
+65
+00:02:59,477 --> 00:03:02,081
+herramientas es similar a las evaluaciones de prompts. Queremos asegurarnos
+
+66
+00:03:02,122 --> 00:03:04,687
+de que nuestras descripciones de herramientas estén ayudando a Claude de la
+
+67
+00:03:04,707 --> 00:03:07,413
+manera que realmente esperamos. Bueno, eso es todo por ahora. Como
+
+68
+00:03:07,454 --> 00:03:10,099
+dije, espero que hayas disfrutado este curso y agradezco tu tiempo
+
+69
+00:03:10,240 --> 00:03:11,682
+dedicado a este contenido.

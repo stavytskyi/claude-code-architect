@@ -1,0 +1,343 @@
+1
+00:00:00,031 --> 00:00:02,634
+Después de extraer una cierta cantidad de fragmentos de texto
+
+2
+00:00:02,775 --> 00:00:05,580
+de un documento de origen, el siguiente paso dentro de nuestro pipeline de rag
+
+3
+00:00:05,940 --> 00:00:08,744
+es esperar a que un usuario envíe una pregunta o consulta o algo
+
+4
+00:00:08,765 --> 00:00:11,410
+por el estilo. Y siempre que eso ocurra, necesitamos echar un vistazo
+
+5
+00:00:11,529 --> 00:00:14,255
+a todos nuestros diferentes fragmentos de texto y encontrar una cantidad
+
+6
+00:00:14,494 --> 00:00:17,480
+que parezca estar de alguna manera relacionada con la pregunta del usuario para
+
+7
+00:00:17,539 --> 00:00:20,605
+que podamos agregarlos como contexto a nuestro prompt.
+
+8
+00:00:20,736 --> 00:00:23,461
+Ahora, este proceso de encontrar una cantidad de texto
+
+9
+00:00:23,501 --> 00:00:26,446
+fragmentado que esté relacionado con la pregunta del usuario, oh,
+
+10
+00:00:26,646 --> 00:00:29,210
+hay mucha complejidad oculta allí. Pero cuando
+
+11
+00:00:29,251 --> 00:00:31,955
+realmente lo pensamos, esto es verdaderamente un problema de búsqueda.
+
+12
+00:00:32,015 --> 00:00:34,780
+Queremos tomar la pregunta del usuario y
+
+13
+00:00:34,901 --> 00:00:37,505
+buscar a través de todos nuestros diferentes fragmentos hasta que encontremos
+
+14
+00:00:37,524 --> 00:00:40,128
+contenido relacionado y luego mostrarlo de alguna
+
+15
+00:00:40,189 --> 00:00:42,814
+manera. La forma más común de implementar esto dentro de un pipeline de rag
+
+16
+00:00:42,853 --> 00:00:45,798
+es implementando un sistema conocido como búsqueda semántica.
+
+17
+00:00:45,838 --> 00:00:48,482
+La búsqueda semántica utiliza algo
+
+18
+00:00:48,523 --> 00:00:51,106
+llamado embeddings de texto para comprender mejor de qué trata cada
+
+19
+00:00:51,226 --> 00:00:53,892
+fragmento de texto y encontrar de alguna manera
+
+20
+00:00:53,932 --> 00:00:56,496
+el fragmento de texto más relacionado con la pregunta del usuario.
+
+21
+00:00:57,216 --> 00:01:00,042
+Ahora vamos a pasar una cantidad considerable de tiempo ahora para centrarnos en los embeddings de texto
+
+22
+00:01:00,121 --> 00:01:02,625
+y comprender realmente qué son
+
+23
+00:01:02,665 --> 00:01:05,930
+y qué están haciendo por nosotros. Así que veamos un par de diagramas.
+
+24
+00:01:06,367 --> 00:01:09,072
+Un embedding de texto es una representación numérica del
+
+25
+00:01:09,111 --> 00:01:11,896
+significado contenido en algún texto. Estos
+
+26
+00:01:11,977 --> 00:01:14,521
+embeddings de texto son generados por algo llamado un modelo de embedding.
+
+27
+00:01:14,600 --> 00:01:17,204
+Introducimos texto en un modelo de embedding,
+
+28
+00:01:17,245 --> 00:01:19,829
+como "estoy muy feliz hoy", y
+
+29
+00:01:19,849 --> 00:01:22,655
+el modelo de embedding va a escupir una larga lista de números.
+
+30
+00:01:23,275 --> 00:01:26,040
+Esa larga lista de números es nuestro embedding real. Los
+
+31
+00:01:26,099 --> 00:01:28,665
+números dentro del embedding pueden variar de menos 1
+
+32
+00:01:28,864 --> 00:01:31,469
+a más 1. Así que ahora la pregunta es,
+
+33
+00:01:31,750 --> 00:01:34,415
+¿qué significan realmente estos números? Cada número
+
+34
+00:01:34,536 --> 00:01:37,182
+dentro de un embedding representa una puntuación de alguna
+
+35
+00:01:37,281 --> 00:01:39,826
+cualidad del texto de entrada. Ahora,
+
+36
+00:01:39,887 --> 00:01:42,391
+aquí es donde las cosas se ponen un poco confusas porque estoy mostrando dos
+
+37
+00:01:42,433 --> 00:01:44,938
+ideas conflictivas en este diagrama. Permítanme desglosar
+
+38
+00:01:44,957 --> 00:01:47,763
+esto para ustedes y ser muy claros. En realidad,
+
+39
+00:01:48,022 --> 00:01:50,667
+no sabemos a qué cualidad está ligado cada número dentro
+
+40
+00:01:50,706 --> 00:01:53,269
+del embedding. Así que cuando yo
+
+41
+00:01:53,310 --> 00:01:55,953
+etiqueto el primer número y diga que esta es una puntuación de cuán
+
+42
+00:01:56,013 --> 00:01:58,998
+feliz está el texto, eso no es del todo exacto. Simplemente
+
+43
+00:01:59,037 --> 00:02:01,620
+no sabemos qué representa realmente ese primer número.
+
+44
+00:02:02,262 --> 00:02:04,784
+No obstante, es muy útil pensar en estos números
+
+45
+00:02:04,825 --> 00:02:07,427
+de esa manera. Es útil imaginar que el primer
+
+46
+00:02:07,489 --> 00:02:10,092
+número podría ser una puntuación de cuán feliz
+
+47
+00:02:10,132 --> 00:02:12,694
+está el texto. Y el segundo es cuánto el texto
+
+48
+00:02:12,754 --> 00:02:15,359
+está hablando de fruta, etc. De nuevo, estas
+
+49
+00:02:15,399 --> 00:02:18,204
+etiquetas están completamente inventadas por mí, y en realidad no sabemos
+
+50
+00:02:18,223 --> 00:02:20,989
+qué representa cada número, pero es extremadamente útil
+
+51
+00:02:21,028 --> 00:02:23,913
+pensar en los embeddings de esta manera. Así que
+
+52
+00:02:23,954 --> 00:02:26,578
+esa es la forma en que realmente quieres visualizar cada uno de estos números. Son una especie de
+
+53
+00:02:26,718 --> 00:02:29,383
+puntuaciones de diferentes cualidades del texto
+
+54
+00:02:29,402 --> 00:02:32,228
+de entrada. Lo último que necesitas entender es cómo generar realmente
+
+55
+00:02:32,247 --> 00:02:34,852
+estos embeddings. Claude no proporciona actualmente
+
+56
+00:02:34,872 --> 00:02:37,395
+generación de embeddings. En su lugar, el proveedor recomendado
+
+57
+00:02:37,415 --> 00:02:40,199
+es Voyage AI. Esta es una empresa separada,
+
+58
+00:02:40,280 --> 00:02:43,062
+por lo que requiere registrarse en una cuenta separada y una API diferente
+
+59
+00:02:43,103 --> 00:02:46,087
+key. Sin embargo, es gratis para empezar y súper
+
+60
+00:02:46,108 --> 00:02:49,032
+fácil de usar. Adjunto a esta clase hay un PDF
+
+61
+00:02:49,111 --> 00:02:51,675
+que te guiará a través del proceso de creación de una cuenta y obtención de
+
+62
+00:02:51,775 --> 00:02:54,519
+una API key. Una vez que hayas generado la API
+
+63
+00:02:54,538 --> 00:02:57,302
+key, necesitas añadirla en tu archivo .env
+
+64
+00:02:57,703 --> 00:03:00,326
+justo al lado de tu clave API de Anthropic existente.
+
+65
+00:03:00,306 --> 00:03:02,895
+Asegúrate de asignarla a una variable llamada Voyage
+
+66
+00:03:03,014 --> 00:03:05,663
+API key. Así que
+
+67
+00:03:05,703 --> 00:03:08,330
+ahí pones la clave generada que acabas de
+
+68
+00:03:08,370 --> 00:03:11,020
+conseguir. Una vez que hayas actualizado el archivo .env,
+
+69
+00:03:11,081 --> 00:03:13,585
+también te animo a descargar, adjunto
+
+70
+00:03:13,604 --> 00:03:16,509
+a esta clase, un nuevo archivo de notebook llamado 002
+
+71
+00:03:16,830 --> 00:03:19,413
+embeddings. En la parte superior, encontrarás un comando
+
+72
+00:03:19,455 --> 00:03:22,079
+que necesitas ejecutar para instalar el SDK de Voyage
+
+73
+00:03:22,239 --> 00:03:24,923
+AI. Así que asegúrate de ejecutar ese comando
+
+74
+00:03:24,983 --> 00:03:27,507
+para instalar la biblioteca. Más abajo dentro de
+
+75
+00:03:27,546 --> 00:03:30,390
+este notebook, ya he preparado una función para nosotros llamada generar
+
+76
+00:03:30,491 --> 00:03:33,096
+embedding. Esta función va a tomar un trozo
+
+77
+00:03:33,116 --> 00:03:35,939
+de texto y luego devolverá un embedding para él, prácticamente tan simple
+
+78
+00:03:36,060 --> 00:03:38,704
+como eso. Así que si ejecuto todas las celdas aquí
+
+79
+00:03:38,883 --> 00:03:41,668
+y luego ejecuto la celda inferior, que actualmente está abriendo el informe,
+
+80
+00:03:41,989 --> 00:03:44,793
+dividendo el informe, y luego tomando el primer fragmento y
+
+81
+00:03:44,853 --> 00:03:47,437
+pasándolo a generar embedding. Si luego ejecuto la celda,
+
+82
+00:03:47,717 --> 00:03:50,320
+recibiré mi lista de embeddings. Como puedes ver,
+
+83
+00:03:50,521 --> 00:03:53,287
+generar embeddings es bastante rápido y bastante indoloro.
+
+84
+00:03:53,707 --> 00:03:56,713
+Así que el verdadero desafío aquí no es crear embeddings, es comprender
+
+85
+00:03:56,753 --> 00:03:59,258
+cómo encajan realmente en nuestro pipeline de rag general.
+
+86
+00:03:59,580 --> 00:04:02,004
+Así que ese será el próximo tema que investigaremos.

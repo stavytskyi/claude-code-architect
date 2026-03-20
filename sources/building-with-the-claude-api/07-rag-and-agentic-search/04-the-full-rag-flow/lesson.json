@@ -1,0 +1,128 @@
+{
+  "course": "Building with the Claude API",
+  "section": "RAG and Agentic Search",
+  "section_index": 7,
+  "lesson_number": 47,
+  "lesson_index_in_section": 4,
+  "title": "The full RAG flow",
+  "lesson_type": "video",
+  "lesson_id": "287764",
+  "source_url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/287764",
+  "saved_at": "2026-03-19T18:15:57.539Z",
+  "media_id": "43CcXvQd",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Now that we've covered the basics of RAG, text chunking, and embeddings, let's walk through the complete RAG pipeline step by step. This example will show you exactly how all these pieces work together to retrieve relevant information and generate responses. Step 1: Chunk Your Source Text First, we take our source document and break it into manageable chunks. For this example, we'll use two simple text sections: Section 1: Medical Research - \"This year saw significant strides in our understandin",
+  "video": {
+    "duration": 480,
+    "poster": "https://cdn.jwplayer.com/v2/media/43CcXvQd/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/bdmzgLzc.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/WfaSLAjZ.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/sJCzcNU0.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/j9qcn5GO.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/f02pBuT4.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/YeEVr30d.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/kxHLryoZ.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/43CcXvQd-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/43CcXvQd.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/43CcXvQd-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 8126242
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/43CcXvQd-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 8852737
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/43CcXvQd-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 10198598
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/43CcXvQd-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 13247388
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/43CcXvQd-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 6812858
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/43CcXvQd-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 17402678
+      }
+    ]
+  }
+}

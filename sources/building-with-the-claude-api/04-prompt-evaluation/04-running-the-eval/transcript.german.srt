@@ -1,0 +1,507 @@
+1
+00:00:00,031 --> 00:00:02,553
+Nachdem die Erstellung unseres Datensatzes abgeschlossen ist,
+
+2
+00:00:02,613 --> 00:00:05,216
+müssen wir nun jeden Datensatz in diesem Datensatz nehmen, den wir
+
+3
+00:00:05,237 --> 00:00:07,780
+als Testfall bezeichnen werden. Wir werden also
+
+4
+00:00:07,820 --> 00:00:10,663
+jeden Testfall nehmen und ihn mit dem Prompt zusammenführen. Wir
+
+5
+00:00:10,682 --> 00:00:13,606
+werden dann das Ergebnis nehmen und es in Claude einspeisen. Und
+
+6
+00:00:13,627 --> 00:00:16,230
+wenn wir dann all diese verschiedenen Ausgaben haben, werden wir sie
+
+7
+00:00:16,269 --> 00:00:19,112
+durch unseren Grader einspeisen. Denken Sie daran, wir haben noch nicht über
+
+8
+00:00:19,193 --> 00:00:21,716
+die Grader gesprochen. Keine Sorge, das wird bald kommen.
+
+9
+00:00:21,775 --> 00:00:24,324
+Und noch einmal, nur um ein wenig Zeit zu sparen,
+
+10
+00:00:24,385 --> 00:00:27,009
+habe ich hier ein kleines bisschen Code geschrieben, nur um
+
+11
+00:00:27,028 --> 00:00:29,551
+diese nächste Phase unseres Workflows zu leiten.
+
+12
+00:00:29,591 --> 00:00:32,415
+Ich habe drei separate Funktionen zusammengestellt
+
+13
+00:00:32,777 --> 00:00:35,860
+mit einem sehr klaren Kommentar, was jede einzelne tut. Die
+
+14
+00:00:35,901 --> 00:00:38,765
+erste, die am leichtesten zu verstehen ist, ist die Run-Prompt-Funktion.
+
+15
+00:00:38,804 --> 00:00:41,408
+Diese wird mit einem Testfall aufgerufen.
+
+16
+00:00:42,149 --> 00:00:44,753
+Und diese JSON-Objekte, die wir gerade
+
+17
+00:00:44,814 --> 00:00:47,758
+vor einem Moment generiert haben, jeder davon ist ein Testfall.
+
+18
+00:00:47,777 --> 00:00:50,341
+Sie können sich also vorstellen, dass jeder einzelne davon nacheinander
+
+19
+00:00:50,362 --> 00:00:52,965
+in die Run-Prompt-Funktion fließt. Also
+
+20
+00:00:53,005 --> 00:00:56,249
+im Inneren ist unser Ziel, die Aufgabe, die wir generiert haben, mit unserem Prompt zusammenzuführen,
+
+21
+00:00:56,329 --> 00:00:59,051
+etwas Text mit Claude zu generieren und dann das Ergebnis zurückzugeben.
+
+22
+00:00:59,072 --> 00:01:01,655
+Also
+
+23
+00:01:01,895 --> 00:01:04,457
+lassen Sie uns das gleich tun. Ich werde
+
+24
+00:01:04,558 --> 00:01:07,081
+meinen V1-Prompt hier einfügen,
+
+25
+00:01:07,120 --> 00:01:09,683
+der
+
+26
+00:01:09,804 --> 00:01:12,667
+sehr einfach ist. Denken Sie daran, wir fangen so einfach wie möglich an
+
+27
+00:01:12,706 --> 00:01:16,551
+hier. Es wird also einfach etwas sagen wie: Bitte lösen Sie die folgende Aufgabe.
+
+28
+00:01:16,590 --> 00:01:19,414
+Bitte lösen Sie die folgende Aufgabe.
+
+29
+00:01:20,254 --> 00:01:22,819
+Und ich möchte, dass dies ein F-String ist, und ich
+
+30
+00:01:22,859 --> 00:01:26,367
+werde testfall aufgabe hineinlegen.
+
+31
+00:01:27,850 --> 00:01:30,637
+Als Nächstes wollen wir dies an Claude senden. Also erstelle ich eine Liste
+
+32
+00:01:30,677 --> 00:01:33,262
+von Nachrichten. Ich füge eine Benutzernachricht hinzu.
+
+33
+00:01:38,212 --> 00:01:41,418
+Ich werde dies dann an Claude weitergeben, indem ich Chat aufrufe.
+
+34
+00:01:43,087 --> 00:01:45,918
+Und wir werden etwas Text zurückbekommen, ein Ergebnis,
+
+35
+00:01:45,998 --> 00:01:48,549
+oder vielleicht nennen wir es diesmal Ausgabe. Und dann für jetzt,
+
+36
+00:01:48,751 --> 00:01:51,850
+gebe ich einfach die Ausgabe zurück. Nun denken Sie daran,
+
+37
+00:01:52,231 --> 00:01:54,734
+wir haben noch keine Formatierung enthalten oder
+
+38
+00:01:54,795 --> 00:01:57,799
+Formatierungsanweisungen im Prompt enthalten. Also werden wir
+
+39
+00:01:57,819 --> 00:02:00,382
+wahrscheinlich viel mehr Ausgabe zurückbekommen, als wir
+
+40
+00:02:00,483 --> 00:02:03,126
+jemals verlangt haben. Das eigentliche Ziel unseres Prompts
+
+41
+00:02:03,206 --> 00:02:05,930
+ist es sicherzustellen, dass wir nur Python oder JSON
+
+42
+00:02:06,031 --> 00:02:08,615
+oder diesen regulären Ausdruck bekommen. Und dafür haben wir im Moment nichts.
+
+43
+00:02:08,655 --> 00:02:11,258
+Also werden wir mit ziemlicher Sicherheit zurückkommen und einige Verbesserungen vornehmen müssen.
+
+44
+00:02:11,299 --> 00:02:13,962
+Aber für jetzt haben wir zumindest einen Anfang für die Run-Prompt-Funktion.
+
+45
+00:02:13,983 --> 00:02:16,598
+Aber für jetzt haben wir zumindest einen Anfang für die Run-Prompt-Funktion.
+
+46
+00:02:16,639 --> 00:02:19,264
+Als Nächstes werden wir uns mit Run-Testfall beschäftigen.
+
+47
+00:02:19,925 --> 00:02:22,750
+Das Ziel dieser Funktion ist es, einen dieser einzelnen
+
+48
+00:02:22,789 --> 00:02:25,534
+Fälle zu nehmen, die Run-Prompt-Funktion aufzurufen,
+
+49
+00:02:25,574 --> 00:02:28,540
+die wir gerade erstellt haben, eine Ausgabe von Claude zu erhalten und dann
+
+50
+00:02:28,580 --> 00:02:31,466
+das Ergebnis zu bewerten und ein Wörterbuch zurückzugeben, das alles beschreibt,
+
+51
+00:02:31,526 --> 00:02:34,030
+was dort passiert ist. Nun,
+
+52
+00:02:34,151 --> 00:02:36,975
+das klingt wirklich kompliziert, aber in Wirklichkeit wird es überraschend einfach sein.
+
+53
+00:02:36,996 --> 00:02:39,560
+Also lassen Sie mich Ihnen zeigen. Alles, was wir hier tun müssen,
+
+54
+00:02:39,620 --> 00:02:43,299
+ist, wir werden die Ausgabe einfügen, die von der Funktion kommt,
+
+55
+00:02:43,580 --> 00:02:46,266
+die wir gerade eben aufgerufen haben. Also diese Run-Prompt-Funktion.
+
+56
+00:02:46,306 --> 00:02:52,021
+Testfall hineinlegen und dann machen wir hier eine Bewertung.
+
+57
+00:02:52,062 --> 00:02:54,949
+Das wird eine To-Do-Aufgabe sein.
+
+58
+00:02:54,989 --> 00:02:57,575
+Im Moment sage ich einfach, dass wir einen fest kodierten Punktestand von 10 haben.
+
+59
+00:02:57,674 --> 00:03:00,437
+Also müssen wir auf jeden Fall zurückkommen und dort einige umfangreiche Arbeiten durchführen.
+
+60
+00:03:00,457 --> 00:03:03,140
+Also müssen wir auf jeden Fall zurückkommen und dort einige umfangreiche Arbeiten durchführen.
+
+61
+00:03:03,341 --> 00:03:05,884
+Und dann am Ende werden wir einfach einige Informationen zurückgeben, die alles über die Ausführung
+
+62
+00:03:05,905 --> 00:03:08,687
+dieses Testfalls zusammenfassen. Also gebe ich ein Wörterbuch zurück mit
+
+63
+00:03:08,728 --> 00:03:12,633
+etwas Ausgabe. Gib mir alles, was ich von Claude zurückbekommen habe.
+
+64
+00:03:12,913 --> 00:03:15,677
+Gib mir alles, was ich von Claude zurückbekommen habe.
+
+65
+00:03:16,658 --> 00:03:20,985
+Ich füge den Testfall hinzu. Und
+
+66
+00:03:21,004 --> 00:03:25,657
+dann unseren Punktestand. Und
+
+67
+00:03:25,677 --> 00:03:28,381
+ein letzter Schritt hier, wir müssen RunEval implementieren.
+
+68
+00:03:28,781 --> 00:03:31,843
+Diese Funktion wird unseren Datensatz laden oder ihn als Argument erhalten, beides ist in Ordnung.
+
+69
+00:03:32,204 --> 00:03:34,787
+Und dann
+
+70
+00:03:34,806 --> 00:03:37,348
+werden wir diesen Datensatz durchgehen. Und für jeden Testfall
+
+71
+00:03:37,389 --> 00:03:40,271
+werden wir Run-Testfall aufrufen und dann alle Ergebnisse zusammenfügen.
+
+72
+00:03:40,391 --> 00:03:43,474
+Also
+
+73
+00:03:43,514 --> 00:03:46,578
+für unsere Implementierung hier sage ich Ergebnisse.
+
+74
+00:03:46,778 --> 00:03:49,341
+Es wird als leere Liste beginnen. Und
+
+75
+00:03:49,420 --> 00:03:52,123
+für jeden Testfall im Datensatz
+
+76
+00:03:52,144 --> 00:03:54,725
+bekomme ich das Ergebnis
+
+77
+00:03:54,806 --> 00:03:57,516
+durch den Aufruf von Run-Testfall
+
+78
+00:03:57,578 --> 00:04:00,162
+und übergebe den Testfall daran. Und
+
+79
+00:04:01,444 --> 00:04:04,509
+dann füge ich das zu unserer Ergebnisliste hinzu. Und
+
+80
+00:04:04,530 --> 00:04:08,616
+dann werde ich hier unten einfach alle unsere Ergebnisse ausdrucken. Eigentlich lassen Sie uns einfach die Ergebnisse zurückgeben.
+
+81
+00:04:08,637 --> 00:04:11,742
+eigentlich lassen Sie uns einfach die Ergebnisse zurückgeben. Das ist ein bisschen besser. Okay,
+
+82
+00:04:11,782 --> 00:04:14,829
+Okay,
+
+83
+00:04:15,049 --> 00:04:19,177
+also da ist der Überblick über unsere drei Hauptfunktionen.
+
+84
+00:04:19,197 --> 00:04:21,699
+Und glauben Sie es oder nicht, das ist wie ein Großteil
+
+85
+00:04:22,261 --> 00:04:25,264
+dessen, was eine Eval-Pipeline ist. Wir haben gerade den Großteil mit der offensichtlichen Ausnahme der Bewertung erstellt.
+
+86
+00:04:25,483 --> 00:04:28,187
+Also wie Sie sehen, ist nicht viel Code dafür nötig.
+
+87
+00:04:28,226 --> 00:04:31,569
+Also wie Sie sehen, ist nicht viel Code dafür nötig.
+
+88
+00:04:31,649 --> 00:04:34,173
+Wie Sie sehen, ist nicht viel Code dafür nötig.
+
+89
+00:04:35,194 --> 00:04:38,757
+Lassen Sie uns das jetzt testen. Also
+
+90
+00:04:38,817 --> 00:04:41,360
+hier unten in der nächsten Zelle öffne ich
+
+91
+00:04:41,540 --> 00:04:52,091
+unsere Datensatz-JSON-Datei und
+
+92
+00:04:52,151 --> 00:04:55,619
+interpretiere sie als JSON. Und
+
+93
+00:04:55,658 --> 00:04:58,264
+dann rufe ich die RunEval-Funktion auf.
+
+94
+00:04:58,365 --> 00:05:01,130
+Das ist die, die wir gerade hier mit dem gesamten Datensatz erstellt haben.
+
+95
+00:05:01,170 --> 00:05:03,737
+Endlich
+
+96
+00:05:03,817 --> 00:05:07,125
+weise ich das Ergebnis den Ergebnissen zu.
+
+97
+00:05:08,641 --> 00:05:11,163
+Ich werde alle Zellen oben erneut ausführen, nur um sicherzustellen,
+
+98
+00:05:11,204 --> 00:05:13,747
+dass ich sie alle ausgeführt habe, und dann werde ich
+
+99
+00:05:13,788 --> 00:05:16,391
+die Zelle ausführen. Wir werden sehen, was passiert. Und nur damit Sie es wissen,
+
+100
+00:05:16,430 --> 00:05:19,035
+beim ersten Mal wird es eine ganze Weile dauern, auch wenn Sie High-coup verwenden.
+
+101
+00:05:19,055 --> 00:05:21,959
+Es wird mich etwa 31 Sekunden kosten, dies mit High-coup abzuschließen.
+
+102
+00:05:21,978 --> 00:05:24,601
+Ich werde Ihnen Techniken zeigen, um unsere Eval-Laufzeit zu beschleunigen, aber für jetzt
+
+103
+00:05:24,642 --> 00:05:27,346
+lassen wir es einfach ein wenig länger dauern, aber keine Sorge, wir werden es beschleunigen.
+
+104
+00:05:27,365 --> 00:05:29,930
+Aber für jetzt, wir werden es einfach ein wenig länger dauern lassen, aber keine Sorge, wir werden es beschleunigen.
+
+105
+00:05:29,949 --> 00:05:33,213
+Also lassen Sie uns nun die Ergebnisse betrachten und sehen, was wir haben.
+
+106
+00:05:33,194 --> 00:05:36,237
+Die Ergebnisse werden ein ziemlich großes JSON-Objekt sein. Also werde ich es schön ausdrucken
+
+107
+00:05:36,278 --> 00:05:39,060
+mit Print JSON-Dumps mit Ergebnissen
+
+108
+00:05:39,081 --> 00:05:41,963
+und einem Einzug von zwei.
+
+109
+00:05:42,043 --> 00:05:44,687
+Hier haben wir es.
+
+110
+00:05:45,507 --> 00:05:48,732
+Also erhalten wir jetzt ein Array von Objekten. Jedes
+
+111
+00:05:48,752 --> 00:05:51,915
+Objekt repräsentiert die Ausgabe aus einem unserer
+
+112
+00:05:52,076 --> 00:05:54,598
+einzelnen Testfälle. Ich habe die Ausgabe
+
+113
+00:05:54,678 --> 00:05:57,302
+hier. Das ist die Ausgabe von Claude. Und wir können sehen, es wird
+
+114
+00:05:57,341 --> 00:05:59,925
+eine Menge Zeug generiert hier. Und
+
+115
+00:05:59,985 --> 00:06:02,660
+wenn ich ein wenig nach unten scrolle, sehe ich
+
+116
+00:06:02,666 --> 00:06:05,226
+die Definition des Testfalls, auf dem dies basierte. Und
+
+117
+00:06:05,266 --> 00:06:08,153
+dann den Punktestand, der im Moment einfach fest kodiert ist auf
+
+118
+00:06:08,173 --> 00:06:10,720
+10. Und dann wiederholt sich das einfach immer wieder.
+
+119
+00:06:10,740 --> 00:06:13,266
+10. Und dann wiederholt sich das einfach immer wieder.
+
+120
+00:06:13,365 --> 00:06:16,132
+Okay, zu diesem Zeitpunkt haben wir diesen Schritt hier erfolgreich abgeschlossen.
+
+121
+00:06:16,172 --> 00:06:18,875
+diesen Schritt hier erfolgreich abgeschlossen.
+
+122
+00:06:18,935 --> 00:06:21,557
+Wir haben unseren Datensatz mit unserem Test-Prompt zusammengeführt und wir haben einige Ausgaben von Claude erhalten und wir haben das alles zusammengetragen.
+
+123
+00:06:21,576 --> 00:06:24,240
+von Claude und wir haben das alles zusammengetragen.
+
+124
+00:06:24,279 --> 00:06:26,882
+Also ist der letzte Schritt, den wir hier tun müssen, die Eingabe und das Ergebnis, das wir von Claude erhalten haben, zu nehmen
+
+125
+00:06:27,684 --> 00:06:30,226
+und es in einen dieser verschiedenen Grader einzuspeisen. Also
+
+126
+00:06:30,266 --> 00:06:32,850
+jetzt ist endlich die Zeit gekommen, in der wir etwas über Grader lernen werden.
+
+127
+00:06:33,050 --> 00:06:35,713
+Wir werden sie im nächsten Video besprechen.

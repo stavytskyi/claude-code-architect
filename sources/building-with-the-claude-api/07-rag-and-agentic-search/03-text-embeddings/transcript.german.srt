@@ -1,0 +1,239 @@
+1
+00:00:00,031 --> 00:00:02,634
+Nachdem eine bestimmte Anzahl von Textfragmenten extrahiert wurde
+
+2
+00:00:02,775 --> 00:00:05,580
+aus einem Quelldokument ist der nächste Schritt in unserer RAG-Pipeline
+
+3
+00:00:05,940 --> 00:00:08,744
+darauf zu warten, dass ein Benutzer eine Frage, eine Anfrage oder Ähnliches einreicht.
+
+4
+00:00:08,765 --> 00:00:11,410
+Und wann immer das geschieht, müssen wir uns ansehen
+
+5
+00:00:11,529 --> 00:00:14,255
+alle unsere verschiedenen Textfragmente und eine Anzahl finden,
+
+6
+00:00:14,494 --> 00:00:17,480
+die irgendwie mit der Frage des Benutzers zusammenhängt, damit
+
+7
+00:00:17,539 --> 00:00:20,605
+wir sie als Kontext zu unserem Prompt hinzufügen können.
+
+8
+00:00:20,736 --> 00:00:23,461
+Nun ist dieser Prozess, eine bestimmte Anzahl von Textfragmenten zu finden,
+
+9
+00:00:23,501 --> 00:00:26,446
+die mit der Frage des Benutzers zusammenhängen, oh,
+
+10
+00:00:26,646 --> 00:00:29,210
+dort steckt viel Komplexität drin. Aber wenn wir
+
+11
+00:00:29,251 --> 00:00:31,955
+wirklich darüber nachdenken, ist dies wirklich ein Suchproblem.
+
+12
+00:00:32,015 --> 00:00:34,780
+Wir wollen die Frage des Benutzers nehmen und
+
+13
+00:00:34,901 --> 00:00:37,505
+durch alle unsere verschiedenen Fragmente suchen, bis wir
+
+14
+00:00:37,524 --> 00:00:40,128
+bezüglich des Inhalts finden und diese dann auf irgendeine Weise
+
+15
+00:00:40,189 --> 00:00:42,814
+anzeigen. Die gebräuchlichste Methode, dies in einer RAG-Pipeline zu implementieren,
+
+16
+00:00:42,853 --> 00:00:45,798
+ist die Implementierung eines Systems, das als semantische Suche bekannt ist.
+
+17
+00:00:45,838 --> 00:00:48,482
+Semantische Suche nutzt etwas, das Text-Embeddings genannt wird,
+
+18
+00:00:48,523 --> 00:00:51,106
+um besser zu verstehen, worum es in jedem Textfragment geht, und irgendwie
+
+19
+00:00:51,226 --> 00:00:53,892
+das Textfragment zu finden, das am meisten mit der Frage des Benutzers
+
+20
+00:00:53,932 --> 00:00:56,496
+zusammenhängt. Wir werden jetzt eine beträchtliche Zeit damit verbringen, uns auf Text-Embeddings
+
+21
+00:00:57,216 --> 00:01:00,042
+zu konzentrieren und wirklich zu verstehen, was sie tun.
+
+22
+00:01:00,121 --> 00:01:02,625
+Schauen wir uns also ein paar Diagramme an. Ein Text-Embedding ist eine numerische
+
+23
+00:01:02,665 --> 00:01:05,930
+Darstellung der Bedeutung in einem Text. Diese Text-Embeddings werden von einem sogenannten
+
+24
+00:01:06,367 --> 00:01:09,072
+Embedding-Modell generiert. Wir füttern Text in ein Embedding-Modell,
+
+25
+00:01:09,111 --> 00:01:11,896
+wie zum Beispiel "Ich bin heute sehr glücklich", und das
+
+26
+00:01:11,977 --> 00:01:14,521
+Embedding-Modell wird eine lange Liste von Zahlen ausgeben.
+
+27
+00:01:14,600 --> 00:01:17,204
+Diese lange Liste von Zahlen ist unser eigentliches Embedding. Die Zahlen im Embedding
+
+28
+00:01:17,245 --> 00:01:19,829
+können von minus 1 bis plus 1 reichen. Nun, die Frage ist:
+
+29
+00:01:19,849 --> 00:01:22,655
+Was bedeuten diese Zahlen wirklich? Jede Zahl in einem Embedding repräsentiert einen
+
+30
+00:01:23,275 --> 00:01:26,040
+Score einer bestimmten Qualität des Eingabetexts. Nun, das ist es, wo die Dinge ein wenig
+
+31
+00:01:26,099 --> 00:01:28,665
+kompliziert werden, weil ich zwei widersprüchliche Ideen in diesem Diagramm zeige.
+
+32
+00:01:28,864 --> 00:01:31,469
+Lassen Sie mich das für Sie aufschlüsseln und ganz klar sein.
+
+33
+00:01:31,750 --> 00:01:34,415
+In Wirklichkeit wissen wir nicht, welcher Qualität jede Zahl im Embedding tatsächlich zugeordnet ist.
+
+34
+00:01:34,536 --> 00:01:37,182
+Wenn ich also die erste Zahl als "Score für die Fröhlichkeit des Textes" bezeichne, ist das nicht ganz richtig.
+
+35
+00:01:37,281 --> 00:01:39,826
+Wir wissen einfach nicht, was diese erste Zahl wirklich darstellt.
+
+36
+00:01:39,887 --> 00:01:42,391
+Nichtsdestotrotz ist es sehr hilfreich, diese Zahlen so zu betrachten.
+
+37
+00:01:42,433 --> 00:01:44,938
+Es ist hilfreich, sich vorzustellen, dass die erste Zahl ein Score dafür sein könnte, wie glücklich der Text ist,
+
+38
+00:01:44,957 --> 00:01:47,763
+und die zweite, wie viel der Text über Obst spricht usw.
+
+39
+00:01:48,022 --> 00:01:50,667
+Nochmals, diese Bezeichnungen sind komplett von mir erfunden, und wir wissen nicht wirklich,
+
+40
+00:01:50,706 --> 00:01:53,269
+was jede Zahl repräsentiert, aber es ist äußerst hilfreich, Embeddings auf diese Weise zu betrachten.
+
+41
+00:01:53,310 --> 00:01:55,953
+So stellen Sie sich wirklich jede dieser Zahlen vor. Sie sind so etwas wie
+
+42
+00:01:56,013 --> 00:01:58,998
+Scores für verschiedene Qualitäten des Eingabetexts. Das Letzte, was Sie verstehen müssen, ist, wie man diese
+
+43
+00:01:59,037 --> 00:02:01,620
+Embeddings tatsächlich generiert. Claude bietet derzeit keine Embedding-Generierung an.
+
+44
+00:02:02,262 --> 00:02:04,784
+Stattdessen ist der empfohlene Anbieter Voyage AI. Dies ist eine separate Firma,
+
+45
+00:02:04,825 --> 00:02:07,427
+erfordert also eine separate Registrierung und einen anderen API-Schlüssel.
+
+46
+00:02:07,489 --> 00:02:10,092
+Es ist jedoch kostenlos, um anzufangen, und sehr einfach zu bedienen.
+
+47
+00:02:10,132 --> 00:02:12,694
+An diese Vorlesung angehängt ist eine PDF-Datei, die Sie durch den Prozess der Kontoerstellung und des Erhalts eines API-Schlüssels führt.
+
+48
+00:02:12,754 --> 00:02:15,359
+Sobald Sie den API-Schlüssel generiert haben, müssen Sie ihn in Ihrer .env-Datei neben Ihrem vorhandenen Anthropic API-Schlüssel einfügen.
+
+49
+00:02:15,399 --> 00:02:18,204
+Stellen Sie sicher, dass Sie ihn einer Variablen namens Voyage_API_Key zuweisen.
+
+50
+00:02:18,223 --> 00:02:20,989
+Dort fügen Sie den generierten Schlüssel ein, den Sie gerade erhalten haben.
+
+51
+00:02:21,028 --> 00:02:23,913
+Nachdem Sie die .env-Datei aktualisiert haben, empfehle ich Ihnen auch, die an diese Vorlesung angehängte neue Notebook-Datei namens 002 Embeddings herunterzuladen.
+
+52
+00:02:23,954 --> 00:02:26,578
+Ganz oben finden Sie einen Befehl, den Sie ausführen müssen, um das Voyage AI SDK zu installieren.
+
+53
+00:02:26,718 --> 00:02:29,383
+Stellen Sie also sicher, dass Sie diesen Befehl ausführen, um die Bibliothek zu installieren.
+
+54
+00:02:29,402 --> 00:02:32,228
+Etwas weiter unten in diesem Notebook habe ich bereits eine Funktion namens "generate_embedding" für uns vorbereitet.
+
+55
+00:03:30,491 --> 00:03:33,096
+Diese Funktion nimmt ein Textstück auf und gibt ein Embedding dafür zurück, praktisch so einfach wie möglich.
+
+56
+00:03:33,116 --> 00:03:35,939
+Wenn ich also alle Zellen hier ausführe und dann die unterste Zelle ausführe, die gerade den Bericht öffnet,
+
+57
+00:03:35,999 --> 00:03:38,704
+den Bericht zerlegt und dann den ersten Teil nimmt und ihn in "generate_embedding" übergibt. Wenn ich dann die Zelle ausführe,
+
+58
+00:03:38,883 --> 00:03:41,668
+erhalte ich meine Liste von Embeddings zurück. Wie Sie sehen können, ist das Generieren von Embeddings eher schnell und unkompliziert.
+
+59
+00:03:41,989 --> 00:03:44,793
+Die eigentliche Herausforderung besteht also nicht darin, Embeddings zu erstellen, sondern zu verstehen, wie sie tatsächlich in unsere gesamte RAG-Pipeline passen.
+
+60
+00:03:44,853 --> 00:03:47,437
+Das wird also das nächste Thema sein, das wir untersuchen werden.

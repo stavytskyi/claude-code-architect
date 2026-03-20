@@ -1,0 +1,935 @@
+1
+00:00:01,127 --> 00:00:03,833
+En este video, vamos a echar un vistazo a dos funciones ofrecidas a través de
+
+2
+00:00:03,854 --> 00:00:06,618
+la API de Anthropic. Y estas dos funciones parecerán
+
+3
+00:00:06,639 --> 00:00:09,304
+un poco diferentes, solo un poco separadas, pero resulta
+
+4
+00:00:09,345 --> 00:00:11,849
+que se pueden combinar de maneras realmente interesantes.
+
+5
+00:00:11,910 --> 00:00:14,714
+Así que vamos a ello. Primero comenzaremos entendiendo
+
+6
+00:00:14,736 --> 00:00:17,800
+de qué se trata la API de archivos. Antes
+
+7
+00:00:17,920 --> 00:00:20,443
+en este curso, discutimos cómo puedes pasar imágenes
+
+8
+00:00:20,463 --> 00:00:23,025
+a Claude y pedirle a Claude que interprete la imagen
+
+9
+00:00:23,085 --> 00:00:25,870
+en sí. Y te mostré cómo podemos incluir un bloque de imagen,
+
+10
+00:00:26,210 --> 00:00:28,972
+que puede incluir los datos de imagen sin procesar y
+
+11
+00:00:28,992 --> 00:00:31,515
+codificados en base64. También vimos
+
+12
+00:00:31,556 --> 00:00:34,298
+un proceso muy similar para la carga de documentos PDF
+
+13
+00:00:34,338 --> 00:00:37,162
+también. La API de archivos permite
+
+14
+00:00:37,203 --> 00:00:40,146
+un pequeño giro en todo este sistema.
+
+15
+00:00:40,125 --> 00:00:42,750
+Con la API de archivos, podemos hacer una solicitud individual
+
+16
+00:00:42,810 --> 00:00:45,793
+con anticipación para cargar un documento en particular,
+
+17
+00:00:45,975 --> 00:00:48,859
+ya sea un PDF, una imagen, un archivo de texto o cualquier otra cosa.
+
+18
+00:00:48,939 --> 00:00:51,662
+Entonces podríamos hacer una solicitud inicial a Claude
+
+19
+00:00:51,703 --> 00:00:54,207
+para cargar ese archivo. Luego recibiremos algo llamado
+
+20
+00:00:54,226 --> 00:00:57,091
+un objeto de metadatos de archivo. Este objeto de metadatos
+
+21
+00:00:57,191 --> 00:01:00,216
+de archivo contiene información diferente, pero la propiedad
+
+22
+00:01:00,316 --> 00:01:03,060
+más interesante o importante para nosotros es el ID del archivo.
+
+23
+00:01:03,761 --> 00:01:06,405
+Este ID nos permite referirnos a ese archivo cargado
+
+24
+00:01:06,564 --> 00:01:09,149
+en algún momento en el futuro. Así que más tarde,
+
+25
+00:01:09,289 --> 00:01:11,852
+en algún momento en el futuro, un usuario puede enviar
+
+26
+00:01:11,893 --> 00:01:14,798
+un mensaje como "¿Qué ves en esta imagen?". Y
+
+27
+00:01:14,858 --> 00:01:17,382
+dentro de nuestro bloque de imagen aquí, en lugar
+
+28
+00:01:17,421 --> 00:01:19,965
+de incluir los datos sin procesar del archivo
+
+29
+00:01:20,587 --> 00:01:23,210
+de la imagen en sí, podemos incluir solo el
+
+30
+00:01:23,290 --> 00:01:25,974
+ID del archivo. Así que podemos poner el ID del archivo ahí.
+
+31
+00:01:26,516 --> 00:01:29,019
+Y eso hará que Claude vaya a buscar la imagen que habíamos
+
+32
+00:01:29,079 --> 00:01:31,743
+cargado previamente. Claude intentará interpretar la imagen
+
+33
+00:01:31,763 --> 00:01:34,567
+lo mejor que pueda.
+
+34
+00:01:34,548 --> 00:01:37,355
+Por lo tanto, la API de archivos nos permite cargar un archivo
+
+35
+00:01:37,456 --> 00:01:40,384
+con anticipación y luego hacer una solicitud más tarde e
+
+36
+00:01:40,463 --> 00:01:43,251
+incluir algunos datos sobre el archivo original dentro de la solicitud
+
+37
+00:01:43,290 --> 00:01:46,138
+a Claude. Así que realmente puedes pensar en esto como otra
+
+38
+00:01:46,198 --> 00:01:49,468
+forma en que podemos proporcionar una imagen o un PDF a Claude.
+
+39
+00:01:49,634 --> 00:01:52,558
+Ahora que entendemos lo básico detrás de esta API de archivos,
+
+40
+00:01:52,638 --> 00:01:55,302
+solo la idea de que nos permite enviar un archivo y
+
+41
+00:01:55,343 --> 00:01:57,865
+luego referirnos a él en un momento futuro, vamos a
+
+42
+00:01:57,906 --> 00:02:00,730
+cambiar de rumbo y discutir el otro enfoque de este video,
+
+43
+00:02:00,790 --> 00:02:03,575
+que es la ejecución de código. La ejecución de código
+
+44
+00:02:03,594 --> 00:02:06,259
+es una herramienta basada en servidor. Por lo tanto, no tenemos que proporcionar
+
+45
+00:02:06,299 --> 00:02:09,324
+una implementación real para esta herramienta. Todo lo que tenemos que hacer es proporcionar
+
+46
+00:02:09,343 --> 00:02:11,888
+un esquema de herramienta predefinido. Dentro
+
+47
+00:02:11,927 --> 00:02:14,612
+de una solicitud inicial que hacemos a Claude, incluiremos
+
+48
+00:02:14,673 --> 00:02:17,236
+este esquema de herramienta especialmente definido, junto con
+
+49
+00:02:17,277 --> 00:02:20,402
+cualquier mensaje enviado por el usuario que queramos incluir. Luego
+
+50
+00:02:20,462 --> 00:02:23,068
+detrás de escena, Claude puede decidir opcionalmente
+
+51
+00:02:23,108 --> 00:02:25,633
+ejecutar una cierta cantidad de código Python dentro de
+
+52
+00:02:25,673 --> 00:02:28,337
+un contenedor Docker aislado. Claude
+
+53
+00:02:28,358 --> 00:02:31,040
+puede ejecutar código dentro de este contenedor varias veces diferentes.
+
+54
+00:02:31,662 --> 00:02:34,406
+Cualquier cosa que Claude imprima de estas ejecuciones de código
+
+55
+00:02:34,705 --> 00:02:37,449
+será enviada de vuelta a Claude y Claude podrá interpretar los resultados
+
+56
+00:02:37,729 --> 00:02:40,234
+y escribir una respuesta final para nosotros. Estos contenedores
+
+57
+00:02:40,274 --> 00:02:42,917
+Docker no tienen acceso a la red. Eso significa
+
+58
+00:02:42,956 --> 00:02:45,841
+que Claude no puede escribir ningún código que realice una solicitud de red
+
+59
+00:02:45,860 --> 00:02:49,205
+o intente acceder a ninguna API externa.
+
+60
+00:02:49,186 --> 00:02:52,033
+En cambio, para introducir información en el contenedor Docker
+
+61
+00:02:52,234 --> 00:02:55,143
+y para sacar información de él, nos basamos en la combinación
+
+62
+00:02:55,203 --> 00:02:58,010
+de esa API de archivos que acabamos de discutir, junto
+
+63
+00:02:58,031 --> 00:03:00,638
+con esta herramienta de ejecución de código. Así que déjenme mostrarles
+
+64
+00:03:00,657 --> 00:03:03,242
+cómo funciona esto en total. Imaginemos que
+
+65
+00:03:03,263 --> 00:03:06,926
+tenemos un archivo CSV llamado maybemydata.csv,
+
+66
+00:03:07,206 --> 00:03:09,710
+y contiene mucha información tabular que queremos que
+
+67
+00:03:09,729 --> 00:03:12,391
+Claude analice. En lugar de pasar por
+
+68
+00:03:12,431 --> 00:03:14,995
+una configuración de código realmente complicada donde le pedimos
+
+69
+00:03:15,034 --> 00:03:18,138
+a Claude que escriba código y luego nosotros lo ejecutamos manualmente,
+
+70
+00:03:18,157 --> 00:03:20,800
+podemos en cambio usar esta API de archivos y
+
+71
+00:03:20,820 --> 00:03:23,364
+la herramienta de ejecución de código juntas para que Claude
+
+72
+00:03:23,383 --> 00:03:26,167
+analice automáticamente el archivo y produzca algunos resultados
+
+73
+00:03:26,206 --> 00:03:29,002
+para nosotros. Para hacerlo, primero
+
+74
+00:03:29,203 --> 00:03:32,050
+usaremos la API de archivos para cargar nuestro archivo CSV.
+
+75
+00:03:32,110 --> 00:03:34,657
+Así que primero subiremos aquí nuestro archivo CSV con
+
+76
+00:03:34,717 --> 00:03:37,245
+alguna cantidad de datos dentro de él. Y eso
+
+77
+00:03:37,264 --> 00:03:40,034
+nos devolverá un ID de archivo. Luego
+
+78
+00:03:40,074 --> 00:03:42,778
+incluiremos ese ID de archivo dentro de una solicitud de seguimiento
+
+79
+00:03:42,799 --> 00:03:45,342
+a Claude. Así que agregaremos algo
+
+80
+00:03:45,362 --> 00:03:48,066
+llamado un bloque de carga de contenedor. Un bloque de carga
+
+81
+00:03:48,105 --> 00:03:50,909
+de contenedor simplemente significa que queremos tomar un archivo que previamente
+
+82
+00:03:51,009 --> 00:03:53,774
+habíamos cargado a Claude y de alguna manera inyectarlo o colocarlo
+
+83
+00:03:53,834 --> 00:03:56,358
+dentro del contenedor. Así que agregaremos
+
+84
+00:03:56,397 --> 00:03:58,961
+este bloque especialmente diseñado con un tipo de carga
+
+85
+00:03:59,021 --> 00:04:01,724
+de contenedor y una propiedad de ID de archivo del ID que sea
+
+86
+00:04:01,764 --> 00:04:05,110
+hayamos obtenido de cuando habíamos cargado nuestro archivo original.
+
+87
+00:04:05,224 --> 00:04:07,828
+Luego, dentro de un bloque de texto separado, le pediremos a Claude
+
+88
+00:04:07,867 --> 00:04:10,871
+que realice un análisis, tal vez algo tan simple como analizar
+
+89
+00:04:10,911 --> 00:04:13,633
+los datos dentro de este archivo. Luego, detrás de escena,
+
+90
+00:04:13,854 --> 00:04:16,497
+Claude utilizará la herramienta de ejecución de código.
+
+91
+00:04:16,958 --> 00:04:19,600
+Claude tendrá acceso a ese archivo cargado dentro del contenedor Docker.
+
+92
+00:04:19,641 --> 00:04:22,262
+Por lo tanto, Claude puede escribir código para
+
+93
+00:04:22,324 --> 00:04:24,906
+analizar el archivo, procesar los resultados y luego darnos
+
+94
+00:04:24,966 --> 00:04:27,629
+un informe completo de todos los datos dentro de
+
+95
+00:04:27,668 --> 00:04:30,495
+ese archivo. Veamos ahora un ejemplo
+
+96
+00:04:30,595 --> 00:04:33,259
+de todo este flujo. Así que he preparado un cuaderno
+
+97
+00:04:33,379 --> 00:04:36,004
+de notas llamado 005 ejecución de código.
+
+98
+00:04:36,665 --> 00:04:39,430
+También he creado un archivo CSV separado llamado
+
+99
+00:04:39,591 --> 00:04:42,095
+streaming.csv. Dentro de este
+
+100
+00:04:42,156 --> 00:04:44,660
+hay un montón de datos ficticios de un servicio de transmisión
+
+101
+00:04:44,800 --> 00:04:47,444
+de video. Este archivo contiene información sobre
+
+102
+00:04:47,504 --> 00:04:50,048
+usuarios particulares, a qué nivel de suscripción
+
+103
+00:04:50,129 --> 00:04:52,812
+están incluidos, es decir, qué nivel de acceso tienen,
+
+104
+00:04:53,333 --> 00:04:55,916
+y luego muchas estadísticas sobre este usuario en particular. Así
+
+105
+00:04:56,016 --> 00:04:58,600
+que el número total de horas que han visto, el género principal,
+
+106
+00:04:59,021 --> 00:05:01,805
+etcétera, etc., y luego al final, la última
+
+107
+00:05:01,865 --> 00:05:04,550
+columna se llama churned. Churned es
+
+108
+00:05:04,589 --> 00:05:07,093
+una indicación de si el usuario ha cancelado o no
+
+109
+00:05:07,113 --> 00:05:09,718
+su suscripción. Así que cero significa que
+
+110
+00:05:09,757 --> 00:05:12,300
+no han cancelado su suscripción, y uno significa que
+
+111
+00:05:12,382 --> 00:05:15,033
+han cancelado su suscripción. Ahora
+
+112
+00:05:15,235 --> 00:05:17,778
+podría escribir mucho código para analizar los datos dentro de
+
+113
+00:05:17,798 --> 00:05:20,403
+este archivo y averiguar si hay alguna correlación
+
+114
+00:05:20,523 --> 00:05:23,267
+entre estas diferentes características y si un usuario
+
+115
+00:05:23,327 --> 00:05:25,851
+ha cancelado su suscripción. Pero en lugar de hacer
+
+116
+00:05:25,891 --> 00:05:28,456
+todo esto yo mismo, podría decidir simplemente entregar la tarea completa
+
+117
+00:05:28,495 --> 00:05:31,120
+a Claude. Podría primero cargar este
+
+118
+00:05:31,160 --> 00:05:33,723
+archivo streaming.csv y luego pedirle a Claude
+
+119
+00:05:33,744 --> 00:05:36,247
+que utilice su herramienta de ejecución de código para realizar un
+
+120
+00:05:36,288 --> 00:05:38,853
+análisis de todos los datos que contiene. Así que déjenme mostrarles
+
+121
+00:05:38,892 --> 00:05:41,483
+cómo haríamos eso. Primero, de vuelta en
+
+122
+00:05:41,504 --> 00:05:44,108
+el cuaderno, quiero que echen un vistazo a la celda de la función auxiliar.
+
+123
+00:05:44,168 --> 00:05:46,673
+Si desplazan un poco hacia abajo, notarán que
+
+124
+00:05:46,694 --> 00:05:49,379
+añadí un par de funciones diferentes. Añadí
+
+125
+00:05:49,480 --> 00:05:52,004
+una función de carga, que cargará automáticamente un
+
+126
+00:05:52,064 --> 00:05:54,663
+archivo particular dada una ruta de archivo. He
+
+127
+00:05:54,783 --> 00:05:57,310
+añadido una función para listar archivos, que enumerará todos
+
+128
+00:05:57,389 --> 00:06:00,257
+los diferentes archivos que hemos cargado a Claude. Podemos
+
+129
+00:06:00,278 --> 00:06:02,923
+eliminar un archivo, podemos descargar un archivo y
+
+130
+00:06:02,963 --> 00:06:06,031
+obtenemos información sobre un archivo en particular también. Utilizaremos
+
+131
+00:06:06,052 --> 00:06:08,577
+estas funciones muy pronto. Así que voy a
+
+132
+00:06:08,598 --> 00:06:11,384
+colapsar esa celda y, por supuesto, asegurarme de ejecutarla también.
+
+133
+00:06:12,512 --> 00:06:16,040
+Luego, en la siguiente celda, intentaré cargar el archivo streaming.csv.
+
+134
+00:06:16,081 --> 00:06:18,586
+Así que ejecutaré esa celda de inmediato. Y obtendremos
+
+135
+00:06:18,625 --> 00:06:21,172
+nuestro objeto de metadatos de archivo. Y dentro de él,
+
+136
+00:06:21,572 --> 00:06:24,759
+ahí está nuestro ID. Ese es el ID único que identifica
+
+137
+00:06:24,779 --> 00:06:27,305
+este archivo para Claude. Y si alguna vez queremos incluirlo en una
+
+138
+00:06:27,386 --> 00:06:30,232
+conversación en el futuro, nos referiremos a ese ID en particular.
+
+139
+00:06:30,391 --> 00:06:33,086
+Luego, en la siguiente celda,
+
+140
+00:06:33,146 --> 00:06:35,771
+tengo un breve prompt que le pide a Claude
+
+141
+00:06:35,812 --> 00:06:38,317
+que realice un análisis detallado y determine
+
+142
+00:06:38,497 --> 00:06:41,343
+por qué los clientes están cancelando su suscripción. También
+
+143
+00:06:41,442 --> 00:06:44,208
+le pido a Claude que imprima un gráfico que
+
+144
+00:06:44,288 --> 00:06:46,973
+resuma todos sus hallazgos. Luego, después de
+
+145
+00:06:47,014 --> 00:06:49,658
+eso, tengo el bloque de carga de contenedor, que realmente
+
+146
+00:06:49,678 --> 00:06:52,964
+incluirá ese archivo cargado dentro de nuestra solicitud.
+
+147
+00:06:52,944 --> 00:06:55,528
+Así que ahora quiero ejecutar la celda y tener en cuenta
+
+148
+00:06:55,648 --> 00:06:58,331
+que cuando usas la ejecución de código, a veces
+
+149
+00:06:58,370 --> 00:07:01,213
+lleva un poco de tiempo completarse. La
+
+150
+00:07:01,254 --> 00:07:03,877
+respuesta que obtenemos contendrá una gran cantidad
+
+151
+00:07:03,937 --> 00:07:06,699
+de texto. Dentro de este mensaje estará todo el código
+
+152
+00:07:06,819 --> 00:07:09,583
+que Claude decidió escribir, junto con todas las sentencias print
+
+153
+00:07:09,642 --> 00:07:12,406
+y la salida que obtuvo, junto con un análisis final
+
+154
+00:07:12,545 --> 00:07:15,449
+también. Claude puede decidir ejecutar código varias
+
+155
+00:07:15,509 --> 00:07:18,492
+veces dentro del contenedor, por lo que podríamos ver múltiples
+
+156
+00:07:18,572 --> 00:07:21,095
+bloques de código y múltiples resultados de ejecución dentro
+
+157
+00:07:21,134 --> 00:07:23,718
+de este mensaje. Ahora, para ayudarles a entender lo que está sucediendo
+
+158
+00:07:23,759 --> 00:07:26,283
+dentro del mensaje, tomé todo ese contenido y lo formateé
+
+159
+00:07:26,343 --> 00:07:29,488
+un poco más ordenadamente para que podamos entender lo que está sucediendo.
+
+160
+00:07:29,509 --> 00:07:32,014
+Así que aquí está ese mensaje. Tengo mi lista de contenido con una
+
+161
+00:07:32,033 --> 00:07:34,639
+variedad de diferentes bloques en ella. El primer bloque
+
+162
+00:07:34,738 --> 00:07:37,363
+es un bloque de texto, que contendrá una
+
+163
+00:07:37,463 --> 00:07:40,889
+cierta cantidad de texto que solo tiene Claude enmarcando el problema inicial.
+
+164
+00:07:40,870 --> 00:07:43,454
+Claude proporcionará un bloque de uso de herramientas del servidor.
+
+165
+00:07:43,495 --> 00:07:46,180
+Este contendrá una cierta cantidad de código que Claude
+
+166
+00:07:46,220 --> 00:07:48,904
+quiere ejecutar dentro del contenedor. Y aquí está nuestro
+
+167
+00:07:49,125 --> 00:07:51,730
+resultado de la herramienta de ejecución de código. Contendrá
+
+168
+00:07:51,750 --> 00:07:54,596
+información sobre la ejecución real
+
+169
+00:07:54,696 --> 00:07:57,281
+de ese código. Por lo tanto, datos de la salida estándar,
+
+170
+00:07:57,321 --> 00:08:00,005
+error estándar, código de retorno en caso de que sea necesario
+
+171
+00:08:00,065 --> 00:08:02,571
+manejar algún error, y así sucesivamente. Y luego parece que
+
+172
+00:08:02,591 --> 00:08:05,117
+en este caso, Claude decidió ejecutar más código
+
+173
+00:08:05,257 --> 00:08:07,762
+después de eso. Así que realizó un análisis adicional aquí,
+
+174
+00:08:08,283 --> 00:08:10,889
+obtuvo más resultados y realizó más
+
+175
+00:08:10,908 --> 00:08:13,615
+análisis, y así sucesivamente. Así que en este caso, Claude
+
+176
+00:08:13,774 --> 00:08:16,540
+ejecutó código varias veces seguidas para realizar un análisis exhaustivo.
+
+177
+00:08:16,661 --> 00:08:19,269
+Ahora, si decide
+
+178
+00:08:19,309 --> 00:08:21,812
+mostrar todo este contenido a sus usuarios es
+
+179
+00:08:21,853 --> 00:08:24,516
+totalmente responsabilidad suya y de la aplicación en la que está trabajando.
+
+180
+00:08:24,596 --> 00:08:27,401
+Si lo desea, podría crear un informe muy atractivo, tal vez algo como esto. Así
+
+181
+00:08:27,440 --> 00:08:30,004
+que tomé toda esa información que estábamos mirando, y usé
+
+182
+00:08:30,045 --> 00:08:32,568
+a Claude para formatearla muy bien. Así que ahora
+
+183
+00:08:35,173 --> 00:08:37,878
+puedo ver la respuesta inicial ahí. Esa es la información exacta del bloque de texto inicial que recibimos.
+
+184
+00:08:37,957 --> 00:08:41,302
+Luego, aquí está mi herramienta de ejecución de código. Ahí
+
+185
+00:08:43,931 --> 00:08:46,860
+está el código que Claude decidió ejecutar, junto con la salida
+
+186
+00:08:47,201 --> 00:08:50,048
+de su ejecución. Y podemos ver que esto se repite varias
+
+187
+00:08:50,089 --> 00:08:53,018
+veces seguidas. Así que ahora tengo más texto aquí,
+
+188
+00:08:53,077 --> 00:08:55,625
+otra ejecución de código, y así sucesivamente.
+
+189
+00:08:55,706 --> 00:08:58,225
+Finalmente, quiero mostrarles uno de
+
+190
+00:08:58,245 --> 00:09:01,009
+los aspectos más interesantes de la ejecución de código.
+
+191
+00:09:01,549 --> 00:09:04,192
+Puede que recuerden que en el prompt que envié,
+
+192
+00:09:04,232 --> 00:09:06,956
+le pedí a Claude que incluyera un gráfico detallado que
+
+193
+00:09:07,037 --> 00:09:10,201
+resumiera sus hallazgos. Claude
+
+194
+00:09:10,240 --> 00:09:12,903
+detrás de escena generó un gráfico en un
+
+195
+00:09:12,964 --> 00:09:15,648
+archivo de imagen, y eso está almacenado dentro de nuestro contenedor
+
+196
+00:09:15,687 --> 00:09:18,230
+Docker. Podemos usar la API de archivos
+
+197
+00:09:18,370 --> 00:09:21,274
+para descargar ese gráfico generado dentro del contenedor Docker.
+
+198
+00:09:21,715 --> 00:09:24,558
+Permítanme mostrarles cómo. Primero, voy a echar un vistazo
+
+199
+00:09:24,740 --> 00:09:27,464
+cercano al mensaje que he formateado aquí. Así
+
+200
+00:09:27,484 --> 00:09:30,087
+que si navego, podría eventualmente ver un bloque de texto
+
+201
+00:09:30,128 --> 00:09:32,751
+que tiene una propiedad de contenido anidado adicional.
+
+202
+00:09:32,792 --> 00:09:35,635
+Y dentro de eso, podría ver un tipo de salida de ejecución de código.
+
+203
+00:09:35,775 --> 00:09:38,620
+Así que aquí está la mía. Si
+
+204
+00:09:38,640 --> 00:09:41,424
+no lo ven en su respuesta, intenten buscar la salida de ejecución de código. Justo
+
+205
+00:09:41,544 --> 00:09:44,048
+debajo de eso hay
+
+206
+00:09:44,109 --> 00:09:46,712
+un ID de archivo. Así que puedo usar este ID
+
+207
+00:09:46,773 --> 00:09:49,356
+para descargar el archivo. Lo voy a
+
+208
+00:09:49,376 --> 00:09:52,052
+copiar, volver a mi cuaderno, voy a bajar
+
+209
+00:09:52,072 --> 00:09:54,769
+hasta el final y añadir una nueva celda.
+
+210
+00:09:54,830 --> 00:09:57,947
+Aquí está. Voy a llamar a la función de descarga de archivos,
+
+211
+00:09:57,967 --> 00:10:00,711
+que fue una de esas funciones predefinidas que vimos al principio de este video. Y
+
+212
+00:10:00,770 --> 00:10:03,835
+voy a pegar el ID de archivo que acabo de encontrar en la
+
+213
+00:10:03,875 --> 00:10:06,518
+respuesta. Voy a ejecutar esto. Se
+
+214
+00:10:10,121 --> 00:10:12,684
+ejecutará correctamente. Y ahora, si echo un vistazo al mismo
+
+215
+00:10:12,725 --> 00:10:15,288
+directorio donde está mi cuaderno, encontraré quizás
+
+216
+00:10:15,388 --> 00:10:18,091
+un archivo PNG o JPEG allí. Su
+
+217
+00:10:18,130 --> 00:10:20,693
+nombre será aleatorio. No es verdaderamente aleatorio en sí,
+
+218
+00:10:20,714 --> 00:10:23,336
+será lo que Claude decidió nombrarlo. Si
+
+219
+00:10:23,376 --> 00:10:25,879
+abro ese archivo, si abro ese
+
+220
+00:10:25,960 --> 00:10:28,964
+archivo, veré un montón de información que Claude extrajo
+
+221
+00:10:29,004 --> 00:10:31,847
+de ese archivo CSV. Así que esta es una gran
+
+222
+00:10:31,908 --> 00:10:34,671
+visualización que me dice todo lo que necesito saber. Así
+
+223
+00:10:34,770 --> 00:10:37,514
+que la cancelación por horas de visualización, por rangos de costos mensuales,
+
+224
+00:10:37,615 --> 00:10:40,418
+y así sucesivamente, Claude hizo un análisis muy exhaustivo
+
+225
+00:10:40,438 --> 00:10:43,601
+aquí para ayudarme a entender el contenido de este archivo. Así
+
+226
+00:10:43,643 --> 00:10:46,225
+que, como pueden ver, basándonos en esta demostración, combinar
+
+227
+00:10:46,446 --> 00:10:49,109
+la API de archivos y la herramienta de ejecución de código
+
+228
+00:10:49,409 --> 00:10:52,072
+nos permite delegar tareas bastante complejas
+
+229
+00:10:52,092 --> 00:10:54,610
+a Claude. Por supuesto, no están limitados
+
+230
+00:10:54,690 --> 00:10:57,657
+a solo hacer análisis de datos. Pueden usar la combinación
+
+231
+00:10:57,857 --> 00:11:00,524
+de ejecución de código junto con la API de archivos para
+
+232
+00:11:00,563 --> 00:11:03,410
+ejecutar una amplia variedad de tareas diferentes. Y
+
+233
+00:11:03,431 --> 00:11:05,937
+realmente depende de ustedes decidir cómo integrar esto en
+
+234
+00:11:05,976 --> 00:11:07,120
+su aplicación.
