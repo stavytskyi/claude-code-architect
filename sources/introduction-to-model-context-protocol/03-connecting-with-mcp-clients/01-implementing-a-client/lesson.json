@@ -1,0 +1,17 @@
+{
+  "course": "Introduction to Model Context Protocol",
+  "section": "Connecting with MCP clients",
+  "section_index": 3,
+  "lesson_number": 8,
+  "lesson_index_in_section": 1,
+  "title": "Implementing a client",
+  "lesson_type": "video",
+  "lesson_id": "296696",
+  "source_url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296696",
+  "saved_at": "2026-03-19T18:22:19.621Z",
+  "media_id": null,
+  "downloads": [],
+  "transcripts": [],
+  "page_excerpt": "Now that we have our MCP server working, it's time to build the client side. The client is what allows our application code to communicate with the MCP server and access its functionality. Understanding the Client Architecture In most real-world projects, you'll either implement an MCP client or an MCP server - not both. We're building both in this project just so you can see how they work together. The MCP client consists of two main components: MCP Client - A custom class we create to make usi",
+  "video": null
+}

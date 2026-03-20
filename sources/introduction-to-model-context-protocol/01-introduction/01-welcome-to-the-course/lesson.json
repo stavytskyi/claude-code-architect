@@ -1,0 +1,128 @@
+{
+  "course": "Introduction to Model Context Protocol",
+  "section": "Introduction",
+  "section_index": 1,
+  "lesson_number": 1,
+  "lesson_index_in_section": 1,
+  "title": "Welcome to the course",
+  "lesson_type": "modular",
+  "lesson_id": "303756",
+  "source_url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/303756",
+  "saved_at": "2026-03-19T18:22:19.603Z",
+  "media_id": "yddVFhdH",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Direct link to the UV install guide: https://docs.astral.sh/uv/ Model Context Protocol introduction: https://modelcontextprotocol.io/introduction  ",
+  "video": {
+    "duration": 64,
+    "poster": "https://cdn.jwplayer.com/v2/media/yddVFhdH/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/U1XBzDrb.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ErP2WDEv.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/NfNVaT6h.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/NBA0SUfv.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/IMcWy8Ec.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/tmAFrP1J.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/M1X4KZa4.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/yddVFhdH-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/yddVFhdH.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/yddVFhdH-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "H.264 320px",
+        "width": 320,
+        "height": 180,
+        "filesize": 1057739
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/yddVFhdH-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "H.264 480px",
+        "width": 480,
+        "height": 270,
+        "filesize": 1133099
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/yddVFhdH-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "H.264 720px",
+        "width": 720,
+        "height": 406,
+        "filesize": 1263184
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/yddVFhdH-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1280px",
+        "width": 1280,
+        "height": 720,
+        "filesize": 1559070
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/yddVFhdH-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "AAC Audio",
+        "width": null,
+        "height": null,
+        "filesize": 912540
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/yddVFhdH-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "H.264 1920px",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 1940630
+      }
+    ]
+  }
+}

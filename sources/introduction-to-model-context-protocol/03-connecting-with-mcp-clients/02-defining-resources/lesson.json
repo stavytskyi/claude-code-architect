@@ -1,0 +1,17 @@
+{
+  "course": "Introduction to Model Context Protocol",
+  "section": "Connecting with MCP clients",
+  "section_index": 3,
+  "lesson_number": 9,
+  "lesson_index_in_section": 2,
+  "title": "Defining resources",
+  "lesson_type": "video",
+  "lesson_id": "296699",
+  "source_url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296699",
+  "saved_at": "2026-03-19T18:22:19.623Z",
+  "media_id": null,
+  "downloads": [],
+  "transcripts": [],
+  "page_excerpt": "Resources in MCP servers allow you to expose data to clients, similar to GET request handlers in a typical HTTP server. They're perfect for scenarios where you need to fetch information rather than perform actions. Understanding Resources Through an Example Let's say you want to build a document mention feature where users can type @document_name to reference files. This requires two operations: Getting a list of all available documents (for autocomplete) Fetching the contents of a specific docu",
+  "video": null
+}

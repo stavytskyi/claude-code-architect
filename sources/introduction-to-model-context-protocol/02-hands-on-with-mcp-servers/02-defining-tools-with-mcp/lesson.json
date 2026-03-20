@@ -1,0 +1,17 @@
+{
+  "course": "Introduction to Model Context Protocol",
+  "section": "Hands-on with MCP servers",
+  "section_index": 2,
+  "lesson_number": 5,
+  "lesson_index_in_section": 2,
+  "title": "Defining tools with MCP",
+  "lesson_type": "video",
+  "lesson_id": "296697",
+  "source_url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296697",
+  "saved_at": "2026-03-19T18:22:19.613Z",
+  "media_id": null,
+  "downloads": [],
+  "transcripts": [],
+  "page_excerpt": "Building an MCP server becomes much simpler when you use the official Python SDK. Instead of writing complex JSON schemas by hand, you can define tools with decorators and let the SDK handle the heavy lifting. In this example, we're creating a document management server with two core tools: one to read documents and another to update them. All documents exist in memory as a simple dictionary where keys are document IDs and values are the content. Setting Up the MCP Server The Python MCP SDK make",
+  "video": null
+}

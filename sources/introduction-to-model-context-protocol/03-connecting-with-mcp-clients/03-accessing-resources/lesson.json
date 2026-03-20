@@ -1,0 +1,17 @@
+{
+  "course": "Introduction to Model Context Protocol",
+  "section": "Connecting with MCP clients",
+  "section_index": 3,
+  "lesson_number": 10,
+  "lesson_index_in_section": 3,
+  "title": "Accessing resources",
+  "lesson_type": "video",
+  "lesson_id": "296695",
+  "source_url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296695",
+  "saved_at": "2026-03-19T18:22:19.625Z",
+  "media_id": null,
+  "downloads": [],
+  "transcripts": [],
+  "page_excerpt": "Resources in MCP allow your server to expose information that can be directly included in prompts, rather than requiring tool calls to access data. This creates a more efficient way to provide context to AI models. The diagram above shows how resources work: when a user types something like \"What's in the @...\" our code recognizes this as a resource request, sends a ReadResourceRequest to the MCP server, and gets back a ReadResourceResult with the actual content. Implementing Resource Reading To",
+  "video": null
+}

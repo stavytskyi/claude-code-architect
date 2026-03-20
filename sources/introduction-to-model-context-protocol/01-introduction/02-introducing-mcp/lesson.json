@@ -1,0 +1,17 @@
+{
+  "course": "Introduction to Model Context Protocol",
+  "section": "Introduction",
+  "section_index": 1,
+  "lesson_number": 2,
+  "lesson_index_in_section": 2,
+  "title": "Introducing MCP",
+  "lesson_type": "video",
+  "lesson_id": "296689",
+  "source_url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296689",
+  "saved_at": "2026-03-19T18:22:19.606Z",
+  "media_id": null,
+  "downloads": [],
+  "transcripts": [],
+  "page_excerpt": "Model Context Protocol (MCP) is a communication layer that provides Claude with context and tools without requiring you to write a bunch of tedious integration code. Think of it as a way to shift the burden of tool definitions and execution away from your server to specialized MCP servers. When you first encounter MCP, you'll see diagrams showing the basic architecture: an MCP Client (your server) connecting to MCP Servers that contain tools, prompts, and resources. Each MCP Server acts as an in",
+  "video": null
+}

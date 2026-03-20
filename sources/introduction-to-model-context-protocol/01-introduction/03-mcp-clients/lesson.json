@@ -1,0 +1,17 @@
+{
+  "course": "Introduction to Model Context Protocol",
+  "section": "Introduction",
+  "section_index": 1,
+  "lesson_number": 3,
+  "lesson_index_in_section": 3,
+  "title": "MCP clients",
+  "lesson_type": "video",
+  "lesson_id": "296690",
+  "source_url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296690",
+  "saved_at": "2026-03-19T18:22:19.609Z",
+  "media_id": null,
+  "downloads": [],
+  "transcripts": [],
+  "page_excerpt": "The MCP client serves as the communication bridge between your server and MCP servers. It's your access point to all the tools that an MCP server provides, handling the message exchange and protocol details so your application doesn't have to. Transport Agnostic Communication One of MCP's key strengths is being transport agnostic - a fancy way of saying the client and server can communicate over different protocols depending on your setup. The most common setup runs both the MCP client and serve",
+  "video": null
+}
