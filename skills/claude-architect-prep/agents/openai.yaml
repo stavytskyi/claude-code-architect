@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude Architect Prep"
+  short_description: "Navigate sources and local RAG"
+  default_prompt: "Use $claude-architect-prep to search this repo's sources, exams, and working-notes before answering."
