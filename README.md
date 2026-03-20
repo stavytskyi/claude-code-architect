@@ -4,10 +4,9 @@ Canonical study repository for Claude Certified Architect prep.
 
 ## Layout
 
-- `courses/` - curated course material derived from local raw exports
+- `sources/` - curated course material derived from local raw exports
 - `exams/` - exam guides, domain maps, question banks, and prep artifacts
-- `kb/` - normalized knowledge docs and cross-course indexes
-- `notebooklm/` - compact bundles intended for NotebookLM upload
+- `working-notes/` - derived working indexes and study navigation docs
 - `scripts/` - reproducible fetch, materialize, and curation tooling
 - `docs/` - repository policy and filtering rules
 - `source/` - documentation about local raw/staging sources
@@ -34,3 +33,11 @@ Not tracked by default:
 - temporary logs and staging output
 
 Raw exports remain available locally under the ignored `course-reference/` tree and can be regenerated from `scripts/`.
+
+## Pipeline
+
+1. Fetch or refresh raw course exports into local `course-reference/`.
+2. Run curation scripts to materialize normalized content into `sources/`.
+3. Add exam prep artifacts under `exams/` and `working-notes/`.
+
+See [docs/repository-policy.md](/Users/Maksym_Stavytskyi/Downloads/2026-CCA-EPAM/docs/repository-policy.md) and [docs/filtering-policy.md](/Users/Maksym_Stavytskyi/Downloads/2026-CCA-EPAM/docs/filtering-policy.md) for the canonical contract.

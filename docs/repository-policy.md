@@ -15,7 +15,7 @@ The canonical layer is the set of files that should be versioned and reviewed:
 - `transcript.*`
 - meaningful lesson `downloads/`
 - exam PDFs and extracted markdown
-- curated study documents under `kb/`, `exams/`, and `notebooklm/`
+- curated study documents under `working-notes/` and `exams/`
 
 ## Raw Layer
 
