@@ -1,0 +1,125 @@
+{
+  "course": "Claude Code in Action",
+  "section": "Wrapping up",
+  "lesson_number": 21,
+  "title": "Summary and next steps",
+  "lesson_id": "303238",
+  "source_url": "https://anthropic.skilljar.com/claude-code-in-action/303238",
+  "saved_at": "2026-03-19T17:36:33.565Z",
+  "media_id": "IiL1DO8v",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Summary and next steps This video is still being processed. Please check back later and refresh the page. Uh oh! Something went wrong, please try again.",
+  "video": {
+    "duration": 53.1,
+    "poster": "https://cdn.jwplayer.com/v2/media/IiL1DO8v/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/IRUnUUpv.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/z13JLQaF.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/7KORlC8X.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/uvFneIxr.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/hxZlZZ4m.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/SrPs21Qo.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ajtaFeXZ.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/IiL1DO8v-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/IiL1DO8v.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/IiL1DO8v-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "180p",
+        "width": 320,
+        "height": 180,
+        "filesize": 866754
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/IiL1DO8v-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "270p",
+        "width": 480,
+        "height": 270,
+        "filesize": 915079
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/IiL1DO8v-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "406p",
+        "width": 720,
+        "height": 406,
+        "filesize": 1022197
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/IiL1DO8v-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "720p",
+        "width": 1280,
+        "height": 720,
+        "filesize": 1245017
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/IiL1DO8v-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "Audio",
+        "width": null,
+        "height": null,
+        "filesize": 753823
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/IiL1DO8v-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "1080p",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 1551157
+      }
+    ]
+  }
+}

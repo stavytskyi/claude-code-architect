@@ -1,0 +1,125 @@
+{
+  "course": "Claude Code in Action",
+  "section": "Getting hands on",
+  "lesson_number": 7,
+  "title": "Making changes",
+  "lesson_id": "303236",
+  "source_url": "https://anthropic.skilljar.com/claude-code-in-action/303236",
+  "saved_at": "2026-03-19T17:36:33.530Z",
+  "media_id": "v2XzmjpP",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "When working with Claude in your development environment, you'll often need to make changes to existing projects. This guide covers practical techniques for implementing changes effectively, including visual communication with screenshots and leveraging Claude's advanced reasoning capabilities. Using Screenshots for Precise Communication One of the most effective ways to communicate with Claude is through screenshots. When you want to modify a specific part of your interface, taking a screenshot",
+  "video": {
+    "duration": 244.367,
+    "poster": "https://cdn.jwplayer.com/v2/media/v2XzmjpP/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/7cRn9dUm.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/cn16hy4T.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/r1laKFhT.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/n3J4xmNA.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/i9aKLJhP.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/0GRWegm3.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/1zr4I7Yc.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/v2XzmjpP-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/v2XzmjpP.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/v2XzmjpP-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "180p",
+        "width": 320,
+        "height": 180,
+        "filesize": 4682178
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/v2XzmjpP-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "270p",
+        "width": 480,
+        "height": 270,
+        "filesize": 5619965
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/v2XzmjpP-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "406p",
+        "width": 720,
+        "height": 406,
+        "filesize": 6826128
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/v2XzmjpP-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "720p",
+        "width": 1280,
+        "height": 720,
+        "filesize": 10529127
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/v2XzmjpP-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "Audio",
+        "width": null,
+        "height": null,
+        "filesize": 3464908
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/v2XzmjpP-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "1080p",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 14937056
+      }
+    ]
+  }
+}

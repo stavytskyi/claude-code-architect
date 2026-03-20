@@ -1,0 +1,125 @@
+{
+  "course": "Claude Code in Action",
+  "section": "What is Claude Code?",
+  "lesson_number": 3,
+  "title": "Claude Code in action",
+  "lesson_id": "303242",
+  "source_url": "https://anthropic.skilljar.com/claude-code-in-action/303242",
+  "saved_at": "2026-03-19T17:36:33.520Z",
+  "media_id": "3IQrknws",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Claude Code comes with a comprehensive set of built-in tools that handle common development tasks like reading files, writing code, running commands, and managing directories. But what makes Claude Code truly powerful is how intelligently it combines these tools to tackle complex, multi-step problems.  ",
+  "video": {
+    "duration": 505.522,
+    "poster": "https://cdn.jwplayer.com/v2/media/3IQrknws/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/JSh2pPhi.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ZFvIQzlv.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/esUtE90H.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/5yQV7VfZ.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/7irwPKti.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/46qEeAhB.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/nPjuchUn.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/3IQrknws-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/3IQrknws.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/3IQrknws-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "180p",
+        "width": 320,
+        "height": 180,
+        "filesize": 9516914
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/3IQrknws-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "270p",
+        "width": 480,
+        "height": 270,
+        "filesize": 11276325
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/3IQrknws-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "406p",
+        "width": 720,
+        "height": 406,
+        "filesize": 13807677
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/3IQrknws-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "720p",
+        "width": 1280,
+        "height": 720,
+        "filesize": 21103270
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/3IQrknws-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "Audio",
+        "width": null,
+        "height": null,
+        "filesize": 7166051
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/3IQrknws-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "1080p",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 30075418
+      }
+    ]
+  }
+}

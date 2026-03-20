@@ -1,0 +1,125 @@
+{
+  "course": "Claude Code in Action",
+  "section": "Hooks and the SDK",
+  "lesson_number": 17,
+  "title": "Useful hooks!",
+  "lesson_id": "312004",
+  "source_url": "https://anthropic.skilljar.com/claude-code-in-action/312004",
+  "saved_at": "2026-03-19T17:36:33.555Z",
+  "media_id": "fXIRG62r",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Claude Code hooks can help address common weaknesses in AI-assisted development, particularly on larger projects. These hooks run automatically when Claude makes changes to your code, providing immediate feedback and preventing common issues. TypeScript Type Checking Hook One of the most useful hooks addresses a fundamental problem: when Claude modifies a function signature, it often doesn't update all the places where that function is called throughout your project. For example, if you ask Clau",
+  "video": {
+    "duration": 693.934,
+    "poster": "https://cdn.jwplayer.com/v2/media/fXIRG62r/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/Y2sYJ9Vi.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/E2sJtwxI.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/i3SDJXAE.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/PQMe3xCe.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ChPfmNAK.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/69RaYqhF.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/WFj7ARDg.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/fXIRG62r-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/fXIRG62r.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/fXIRG62r-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "180p",
+        "width": 320,
+        "height": 180,
+        "filesize": 13541228
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/fXIRG62r-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "270p",
+        "width": 480,
+        "height": 270,
+        "filesize": 16364534
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/fXIRG62r-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "406p",
+        "width": 720,
+        "height": 406,
+        "filesize": 20301363
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/fXIRG62r-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "720p",
+        "width": 1280,
+        "height": 720,
+        "filesize": 32189766
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/fXIRG62r-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "Audio",
+        "width": null,
+        "height": null,
+        "filesize": 9835901
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/fXIRG62r-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "1080p",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 48771452
+      }
+    ]
+  }
+}

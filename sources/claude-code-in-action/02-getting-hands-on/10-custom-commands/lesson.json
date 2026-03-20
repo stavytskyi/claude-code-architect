@@ -1,0 +1,125 @@
+{
+  "course": "Claude Code in Action",
+  "section": "Getting hands on",
+  "lesson_number": 10,
+  "title": "Custom commands",
+  "lesson_id": "303234",
+  "source_url": "https://anthropic.skilljar.com/claude-code-in-action/303234",
+  "saved_at": "2026-03-19T17:36:33.539Z",
+  "media_id": "ChNLn8eT",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Claude Code comes with built-in commands that you can access by typing a forward slash, but you can also create your own custom commands to automate repetitive tasks you run frequently. Creating Custom Commands To create a custom command, you need to set up a specific folder structure in your project: Find the .claude folder in your project directory Create a new directory called commands inside it Create a new markdown file with your desired command name (like audit.md ) The filename becomes yo",
+  "video": {
+    "duration": 104.305,
+    "poster": "https://cdn.jwplayer.com/v2/media/ChNLn8eT/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/64rB0f65.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ov6TPd8j.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/5krj9lRn.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/AX9FSnQO.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/dnvMG7al.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/I0Ela7kn.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/GcGyLK3f.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/ChNLn8eT-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/ChNLn8eT.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ChNLn8eT-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "180p",
+        "width": 320,
+        "height": 180,
+        "filesize": 1931223
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ChNLn8eT-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "270p",
+        "width": 480,
+        "height": 270,
+        "filesize": 2221598
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ChNLn8eT-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "406p",
+        "width": 720,
+        "height": 406,
+        "filesize": 2610653
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ChNLn8eT-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "720p",
+        "width": 1280,
+        "height": 720,
+        "filesize": 3681351
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ChNLn8eT-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "Audio",
+        "width": null,
+        "height": null,
+        "filesize": 1479803
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ChNLn8eT-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "1080p",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 5078140
+      }
+    ]
+  }
+}

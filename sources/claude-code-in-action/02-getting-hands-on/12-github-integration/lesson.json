@@ -1,0 +1,125 @@
+{
+  "course": "Claude Code in Action",
+  "section": "Getting hands on",
+  "lesson_number": 12,
+  "title": "Github integration",
+  "lesson_id": "303240",
+  "source_url": "https://anthropic.skilljar.com/claude-code-in-action/303240",
+  "saved_at": "2026-03-19T17:36:33.543Z",
+  "media_id": "ZzNXo5m0",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Claude Code offers an official GitHub integration that lets Claude run inside GitHub Actions. This integration provides two main workflows: mention support for issues and pull requests, and automatic pull request reviews. Setting Up the Integration To get started, run /install-github-app in Claude. This command walks you through the setup process: Install the Claude Code app on GitHub Add your API key Automatically generate a pull request with the workflow files The generated pull request adds t",
+  "video": {
+    "duration": 220.667,
+    "poster": "https://cdn.jwplayer.com/v2/media/ZzNXo5m0/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/bH8QNJkK.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/PODXfFok.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/1qaG1hQG.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/vvwH5Cvz.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/t5TWvKk4.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/xyLza38D.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/VYs2b3oy.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/ZzNXo5m0-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/ZzNXo5m0.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ZzNXo5m0-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "180p",
+        "width": 320,
+        "height": 180,
+        "filesize": 4288555
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ZzNXo5m0-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "270p",
+        "width": 480,
+        "height": 270,
+        "filesize": 5187089
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ZzNXo5m0-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "406p",
+        "width": 720,
+        "height": 406,
+        "filesize": 6366902
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ZzNXo5m0-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "720p",
+        "width": 1280,
+        "height": 720,
+        "filesize": 9886293
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ZzNXo5m0-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "Audio",
+        "width": null,
+        "height": null,
+        "filesize": 3128508
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/ZzNXo5m0-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "1080p",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 15052016
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "course": "Claude Code in Action",
+  "section": "Getting hands on",
+  "lesson_number": 6,
+  "title": "Adding context",
+  "lesson_id": "303241",
+  "source_url": "https://anthropic.skilljar.com/claude-code-in-action/303241",
+  "saved_at": "2026-03-19T17:36:33.528Z",
+  "media_id": "wWHe1PIF",
+  "downloads": [],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "When working with Claude on coding projects, context management is crucial. Your project might have dozens or hundreds of files, but Claude only needs the right information to help you effectively. Too much irrelevant context actually decreases Claude's performance, so learning to guide it toward relevant files and documentation is essential. The /init Command When you first start Claude in a new project, run the /init command. This tells Claude to analyze your entire codebase and understand: Th",
+  "video": {
+    "duration": 314.667,
+    "poster": "https://cdn.jwplayer.com/v2/media/wWHe1PIF/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/0PqFcRLq.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/zfe70DUD.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/zePEXV94.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/M4mhVSIY.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/jpfLmZox.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/aexuxWFa.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/UP3fl53x.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/wWHe1PIF-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/wWHe1PIF.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/wWHe1PIF-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "180p",
+        "width": 320,
+        "height": 180,
+        "filesize": 5693370
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/wWHe1PIF-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "270p",
+        "width": 480,
+        "height": 270,
+        "filesize": 6475769
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/wWHe1PIF-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "406p",
+        "width": 720,
+        "height": 406,
+        "filesize": 7510111
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/wWHe1PIF-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "720p",
+        "width": 1280,
+        "height": 720,
+        "filesize": 10501928
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/wWHe1PIF-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "Audio",
+        "width": null,
+        "height": null,
+        "filesize": 4461107
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/wWHe1PIF-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "1080p",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 14410809
+      }
+    ]
+  }
+}

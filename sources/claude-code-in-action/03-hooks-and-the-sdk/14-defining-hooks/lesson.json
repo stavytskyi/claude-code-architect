@@ -1,0 +1,128 @@
+{
+  "course": "Claude Code in Action",
+  "section": "Hooks and the SDK",
+  "lesson_number": 14,
+  "title": "Defining hooks",
+  "lesson_id": "312002",
+  "source_url": "https://anthropic.skilljar.com/claude-code-in-action/312002",
+  "saved_at": "2026-03-19T17:36:33.548Z",
+  "media_id": "qzgBYFlx",
+  "downloads": [
+    "queries.zip",
+    "queries_COMPLETED.zip"
+  ],
+  "transcripts": [
+    "transcript.english.srt",
+    "transcript.french.srt",
+    "transcript.german.srt",
+    "transcript.japanese.srt",
+    "transcript.korean.srt",
+    "transcript.portuguese.srt",
+    "transcript.spanish.srt"
+  ],
+  "page_excerpt": "Hooks in Claude Code allow you to intercept and control tool calls before or after they execute. This gives you fine-grained control over what Claude can and cannot do in your development environment. Building a Hook Creating a hook involves four main steps: Decide on a PreToolUse or PostToolUse hook - PreToolUse hooks can prevent tool calls from executing, while PostToolUse hooks run after the tool has already been used Determine which type of tool calls you want to watch for - You need to spec",
+  "video": {
+    "duration": 224.367,
+    "poster": "https://cdn.jwplayer.com/v2/media/qzgBYFlx/poster.jpg?width=720",
+    "tracks": [
+      {
+        "label": "English",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/bweO7Vzj.srt"
+      },
+      {
+        "label": "French",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/VuMCkazF.srt"
+      },
+      {
+        "label": "German",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/YiDhQ5nZ.srt"
+      },
+      {
+        "label": "Japanese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/RyZuoGdV.srt"
+      },
+      {
+        "label": "Korean",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/urf4UdiI.srt"
+      },
+      {
+        "label": "Portuguese",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/fiNSdsi1.srt"
+      },
+      {
+        "label": "Spanish",
+        "kind": "captions",
+        "file": "https://cdn.jwplayer.com/tracks/ARpOkA2I.srt"
+      },
+      {
+        "label": null,
+        "kind": "thumbnails",
+        "file": "https://cdn.jwplayer.com/strips/qzgBYFlx-120.vtt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "https://cdn.jwplayer.com/manifests/qzgBYFlx.m3u8",
+        "type": "application/vnd.apple.mpegurl",
+        "label": null,
+        "width": null,
+        "height": null,
+        "filesize": null
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/qzgBYFlx-B9NwIVRu.mp4",
+        "type": "video/mp4",
+        "label": "180p",
+        "width": 320,
+        "height": 180,
+        "filesize": 3909835
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/qzgBYFlx-muagBOKI.mp4",
+        "type": "video/mp4",
+        "label": "270p",
+        "width": 480,
+        "height": 270,
+        "filesize": 4374163
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/qzgBYFlx-4Xe8IV8X.mp4",
+        "type": "video/mp4",
+        "label": "406p",
+        "width": 720,
+        "height": 406,
+        "filesize": 5063177
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/qzgBYFlx-m7ew0xq8.mp4",
+        "type": "video/mp4",
+        "label": "720p",
+        "width": 1280,
+        "height": 720,
+        "filesize": 6765182
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/qzgBYFlx-eNgUZBQ2.m4a",
+        "type": "audio/mp4",
+        "label": "Audio",
+        "width": null,
+        "height": null,
+        "filesize": 3181259
+      },
+      {
+        "file": "https://cdn.jwplayer.com/videos/qzgBYFlx-hFUVmOoC.mp4",
+        "type": "video/mp4",
+        "label": "1080p",
+        "width": 1920,
+        "height": 1080,
+        "filesize": 9020979
+      }
+    ]
+  }
+}

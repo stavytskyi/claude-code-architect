@@ -1,0 +1,16 @@
+{
+  "course": "Claude Code in Action",
+  "section": "Getting hands on",
+  "lesson_number": 5,
+  "title": "Project setup",
+  "lesson_id": "301615",
+  "source_url": "https://anthropic.skilljar.com/claude-code-in-action/301615",
+  "saved_at": "2026-03-19T17:36:33.525Z",
+  "media_id": null,
+  "downloads": [
+    "uigen.zip"
+  ],
+  "transcripts": [],
+  "page_excerpt": "Project setup Working with Claude Code is more interesting if you have a project to work with. I've put together a small project to explore with Claude Code. It is the same UI generation app shown in a previous video.  Note: you don't have to run this project. You can always follow along with the remainder of the course with your own code base if you wish! Setup This project requires a small amount of setup: Ensure you have Node JS installed locally. Link to installation directions . Download th",
+  "video": null
+}

@@ -1,0 +1,14 @@
+{
+  "course": "Claude Code in Action",
+  "section": "Getting hands on",
+  "lesson_number": 4,
+  "title": "Claude Code setup",
+  "lesson_id": "301614",
+  "source_url": "https://anthropic.skilljar.com/claude-code-in-action/301614",
+  "saved_at": "2026-03-19T17:36:33.523Z",
+  "media_id": null,
+  "downloads": [],
+  "transcripts": [],
+  "page_excerpt": "Claude Code setup Time to get Claude Code set up locally! Full setup directions can be found here: https://code.claude.com/docs/en/quickstart In short, you'll need to do the following: Install Claude Code MacOS (Homebrew): brew install --cask claude-code MacOS, Linux, WSL:  curl -fsSL https://claude.ai/install.sh | bash Windows CMD:  curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd After installation, run claude at your terminal. The first time you run th",
+  "video": null
+}
